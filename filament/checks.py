@@ -136,6 +136,10 @@ def check_decisions() -> list[str]:
             problems.append(f"registers/decisions.csv: {key} is decided without the answer, the day and the record")
         if row["status"] == "open" and row["answer"]:
             problems.append(f"registers/decisions.csv: {key} is open but has an answer")
+    decided = {k for k, r in assemble.decisions().items() if r["status"] == "decided"}
+    for where, text in _parts().items():
+        for key in sorted(set(re.findall(r"^%choice (\w+) ", text, re.M)) & decided):
+            problems.append(f"{where}: {key} is decided but its alternatives are still in the source")
     return problems
 
 

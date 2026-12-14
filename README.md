@@ -6,7 +6,7 @@ The paper is a companion to *Principles of Archematrix Mechanics* ([JamesUsmar/P
 
 ## Status
 
-The text is a **working text**: no version is named and nothing has been released. Six wordings wait on the author's decision (see [Open decisions](#open-decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
+The text is a **working text**: no version is named and nothing has been released. Three wordings still wait on the author (see [Decisions](#decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
 
 ## Building
 
@@ -38,18 +38,18 @@ python -m pytest                    # the tests, about ten seconds; the PDF test
 | `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, and the wiki's pages in `docs/wiki/` |
 | `tests/` | The tests, run before every pull request |
 
-## Open decisions
+## Decisions
 
-Four wordings change what the paper claims and two confirm a reading of the mathematics. They are set out, with the text before and after and a recommendation, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv).
+Six wordings were set out for the author. He answered three on 14 December 2026 (F1, F10, F24), and three are open: F19, for which a proof of strict local minimality is being attempted, and F15 and F16, which are to be read from his audit script. They are set out, with the text before and after, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv).
 
-| Item | What it decides | Build default |
+| Item | What it decides | Status |
 | --- | --- | --- |
-| F1 | The title: “Variational Existence … A Reduced One-Field Model” or “Variational Closure … A Constrained One-Substrate Mathematical Core” | proposed |
-| F10 | Whether r = \|v\| as the inversion degree of freedom is called a modelling choice | proposed |
-| F15 | Whether the norm of Proposition 4.3 uses halved Fourier coefficients | proposed |
-| F16 | Whether E is F_ring with the phase minimised out | proposed |
-| F19 | “Linearly stable critical points” or “linearly stable local minimisers” in Theorem 4.4 | proposed |
-| F24 | “Settle existence and the stability of circular states” or “close the static variational core” in Section 6 | proposed |
+| F1 | The title: “Variational Existence … A Reduced One-Field Model” | decided |
+| F10 | r = \|v\| as the inversion degree of freedom is called a modelling choice | decided |
+| F24 | Section 6: the theorems “settle existence, the stability of circular states and the energy barrier between them” | decided |
+| F15 | Whether the norm of Proposition 4.3 uses halved Fourier coefficients | open; build uses proposed |
+| F16 | Whether E is F_ring with the phase minimised out | open; build uses proposed |
+| F19 | “Linearly stable critical points” or “linearly stable local minimisers” in Theorem 4.4 | open; build uses proposed |
 
 ## Evidence and claim discipline
 

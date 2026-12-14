@@ -100,9 +100,10 @@ def assemble(overrides: dict[str, str] | None = None) -> tuple[str, list[str], d
     for name in manifest()["parts"]:
         path = PAPER / name
         parts.append(resolve(path.read_text(encoding="utf-8"), chosen, f"paper/{name}", seen))
-    unused = sorted(set(chosen) - seen)
+    rows = decisions()
+    unused = sorted(k for k in set(chosen) - seen if rows[k]["status"] == "open")
     if unused:
-        raise GuardError(f"registers/decisions.csv lists choices the paper never uses: {', '.join(unused)}")
+        raise GuardError(f"registers/decisions.csv lists open choices the paper never uses: {', '.join(unused)}")
     text = "".join(parts).replace("\\pvdoiline", doi_line())
     keys = list(dict.fromkeys(values.TOKEN.findall(text)))
     return values.substitute(text), keys, chosen
