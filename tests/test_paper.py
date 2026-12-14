@@ -30,7 +30,7 @@ def test_build_default_is_the_proposed_wording():
     assert "Variational Existence" in text and "linearly stable critical points" in text
     assert "A Reduced One-Field Model Related to Archematrix Mechanics" in text
     assert "this is a modelling choice" in text
-    assert ("settle existence, the stability of circular states and the energy barrier between them for $F_C$"
+    assert ("settle existence, the stability of circular states and a lower bound on the energy barrier between them for $F_C$"
             in text)
     assert "Variational Closure" not in text and "close the static variational core" not in text
 

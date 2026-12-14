@@ -46,7 +46,7 @@ Six wordings were set out for the author. He answered three on 14 December 2026 
 | --- | --- | --- |
 | F1 | The title: “Variational Existence … A Reduced One-Field Model” | decided |
 | F10 | r = \|v\| as the inversion degree of freedom is called a modelling choice | decided |
-| F24 | Section 6: the theorems “settle existence, the stability of circular states and the energy barrier between them” | decided |
+| F24 | Section 6: the theorems “settle existence, the stability of circular states and a lower bound on the energy barrier between them” | decided |
 | F15 | Whether the norm of Proposition 4.3 uses halved Fourier coefficients | open; build uses proposed |
 | F16 | Whether E is F_ring with the phase minimised out | open; build uses proposed |
 | F19 | “Linearly stable critical points” or “linearly stable local minimisers” in Theorem 4.4 | open; build uses proposed |
