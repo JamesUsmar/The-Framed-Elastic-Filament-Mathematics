@@ -36,6 +36,7 @@ python -m pytest                    # the tests, about ten seconds; the PDF test
 | `registers/` | `references.csv` (every cited work, its DOI and the record of its resolution); `decisions.csv` (the open choices) |
 | `source/2026-12-10/` | The text of 10 December 2026 with the 47 edits proposed after review (`changes.md`, `edits.json`), frozen and checked by hash |
 | `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, and the wiki's pages in `docs/wiki/` |
+| `notes/` | Working notes that are not part of the paper: `f19-local-minimality/`, the computer-assisted proof for open decision F19, its script and log |
 | `tests/` | The tests, run before every pull request |
 
 ## Decisions
