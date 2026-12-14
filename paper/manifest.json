@@ -1,0 +1,18 @@
+{
+  "output_basename": "abelian-higgs-framed-filament",
+  "version": null,
+  "date_printed": "10 December 2026",
+  "doi": null,
+  "parts": [
+    "preamble.tex",
+    "front.tex",
+    "sections/01-introduction.tex",
+    "sections/02-state-space.tex",
+    "sections/03-existence.tex",
+    "sections/04-stability.tex",
+    "sections/05-triadic.tex",
+    "sections/06-obstructions.tex",
+    "sections/07-audit.tex",
+    "bibliography.tex"
+  ]
+}

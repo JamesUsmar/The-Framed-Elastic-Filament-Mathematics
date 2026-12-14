@@ -1,0 +1,15 @@
+{
+  "_about": "The declared parameter record of the paper. Every coefficient is dimensionless (the functional F_C of equation (4) is written in units in which the vacuum modulus |v| = 1). Each value is the author's (authored), as the paper of 10 December 2026 states it in the section named.",
+  "alpha_T": {"value": 0.5, "units": "dimensionless", "source": "authored: Theorem 4.4 and Section 7, alpha_T = alpha_K = alpha_theta = 0.5"},
+  "alpha_K": {"value": 0.5, "units": "dimensionless", "source": "authored: Theorem 4.4 and Section 7"},
+  "alpha_theta": {"value": 0.5, "units": "dimensionless", "source": "authored: Theorem 4.4 and Section 7"},
+  "lambda": {"value": 20.0, "units": "dimensionless", "source": "authored: Theorem 4.4 and Section 7, lambda = 20"},
+  "linking_numbers": {"value": [0, 1, 2, 3], "units": "integer", "source": "authored: Table 1, Lk in {0, 1, 2, 3}"},
+  "fourier_modes_table1": {"value": [0, 1, 2, 3], "units": "integer", "source": "authored: Table 1 caption, n in {0, 1, 2, 3}"},
+  "L_cutoff": {"value": 2.0, "units": "dimensionless length", "source": "authored: proof of Theorem 4.4, the fixed cutoff L_c = 2"},
+  "rho_c": {"value": 0.15, "units": "dimensionless (norm of H_perp)", "source": "authored: Table 2, rho_c = 0.15"},
+  "lambda_scan": {"value": [0.1, 50.0], "units": "dimensionless", "source": "authored: Table 2, no stable circular window for Lk = 3 on [0.1, 50]"},
+  "lambda_quoted_r0": {"value": 4.5, "units": "dimensionless", "source": "authored: Table 2, r_0 quoted at lambda = 4.5 for Lk = 2"},
+  "grid_hessian": {"value": 64, "units": "points on S^1", "source": "authored: Section 7, N = 64 for the 3D Hessian checks"},
+  "grid_saddle": {"value": 128, "units": "points on S^1", "source": "authored: Section 7, N = 128 for the phase-slip saddle"}
+}

@@ -1,0 +1,370 @@
+{
+  "C_R_0": {
+    "format": "sci2",
+    "from": "params:quoted.json:C_R_Lk0"
+  },
+  "C_R_1": {
+    "format": "sci2",
+    "from": "params:quoted.json:C_R_Lk1"
+  },
+  "E0_4": {
+    "format": "f4",
+    "from": "results:barrier.json:lower_bound.E0"
+  },
+  "E1_4": {
+    "format": "f4",
+    "from": "results:circle.json:table1.1.E"
+  },
+  "L_cutoff": {
+    "format": "g",
+    "from": "params:model.json:L_cutoff"
+  },
+  "R1_4": {
+    "format": "f4",
+    "from": "results:circle.json:table1.1.R"
+  },
+  "alpha": {
+    "format": "g",
+    "from": "params:model.json:alpha_T"
+  },
+  "audit_script_sha256_prefix": {
+    "format": "raw",
+    "from": "params:quoted.json:audit_script_sha256_prefix"
+  },
+  "barrier_cutoff_3": {
+    "format": "f3",
+    "from": "results:barrier.json:lower_bound.barrier_cutoff"
+  },
+  "barrier_cutoff_4": {
+    "format": "f4",
+    "from": "results:barrier.json:lower_bound.barrier_cutoff"
+  },
+  "barrier_cutoff_5": {
+    "format": "f5",
+    "from": "results:barrier.json:lower_bound.barrier_cutoff"
+  },
+  "barrier_optimum_3": {
+    "format": "f3",
+    "from": "results:barrier.json:lower_bound.barrier_optimum"
+  },
+  "barrier_optimum_4": {
+    "format": "f4",
+    "from": "results:barrier.json:lower_bound.barrier_optimum"
+  },
+  "barrier_optimum_5": {
+    "format": "f5",
+    "from": "results:barrier.json:lower_bound.barrier_optimum"
+  },
+  "c0_bound": {
+    "format": "ceil2",
+    "from": "results:circle.json:fixed_modulus_limit.c0"
+  },
+  "c1_bound": {
+    "format": "ceil2",
+    "from": "results:circle.json:fixed_modulus_limit.c1"
+  },
+  "case1_3": {
+    "format": "f3",
+    "from": "results:barrier.json:lower_bound.case1"
+  },
+  "case2_3": {
+    "format": "f3",
+    "from": "results:barrier.json:lower_bound.case2"
+  },
+  "case3_4": {
+    "format": "f4",
+    "from": "results:barrier.json:lower_bound.case3"
+  },
+  "case3_5": {
+    "format": "f5",
+    "from": "results:barrier.json:lower_bound.case3"
+  },
+  "case3_r_4": {
+    "format": "f4",
+    "from": "results:barrier.json:lower_bound.case3_r"
+  },
+  "chord_arc_circle": {
+    "format": "f4",
+    "from": "results:circle.json:chord_arc_circle"
+  },
+  "eps_0": {
+    "format": "sci2",
+    "from": "results:circle.json:fixed_modulus_limit.cauchy.0.epsilon"
+  },
+  "eps_1": {
+    "format": "sci2",
+    "from": "results:circle.json:fixed_modulus_limit.cauchy.1.epsilon"
+  },
+  "exists_lk1": {
+    "format": "g6",
+    "from": "results:circle.json:windows.exists_lk1"
+  },
+  "exists_lk2": {
+    "format": "g6",
+    "from": "results:circle.json:windows.exists_lk2"
+  },
+  "exists_lk3": {
+    "format": "g6",
+    "from": "results:circle.json:windows.exists_lk3"
+  },
+  "fd_step": {
+    "format": "raw",
+    "from": "params:quoted.json:fd_step"
+  },
+  "grid_hessian": {
+    "format": "int",
+    "from": "params:model.json:grid_hessian"
+  },
+  "grid_saddle": {
+    "format": "int",
+    "from": "params:model.json:grid_saddle"
+  },
+  "lambda": {
+    "format": "g",
+    "from": "params:model.json:lambda"
+  },
+  "lambda_1dp": {
+    "format": "f1",
+    "from": "params:model.json:lambda"
+  },
+  "lambda_quoted_r0": {
+    "format": "g",
+    "from": "params:model.json:lambda_quoted_r0"
+  },
+  "lk2_high_3": {
+    "format": "f3",
+    "from": "results:circle.json:windows.stable_lk2_high"
+  },
+  "lk2_high_4": {
+    "format": "f4",
+    "from": "results:circle.json:windows.stable_lk2_high"
+  },
+  "lk2_low_3": {
+    "format": "f3",
+    "from": "results:circle.json:windows.stable_lk2_low"
+  },
+  "lk2_low_4": {
+    "format": "f4",
+    "from": "results:circle.json:windows.stable_lk2_low"
+  },
+  "lk2_r0_quoted": {
+    "format": "f4",
+    "from": "results:circle.json:windows.lk2_r0_at_quoted"
+  },
+  "loc_0": {
+    "format": "f4",
+    "from": "results:circle.json:fixed_modulus_limit.cauchy.0.lambda_loc"
+  },
+  "loc_1": {
+    "format": "f4",
+    "from": "results:circle.json:fixed_modulus_limit.cauchy.1.lambda_loc"
+  },
+  "optimum_4": {
+    "format": "f4",
+    "from": "results:barrier.json:lower_bound.optimum"
+  },
+  "optimum_5": {
+    "format": "f5",
+    "from": "results:barrier.json:lower_bound.optimum"
+  },
+  "optimum_L_4": {
+    "format": "f4",
+    "from": "results:barrier.json:lower_bound.optimum_L"
+  },
+  "paper_date": {
+    "format": "raw",
+    "from": "paper:manifest.json:date_printed"
+  },
+  "path_m_first": {
+    "format": "g",
+    "from": "results:barrier.json:saddle.path_m.0"
+  },
+  "path_top_m": {
+    "format": "f2",
+    "from": "results:barrier.json:saddle.path_top_m"
+  },
+  "r01_4": {
+    "format": "f4",
+    "from": "results:circle.json:table1.1.r0"
+  },
+  "rho_c": {
+    "format": "g",
+    "from": "params:model.json:rho_c"
+  },
+  "saddle_R_5": {
+    "format": "f5",
+    "from": "results:barrier.json:saddle.radius"
+  },
+  "saddle_barrier_3": {
+    "format": "f3",
+    "from": "results:barrier.json:saddle.barrier"
+  },
+  "saddle_barrier_4": {
+    "format": "f4",
+    "from": "results:barrier.json:saddle.barrier"
+  },
+  "saddle_barrier_5": {
+    "format": "f5",
+    "from": "results:barrier.json:saddle.barrier"
+  },
+  "saddle_count_negative": {
+    "format": "int",
+    "from": "results:barrier.json:saddle.count_negative"
+  },
+  "saddle_count_positive": {
+    "format": "int",
+    "from": "results:barrier.json:saddle.count_positive"
+  },
+  "saddle_count_zero": {
+    "format": "int",
+    "from": "results:barrier.json:saddle.count_zero"
+  },
+  "saddle_excess_4": {
+    "format": "f4",
+    "from": "results:barrier.json:saddle.excess"
+  },
+  "saddle_excess_5": {
+    "format": "f5",
+    "from": "results:barrier.json:saddle.excess"
+  },
+  "saddle_grad_residual": {
+    "format": "raw",
+    "from": "params:quoted.json:saddle_grad_residual"
+  },
+  "saddle_min_modulus_5": {
+    "format": "f5",
+    "from": "results:barrier.json:saddle.min_modulus"
+  },
+  "saddle_negative_4": {
+    "format": "f4",
+    "from": "results:barrier.json:saddle.negative_eigenvalue"
+  },
+  "saddle_zero_eigenvalue": {
+    "format": "raw",
+    "from": "params:quoted.json:saddle_zero_eigenvalue"
+  },
+  "scan_high": {
+    "format": "g",
+    "from": "params:model.json:lambda_scan.1"
+  },
+  "scan_low": {
+    "format": "g",
+    "from": "params:model.json:lambda_scan.0"
+  },
+  "stable_lk1_3": {
+    "format": "f3",
+    "from": "results:circle.json:windows.stable_lk1"
+  },
+  "string_images": {
+    "format": "raw",
+    "from": "params:quoted.json:string_images"
+  },
+  "sur_0": {
+    "format": "f4",
+    "from": "results:circle.json:fixed_modulus_limit.cauchy.0.lambda_sur"
+  },
+  "sur_1": {
+    "format": "f4",
+    "from": "results:circle.json:fixed_modulus_limit.cauchy.1.lambda_sur"
+  },
+  "t1_E_0": {
+    "format": "f5",
+    "from": "results:circle.json:table1.0.E"
+  },
+  "t1_E_1": {
+    "format": "f5",
+    "from": "results:circle.json:table1.1.E"
+  },
+  "t1_E_2": {
+    "format": "f5",
+    "from": "results:circle.json:table1.2.E"
+  },
+  "t1_E_3": {
+    "format": "f5",
+    "from": "results:circle.json:table1.3.E"
+  },
+  "t1_R_0": {
+    "format": "f5",
+    "from": "results:circle.json:table1.0.R"
+  },
+  "t1_R_1": {
+    "format": "f5",
+    "from": "results:circle.json:table1.1.R"
+  },
+  "t1_R_2": {
+    "format": "f5",
+    "from": "results:circle.json:table1.2.R"
+  },
+  "t1_R_3": {
+    "format": "f5",
+    "from": "results:circle.json:table1.3.R"
+  },
+  "t1_r0_0": {
+    "format": "f5",
+    "from": "results:circle.json:table1.0.r0"
+  },
+  "t1_r0_1": {
+    "format": "f5",
+    "from": "results:circle.json:table1.1.r0"
+  },
+  "t1_r0_2": {
+    "format": "f5",
+    "from": "results:circle.json:table1.2.r0"
+  },
+  "t1_r0_3": {
+    "format": "f5",
+    "from": "results:circle.json:table1.3.r0"
+  },
+  "t1_schur_0": {
+    "format": "+f5",
+    "from": "results:circle.json:table1.0.schur_n2_min"
+  },
+  "t1_schur_1": {
+    "format": "+f5",
+    "from": "results:circle.json:table1.1.schur_n2_min"
+  },
+  "t1_schur_2": {
+    "format": "+f5",
+    "from": "results:circle.json:table1.2.schur_n2_min"
+  },
+  "t1_schur_3": {
+    "format": "+f5",
+    "from": "results:circle.json:table1.3.schur_n2_min"
+  },
+  "t1_stable_0": {
+    "format": "stability",
+    "from": "results:circle.json:table1.0"
+  },
+  "t1_stable_1": {
+    "format": "stability",
+    "from": "results:circle.json:table1.1"
+  },
+  "t1_stable_2": {
+    "format": "stability",
+    "from": "results:circle.json:table1.2"
+  },
+  "t1_stable_3": {
+    "format": "stability",
+    "from": "results:circle.json:table1.3"
+  },
+  "table1_cross_residual": {
+    "format": "raw",
+    "from": "params:quoted.json:table1_cross_residual"
+  },
+  "table1_detH0_residual": {
+    "format": "raw",
+    "from": "params:quoted.json:table1_detH0_residual"
+  },
+  "table1_grad_residual": {
+    "format": "raw",
+    "from": "params:quoted.json:table1_grad_residual"
+  },
+  "table1_hessian_residual": {
+    "format": "raw",
+    "from": "params:quoted.json:table1_hessian_residual"
+  },
+  "table1_zero_mode_residual": {
+    "format": "raw",
+    "from": "params:quoted.json:table1_zero_mode_residual"
+  }
+}

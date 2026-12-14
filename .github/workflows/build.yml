@@ -1,0 +1,42 @@
+name: Tests and paper build
+
+# Runs only when started by hand or when a release tag is pushed, to keep Actions usage minimal: the repository is
+# private and every run draws on a limited allowance. Day-to-day testing and building are done in the working session.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      # Helvetica (texlive-fonts-recommended), British hyphenation (texlive-lang-english), and Nimbus Sans for the
+      # lettering of the figures (fonts-urw-base35).
+      - name: Install LaTeX, poppler and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y latexmk lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-english poppler-utils fonts-urw-base35
+      - run: python -m filament results --check
+      - run: python -m pytest
+      - run: python -m filament build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: abelian-higgs-framed-filament
+          if-no-files-found: error
+          path: |
+            build/abelian-higgs-framed-filament.pdf
+            build/abelian-higgs-framed-filament.tex
+            build/value_ledger.csv
+            build/build_manifest.json
+            build/figures/
+            figures/*.py

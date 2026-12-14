@@ -1,0 +1,14 @@
+# The paper
+
+The paper studies one reduced model: a closed elastic filament γ in ℝ³ carrying a single section v of its normal bundle, scored by the functional F_C of tension, bending, the covariant derivative of v, a Ginzburg–Landau potential and the Möbius self-repulsion energy.
+
+What it proves:
+
+- **Theorem 3.1.** In every knot class F_C is coercive and weakly lower semicontinuous on the constant-speed slice, and has a minimiser.
+- **Theorem 4.1.** The circular equilibria with linking number Lk in closed form, and the decoupling of the second variation into an Eckhaus block and a Michell block, with one criterion for each. The criteria are necessary and sufficient when α_ex = 0, and sufficient otherwise.
+- **Proposition 4.3.** In the fixed-modulus limit, explicit stability radii, conditional on a bound M(ρ_c) that the paper does not derive.
+- **Theorem 4.4.** At α = 0.5 and λ = 20, every path from Lk = ±1 to Lk = 0 crosses a barrier of at least 0.919 (1.407 after a numerical minimisation over the length), and a numerically computed circular path crosses at 2.448.
+
+What it does not claim: any derivation of quantum mechanics, field theory, the Standard Model, charge, spin, relativity or Newtonian mechanics. Section 6 lists the obstructions.
+
+Relation to PAM: the paper is a companion to *Principles of Archematrix Mechanics* and does not change its manuscript. Its model drops PAM's caging and routing fields, its hard thickness and its burdens. The review of 10 December 2026 that led to the present text is kept in the PAM repository at `review/2026-12-10-abelian-higgs-filament-paper/`; it is Claude's reading at the author's request, not peer review.

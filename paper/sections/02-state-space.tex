@@ -1,0 +1,69 @@
+\section{State Space, Intrinsic Covariant Derivative, and Functional}
+\label{sec:core}
+
+Fix the compact one-dimensional parameter domain $S^1 = \mathbb{R}/2\pi\mathbb{Z}$.
+
+\begin{definition}[Admissible Abelian--Higgs framed filament]
+An admissible representative is a pair $X = (\gamma, v)$ such that
+\begin{equation}
+\gamma \in W^{2,2}(S^1; \mathbb{R}^3) \cap \mathrm{Emb}(S^1, \mathbb{R}^3), \qquad
+v \in W^{1,2}(S^1; \mathbb{R}^3), \qquad
+v(u) \cdot T(u) = 0 \;\;\forall u \in S^1,
+\end{equation}
+where $\mathrm{Emb}(S^1, \mathbb{R}^3)$ denotes regular embeddings ($\dot{\gamma} \neq 0$), and $T(u) = \dot{\gamma}(u)/|\dot{\gamma}(u)|$ is the unit tangent vector (well-defined everywhere since $W^{1,2}(S^1) \hookrightarrow C^{0,1/2}(S^1)$).
+\end{definition}
+
+Let $ds = |\dot{\gamma}(u)|\,du$ denote the invariant arc-length element, $\partial_s = |\dot{\gamma}(u)|^{-1}\partial_u$ the arc-length derivative, and $K = \partial_s T \in L^2(S^1, ds; \mathbb{R}^3)$ the weak curvature vector. Differentiating the orthogonality constraint $v \cdot T = 0$ gives $\partial_s v \cdot T = -v \cdot K$ almost everywhere. The normal-bundle covariant derivative of $v$ is therefore completely intrinsic and requires no choice of local normal frame:
+\begin{equation}
+\nabla_s^\perp v := \partial_s v - (\partial_s v \cdot T)T = \partial_s v + (v \cdot K)T.
+\label{eq:cov_deriv}
+\end{equation}
+If any local oriented orthonormal normal frame $(e_1, e_2)$ is chosen along $\gamma$ with normal-bundle connection one-form $\omega_\perp = \langle \nabla_s^\perp e_1, e_2 \rangle$, writing $v = r(\cos\theta\,e_1 + \sin\theta\,e_2)$ yields the exact identity
+\begin{equation}
+|\nabla_s^\perp v|^2 = (\partial_s r)^2 + r^2(\partial_s \theta + \omega_\perp)^2 = (\partial_s r)^2 + r^2 |D_s\theta|^2.
+\end{equation}
+%choice F10 original
+Thus the intrinsic normal-bundle formulation automatically fixes the covariant phase coupling $q_\theta = 1$, removes local $SO(2)$ frame-gauge redundancy identically, and identifies the radial modulus $r = |v|$ with the amplitude/inversion degree of freedom.
+%choice F10 proposed
+Thus the intrinsic normal-bundle formulation automatically fixes the covariant phase coupling $q_\theta = 1$ and removes local $SO(2)$ frame-gauge redundancy identically. We take the radial modulus $r = |v|$ as the amplitude/inversion degree of freedom; this is a modelling choice, and unlike a two-well inversion depth the modulus cannot change sign.
+%endchoice F10
+
+\begin{definition}[Constrained Abelian--Higgs filament functional]
+For fixed positive dimensionless constants $\alpha_T, \alpha_K, \alpha_\theta, \lambda, \alpha_{\mathrm{ex}} > 0$, define
+\begin{equation}
+F_C[\gamma, v] := \alpha_T L[\gamma]
++ \alpha_K \int_\gamma |K|^2\,ds
++ \alpha_\theta \int_\gamma |\nabla_s^\perp v|^2\,ds
++ \frac{\lambda}{4}\int_\gamma (|v|^2 - 1)^2\,ds
++ \alpha_{\mathrm{ex}} E_M[\gamma],
+\label{eq:FC}
+\end{equation}
+where $L[\gamma] = \int_{S^1}|\dot{\gamma}(u)|\,du$ is the filament length and $E_M[\gamma]$ is the M\"obius self-repulsion energy \cite{Freedman1994} normalised so that every round circle attains the global minimum $E_M[\text{circle}] = 4$. The finite-cost domain is $\mathcal{D}_F = \{X = (\gamma, v) : F_C[X] < \infty\}$.
+\end{definition}
+
+Every term in~\eqref{eq:FC} is invariant under orientation-preserving rigid motions $SE(3)$ and orientation-preserving reparametrisations $\mathrm{Diff}^+(S^1)$, as well as under global $U(1)$ rotations of $v$ in the normal plane, for every $\gamma$: rotation by a fixed angle commutes with $\nabla_s^\perp$. The physical quotient space is
+\begin{equation}
+\mathcal{S}_{\mathrm{phys}} := \mathcal{D}_F / \big(SE(3) \times \mathrm{Diff}^+(S^1)\big).
+\end{equation}
+To fix the reparametrisation quotient on the fixed domain $S^1$, we work on the constant-speed slice $|\dot{\gamma}(u)| \equiv L[\gamma]/(2\pi)$.
+
+\paragraph{Embeddedness margin and topological labels.}
+On the rescaled constant-speed curve $\hat{\gamma}(u) = \frac{2\pi}{L[\gamma]}\gamma(u)$, define the chord--arc (bi-Lipschitz) margin
+\begin{equation}
+\delta_{\mathrm{emb}}(\gamma) := \inf_{u \neq v \in S^1} \frac{|\hat{\gamma}(u) - \hat{\gamma}(v)|}{d_{S^1}(u,v)} \in [0, 1].
+\end{equation}
+Then $\delta_{\mathrm{emb}}(\gamma) > 0$ if and only if $\gamma$ is embedded (for a round circle, $\delta_{\mathrm{emb}} = 2/\pi \approx \pv{chord_arc_circle}$). For any two rescaled curves $\hat{\gamma}_1, \hat{\gamma}_2$, integrating $\hat{\gamma}_1' - \hat{\gamma}_2'$ along the shorter arc between $u$ and $v$ gives
+\begin{equation}
+|\delta_{\mathrm{emb}}(\gamma_1) - \delta_{\mathrm{emb}}(\gamma_2)| \le \|\hat{\gamma}_1' - \hat{\gamma}_2'\|_{L^\infty} \le C_{\mathrm{Sob}}\|\hat{\gamma}_1 - \hat{\gamma}_2\|_{W^{2,2}},
+\end{equation}
+with $C_{\mathrm{Sob}} = (2\pi)^{-1/2} + \sqrt{\pi}$. Thus $\mathrm{Emb}(S^1, \mathbb{R}^3) \cap W^{2,2}(S^1; \mathbb{R}^3)$ is open in $W^{2,2}$: embeddedness, unlike hard thickness, is an open condition.
+
+Every $(\gamma, v) \in \mathcal{D}_F$ carries a well-defined ambient isotopy (knot) class $\mathcal{K}(\gamma)$. Away from the phase-singularity stratum
+\begin{equation}
+S_{\mathrm{phase}} := \big\{(\gamma, v) \in \mathcal{D}_F : \min_{S^1}|v| = 0\big\},
+\end{equation}
+the normalised vector field $\hat{v} = v/|v|$ defines a framed embedded curve with integer linking number $Lk(\gamma, \hat{v}) = Wr[\gamma] + Tw[\gamma, \hat{v}] \in \mathbb{Z}$ \cite{Calugareanu1961, White1969, Fuller1971}. Crucially, $S_{\mathrm{phase}}$ has \emph{finite} energy under $F_C$, allowing linking number to be metastable rather than permanently frozen.
+
+\begin{plainwords}
+This section sets the object up precisely. The loop may not cross itself, and the sideways arrow must always stand at right angles to the string. The energy adds up five costs: the length of the loop, how sharply it bends, how quickly the arrow turns or changes size as you move along the loop, how far the arrow's size is from one, and a cost that pushes distant parts of the loop apart so that it cannot pass through itself. Two whole numbers describe a shape and cannot change under a small nudge: the kind of knot the loop is tied in, and the linking number, which counts how many times the arrow winds round the string in one trip round the loop. The linking number can change only if the arrow shrinks to nothing somewhere, and that costs a finite amount of energy rather than an infinite one.
+\end{plainwords}

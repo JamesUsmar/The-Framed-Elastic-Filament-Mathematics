@@ -1,0 +1,284 @@
+[
+ {
+  "id": "F1",
+  "before": "\\title{\\textbf{Topological Metastability and Variational Closure of an Abelian--Higgs Framed Filament}\\\\\n\\large A Constrained One-Substrate Mathematical Core for Archematrix Mechanics}",
+  "after": "\\title{\\textbf{Topological Metastability and Variational Existence for an Abelian--Higgs Framed Filament}\\\\\n\\large A Reduced One-Field Model Related to Archematrix Mechanics}",
+  "why": "Review 3: F_C is a reduced model of PAM's Section 11 class (no caging or routing fields, no hard thickness, no burdens), so 'closure' and 'core' overstate it. Your scientific choice; other wordings are possible."
+ },
+ {
+  "id": "F2",
+  "before": "preserving reparametrisation invariance on a fixed Sobolev domain, and resolving the empty-interior regularity mismatch between $W^{2,2}$ curvature control and hard tube-thickness constraints.",
+  "after": "preserving reparametrisation invariance on a fixed Sobolev domain, and replacing the hard tube-thickness constraint, whose admissible set has empty interior in $W^{2,2}$, by the M\\\"obius self-repulsion energy.",
+  "why": "Review 2.8: the paper drops hard thickness rather than resolving it."
+ },
+ {
+  "id": "F3",
+  "before": "In the fixed-modulus limit $\\lambda \\to \\infty$, a holomorphic Cauchy bound certifies explicit $W^{2,2}$ convex stability radii for $Lk \\in \\{-1, 0, +1\\}$. Third (Theorem~\\ref{thm:barrier}), we prove finite-barrier topological metastability:",
+  "after": "In the fixed-modulus limit $\\lambda \\to \\infty$, a holomorphic Cauchy bound gives explicit $W^{2,2}$ convex stability radii for $Lk \\in \\{-1, 0, +1\\}$, conditional on a bound on the complexified energy. Third (Theorem~\\ref{thm:barrier}), we prove a finite-barrier lower bound:",
+  "why": "Review 2.2: Proposition 4.3 is conditional on M(rho_c), which is not derived."
+ },
+ {
+  "id": "F4",
+  "before": "must cross a global Bogomol'nyi--Fenchel energy barrier of at least $\\Delta F \\ge 0.919$ ($\\Delta F \\ge 1.407$ optimised), while a Newton-refined index-1 circular phase-slip saddle supplies an upper bound of $\\Delta F = 2.448$, sandwiching the exact 3D mountain-pass barrier in $[1.407, 2.448]$. All analytical results are cross-checked by a reproducible, fail-closed numerical audit package.",
+  "after": "must cross a global Bogomol'nyi--Fenchel energy barrier of at least $\\Delta F \\ge 0.919$ ($\\Delta F \\ge 1.407$ after a numerical minimisation over the length), while a Newton-refined phase-slip saddle, of index~1 within the family of planar circular states, gives a numerical upper bound of $\\Delta F = 2.448$, so that the 3D mountain-pass barrier lies in $[1.407, 2.448]$. The analytical results are cross-checked by a numerical audit.",
+  "why": "Review 2.5 and 3: the optimised bound and the saddle are numerical; the index was counted among circles only; the audit script is not published, so 'reproducible' cannot be claimed yet."
+ },
+ {
+  "id": "F5",
+  "before": "Close inspection of that earlier multi-field formulation reveals two technical obstructions that block variational closure.",
+  "after": "Close inspection of that earlier multi-field formulation reveals two technical obstructions to its local variational analysis.",
+  "why": "Review 2.8: existence under hard thickness is standard; the empty interior obstructs second-variation analysis, not existence."
+ },
+ {
+  "id": "F6",
+  "before": "Second, writing filament tension as $\\int_I |\\partial_s \\gamma|^2\\,ds$ on a fixed interval $I$ breaks",
+  "after": "Second, writing filament tension as $\\int_I |\\partial_u \\gamma|^2\\,du$ on a fixed interval $I$ breaks",
+  "why": "Review 2.8: |d_s gamma| = 1 identically, so the intended expression is in the parameter u."
+ },
+ {
+  "id": "F7",
+  "before": "In this paper we resolve both obstructions by passing to",
+  "after": "In this paper we avoid both obstructions by passing to",
+  "why": "Follows F2 and F5."
+ },
+ {
+  "id": "F8",
+  "before": "exact Eckhaus--Michell spectral decoupling (Theorem~\\ref{thm:eckhaus_michell}), explicit $W^{2,2}$ local stability radii (Proposition~\\ref{prop:cauchy}), and rigorous finite-barrier topological metastability between distinct linking sectors (Theorem~\\ref{thm:barrier}).",
+  "after": "exact Eckhaus--Michell spectral decoupling (Theorem~\\ref{thm:eckhaus_michell}), explicit $W^{2,2}$ local stability radii conditional on a bound on the complexified energy (Proposition~\\ref{prop:cauchy}), and a lower bound on the energy barrier between distinct linking sectors (Theorem~\\ref{thm:barrier}).",
+  "why": "Review 2.2 and 2.5."
+ },
+ {
+  "id": "F9",
+  "before": "where $T(u) = \\dot{\\gamma}(u)/|\\dot{\\gamma}(u)|$ is the unit tangent vector (well-defined everywhere since",
+  "after": "where $\\mathrm{Emb}(S^1, \\mathbb{R}^3)$ denotes regular embeddings ($\\dot{\\gamma} \\neq 0$), and $T(u) = \\dot{\\gamma}(u)/|\\dot{\\gamma}(u)|$ is the unit tangent vector (well-defined everywhere since",
+  "why": "Review 2.8: T needs a non-vanishing derivative."
+ },
+ {
+  "id": "F10",
+  "before": "Thus the intrinsic normal-bundle formulation automatically fixes the covariant phase coupling $q_\\theta = 1$, removes local $SO(2)$ frame-gauge redundancy identically, and identifies the radial modulus $r = |v|$ with the amplitude/inversion degree of freedom.",
+  "after": "Thus the intrinsic normal-bundle formulation automatically fixes the covariant phase coupling $q_\\theta = 1$ and removes local $SO(2)$ frame-gauge redundancy identically. We take the radial modulus $r = |v|$ as the amplitude/inversion degree of freedom; this is a modelling choice, and unlike a two-well inversion depth the modulus cannot change sign.",
+  "why": "Review 3: the identification is a choice, not a consequence. Your scientific choice."
+ },
+ {
+  "id": "F11",
+  "before": "as well as under global $U(1)$ normal-bundle rotations of $v$ when $\\gamma$ is planar.",
+  "after": "as well as under global $U(1)$ rotations of $v$ in the normal plane, for every $\\gamma$: rotation by a fixed angle commutes with $\\nabla_s^\\perp$.",
+  "why": "Review 2.8: the symmetry holds for every curve, since J = T x (.) is parallel for the normal connection."
+ },
+ {
+  "id": "F12",
+  "before": "Thus $\\mathrm{Emb}(S^1, \\mathbb{R}^3) \\cap W^{2,2}(S^1; \\mathbb{R}^3)$ is open in $W^{2,2}$, resolving the empty-interior obstruction of hard thickness.",
+  "after": "Thus $\\mathrm{Emb}(S^1, \\mathbb{R}^3) \\cap W^{2,2}(S^1; \\mathbb{R}^3)$ is open in $W^{2,2}$: embeddedness, unlike hard thickness, is an open condition.",
+  "why": "Review 2.8."
+ },
+ {
+  "id": "F13",
+  "before": "We therefore compute the exact spectrum at $\\alpha_{\\mathrm{ex}} = 0$, which serves as a rigorous lower bound for all $\\alpha_{\\mathrm{ex}} \\ge 0$.",
+  "after": "We therefore compute the exact spectrum at $\\alpha_{\\mathrm{ex}} = 0$, which serves as a rigorous lower bound for all $\\alpha_{\\mathrm{ex}} \\ge 0$. The criteria of Theorem~\\ref{thm:eckhaus_michell} are therefore necessary and sufficient at $\\alpha_{\\mathrm{ex}} = 0$, and sufficient for every $\\alpha_{\\mathrm{ex}} > 0$.",
+  "why": "Review 2.7: 'if and only if' holds only at alpha_ex = 0."
+ },
+ {
+  "id": "F14",
+  "before": "this creates a genuine re-entrant stability window $\\lambda \\in [3.953, 7.107]$ in which",
+  "after": "this creates a genuine re-entrant stability window $3.9478 < \\lambda < 7.1152$ in which",
+  "why": "Review 2.6: the edges of criteria (18) and (19), confirmed by the full Hessian (review run)."
+ },
+ {
+  "id": "F15",
+  "before": "equipped with the $W^{2,2}$-equivalent norm $\\|\\xi\\|_{\\mathcal{H}}^2 := \\tilde{a}_0^2 + \\sum_{n\\ge 2} n^4(A_n^2 + B_n^2)$,",
+  "after": "equipped with the $W^{2,2}$-equivalent norm $\\|\\xi\\|_{\\mathcal{H}}^2 := \\tilde{a}_0^2 + \\sum_{n\\ge 2} n^4(A_n^2 + B_n^2)$, where\n\\begin{equation}\n\\begin{aligned}\n\\tilde{u} &= \\tilde{a}_0 + \\sum_{n \\ge 2}(a_n\\cos n\\phi + a_n'\\sin n\\phi), &\n\\tilde{w} &= \\sum_{n\\ge 2}(b_n\\cos n\\phi + b_n'\\sin n\\phi), \\\\\nA_n^2 &:= \\tfrac12(a_n^2 + a_n'^2), & B_n^2 &:= \\tfrac12(b_n^2 + b_n'^2),\n\\end{aligned}\n\\end{equation}",
+  "why": "Review 2.3: with this convention equation (24) is exactly the least ratio (review run, part 5); with unhalved coefficients it would be half. Please confirm it is the convention the audit script used."
+ },
+ {
+  "id": "F16",
+  "before": "On $\\mathcal{H}_\\perp$, the exact $W^{2,2}$ coercivity constant of $D^2(E \\circ \\Xi)(0)$ is attained at $n = 2$:",
+  "after": "Write $E[\\gamma] := \\min_\\theta F_{\\mathrm{ring}}[\\gamma, \\theta]$, the minimum being taken in the linking class of $X_*^{(Lk)}$. On $\\mathcal{H}_\\perp$, the exact $W^{2,2}$ coercivity constant of $D^2(E \\circ \\Xi)(0)$ is attained at $n = 2$:",
+  "why": "Review 2.2: E was undefined. This reading (phase minimised out) is inferred from the last line of the proof; please confirm."
+ },
+ {
+  "id": "F17",
+  "before": "If $|E[\\Xi(\\zeta)] - E[\\Xi(0)]| \\le M(\\rho_c)$ on this ball, then",
+  "after": "If $|E[\\Xi(\\zeta)] - E[\\Xi(0)]| \\le M(\\rho_c)$ on this ball (a bound not derived here, on which the remaining statements are conditional), then",
+  "why": "Review 2.2."
+ },
+ {
+  "id": "F18",
+  "before": "\\begin{proof}\nBecause $E\\circ\\Xi$ is holomorphic",
+  "after": "\\begin{proof}[Sketch of proof]\nBecause $E\\circ\\Xi$ is holomorphic",
+  "why": "Review 2.2: the lift to F_ring in the last line is asserted, not proved."
+ },
+ {
+  "id": "F19",
+  "before": "The three quotient-distinct circular equilibria $X_*^{(0)}$, $X_*^{(+1)}$, and $X_*^{(-1)}$ are linearly stable local minimisers of $F_C$ in $\\mathcal{D}_F$ separated by a strictly positive, finite global energy barrier:",
+  "after": "The three quotient-distinct circular equilibria $X_*^{(0)}$, $X_*^{(+1)}$, and $X_*^{(-1)}$ are linearly stable critical points of $F_C$ in $\\mathcal{D}_F$ separated by a strictly positive, finite global energy barrier:",
+  "why": "Review 2.4: strict local minimality is certified only in the fixed-modulus limit."
+ },
+ {
+  "id": "F20",
+  "before": "\\ge 0.9188 > 0\n\\quad (\\text{and } \\ge 1.4067 \\text{ after optimising over } L),\n\\end{equation}",
+  "after": "\\ge 0.9188 > 0,\n\\end{equation}\nand $\\ge 1.4067$ after a numerical minimisation over the length $L$,",
+  "why": "Review 2.5; moved out of the display, which the longer words made too wide."
+ },
+ {
+  "id": "F21",
+  "before": "while there exists an explicit finite-energy circular phase-slip path whose peak energy above $X_*^{(\\pm 1)}$ is $2.4476$.",
+  "after": "while a numerically computed finite-energy circular phase-slip path has peak energy $2.4476$ above $X_*^{(\\pm 1)}$.",
+  "why": "Review 2.5."
+ },
+ {
+  "id": "F22",
+  "before": "Minimising $\\Delta_{\\mathrm{geom}}(L) + \\min_{r_* \\in [0,1]} \\max\\{2\\sqrt{10}(r_* - r_*^3/3), 5L(1-r_*^2)^2\\}$ over all $L > 0$ sharpens the global 3D lower bound to $E_0 + 3.9811$ ($\\Delta F \\ge 1.4067$). Finally, the circular minimum-energy path computed in Section~\\ref{sec:audit} connects $X_*^{(+1)}$ to $X_*^{(0)}$ across an exact index-1 saddle at $E_{\\mathrm{sad}} = E_0 + 5.0220$ ($\\Delta F = 2.4476$), proving finiteness of the barrier.",
+  "after": "Minimising $\\Delta_{\\mathrm{geom}}(L) + \\min_{r_* \\in [0,1]} \\max\\{2\\sqrt{10}(r_* - r_*^3/3), 5L(1-r_*^2)^2\\}$ numerically over $L > 0$ sharpens the global 3D lower bound to $E_0 + 3.9811$ ($\\Delta F \\ge 1.4067$). Finally, the circular minimum-energy path computed in Section~\\ref{sec:audit} connects $X_*^{(+1)}$ to $X_*^{(0)}$ across a saddle at $E_{\\mathrm{sad}} = E_0 + 5.0220$ ($\\Delta F = 2.4476$), of index~1 within the family of planar circular states, which bounds the barrier above.",
+  "why": "Review 2.5."
+ },
+ {
+  "id": "F24",
+  "before": "While Theorems~\\ref{thm:existence}--\\ref{thm:barrier} close the static variational core of $F_C$, four",
+  "after": "While Theorems~\\ref{thm:existence}--\\ref{thm:barrier} settle existence and the stability of circular states for $F_C$, four",
+  "why": "Review 3."
+ },
+ {
+  "id": "F25",
+  "before": "\\item \\textbf{Quantum probability.} A classical configuration $(\\gamma, v)$ in $\\mathbb{R}^3$ carries definite local values; by Bell's theorem and Kochen--Specker contextuality, static energy basins cannot generate complex probability amplitudes, interference, or the Born rule without either quantising the filament or introducing a non-local pre-quantum dynamics.",
+  "after": "\\item \\textbf{Quantum probability.} A classical configuration $(\\gamma, v)$ in $\\mathbb{R}^3$ carries definite local values. Reproducing quantum statistics would require either quantising the filament or a dynamics outside the hypotheses of Bell's theorem and the Kochen--Specker theorem, locality and non-contextuality; static energy basins supply neither.",
+  "why": "Review 2.8: the theorems constrain hidden-variable accounts of measurement statistics, not interference as such. Still uncited: a source for each theorem is needed."
+ },
+ {
+  "id": "F26",
+  "before": "All analytical claims in Sections~\\ref{sec:stability} were independently audited by a self-contained Python verification script (\\texttt{OptionC-Attempt2.py}, SHA-256 prefix \\texttt{f767f6da})",
+  "after": "The analytical claims of Section~\\ref{sec:stability} were checked by a self-contained Python verification script (SHA-256 prefix \\texttt{f767f6da})",
+  "why": "Review 2.8 and 5: typo 'Sections'; a working file name is drafting history."
+ },
+ {
+  "id": "F27",
+  "before": "and exact evaluation of the holomorphic Cauchy bounds. All four fail-closed gates passed (\\texttt{passed\\_option\\_c\\_verification}).",
+  "after": "and evaluation of the holomorphic Cauchy bounds for the value of $M(\\rho_c)$ it uses. All four fail-closed gates passed.",
+  "why": "Review 2.2 and 5."
+ },
+ {
+  "id": "F28",
+  "before": "\\begin{table}[h]\n\\centering\n\\caption{Test 1:",
+  "after": "\\begin{table}[!htbp]\n\\centering\n\\caption{Test 1:",
+  "why": "Review 5: tables split the reference list."
+ },
+ {
+  "id": "F29",
+  "before": "\\begin{table}[h]\n\\centering\n\\caption{Tests 2--4:",
+  "after": "\\begin{table}[!htbp]\n\\centering\n\\caption{Tests 2--4:",
+  "why": "Review 5."
+ },
+ {
+  "id": "F30",
+  "before": "$Lk$ & $R_*$ & $r_0$ & $E_{Lk}$ ($\\alpha_{\\mathrm{ex}}=0$) & Min $n=2$ Schur eig. & Stable at $\\lambda=20$ \\\\",
+  "after": "$Lk$ & $R_*$ & $r_0$ & $E_{Lk}$ ($\\alpha_{\\mathrm{ex}}=0$) & Min $n=2$ Schur eig. & Stable at $\\lambda=20$, $\\alpha_{\\mathrm{ex}}=0$ \\\\",
+  "why": "Review 2.7."
+ },
+ {
+  "id": "F31",
+  "before": "and Proposition~\\ref{prop:cauchy} $W^{2,2}$ Cauchy certificates ($\\rho_c = 0.15$, fixed-modulus limit $\\lambda \\to \\infty$).}",
+  "after": "and Proposition~\\ref{prop:cauchy} $W^{2,2}$ Cauchy certificates ($\\rho_c = 0.15$, fixed-modulus limit $\\lambda \\to \\infty$, conditional on the value of $M(\\rho_c)$ used by the script). Window edges are exact solutions of~\\eqref{eq:eckhaus}, \\eqref{eq:michell} and $\\mathrm{disc} = 0$, rounded.}",
+  "why": "Review 2.2 and 2.6."
+ },
+ {
+  "id": "F32",
+  "before": "\\begin{tabular}{@{}ll@{}}",
+  "after": "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.34\\textwidth}>{\\raggedright\\arraybackslash}p{0.62\\textwidth}@{}}",
+  "why": "Review 5: Table 2 ran past the right margin; wrapped columns, set ragged right."
+ },
+ {
+  "id": "F33",
+  "before": "Exists $\\lambda \\ge 1.507$; stable $\\lambda \\ge 1.787$",
+  "after": "Exists $\\lambda > 1.5$; stable $\\lambda > 1.786$",
+  "why": "Review 2.6."
+ },
+ {
+  "id": "F34",
+  "before": "Exists $\\lambda \\ge 3.843$; stable $\\lambda \\in [3.953, 7.107]$",
+  "after": "Exists $\\lambda > 3.84$; stable $3.948 < \\lambda < 7.115$",
+  "why": "Review 2.6."
+ },
+ {
+  "id": "F35",
+  "before": "Exists $\\lambda \\ge 4.861$;",
+  "after": "Exists $\\lambda > 4.86$;",
+  "why": "Review 2.6."
+ },
+ {
+  "id": "F36",
+  "before": "3D lower bound, optimised (Test 3)",
+  "after": "3D lower bound, numerically optimised (Test 3)",
+  "why": "Review 2.5."
+ },
+ {
+  "id": "F37",
+  "before": "Exact circular saddle (Test 3)",
+  "after": "Circular saddle (Test 3)",
+  "why": "Review 2.5."
+ },
+ {
+  "id": "F38",
+  "before": "Saddle Morse index (Test 3) & $\\|\\nabla F\\|_\\infty = 6.60\\times 10^{-14}$; $1$ neg.",
+  "after": "Saddle Morse index among circular states (Test 3) & $\\|\\nabla F\\|_\\infty = 6.60\\times 10^{-14}$; $1$ neg.",
+  "why": "Review 2.5."
+ },
+ {
+  "id": "F39",
+  "before": "\\begin{thebibliography}{9}",
+  "after": "\\clearpage\n\\begin{thebibliography}{9}",
+  "why": "Review 5: keeps the floats out of the reference list."
+ },
+ {
+  "id": "D-Artin1947",
+  "before": "(1947), 101--126.",
+  "after": "(1947), 101--126. \\href{https://doi.org/10.2307/1969218}{doi:10.2307/1969218}",
+  "why": "Review 4: DOI as recorded resolving in PAM's registers/references.csv."
+ },
+ {
+  "id": "D-Birman2007",
+  "before": "(2007), 746--776.",
+  "after": "(2007), 746--776. \\href{https://doi.org/10.1016/j.jalgebra.2007.02.002}{doi:10.1016/j.jalgebra.2007.02.002}",
+  "why": "Review 4: DOI as recorded resolving in PAM's registers/references.csv."
+ },
+ {
+  "id": "D-Calugareanu1961",
+  "before": "(1961), 588--625.",
+  "after": "(1961), 588--625. \\href{https://doi.org/10.21136/CMJ.1961.100486}{doi:10.21136/CMJ.1961.100486}",
+  "why": "Review 4: DOI as recorded resolving in PAM's registers/references.csv."
+ },
+ {
+  "id": "D-Freedman1994",
+  "before": "(1994), 1--50.",
+  "after": "(1994), 1--50. \\href{https://doi.org/10.2307/2946626}{doi:10.2307/2946626}",
+  "why": "Review 4: DOI as recorded resolving in PAM's registers/references.csv."
+ },
+ {
+  "id": "D-Fuller1971",
+  "before": "(1971), 815--819.",
+  "after": "(1971), 815--819. \\href{https://doi.org/10.1073/pnas.68.4.815}{doi:10.1073/pnas.68.4.815}",
+  "why": "Review 4: DOI as recorded resolving in PAM's registers/references.csv."
+ },
+ {
+  "id": "D-vonderMosel1999",
+  "before": "(1999), 137--166.",
+  "after": "(1999), 137--166. \\href{https://doi.org/10.1016/S0294-1449(99)80010-9}{doi:10.1016/S0294-1449(99)80010-9}",
+  "why": "Review 4: DOI as recorded resolving in PAM's registers/references.csv."
+ },
+ {
+  "id": "D-White1969",
+  "before": "(1969), 693--728.",
+  "after": "(1969), 693--728. \\href{https://doi.org/10.2307/2373348}{doi:10.2307/2373348}",
+  "why": "Review 4: DOI as recorded resolving in PAM's registers/references.csv."
+ },
+ {
+  "id": "F40",
+  "before": "\\mathcal{H}_\\perp = \\left\\{ \\xi = (\\tilde{u}, \\tilde{w}) \\in W^{2,2}(S^1)^2 : \\int_0^{2\\pi}\\!\\tilde{u}\\cos\\phi = \\int_0^{2\\pi}\\!\\tilde{u}\\sin\\phi = \\int_0^{2\\pi}\\!\\tilde{w} = \\int_0^{2\\pi}\\!\\tilde{w}\\cos\\phi = \\int_0^{2\\pi}\\!\\tilde{w}\\sin\\phi = 0 \\right\\},",
+  "after": "\\begin{aligned}\n\\mathcal{H}_\\perp = \\Big\\{ \\xi = (\\tilde{u}, \\tilde{w}) \\in W^{2,2}(S^1)^2 :\\; & \\int_0^{2\\pi}\\!\\tilde{u}\\cos\\phi = \\int_0^{2\\pi}\\!\\tilde{u}\\sin\\phi = 0, \\\\\n& \\int_0^{2\\pi}\\!\\tilde{w} = \\int_0^{2\\pi}\\!\\tilde{w}\\cos\\phi = \\int_0^{2\\pi}\\!\\tilde{w}\\sin\\phi = 0 \\Big\\},\n\\end{aligned}",
+  "why": "Presentation: display (23) ran past the right margin; split over two lines, nothing else changed."
+ },
+ {
+  "id": "F41",
+  "before": "\\usepackage{booktabs}",
+  "after": "\\usepackage{booktabs, array}",
+  "why": "Needed by F32."
+ }
+]
