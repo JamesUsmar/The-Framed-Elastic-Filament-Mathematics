@@ -1,0 +1,81 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage{helvet}
+\usepackage[british]{babel}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{framed}
+\usepackage{environ}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+\setlength{\headheight}{14pt}
+
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:{\urlstyle{same}\nolinkurl{#1}}}}
+\definecolor{plainwordsbg}{rgb}{0.93,0.95,0.98}
+\newsavebox{\plainwordsmeasure}
+\newlength{\plainwordsroom}
+\NewEnviron{plainwords}{\sbox{\plainwordsmeasure}{\parbox{\linewidth}{\noindent\textbf{In plain words.}\ {} \BODY}}%
+  \par\setlength{\plainwordsroom}{\pagegoal}\addtolength{\plainwordsroom}{-\pagetotal}%
+  \ifdim\dimexpr\ht\plainwordsmeasure+\dp\plainwordsmeasure+2\FrameSep\relax>\plainwordsroom\ifdim\plainwordsroom>0pt\newpage\fi\fi
+  \colorlet{shadecolor}{plainwordsbg}\begin{shaded}\noindent\textbf{In plain words.}\ {} \BODY\end{shaded}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{leftmargin=*,topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{leftmargin=*,topsep=0.25em,itemsep=0.15em}
+\captionsetup{font=small,labelfont=bf}
+\setstretch{1.2}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\extrarowheight}{1.2pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\setlength{\@fptop}{0pt plus 1fil}
+\setlength{\@fpsep}{8pt plus 2fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\AtBeginEnvironment{thebibliography}{\interlinepenalty=10000}
+\makeatletter
+\newcommand{\printtitle}{\@title}
+\newcommand{\printauthor}{\@author}
+\newcommand{\printdate}{\@date}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Abelian--Higgs Framed Filament}
+\rhead{James Alexander Usmar}
+\renewcommand{\footrulewidth}{1pt}
+\cfoot{Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\familydefault}{\sfdefault}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+%choice F1 original
+\title{\textbf{Topological Metastability and Variational Closure of an Abelian--Higgs Framed Filament}\\[0.5em]
+\large A Constrained One-Substrate Mathematical Core for Archematrix Mechanics}
+%choice F1 proposed
+\title{\textbf{Topological Metastability and Variational Existence for an Abelian--Higgs Framed Filament}\\[0.5em]
+\large A Reduced One-Field Model Related to Archematrix Mechanics}
+%endchoice F1
+\author{{\large James Alexander Usmar}\\
+ORCID ID: 0009-0001-2491-1066\\
+Independent researcher, United Kingdom\\
+Correspondence: \href{mailto:James@Usmars.com}{James@Usmars.com}\pvdoiline}
+\date{\pv{paper_date}}

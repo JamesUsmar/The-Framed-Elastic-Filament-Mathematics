@@ -1,0 +1,13 @@
+# Changelog
+
+## Unreleased
+
+### Added (14 December 2026)
+
+- The Python build of the paper: `filament/` computes every number from `params/` into `results/`, places it in the LaTeX through `paper/values.json`, runs twelve checks and compiles the PDF in the house style of *Principles of Archematrix Mechanics*.
+- The text starts from the revision of 10 December 2026 in `source/2026-12-10/`. The six edits that wait on the author (F1, F10, F15, F16, F19, F24) are kept as choices in `registers/decisions.csv`, built with the proposed wording until he decides.
+- Numbers recomputed by solving exactly: in Table 2 the lower bound at L_c = 2 is 3.49322 (was 3.49323), ΔF ≥ 0.91880 (was 0.91882), and the optimal length L = 6.0433 (was 6.0405).
+- A sentence in Section 7 saying which numbers of the tables are quoted from the author's audit script and which are recomputed.
+- A paragraph in plain words at the end of each section, and two figures: Figure 1, the Lk = 2 stability window, and Figure 2, the energy along the phase-slip path with the bounds of Theorem 4.4.
+- Every reference ends with its DOI link, as recorded resolving in `registers/references.csv`.
+- Tests, the documentation in `docs/`, the wiki's pages in `docs/wiki/`, `CITATION.cff`, and two workflows that run only by hand or on a release tag.

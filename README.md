@@ -1,2 +1,66 @@
-# Abelian-Higgs-Framed-Filament
-Abelian-Higgs-Framed-Filament
+# Abelian–Higgs Framed Filament
+
+The paper *Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament: A Reduced One-Field Model Related to Archematrix Mechanics* by James Alexander Usmar (ORCID 0009-0001-2491-1066), and the Python build that produces its LaTeX, its PDF and its figures. Every number the paper prints is declared in `params/` or computed into `results/` and placed by the build; nothing numerical is typed into the LaTeX.
+
+The paper is a companion to *Principles of Archematrix Mechanics* ([JamesUsmar/Principles-of-Archematrix-Mechanics](https://github.com/JamesUsmar/Principles-of-Archematrix-Mechanics)). It studies one reduced model: a closed elastic filament in ℝ³ carrying a single section of its normal bundle, scored by the functional F_C. It proves existence of minimisers in every knot class, gives the circular equilibria and their Eckhaus and Michell stability criteria in closed form, and bounds the energy barrier between linking sectors. It drops PAM's caging and routing fields, its hard thickness and its burdens, and it does not change PAM's manuscript.
+
+## Status
+
+The text is a **working text**: no version is named and nothing has been released. Six wordings wait on the author's decision (see [Open decisions](#open-decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
+
+## Building
+
+```
+pip install -r requirements.txt
+# LaTeX, poppler and the lettering of the figures (Ubuntu):
+sudo apt-get install latexmk lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+  texlive-fonts-recommended texlive-lang-english poppler-utils fonts-urw-base35
+
+python -m filament results          # write results/ from params/   (--check recomputes and compares)
+python -m filament figures          # run each figure's script
+python -m filament check            # the twelve checks, no LaTeX needed
+python -m filament build            # the checks, then build/abelian-higgs-framed-filament.tex and .pdf
+python -m filament decisions        # the open decisions and the option the build uses for each
+python -m pytest                    # the tests, about ten seconds; the PDF test is skipped without LaTeX
+```
+
+## Layout
+
+| Folder | What it holds |
+| --- | --- |
+| `paper/` | The LaTeX sources, one file per section; `manifest.json` (order, version, date, DOI); `values.json`, the registry of every printed number |
+| `params/` | `model.json`, the author's parameter record; `quoted.json`, numbers quoted from the author's own audit script, which is not in this repository |
+| `results/` | The computed numbers, with `MANIFEST.json` recording the hash of each file and of the parameters they came from |
+| `filament/` | The build: `circle.py` (closed forms of Theorem 4.1), `hessian.py` (Table 1), `barrier.py` (Theorem 4.4), `results.py`, `values.py`, `assemble.py`, `checks.py`, `latex.py` |
+| `figures/` | One script per figure, `figNN_topic.py`, writing PNG for the PDF, SVG for web pages and a JSON record of its inputs |
+| `registers/` | `references.csv` (every cited work, its DOI and the record of its resolution); `decisions.csv` (the open choices) |
+| `source/2026-12-10/` | The text of 10 December 2026 with the 47 edits proposed after review (`changes.md`, `edits.json`), frozen and checked by hash |
+| `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, and the wiki's pages in `docs/wiki/` |
+| `tests/` | The tests, run before every pull request |
+
+## Open decisions
+
+Four wordings change what the paper claims and two confirm a reading of the mathematics. They are set out, with the text before and after and a recommendation, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv).
+
+| Item | What it decides | Build default |
+| --- | --- | --- |
+| F1 | The title: “Variational Existence … A Reduced One-Field Model” or “Variational Closure … A Constrained One-Substrate Mathematical Core” | proposed |
+| F10 | Whether r = \|v\| as the inversion degree of freedom is called a modelling choice | proposed |
+| F15 | Whether the norm of Proposition 4.3 uses halved Fourier coefficients | proposed |
+| F16 | Whether E is F_ring with the phase minimised out | proposed |
+| F19 | “Linearly stable critical points” or “linearly stable local minimisers” in Theorem 4.4 | proposed |
+| F24 | “Settle existence and the stability of circular states” or “close the static variational core” in Section 6 | proposed |
+
+## Evidence and claim discipline
+
+The paper follows the rules of its companion: no theorem language without a proof object, standard physics terms only as target language, nothing called derived or predicted that the mathematics does not give, and a reduced benchmark never presented as empirical evidence. Each cited work has a DOI recorded as resolving at doi.org (`registers/references.csv`); the claims it is cited for have not been checked against the sources for this paper, and the register says so row by row. The derivation of the bound M(ρ_c) in Proposition 4.3 is not supplied, and the proposition says that its conclusions rest on it.
+
+The review that led to the edits of 10 December 2026 is kept in the companion repository, at [`review/2026-12-10-abelian-higgs-filament-paper/`](https://github.com/JamesUsmar/Principles-of-Archematrix-Mechanics/tree/main/review/2026-12-10-abelian-higgs-filament-paper) (pull requests 71 and 74 there). It was written by Claude at the author's request; it is not peer review.
+
+## GitHub Actions
+
+The repository is private, so Actions are kept to a minimum. `build.yml` runs the tests and the build only when started by hand or when a release tag `v*` is pushed; `wiki.yml` copies `docs/wiki/` into the GitHub wiki when started by hand, once the wiki's first page has been made on the website.
+
+## Licence and citation
+
+No licence has been chosen yet; that is the author's decision. `CITATION.cff` gives the citation; it has no DOI until one is assigned.

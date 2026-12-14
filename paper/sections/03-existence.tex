@@ -1,0 +1,54 @@
+\section{Direct-Method Existence and Knot-Class Multiplicity}
+\label{sec:existence}
+
+\begin{theorem}[Coercivity, weak lower semicontinuity, and global existence]
+\label{thm:existence}
+In every fixed knot class $\mathcal{K}$, the functional $F_C$ is coercive on the constant-speed slice of $W^{2,2}(S^1; \mathbb{R}^3) \times W^{1,2}(S^1; \mathbb{R}^3)$, weakly lower semicontinuous, and attains a global minimiser $(\gamma_\mathcal{K}, v_\mathcal{K}) \in \mathcal{D}_F$.
+\end{theorem}
+
+\begin{proof}
+Let $(\gamma_n, v_n) \in \mathcal{D}_F$ be a minimising sequence in the knot class $\mathcal{K}$ with $F_C[\gamma_n, v_n] \le M < \infty$. By $SE(3)$ and reparametrisation invariance, translate each curve so that $\gamma_n(0) = 0$ and parametrise it at constant speed $|\dot{\gamma}_n(u)| \equiv L_n / (2\pi)$, where $L_n = L[\gamma_n]$.
+
+\emph{Step 1: Two-sided length bounds and $W^{2,2}$ control of $\gamma_n$.}
+From the tension term, $L_n \le M / \alpha_T$. By Fenchel's theorem for closed $W^{2,2}$ curves, $\int_{\gamma_n} |K_n|\,ds \ge 2\pi$, so Cauchy--Schwarz gives
+\begin{equation}
+4\pi^2 \le \left(\int_{\gamma_n} |K_n|\,ds\right)^2 \le L_n \int_{\gamma_n} |K_n|^2\,ds \le \frac{M}{\alpha_K} L_n,
+\end{equation}
+whence $L_n \ge 4\pi^2 \alpha_K / M > 0$. Since $|\ddot{\gamma}_n| = (L_n/2\pi)^2 |K_n|$ on the constant-speed slice, $\|\gamma_n\|_{W^{2,2}(S^1)}$ is uniformly bounded.
+
+\emph{Step 2: Diamagnetic $W^{1,2}$ control of $v_n$.}
+Because $v_n \cdot T_n = 0$, the tangential component of $\partial_s v_n$ is orthogonal to $v_n$, giving $\partial_s(|v_n|^2) = 2 v_n \cdot \partial_s v_n = 2 v_n \cdot \nabla_s^\perp v_n$ and hence Kato's diamagnetic inequality
+\begin{equation}
+\big|\partial_s |v_n|\big| \le |\nabla_s^\perp v_n| \quad \text{a.e.}
+\end{equation}
+The potential term bounds $\int_{\gamma_n}(|v_n|^2 - 1)^2\,ds \le 4M/\lambda$, which with $L_n \le M/\alpha_T$ uniformly bounds $\||v_n|\|_{L^2(\gamma_n)}$, while $\|\partial_s|v_n|\|_{L^2(\gamma_n)} \le \sqrt{M/\alpha_\theta}$. Since $L_n$ is bounded above and away from zero, the 1D Sobolev embedding $W^{1,2}(S^1) \hookrightarrow L^\infty(S^1)$ yields a uniform bound $\|v_n\|_{L^\infty(S^1)} \le C(M)$. From~\eqref{eq:cov_deriv}, $|\partial_s v_n|^2 = |\nabla_s^\perp v_n|^2 + (v_n \cdot K_n)^2$, so
+\begin{equation}
+\int_{\gamma_n} |\partial_s v_n|^2\,ds \le \frac{M}{\alpha_\theta} + C(M)^2 \frac{M}{\alpha_K} < \infty.
+\end{equation}
+Thus $\|v_n\|_{W^{1,2}(S^1)}$ is uniformly bounded.
+
+\emph{Step 3: Weak compactness and lower semicontinuity.}
+Passing to a subsequence, $L_n \to L_* \in (0, \infty)$, $\gamma_n \rightharpoonup \gamma_*$ weakly in $W^{2,2}(S^1; \mathbb{R}^3)$, and $v_n \rightharpoonup v_*$ weakly in $W^{1,2}(S^1; \mathbb{R}^3)$. By the Rellich--Kondrachov theorem in one dimension, $\gamma_n \to \gamma_*$ strongly in $C^1(S^1; \mathbb{R}^3)$ and $v_n \to v_*$ uniformly on $S^1$. Hence $\gamma_*$ has constant speed $L_*/(2\pi)$ and $v_* \cdot T_* = 0$ everywhere. Because $E_M[\gamma_n] \le M/\alpha_{\mathrm{ex}}$ is uniformly bounded, $\gamma_*$ cannot self-intersect \cite{Freedman1994, vonderMosel1999}; by $C^1$ convergence of embedded curves, $\gamma_*$ remains in the knot class $\mathcal{K}$ and $E_M[\gamma_*] \le \liminf_{n\to\infty} E_M[\gamma_n]$.
+
+Weak lower semicontinuity of $\int |K|^2\,ds$ follows from convexity and $L_n \to L_*$. For the coupled covariant term, write
+\begin{equation}
+\nabla_s^\perp v_n = \frac{2\pi}{L_n}\dot{v}_n + (v_n \cdot K_n) T_n.
+\end{equation}
+Since $v_n \to v_*$ and $T_n \to T_*$ uniformly while $\dot{v}_n \rightharpoonup \dot{v}_*$ and $K_n \rightharpoonup K_*$ weakly in $L^2$, it follows that $\nabla_s^\perp v_n \rightharpoonup \nabla_s^\perp v_*$ weakly in $L^2(S^1; \mathbb{R}^3)$. By weak lower semicontinuity of the $L^2$ norm and uniform convergence of $(|v_n|^2 - 1)^2$,
+\begin{equation}
+F_C[\gamma_*, v_*] \le \liminf_{n\to\infty} F_C[\gamma_n, v_n] = \inf_{\mathcal{K}} F_C,
+\end{equation}
+so $(\gamma_*, v_*) \in \mathcal{D}_F$ is a global minimiser in $\mathcal{K}$.
+\end{proof}
+
+\begin{corollary}[Topological energy floors and knot-class multiplicity]
+Every knot class $\mathcal{K}$ of crossing number $c(\mathcal{K})$ satisfies the lower bound
+\begin{equation}
+\inf_{\mathcal{K}} F_C \ge 4\pi\sqrt{\alpha_T \alpha_K} + \alpha_{\mathrm{ex}}\big(2\pi c(\mathcal{K}) + 4\big),
+\end{equation}
+and only finitely many knot classes lie below any finite energy threshold \cite{Freedman1994}. In particular, $F_C$ admits infinitely many quotient-distinct global knot-class minimisers in $\mathcal{S}_{\mathrm{phys}}$.
+\end{corollary}
+
+\begin{plainwords}
+This section proves that for every kind of knot there is a shape of lowest energy. The proof shows that shapes whose energy stays below a fixed amount cannot become endlessly long, shrink to a point or crumple without limit, and that the energy cannot drop suddenly as such shapes settle towards a limiting shape, so the lowest value is actually reached. A knot that needs more crossings has a higher energy floor, and only finitely many kinds of knot lie below any given energy. Since there are infinitely many kinds of knot, there are infinitely many different lowest-energy shapes, one for each kind.
+\end{plainwords}

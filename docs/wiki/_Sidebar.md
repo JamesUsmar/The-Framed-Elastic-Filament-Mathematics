@@ -1,0 +1,4 @@
+- [Home](Home)
+- [The paper](The-paper)
+- [Building and checking](Building-and-checking)
+- [Open decisions](Open-decisions)

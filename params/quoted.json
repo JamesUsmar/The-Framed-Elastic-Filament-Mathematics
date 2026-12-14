@@ -1,0 +1,15 @@
+{
+  "_about": "Numbers the paper reports from the author's own audit script, which is not in this repository and has not been run here. They are quoted, not computed: each is printed as the paper of 10 December 2026 gives it, and the build places it from here so that no number is typed into paper/. Where this repository computes the same quantity, results/ holds its own value and the check 'values' compares the two only where the comparison is meaningful (see docs/build-pipeline.md).",
+  "audit_script_sha256_prefix": {"value": "f767f6da", "units": "hexadecimal", "source": "quoted: Section 7"},
+  "fd_step": {"value": "2\\times 10^{-3}", "units": "dimensionless", "source": "quoted: Section 7, h = 2e-3 of the author's finite differences"},
+  "string_images": {"value": "41", "units": "images", "source": "quoted: Section 7, the string method with 41 images"},
+  "table1_grad_residual": {"value": "3.58\\times 10^{-11}", "units": "dimensionless", "source": "quoted: Table 1 caption, max ||grad F||_inf"},
+  "table1_hessian_residual": {"value": "4.54\\times 10^{-8}", "units": "dimensionless", "source": "quoted: Table 1 caption, max ||H_FD - H_ana||_inf"},
+  "table1_detH0_residual": {"value": "7.28\\times 10^{-12}", "units": "dimensionless", "source": "quoted: Table 1 caption, max |det H0 - eq. (17)|"},
+  "table1_cross_residual": {"value": "5.89\\times 10^{-8}", "units": "dimensionless", "source": "quoted: Table 1 caption, Schur cross-block"},
+  "table1_zero_mode_residual": {"value": "3.21\\times 10^{-8}", "units": "dimensionless", "source": "quoted: Table 1 caption, n = 1 rigid-motion zero modes"},
+  "saddle_grad_residual": {"value": "6.60\\times 10^{-14}", "units": "dimensionless", "source": "quoted: Table 2, ||grad F||_inf at the saddle"},
+  "saddle_zero_eigenvalue": {"value": "\\sim 10^{-14}", "units": "dimensionless", "source": "quoted: Table 2, the two zero eigenvalues at the saddle"},
+  "C_R_Lk0": {"value": 28600.0, "units": "dimensionless", "source": "quoted: Table 2, C_R = 2.86e4 for Lk = 0; depends on the value of M(rho_c) the author's script used, which the paper does not give"},
+  "C_R_Lk1": {"value": 25600.0, "units": "dimensionless", "source": "quoted: Table 2, C_R = 2.56e4 for Lk = +-1; depends on M(rho_c) as above"}
+}

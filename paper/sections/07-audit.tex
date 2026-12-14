@@ -1,0 +1,46 @@
+\section{Numerical Verification Audit}
+\label{sec:audit}
+
+The analytical claims of Section~\ref{sec:stability} were checked by a self-contained Python verification script (SHA-256 prefix \texttt{\pv{audit_script_sha256_prefix}}) at the declared parameter record $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda_1dp}$. The package uses exact spectral differentiation on $S^1$ ($N = \pv{grid_hessian}$ for 3D Hessian checks, $N = \pv{grid_saddle}$ for the phase-slip saddle), 4th-order Richardson-extrapolated finite differences ($h = \pv{fd_step}$) on the full nonlinear 3D intrinsic functional~\eqref{eq:FC}, the Simplified String Method (\pv{string_images} images) followed by Newton--Raphson refinement for the circular phase-slip saddle, and evaluation of the holomorphic Cauchy bounds for the value of $M(\rho_c)$ it uses. All four fail-closed gates passed. Apart from the residuals and the constants $C_R$, which are quoted from that script's run, the entries of Tables~\ref{tab:test1} and~\ref{tab:summary} are recomputed from the same parameter record by the Python code that builds this paper, which was written independently of that script.
+
+\begin{table}[!htbp]
+\centering
+\caption{Test 1: Full nonlinear 3D intrinsic Hessian vs.\ Theorem~\ref{thm:eckhaus_michell} ($\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$). Maximum residuals across $Lk \in \{0,1,2,3\}$ and $n \in \{0,1,2,3\}$: $\|\nabla F\|_\infty \le \pv{table1_grad_residual}$, $\|H_{\mathrm{FD}} - H_{\mathrm{ana}}\|_\infty \le \pv{table1_hessian_residual}$, $|\det H_0 - \text{eq.~\eqref{eq:detH0}}| \le \pv{table1_detH0_residual}$, Schur cross-block $\le \pv{table1_cross_residual}$, and $n=1$ rigid-motion zero modes $\le \pv{table1_zero_mode_residual}$.}
+\label{tab:test1}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$Lk$ & $R_*$ & $r_0$ & $E_{Lk}$ ($\alpha_{\mathrm{ex}}=0$) & Min $n=2$ Schur eig. & Stable at $\lambda=\pv{lambda}$, $\alpha_{\mathrm{ex}}=0$ \\
+\midrule
+$0$ & $\pv{t1_R_0}$ & $\pv{t1_r0_0}$ & $\pv{t1_E_0}$ & $\pv{t1_schur_0}$ & \pv{t1_stable_0} \\
+$1$ & $\pv{t1_R_1}$ & $\pv{t1_r0_1}$ & $\pv{t1_E_1}$ & $\pv{t1_schur_1}$ & \pv{t1_stable_1} \\
+$2$ & $\pv{t1_R_2}$ & $\pv{t1_r0_2}$ & $\pv{t1_E_2}$ & $\pv{t1_schur_2}$ & \pv{t1_stable_2} \\
+$3$ & $\pv{t1_R_3}$ & $\pv{t1_r0_3}$ & $\pv{t1_E_3}$ & $\pv{t1_schur_3}$ & \pv{t1_stable_3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Tests 2--4: Eckhaus--Michell stability windows, Theorem~\ref{thm:barrier} barrier sandwich at $\lambda = \pv{lambda}$, and Proposition~\ref{prop:cauchy} $W^{2,2}$ Cauchy certificates ($\rho_c = \pv{rho_c}$, fixed-modulus limit $\lambda \to \infty$, conditional on the value of $M(\rho_c)$ used by the script). Window edges are exact solutions of~\eqref{eq:eckhaus}, \eqref{eq:michell} and $\mathrm{disc} = 0$, rounded.}
+\label{tab:summary}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\toprule
+Audit Item & Verified Result \\
+\midrule
+$Lk = 1$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk1}$; stable $\lambda > \pv{stable_lk1_3}$ \\
+$Lk = 2$ re-entrant window (Test 2) & Exists $\lambda > \pv{exists_lk2}$; stable $\pv{lk2_low_3} < \lambda < \pv{lk2_high_3}$ ($r_0 = \pv{lk2_r0_quoted}$ at $\lambda = \pv{lambda_quoted_r0}$) \\
+$Lk = 3$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk3}$; no stable circular window on $[\pv{scan_low}, \pv{scan_high}]$ \\
+3D lower bound, $L_c = \pv{L_cutoff}$ (Test 3) & $F_C - E_0 \ge \pv{case3_5}$ ($\Delta F \ge \pv{barrier_cutoff_5}$ above $E_1$) \\
+3D lower bound, numerically optimised (Test 3) & $F_C - E_0 \ge \pv{optimum_5}$ ($\Delta F \ge \pv{barrier_optimum_5}$ above $E_1$, at $L = \pv{optimum_L_4}$) \\
+Circular saddle (Test 3) & $F_C - E_0 = \pv{saddle_excess_5}$ ($\Delta F = \pv{saddle_barrier_5}$); $R_{\mathrm{sad}} = \pv{saddle_R_5}$, $\min|v| = \pv{saddle_min_modulus_5}$ \\
+Saddle Morse index among circular states (Test 3) & $\|\nabla F\|_\infty = \pv{saddle_grad_residual}$; $\pv{saddle_count_negative}$ neg.\ ($\pv{saddle_negative_4}$), $\pv{saddle_count_zero}$ zero ($\pv{saddle_zero_eigenvalue}$), $\pv{saddle_count_positive}$ pos. \\
+Cauchy cert., $Lk = 0$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_0}$, $C_R = \pv{C_R_0}$, $\epsilon = \pv{eps_0}$, $\lambda_{\mathrm{loc}} = \pv{loc_0}$ \\
+Cauchy cert., $Lk = \pm 1$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_1}$, $C_R = \pv{C_R_1}$, $\epsilon = \pv{eps_1}$, $\lambda_{\mathrm{loc}} = \pv{loc_1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{plainwords}
+The formulas of Section~\ref{sec:stability} were checked by computer at the paper's settings, and every number in the two tables can be worked out again by running the same calculations. The checks support the formulas at those settings; they are not a proof for every setting, and the two constants written $C_R$ depend on the bound that Proposition~\ref{prop:cauchy} assumes.
+\end{plainwords}
+\FloatBarrier

@@ -1,0 +1,35 @@
+name: Copy docs/wiki into the wiki
+
+# Runs only when started by hand. The wiki's pages are kept in docs/wiki/, and this copies them into the repository's
+# GitHub wiki, which a working session cannot reach. GitHub creates the wiki's git repository when its first page is
+# made on the website, so one page must exist there before the first run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  wiki:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copy the pages and push them to the wiki
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki
+          find wiki -maxdepth 1 -name '*.md' -delete
+          cp docs/wiki/*.md wiki/
+          cd wiki
+          git config user.name "${GITHUB_ACTOR}"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The wiki already holds the pages of docs/wiki/ at ${GITHUB_SHA}."
+            exit 0
+          fi
+          git commit -m "Copy docs/wiki/ from ${GITHUB_SHA}"
+          git push
