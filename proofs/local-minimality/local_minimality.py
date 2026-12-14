@@ -26,7 +26,7 @@ Steps, each printed to the log:
 Nothing here is drawn from a cited work; the formulas are the paper's own (equations (4) and (16)).
 
 What it reads: the package ``filament`` of this repository (for the cross-check). What it writes: ``run.txt`` beside it.
-How it is run: ``python notes/f19-local-minimality/local_minimality.py`` from the root of the repository; it needs
+How it is run: ``python proofs/local-minimality/local_minimality.py`` from the root of the repository; it needs
 sympy, numpy, scipy and python-flint, and takes about two minutes.
 
 Guards: it stops with ``GuardError`` and writes no log when the circle is not critical, when L depends on phi or w,

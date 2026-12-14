@@ -1,6 +1,6 @@
-# F19: the circles at λ = 20 are strict local minimisers
+# The circles at λ = 20 are strict local minimisers (Proposition 4.5)
 
-Open decision F19 asks whether Theorem 4.4 may call the circular equilibria $X_*^{(0)}$, $X_*^{(+1)}$ and $X_*^{(-1)}$ at $\alpha_T = \alpha_K = \alpha_\theta = 1/2$, $\lambda = 20$ “local minimisers” of $F_C$ in $\mathcal{D}_F$. The review of 10 December 2026 (point 2.4) found that the paper proves this only in the fixed-modulus limit, and there only on the unproved bound $M(\rho_c)$ of Proposition 4.3. On 14 December 2026 James chose to try to prove it. This note is that attempt. It is Claude's work, not yet read by James, and it changes nothing in `paper/`.
+Open decision F19 asks whether Theorem 4.4 may call the circular equilibria $X_*^{(0)}$, $X_*^{(+1)}$ and $X_*^{(-1)}$ at $\alpha_T = \alpha_K = \alpha_\theta = 1/2$, $\lambda = 20$ “local minimisers” of $F_C$ in $\mathcal{D}_F$. The review of 10 December 2026 (point 2.4) found that the paper proves this only in the fixed-modulus limit, and there only on the unproved bound $M(\rho_c)$ of Proposition 4.3. On 14 December 2026 James chose to try to prove it, and the same evening, having read this note, chose to put the result into the paper as Proposition 4.5, with a paragraph in plain words and diagrams (decision F19). This note is the full argument behind Proposition 4.5; the paper gives it in brief. It is Claude's work, and no person has yet checked the proof.
 
 **Outcome.** The attempt succeeds, as a computer-assisted proof, in the energy-space topology. Each of the three circles is a strict local minimiser of $F_C$ for every $\alpha_{\mathrm{ex}} \ge 0$, modulo rigid motions, reparametrisations and constant rotations of the normal field, with quadratic growth of the energy away from its orbit in $W^{2,2} \times W^{1,2}$. Three things are not shown: an explicit radius of the neighbourhood, minimality in any weaker topology, and anything at other parameter values.
 
@@ -16,7 +16,7 @@ The coordinates are $x = (u, w, \rho, \theta)$ in $X := H^2 \times H^2 \times H^
 
 **Slice.** $\Sigma := \{x \in X : \int u\cos\varphi = \int u\sin\varphi = \int w\cos\varphi = \int w\sin\varphi = \int w = \int \theta = 0\}$, the conditions of the space $\mathcal{H}_\perp$ of Section 4 together with $\int\theta = 0$ for the constant rotation of $v$.
 
-**Proposition (proposed for the paper).** Let $\alpha_T = \alpha_K = \alpha_\theta = 1/2$, $\lambda = 20$, $\alpha_{\mathrm{ex}} \ge 0$ and $Lk \in \{0, +1, -1\}$. There are $\varepsilon > 0$ and $c > 0$ such that every $(\gamma, v) \in \mathcal{D}_F$ whose chart coordinates satisfy $\|x\|_X < \varepsilon$ has a rigid motion $g$ and a constant rotation $e^{i\beta}$ of the normal field for which the coordinates $\hat{x}$ of $g\cdot e^{i\beta}(\gamma, v)$ lie in $\Sigma$, $\|\hat{x}\|_X \to 0$ as $\|x\|_X \to 0$, and
+**Proposition (Proposition 4.5 of the paper).** Let $\alpha_T = \alpha_K = \alpha_\theta = 1/2$, $\lambda = 20$, $\alpha_{\mathrm{ex}} \ge 0$ and $Lk \in \{0, +1, -1\}$. There are $\varepsilon > 0$ and $c > 0$ such that every $(\gamma, v) \in \mathcal{D}_F$ whose chart coordinates satisfy $\|x\|_X < \varepsilon$ has a rigid motion $g$ and a constant rotation $e^{i\beta}$ of the normal field for which the coordinates $\hat{x}$ of $g\cdot e^{i\beta}(\gamma, v)$ lie in $\Sigma$, $\|\hat{x}\|_X \to 0$ as $\|x\|_X \to 0$, and
 $$F_C[\gamma, v] - F_C[X_*^{(Lk)}] \;\ge\; c\,\|\hat{x}\|_X^2 .$$
 In particular $F_C[\gamma, v] > F_C[X_*^{(Lk)}]$ unless $(\gamma, v)$ is $X_*^{(Lk)}$ moved by a rigid motion, reparametrised, and its normal field turned by a constant angle.
 
@@ -62,22 +62,24 @@ The argument uses no smoothness of $E_M$, no holomorphic extension and no bound 
 - **The Freedman–He–Wang inequality** is used as cited.
 - **Not reviewed.** No person has checked this note.
 
-## 4. Proposed wording (for James to accept or reject)
+## 4. Wording put to James, and his answer
+
+James chose the first option below on 14 December 2026 (“A, but add a plain English cut-out section and appropriate diagrams to illustrate the mathematics”). The paper's Theorem 4.4 now says strict local minimisers and cites Proposition 4.5, which the paper states with its proof in brief, a paragraph in plain words and Figures 3 and 4.
 
 Theorem 4.4, first sentence:
 
-| Now (the build's default for F19) | Proposed |
+| Before | Option A, chosen on 14 December 2026 |
 | --- | --- |
 | … are linearly stable critical points of $F_C$ in $\mathcal{D}_F$ separated by a strictly positive, finite global energy barrier: … | … are strict local minimisers of $F_C$ in $\mathcal{D}_F$, modulo rigid motions, reparametrisations and constant rotations of the normal field, in the $W^{2,2} \times W^{1,2}$ topology (Proposition 4.5), separated by a strictly positive, finite global energy barrier: … |
 
-A new Proposition 4.5 would state the Proposition of Section 1. Its proof would be Section 2 in brief: Lemmas 2 and 5 in a paragraph each, and Lemmas 3 and 4 marked as computer-assisted, citing the script and its log in the repository. The paper's own rule says a proof object must stand behind theorem language. Here the proof object is computer-assisted, so the paper would have to say so where the proposition is stated. This is James's decision.
+A new Proposition 4.5 states the Proposition of Section 1. Its proof is Section 2 in brief: Lemmas 2 and 5 in a paragraph each, and Lemmas 3 and 4 marked as computer-assisted, citing the script and its log in the repository. The paper's own rule says a proof object must stand behind theorem language. Here the proof object is computer-assisted, so the paper says so where the proposition is stated.
 
-If he would rather not carry a computer-assisted proposition, the alternative is to keep “linearly stable critical points” (the current default) and add one sentence: “a computer-assisted proof that they are strict local minimisers in $W^{2,2} \times W^{1,2}$ is recorded with the paper's code.” This choice is also his.
+The alternative put beside it is to keep “linearly stable critical points” (the current default) and add one sentence: “a computer-assisted proof that they are strict local minimisers in $W^{2,2} \times W^{1,2}$ is recorded with the paper's code.”
 
 ## 5. Reproducing
 
 ```
-python notes/f19-local-minimality/local_minimality.py    # about 1.5 minutes; needs sympy, numpy, scipy, python-flint
+python proofs/local-minimality/local_minimality.py    # about 1.5 minutes; needs sympy, numpy, scipy, python-flint
 ```
 
 It writes `run.txt` beside it. The run recorded there was made on this branch, starting from `d33648e` on `main`, with sympy 1.14.0 and python-flint 0.9.0.

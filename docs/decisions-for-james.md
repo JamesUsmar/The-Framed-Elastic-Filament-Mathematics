@@ -16,7 +16,7 @@ On F24, his card wrote “Theorems 1–3”. The paper numbers its theorems by s
 
 **A note on the accuracy of F24.** Theorem 4.4 proves a lower bound on the barrier, ΔF ≥ 0.919 (1.407 after a numerical minimisation over the length), for paths from Lk = ±1 to Lk = 0, and only at α = 0.5 and λ = 20. The upper bound, 2.448, comes from a numerical saddle found within the planar circular states and is not a proof. So the paper shows that there is a barrier and brackets its height, [1.407, 2.448]; it does not settle the height, and it covers one pair of linking classes at one choice of parameters. “Settle … the energy barrier between them” reads a little stronger than that. A tighter wording would be “settle existence, the stability of circular states and a lower bound on the energy barrier between them”. On 14 December 2026 he chose that tighter wording on a second card, and the paper now uses it.
 
-## Still open
+## Decided later on 14 December 2026
 
 **F19, the circles at λ = 20.** “Local minimisers” means the lowest point in a neighbourhood. That has been proved only in the fixed-modulus limit (Proposition 4.3), and there only on the bound M(ρ_c). At λ = 20 what is shown is that every Fourier block of the second variation is positive: the circles are balanced, and small nudges do not grow.
 
@@ -25,7 +25,9 @@ On F24, his card wrote “Theorems 1–3”. The paper numbers its theorems by s
 | Original | … are linearly stable local minimisers of F_C … |
 | Proposed | … are linearly stable critical points of F_C … |
 
-His answer of 14 December 2026: try to prove strict local minimality at λ = 20. That work is under way in a separate thread of the Claude Project. Until it reports, the paper says “linearly stable critical points”, and F19 stays open.
+His first answer of 14 December 2026 was to try to prove strict local minimality at λ = 20. A computer-assisted proof was found (`proofs/local-minimality/`), and his second answer that evening chose to put it into the paper: “A, but add a plain English cut-out section and appropriate diagrams to illustrate the mathematics”. Theorem 4.4 now says “strict local minimisers of F_C in D_F, modulo rigid motions, reparametrisations and constant rotations of the normal field, in the W^{2,2} × W^{1,2} topology”, and the new Section 4.4 states and proves Proposition 4.5, with a paragraph in plain words and Figures 3 and 4.
+
+## Still open
 
 These two are not claims. The paper left two pieces of mathematics unwritten, and the proposed text fills them in the way the rest of the paper seems to need. On 14 December 2026 James chose to settle both from his audit script, which has not yet been supplied; only the first eight characters of its SHA-256 hash, `f767f6da`, are recorded (`params/quoted.json`). Until it is read, both stay open and the build uses the proposed reading.
 

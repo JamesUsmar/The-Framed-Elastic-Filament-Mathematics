@@ -23,11 +23,13 @@ def test_every_choice_assembles_both_ways(option):
 
 
 def test_build_default_is_the_proposed_wording():
-    """F15, F16 and F19 are open and the build uses their proposed wording; F1, F10 and F24 carry the author's answers."""
+    """F15 and F16 are open and the build uses their proposed wording; F1, F10, F19 and F24 carry the author's answers."""
     rows = assemble.decisions()
-    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F15", "F16", "F19"}
+    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F15", "F16"}
     text, _, _ = assemble.assemble()
-    assert "Variational Existence" in text and "linearly stable critical points" in text
+    assert "Variational Existence" in text
+    assert "are strict local minimisers of $F_C$ in $\\mathcal{D}_F$, modulo rigid motions" in text
+    assert "linearly stable local minimisers" not in text and "linearly stable critical points" not in text
     assert "A Reduced One-Field Model Related to Archematrix Mechanics" in text
     assert "this is a modelling choice" in text
     assert ("settle existence, the stability of circular states and a lower bound on the energy barrier between them for $F_C$"
@@ -49,7 +51,7 @@ def test_original_wording_matches_the_supplied_before_text():
     edits = {e["id"]: e for e in json.loads((SOURCE / "2026-12-10" / "edits.json").read_text())}
     text, _, _ = assemble.assemble({k: "original" for k in assemble.decisions()})
     flat = re.sub(r"\s+", " ", text)
-    for key in ("F16", "F19"):
+    for key in ("F16",):
         before = re.sub(r"\s+", " ", values.substitute(edits[key]["before"].replace("0.5", "\\pv{alpha}")
                                                        .replace("\\lambda = 20", "\\lambda = \\pv{lambda}")))
         assert before in flat, key
