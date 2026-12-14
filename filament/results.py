@@ -2,7 +2,7 @@
 
 What it reads: ``params/model.json`` and ``params/quoted.json``. What it writes: ``results/circle.json`` (the
 circular equilibria, Table 1, the stability windows, Proposition 4.3), ``results/barrier.json`` (the lower bound and
-the saddle of Theorem 4.4) and ``results/MANIFEST.json`` (the SHA-256 of each, the parameter files they were made
+the saddle of Theorem 4.4), ``results/minimality.json`` (the numbers printed beside Proposition 4.5) and ``results/MANIFEST.json`` (the SHA-256 of each, the parameter files they were made
 from and the commit). No seed is needed: nothing here is sampled.
 
 How it is run: ``python -m filament results`` writes; ``python -m filament results --check`` recomputes and compares,
@@ -20,11 +20,11 @@ from typing import Any
 
 import numpy as np
 
-from . import barrier, circle, hessian
+from . import barrier, circle, hessian, minimality
 from .params import model, quoted
 from .paths import PARAMS, RESULTS, GuardError, git_commit, read_json, sha256_file, write_json
 
-FILES = ("circle.json", "barrier.json")
+FILES = ("circle.json", "barrier.json", "minimality.json")
 TOLERANCE = 1e-7
 
 
@@ -100,9 +100,21 @@ def compute_barrier() -> dict[str, Any]:
             "saddle": barrier.saddle(c, lam, p["grid_saddle"])}
 
 
+def compute_minimality() -> dict[str, Any]:
+    """The coercivity ratios on the slice, their least value and limit, and the cross-check of Proposition 4.5."""
+    p = model()
+    c, lam = coefficients(), p["lambda"]
+    grid = hessian.Grid(p["grid_hessian"])
+    out = {str(lk): minimality.summary(grid, c, lk, lam) for lk in (0, 1, -1)}
+    if out["1"]["ratios"] != out["-1"]["ratios"]:
+        raise GuardError("the circles with Lk = 1 and Lk = -1 do not have the same ratios, as reflection requires")
+    out["fd_agreement_max"] = max(out[k]["fd_agreement"] for k in ("0", "1", "-1"))
+    return out
+
+
 def compute() -> dict[str, dict[str, Any]]:
     """Every result file, by name."""
-    return {"circle.json": compute_circle(), "barrier.json": compute_barrier()}
+    return {"circle.json": compute_circle(), "barrier.json": compute_barrier(), "minimality.json": compute_minimality()}
 
 
 def write() -> dict[str, str]:

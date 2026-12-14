@@ -126,11 +126,7 @@ Exact $L^2$-orthogonality of $D_s\theta$ lifts strict minimality from $E[\gamma]
 
 \begin{theorem}[Global 3D finite-barrier metastability]
 \label{thm:barrier}
-%choice F19 original
-Fix $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$, and any $\alpha_{\mathrm{ex}} > 0$. The three quotient-distinct circular equilibria $X_*^{(0)}$, $X_*^{(+1)}$, and $X_*^{(-1)}$ are linearly stable local minimisers of $F_C$ in $\mathcal{D}_F$ separated by a strictly positive, finite global energy barrier: every continuous path $(\gamma_t, v_t)$ in $\mathcal{D}_F$ connecting $X_*^{(\pm 1)}$ to $X_*^{(0)}$ satisfies
-%choice F19 proposed
-Fix $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$, and any $\alpha_{\mathrm{ex}} > 0$. The three quotient-distinct circular equilibria $X_*^{(0)}$, $X_*^{(+1)}$, and $X_*^{(-1)}$ are linearly stable critical points of $F_C$ in $\mathcal{D}_F$ separated by a strictly positive, finite global energy barrier: every continuous path $(\gamma_t, v_t)$ in $\mathcal{D}_F$ connecting $X_*^{(\pm 1)}$ to $X_*^{(0)}$ satisfies
-%endchoice F19
+Fix $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$, and any $\alpha_{\mathrm{ex}} > 0$. The three quotient-distinct circular equilibria $X_*^{(0)}$, $X_*^{(+1)}$, and $X_*^{(-1)}$ are strict local minimisers of $F_C$ in $\mathcal{D}_F$, modulo rigid motions, reparametrisations and constant rotations of the normal field, in the $W^{2,2} \times W^{1,2}$ topology (Proposition~\ref{prop:localmin}), separated by a strictly positive, finite global energy barrier: every continuous path $(\gamma_t, v_t)$ in $\mathcal{D}_F$ connecting $X_*^{(\pm 1)}$ to $X_*^{(0)}$ satisfies
 \begin{equation}
 \sup_{t \in [0,1]} F_C[\gamma_t, v_t] - F_C[X_*^{(\pm 1)}] \ge \pv{barrier_cutoff_4} > 0,
 \end{equation}
@@ -168,5 +164,73 @@ Hence every path reaches at least $E_0 + \pv{case3_4}$, giving $\Delta F \ge \pv
 
 \begin{plainwords}
 In a simpler limit, where the arrow's size is held fixed at one, Proposition~\ref{prop:cauchy} estimates how far a stable ring can be pushed and still be the lowest point near it. That estimate rests on a bound that the paper assumes and does not prove. The last result of the section asks how much extra energy it takes to turn a ring whose arrow winds once into a ring whose arrow does not wind at all. Any way of doing it must make the arrow vanish somewhere, and the paper proves that every way costs at least about $\pv{barrier_cutoff_3}$ units of energy above the starting ring, or about $\pv{barrier_optimum_3}$ once a computer search over the length of the loop is added. A computer also finds one particular way through that keeps the loop round and costs about $\pv{saddle_barrier_3}$, so the least cost lies between those two figures, as Figure~\ref{fig:barrier} shows. Such a barrier is what lets the linking number stay the same for a long time without being fixed for ever.
+\end{plainwords}
+\FloatBarrier
+
+\subsection{Strict local minimality of the circles at $\lambda = \pv{lambda}$}
+\label{sec:localmin}
+
+Theorem~\ref{thm:eckhaus_michell} shows that every Fourier block of the second variation is positive at the circles of Theorem~\ref{thm:barrier}, and Proposition~\ref{prop:cauchy} passes from there to a local minimum only in the fixed-modulus limit and only on the bound $M(\rho_c)$. This subsection proves local minimality at $\lambda = \pv{lambda}$ itself, for the full functional, with neither.
+
+Write $G$ for $F_C$ at $\alpha_{\mathrm{ex}} = 0$, so that $F_C = G + \alpha_{\mathrm{ex}} E_M$. Near the circle $X_*^{(Lk)}$ of radius $R_*$ in the plane $z = 0$, parametrise a curve by its polar angle $\varphi$ about the $z$-axis and write the normal field in the frame of Theorem~\ref{thm:eckhaus_michell}, $e_2$ being the vertical projected onto the normal plane and $e_1 = T \times e_2$:
+\begin{equation}
+\gamma(\varphi) = R_*\big((1+u)\cos\varphi,\ (1+u)\sin\varphi,\ w\big), \qquad
+v = (r_0 + \rho)\big(\cos(Lk\,\varphi + \theta)\,e_1 + \sin(Lk\,\varphi + \theta)\,e_2\big).
+\label{eq:polar_chart}
+\end{equation}
+The coordinates $x = (u, w, \rho, \theta)$ lie in $X := H^2 \times H^2 \times H^1 \times H^1$ of $S^1$, with $\|f\|_{H^k}^2 = \int_0^{2\pi}(f^2 + (f^{(k)})^2)\,d\varphi$, and the circle is $x = 0$. Let
+\begin{equation}
+\Sigma := \Big\{x \in X : \int_0^{2\pi}\! u\cos\varphi = \int_0^{2\pi}\! u\sin\varphi = \int_0^{2\pi}\! w\cos\varphi = \int_0^{2\pi}\! w\sin\varphi = \int_0^{2\pi}\! w = \int_0^{2\pi}\! \theta = 0\Big\},
+\label{eq:slice}
+\end{equation}
+the conditions of $\mathcal{H}_\perp$ together with $\int\theta = 0$ for the constant rotation of $v$. Figure~\ref{fig:localmin_schematic} shows the coordinates~\eqref{eq:polar_chart} and what the slice~\eqref{eq:slice} does.
+
+\begin{proposition}[Strict local minimality at $\lambda = \pv{lambda}$, computer-assisted]
+\label{prop:localmin}
+Let $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$, $\alpha_{\mathrm{ex}} \ge 0$ and $Lk \in \{0, +1, -1\}$. There are $\varepsilon > 0$ and $c > 0$ such that every $(\gamma, v) \in \mathcal{D}_F$ whose coordinates~\eqref{eq:polar_chart} satisfy $\|x\|_X < \varepsilon$ can be carried by a rigid motion and a constant rotation of $v$ to a pair whose coordinates $\hat{x}$ lie in $\Sigma$, with $\hat{x} \to 0$ as $x \to 0$ and
+\begin{equation}
+F_C[\gamma, v] - F_C[X_*^{(Lk)}] \ge c\,\|\hat{x}\|_X^2 .
+\label{eq:quadratic_growth}
+\end{equation}
+In particular $F_C[\gamma, v] > F_C[X_*^{(Lk)}]$ unless $(\gamma, v)$ is $X_*^{(Lk)}$ moved rigidly, reparametrised and with its normal field turned by a constant angle: $X_*^{(Lk)}$ is a strict local minimiser of $F_C$ in $\mathcal{D}_F$ modulo $SE(3) \times \mathrm{Diff}^+(S^1) \times U(1)$, in the $W^{2,2} \times W^{1,2}$ topology.
+\end{proposition}
+
+\begin{proof}[Proof (computer-assisted)]
+(i) \emph{Regularity.} In the coordinates~\eqref{eq:polar_chart}, $G = \int_0^{2\pi} L(u, u', u'', w', w'', r, r', Lk + \theta')\,d\varphi$ with $r = r_0 + \rho$, where $L$, built symbolically from~\eqref{eq:FC}, does not depend on $\varphi$ or on $w$, is real-analytic near the circle and is a polynomial of degree at most two in $(u'', w'', r', \theta')$. Since $H^1(S^1) \hookrightarrow C^0(S^1)$, the remaining arguments are continuous functions, and $G$ is $C^\infty$ in the Fréchet sense on a neighbourhood of $0$ in $X$.
+
+(ii) \emph{Second variation.} The gradient of $L$ vanishes at the circle by~\eqref{eq:circ_eq}, up to terms that integrate to zero, and the Hessian of $L$ there is a constant matrix. Hence, for $h = \hat{h}_0 + \sum_{n\ge1}\mathrm{Re}(\hat{h}_n e^{in\varphi})$ with $\hat{h}_n \in \mathbb{C}^4$,
+\begin{equation}
+D^2G(0)[h,h] = 2\pi\,\hat{h}_0^{\top} H_0\,\hat{h}_0 + \pi\sum_{n\ge1}\hat{h}_n^* H_n \hat{h}_n,
+\label{eq:fourier_blocks}
+\end{equation}
+where $H_n$ is Hermitian $4 \times 4$ and polynomial in $n$. The blocks $H_n$ are computed in closed form; their $n = 0$ block reproduces~\eqref{eq:detH0}, and their eigenvalues agree with the finite-difference Hessians of Section~\ref{sec:audit} to within $\pv{fd_agreement_minimality}$.
+
+(iii) \emph{Positivity on the slice.} With $R_*$ and $r_0$ entered as exact algebraic numbers, the four leading principal minors of $S(t) = D(t)\,H_{1/t}\,D(t)$, $D(t) = \mathrm{diag}(t^2, t^2, t, t)$, are polynomials in $t$ that are positive on $[0, \tfrac12]$, which covers every $n \ge 2$ and the limit $n \to \infty$. On $\Sigma$ the modes $n = 0$ and $n = 1$ reduce to the $(u, \rho)$ block of $H_0$ and the $(\rho, \theta)$ block of $H_1$, which are positive definite. These statements are proved in interval (ball) arithmetic, by evaluating each polynomial on subintervals with outward rounding. By continuity on the compact interval $[0, \tfrac12]$ and by~\eqref{eq:fourier_blocks}, $D^2G(0)[h,h] \ge c_\Sigma \|h\|_X^2$ for every $h \in \Sigma$, with some $c_\Sigma > 0$.
+
+(iv) \emph{Reaching the slice.} A vertical translation adds a constant to $w$, and a constant rotation of $v$ adds one to $\theta$. The four Fourier conditions of~\eqref{eq:slice} are met by translations along $x$ and $y$ and rotations about the $x$- and $y$-axes. Written by a change of variables as integrals over the original parameter, they are $C^1$ in the four group parameters, with a derivative that is invertible at the circle and continuous in the curve in $C^1$. The implicit function theorem then gives the group element, continuous in $x$. The continuity of composition with diffeomorphisms of $S^1$ in $H^1$ and $H^2$ gives $\hat{x} \to 0$.
+
+(v) \emph{Conclusion.} $G$ is invariant under these motions, so $G(x) = G(\hat{x})$. By (i)--(iii), $G(\hat{x}) - G(0) = \frac12 D^2G(0)[\hat{x},\hat{x}] + o(\|\hat{x}\|_X^2) \ge \frac14 c_\Sigma\|\hat{x}\|_X^2$ once $\|x\|_X$ is small. Every closed curve has $E_M \ge 4$, the value at the circle \cite{Freedman1994}, so $F_C[\gamma, v] - F_C[X_*^{(Lk)}] \ge G(x) - G(0)$, which gives~\eqref{eq:quadratic_growth} with $c = c_\Sigma/4$. Equality forces $\hat{x} = 0$.
+
+The symbolic and interval steps of (i)--(iii) are carried out by the script \texttt{proofs/\allowbreak local-minimality/\allowbreak local\_minimality.py} in the code that builds this paper, which stops without output if any of them fails.
+\end{proof}
+
+The proof uses no smoothness of $E_M$, no holomorphic extension and no bound like $M(\rho_c)$. It gives no explicit value of $\varepsilon$, which would need a bound on the third derivative of $G$, and it says nothing about weaker topologies or other parameter values. The circles with $Lk = +1$ and $Lk = -1$ are mirror images, so they have the same blocks. Figure~\ref{fig:coercivity} shows, as floating-point numbers, how far each Fourier mode is from losing positivity on $\Sigma$. The least ratio of $D^2G(0)$ to the norm of $X$ is $\pv{minratio_0}$ for $Lk = 0$ and $\pv{minratio_1}$ for $Lk = \pm 1$, both at $n = \pv{minmode_1}$, and the ratios tend to $\pv{limratio_0}$ and $\pv{limratio_1}$ as $n \to \infty$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_minimality_schematic.png}
+\caption{Schematic: (a) the coordinates~\eqref{eq:polar_chart} about the circle, with the change of radius $R_*u$, the height $R_*w$ and the angle $Lk\,\varphi + \theta$ of $v$ in the frame $(e_1, e_2)$; (b) a landscape of energy near the circle, whose floor, the orbit of rigid motions and turns of $v$, is flat and is crossed by the slice $\Sigma$; (c) along $\Sigma$ the energy rises at least as $c\,\|\hat{x}\|^2$, the inequality~\eqref{eq:quadratic_growth}. Panels (b) and (c) illustrate the meaning of Proposition~\ref{prop:localmin} and are not plots of $F_C$.}
+\label{fig:localmin_schematic}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_coercivity_by_mode.png}
+\caption{Plot of computed numbers: the least eigenvalue of the block $H_n$ of~\eqref{eq:fourier_blocks}, measured against the norm of $X$ and restricted to the coordinates that $\Sigma$ leaves free, for $n = 0$ to $60$, at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\lambda = \pv{lambda}$, with its limit as $n \to \infty$ (dashed). Every value is positive; the proof of Proposition~\ref{prop:localmin} establishes this in interval arithmetic for every $n$.}
+\label{fig:coercivity}
+\end{figure}
+
+\begin{plainwords}
+A shape is a \emph{local minimum} if every shape close to it has more energy. Earlier in this section the paper showed that each small wobble of the three rings, taken on its own, raises the energy. That is not quite enough, because wobbles can combine, and a ring can also be slid, tilted or have its arrow turned without any change of energy at all. Proposition~\ref{prop:localmin} deals with both. It first puts any nearby shape back in place, by sliding and tilting it and turning its arrow, as panel (b) of Figure~\ref{fig:localmin_schematic} shows. It then shows that the energy rises at least as fast as the square of the distance that is left, as in panel (c). Part of the proof is done by computer, using arithmetic that keeps track of its own rounding errors, so the result is a proof and not an estimate. Figure~\ref{fig:coercivity} shows that every kind of wobble has a safety margin above zero. So the three rings at these settings really are the lowest points near themselves. The proof does not say how far away the nearest shape with less energy might be.
 \end{plainwords}
 \FloatBarrier

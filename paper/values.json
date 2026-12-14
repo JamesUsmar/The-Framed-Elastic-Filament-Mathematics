@@ -107,6 +107,10 @@
     "format": "g6",
     "from": "results:circle.json:windows.exists_lk3"
   },
+  "fd_agreement_minimality": {
+    "format": "sci1",
+    "from": "results:minimality.json:fd_agreement_max"
+  },
   "fd_step": {
     "format": "raw",
     "from": "params:quoted.json:fd_step"
@@ -130,6 +134,14 @@
   "lambda_quoted_r0": {
     "format": "g",
     "from": "params:model.json:lambda_quoted_r0"
+  },
+  "limratio_0": {
+    "format": "f4",
+    "from": "results:minimality.json:0.limit_ratio"
+  },
+  "limratio_1": {
+    "format": "f4",
+    "from": "results:minimality.json:1.limit_ratio"
   },
   "lk2_high_3": {
     "format": "f3",
@@ -158,6 +170,18 @@
   "loc_1": {
     "format": "f4",
     "from": "results:circle.json:fixed_modulus_limit.cauchy.1.lambda_loc"
+  },
+  "minmode_1": {
+    "format": "int",
+    "from": "results:minimality.json:1.least_mode"
+  },
+  "minratio_0": {
+    "format": "f4",
+    "from": "results:minimality.json:0.least_ratio"
+  },
+  "minratio_1": {
+    "format": "f4",
+    "from": "results:minimality.json:1.least_ratio"
   },
   "optimum_4": {
     "format": "f4",

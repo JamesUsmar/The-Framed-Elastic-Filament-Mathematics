@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed (14 December 2026, evening)
+
+- F19 is decided. A computer-assisted proof (`proofs/local-minimality/`) shows that the circles X*(0), X*(+1) and X*(−1) at λ = 20 are strict local minimisers of F_C modulo rigid motions, reparametrisations and constant rotations of the normal field, in W^{2,2} × W^{1,2}. On the author's answer, Theorem 4.4 says so, and a new Section 4.4 states and proves it as Proposition 4.5, with a paragraph in plain words, a schematic (Figure 3) and a plot of the coercivity ratio by Fourier mode (Figure 4).
+- New `filament/minimality.py`, the closed-form Fourier blocks of the second variation, which writes `results/minimality.json`; the numbers printed beside Proposition 4.5 come from it. `circle.json` and `barrier.json` are unchanged.
+- `requirements.txt` adds sympy and python-flint, which the proof script needs.
+
 ### Changed (14 December 2026, later)
 
 - The author answered three of the six open wordings: F1, the title (“Variational Existence for … A Reduced One-Field Model Related to Archematrix Mechanics”); F10, r = |v| called a modelling choice; and F24, Section 6, in a fuller wording that names the energy barrier. The alternatives he did not choose are removed from `paper/` and the rows of `registers/decisions.csv` are marked decided.
