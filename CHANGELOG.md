@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed (14 December 2026, later)
+
+- The author answered three of the six open wordings: F1, the title (“Variational Existence for … A Reduced One-Field Model Related to Archematrix Mechanics”); F10, r = |v| called a modelling choice; and F24, Section 6, in a fuller wording that names the energy barrier. The alternatives he did not choose are removed from `paper/` and the rows of `registers/decisions.csv` are marked decided.
+- F15, F16 and F19 stay open, with the proposed wording in the build.
+- The check “decisions” now also stops the build when a decided choice still has its alternatives in the source.
+
 ### Added (14 December 2026)
 
 - The Python build of the paper: `filament/` computes every number from `params/` into `results/`, places it in the LaTeX through `paper/values.json`, runs twelve checks and compiles the PDF in the house style of *Principles of Archematrix Mechanics*.

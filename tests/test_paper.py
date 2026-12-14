@@ -23,11 +23,24 @@ def test_every_choice_assembles_both_ways(option):
 
 
 def test_build_default_is_the_proposed_wording():
-    """While F1, F10, F15, F16, F19 and F24 are open, the build uses the proposed wording and says they are open."""
+    """F15, F16 and F19 are open and the build uses their proposed wording; F1, F10 and F24 carry the author's answers."""
     rows = assemble.decisions()
-    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F1", "F10", "F15", "F16", "F19", "F24"}
+    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F15", "F16", "F19"}
     text, _, _ = assemble.assemble()
     assert "Variational Existence" in text and "linearly stable critical points" in text
+    assert "A Reduced One-Field Model Related to Archematrix Mechanics" in text
+    assert "this is a modelling choice" in text
+    assert ("settle existence, the stability of circular states and the energy barrier between them for $F_C$"
+            in text)
+    assert "Variational Closure" not in text and "close the static variational core" not in text
+
+
+def test_decided_choice_left_in_the_source_is_caught(monkeypatch):
+    """A decided choice whose alternatives are still in the source stops the check."""
+    parts = checks._parts()
+    parts["front.tex"] += "\n%choice F1 original\nold\n%choice F1 proposed\nnew\n%endchoice F1\n"
+    monkeypatch.setattr(checks, "_parts", lambda: parts)
+    assert any("F1 is decided" in p for p in checks.check_decisions())
 
 
 def test_original_wording_matches_the_supplied_before_text():
@@ -36,7 +49,7 @@ def test_original_wording_matches_the_supplied_before_text():
     edits = {e["id"]: e for e in json.loads((SOURCE / "2026-12-10" / "edits.json").read_text())}
     text, _, _ = assemble.assemble({k: "original" for k in assemble.decisions()})
     flat = re.sub(r"\s+", " ", text)
-    for key in ("F10", "F16", "F19", "F24"):
+    for key in ("F16", "F19"):
         before = re.sub(r"\s+", " ", values.substitute(edits[key]["before"].replace("0.5", "\\pv{alpha}")
                                                        .replace("\\lambda = 20", "\\lambda = \\pv{lambda}")))
         assert before in flat, key
@@ -60,7 +73,7 @@ def test_unknown_value_key_is_refused():
 def test_unclosed_choice_is_refused():
     """A choice that is opened and never closed stops the build."""
     with pytest.raises(GuardError):
-        assemble.resolve("%choice F1 proposed\ntext\n", {"F1": "proposed"}, "test", set())
+        assemble.resolve("%choice F19 proposed\ntext\n", {"F19": "proposed"}, "test", set())
 
 
 def test_drafting_word_is_caught(monkeypatch):

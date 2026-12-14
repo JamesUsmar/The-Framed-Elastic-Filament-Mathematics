@@ -8,7 +8,7 @@ The paper *Topological Metastability and Variational Existence for an Abelian–
 
 ## Decisions that are James's
 
-Scientific claims, definitions, statuses and scope; the six open wordings of `registers/decisions.csv`; any new change to what the paper says; authored values; the bibliography; the licence; authorship and the generative-AI statement; the DOI; naming a version and cutting a release. Set out the options with a recommendation, for a reader of thirteen, and stop. Everything else (branches, commits, pull requests, merging Claude's own pull requests once the tests and the build pass) is done without asking.
+Scientific claims, definitions, statuses and scope; the open wordings of `registers/decisions.csv`; any new change to what the paper says; authored values; the bibliography; the licence; authorship and the generative-AI statement; the DOI; naming a version and cutting a release. Set out the options with a recommendation, for a reader of thirteen, and stop. Everything else (branches, commits, pull requests, merging Claude's own pull requests once the tests and the build pass) is done without asking.
 
 ## Claim discipline and evidence (RegGuard)
 
