@@ -1,0 +1,352 @@
+run.txt: output of the three scripts of proofs/obstructions/4-n3-charge, run on 2026-12-14 from the root of the repository
+(working tree at commit 3cb0464 of branch claude/project-thread-wjwjke, with this directory added and not committed)
+python 3.13.18 numpy 2.5.3 scipy 1.18.1
+
+$ python proofs/obstructions/4-n3-charge/braid_check.py
+braid_check.py: exact checks in Artin's representation of B_N on the free group F_N
+1. the representation respects the defining relations
+  ok   N=3: sigma_1 sigma_1^-1 acts as the identity
+  ok   N=3: sigma_2 sigma_2^-1 acts as the identity
+  ok   N=3: sigma_1 sigma_2 sigma_1 = sigma_2 sigma_1 sigma_2
+  ok   N=4: sigma_1 sigma_1^-1 acts as the identity
+  ok   N=4: sigma_1 sigma_3 = sigma_3 sigma_1
+  ok   N=4: sigma_2 sigma_2^-1 acts as the identity
+  ok   N=4: sigma_3 sigma_3^-1 acts as the identity
+  ok   N=4: sigma_1 sigma_2 sigma_1 = sigma_2 sigma_1 sigma_2
+  ok   N=4: sigma_2 sigma_3 sigma_2 = sigma_3 sigma_2 sigma_3
+  ok   N=5: sigma_1 sigma_1^-1 acts as the identity
+  ok   N=5: sigma_1 sigma_3 = sigma_3 sigma_1
+  ok   N=5: sigma_1 sigma_4 = sigma_4 sigma_1
+  ok   N=5: sigma_2 sigma_2^-1 acts as the identity
+  ok   N=5: sigma_2 sigma_4 = sigma_4 sigma_2
+  ok   N=5: sigma_3 sigma_3^-1 acts as the identity
+  ok   N=5: sigma_4 sigma_4^-1 acts as the identity
+  ok   N=5: sigma_1 sigma_2 sigma_1 = sigma_2 sigma_1 sigma_2
+  ok   N=5: sigma_2 sigma_3 sigma_2 = sigma_3 sigma_2 sigma_3
+  ok   N=5: sigma_3 sigma_4 sigma_3 = sigma_4 sigma_3 sigma_4
+  ok   N=6: sigma_1 sigma_1^-1 acts as the identity
+  ok   N=6: sigma_1 sigma_3 = sigma_3 sigma_1
+  ok   N=6: sigma_1 sigma_4 = sigma_4 sigma_1
+  ok   N=6: sigma_1 sigma_5 = sigma_5 sigma_1
+  ok   N=6: sigma_2 sigma_2^-1 acts as the identity
+  ok   N=6: sigma_2 sigma_4 = sigma_4 sigma_2
+  ok   N=6: sigma_2 sigma_5 = sigma_5 sigma_2
+  ok   N=6: sigma_3 sigma_3^-1 acts as the identity
+  ok   N=6: sigma_3 sigma_5 = sigma_5 sigma_3
+  ok   N=6: sigma_4 sigma_4^-1 acts as the identity
+  ok   N=6: sigma_5 sigma_5^-1 acts as the identity
+  ok   N=6: sigma_1 sigma_2 sigma_1 = sigma_2 sigma_1 sigma_2
+  ok   N=6: sigma_2 sigma_3 sigma_2 = sigma_3 sigma_2 sigma_3
+  ok   N=6: sigma_3 sigma_4 sigma_3 = sigma_4 sigma_3 sigma_4
+  ok   N=6: sigma_4 sigma_5 sigma_4 = sigma_5 sigma_4 sigma_5
+2. B_3
+  ok   delta_3^3 = Delta^2 (delta_3 = sigma_2 sigma_1, Delta = sigma_1 sigma_2 sigma_1)
+  ok   eta_3 = sigma_1 sigma_2 sigma_1 is the half twist Delta
+  ok   Delta^2 acts on F_3 as conjugation by x_1 x_2 x_3 or its inverse
+       images under Delta^2: {1: (1, 2, 3, 1, -3, -2, -1), 2: (1, 2, 3, 2, -3, -2, -1), 3: (1, 2, 3, -2, -1)}
+  ok   Delta^2 commutes with sigma_1
+  ok   Delta^2 commutes with sigma_2
+  ok   control: Delta^2 is not the identity
+  ok   control: delta_3 != eta_3
+  ok   control: delta_3^3 != delta_3^2
+  ok   control: delta_3^2 != Delta
+3. roots of the full twist in B_N, N = 2..6
+  ok   N=2: delta_N^2 = Delta^2
+  ok   N=2: control, delta_N^1 != Delta^2
+       N=2: permutation of delta_N [2, 1], exponent sums: delta_N^2 2, Delta^2 2
+  ok   N=3: delta_N^3 = Delta^2
+  ok   N=3: control, delta_N^1 != Delta^2
+  ok   N=3: control, delta_N^2 != Delta^2
+  ok   N=3: epsilon_N^2 = Delta^2 (epsilon_N = delta_N sigma_1)
+  ok   N=3: control, epsilon_N^1 != Delta^2
+       N=3: permutation of delta_N [3, 1, 2], exponent sums: delta_N^3 6, Delta^2 6, epsilon_N^2 6
+  ok   N=4: delta_N^4 = Delta^2
+  ok   N=4: control, delta_N^1 != Delta^2
+  ok   N=4: control, delta_N^2 != Delta^2
+  ok   N=4: control, delta_N^3 != Delta^2
+  ok   N=4: epsilon_N^3 = Delta^2 (epsilon_N = delta_N sigma_1)
+  ok   N=4: control, epsilon_N^1 != Delta^2
+  ok   N=4: control, epsilon_N^2 != Delta^2
+       N=4: permutation of delta_N [4, 1, 2, 3], exponent sums: delta_N^4 12, Delta^2 12, epsilon_N^3 12
+  ok   N=5: delta_N^5 = Delta^2
+  ok   N=5: control, delta_N^1 != Delta^2
+  ok   N=5: control, delta_N^2 != Delta^2
+  ok   N=5: control, delta_N^3 != Delta^2
+  ok   N=5: control, delta_N^4 != Delta^2
+  ok   N=5: epsilon_N^4 = Delta^2 (epsilon_N = delta_N sigma_1)
+  ok   N=5: control, epsilon_N^1 != Delta^2
+  ok   N=5: control, epsilon_N^2 != Delta^2
+  ok   N=5: control, epsilon_N^3 != Delta^2
+       N=5: permutation of delta_N [5, 1, 2, 3, 4], exponent sums: delta_N^5 20, Delta^2 20, epsilon_N^4 20
+  ok   N=6: delta_N^6 = Delta^2
+  ok   N=6: control, delta_N^1 != Delta^2
+  ok   N=6: control, delta_N^2 != Delta^2
+  ok   N=6: control, delta_N^3 != Delta^2
+  ok   N=6: control, delta_N^4 != Delta^2
+  ok   N=6: control, delta_N^5 != Delta^2
+  ok   N=6: epsilon_N^5 = Delta^2 (epsilon_N = delta_N sigma_1)
+  ok   N=6: control, epsilon_N^1 != Delta^2
+  ok   N=6: control, epsilon_N^2 != Delta^2
+  ok   N=6: control, epsilon_N^3 != Delta^2
+  ok   N=6: control, epsilon_N^4 != Delta^2
+       N=6: permutation of delta_N [6, 1, 2, 3, 4, 5], exponent sums: delta_N^6 30, Delta^2 30, epsilon_N^5 30
+braid_check.py: all checks passed
+
+$ python proofs/obstructions/4-n3-charge/scaling_check.py
+scaling_check.py: scaling laws and symmetry statements of part (a)
+1. discretisation
+       E_M(circle of radius 1.7), n = 256: 4.000000000000
+  ok   E_M of a round circle is 4
+       n = 200: L, bend, phase-modulus, potential, E_M = 28.541118123, 8.114051077, 7.148041116, 12.601640467, 83.030690441
+       n = 400: L, bend, phase-modulus, potential, E_M = 28.541118123, 8.114051077, 7.148041116, 12.601640467, 83.030690441
+       n = 800: L, bend, phase-modulus, potential, E_M = 28.541118123, 8.114051077, 7.148041116, 12.601640467, 83.030690441
+  ok   terms on the test knot converged between n = 400 and 800 (relative change 6.0e-15)
+2. scaling of each term
+       mu = 0.37: ratios 0.3700000000, 2.7027027027, 2.7027027027, 0.3700000000, 1.0000000000
+  ok   gamma -> 0.37 gamma scales the terms by mu, 1/mu, 1/mu, mu, 1
+       mu = 2.9: ratios 2.9000000000, 0.3448275862, 0.3448275862, 2.9000000000, 1.0000000000
+  ok   gamma -> 2.9 gamma scales the terms by mu, 1/mu, 1/mu, mu, 1
+  ok   v -> 0.6 v scales the phase-modulus term by nu^2 and leaves L, bending, E_M
+  ok   v -> 0.6 v does not scale the potential by a power nu^p, p = 0..4 (ratio 0.965540)
+  ok   v -> 1.8 v scales the phase-modulus term by nu^2 and leaves L, bending, E_M
+  ok   v -> 1.8 v does not scale the potential by a power nu^p, p = 0..4 (ratio 24.752012)
+3. a change of length scale or of energy scale is a change of coefficients
+  ok   mu = 0.37, c = 1.0: c F_C[mu gamma, v; alpha] = F_C[gamma, v; alpha'] (107.33907393)
+  ok      the three invariant combinations are unchanged
+  ok   mu = 2.9, c = 1.0: c F_C[mu gamma, v; alpha] = F_C[gamma, v; alpha'] (284.86128656)
+  ok      the three invariant combinations are unchanged
+  ok   mu = 1.0, c = 3.3: c F_C[mu gamma, v; alpha] = F_C[gamma, v; alpha'] (472.00325964)
+  ok      the three invariant combinations are unchanged
+  ok   mu = 1.6, c = 0.45: c F_C[mu gamma, v; alpha] = F_C[gamma, v; alpha'] (83.94160741)
+  ok      the three invariant combinations are unchanged
+4. pure numbers read from the circles are functions of the three invariants
+  ok   the circle formula here agrees with results/circle.json for Lk = 0
+  ok   Lk = 0, mu = 0.37, c = 1.0: R_* -> R_*/mu, r_0 unchanged, E -> c E
+  ok   Lk = 0, mu = 2.9, c = 1.0: R_* -> R_*/mu, r_0 unchanged, E -> c E
+  ok   Lk = 0, mu = 1.0, c = 3.3: R_* -> R_*/mu, r_0 unchanged, E -> c E
+  ok   Lk = 0, mu = 1.6, c = 0.45: R_* -> R_*/mu, r_0 unchanged, E -> c E
+       Lk = 0: R_* = 1.000000000, r_0 = 1.000000000, E = 6.283185307
+  ok   Lk = 1, mu = 0.37, c = 1.0: R_* -> R_*/mu, r_0 unchanged, E -> c E
+  ok   Lk = 1, mu = 2.9, c = 1.0: R_* -> R_*/mu, r_0 unchanged, E -> c E
+  ok   Lk = 1, mu = 1.0, c = 3.3: R_* -> R_*/mu, r_0 unchanged, E -> c E
+  ok   Lk = 1, mu = 1.6, c = 0.45: R_* -> R_*/mu, r_0 unchanged, E -> c E
+       Lk = 1: R_* = 1.400631716, r_0 = 0.987174150, E = 8.857595960
+       E_1 / E_0 = 1.409730181 (a pure number, unchanged along the orbit)
+5. the U(1) symmetry is global, not local
+  ok   a constant rotation of v changes nothing
+  ok   a rotation by beta(s) changes the phase-modulus term by int(2 beta' j + beta'^2 r^2) ds = 0.972513320
+  ok   a rotation by beta(s) changes the phase-modulus term by int(2 beta' j + beta'^2 r^2) ds = 4.124677882
+6. with an added compensating field a(s) the local rotation is a symmetry (added structure, not F_C)
+  ok   int |nabla v - a T x v|^2 ds is unchanged under (beta, a + beta'): 14.507991254
+  ok   control: without the shift of a it changes
+scaling_check.py: all checks passed
+
+$ python proofs/obstructions/4-n3-charge/strands.py
+strands.py: multi-strand comparisons of F_C, N = 1..6 (all numbers floating point, within ansatz families)
+  ok   coefficients equal those of params/model.json
+  ok   params/model.json declares no alpha_ex: the values 0.1, 1, 10 are this script's choice
+0. checks of the ingredients
+  ok   mutual energy of two coaxial circles: quadrature 28.4194451487, closed form 28.4194451487
+       (3,1) coil, 120 points: E_M = 164.2856795755, bending = 19.6487363502
+       (3,1) coil, 160 points: E_M = 164.2856795784, bending = 19.6487363502
+       (3,1) coil, 240 points: E_M = 164.2856795784, bending = 19.6487363502
+  ok   E_M of the coil has converged at 160 points
+  ok   Lk = 0: circle of Theorem 4.1 is a local minimum of the ring energy in (R, r): R = 1.000000, r0 = 1.000000, E - 4 alpha_ex = 6.283185
+  ok   Lk = 1: circle of Theorem 4.1 is a local minimum of the ring energy in (R, r): R = 1.400632, r0 = 0.987174, E - 4 alpha_ex = 8.857596
+  ok   Lk = 2: circle of Theorem 4.1 is a local minimum of the ring energy in (R, r): R = 2.178812, r0 = 0.978708, E - 4 alpha_ex = 13.932863
+  ok   Lk = 3: circle of Theorem 4.1 is a local minimum of the ring energy in (R, r): R = 3.057824, r0 = 0.975640, E - 4 alpha_ex = 19.657882
+  ok   e_1 = 4 pi sqrt(alpha_T alpha_K) + 4 alpha_ex is the Lk = 0 circle
+  ok   rule H: two (1,1) torus curves a phase 2 pi/2 apart have Gauss linking number -1.0000000000
+  ok   rule H: two (1,1) torus curves a phase 2 pi/3 apart have Gauss linking number -1.0000000000
+  ok   rule H: two (1,1) torus curves a phase 2 pi/5 apart have Gauss linking number -1.0000000000
+  ok   control: two coaxial circles (rules U, T, L) have Gauss linking number 0
+U. no confinement: stack of N coaxial unit-modulus circles of radius R_* = 1, spacing h; (E_N/N - e_1)
+       alpha_ex =   0.1, h =     1.0:  0.000e+00  1.766e+00  2.819e+00  3.529e+00  4.043e+00  4.434e+00
+       alpha_ex =   0.1, h =    10.0:  0.000e+00  3.871e-02  5.816e-02  7.008e-02  7.821e-02  8.416e-02
+       alpha_ex =   0.1, h =   100.0:  0.000e+00  3.947e-04  5.921e-04  7.127e-04  7.949e-04  8.550e-04
+       alpha_ex =   0.1, h =  1000.0:  0.000e+00  3.948e-06  5.922e-06  7.128e-06  7.951e-06  8.551e-06
+  ok   alpha_ex = 0.1: the excess is positive and below 1e-3 alpha_ex at h = 1000
+       alpha_ex =   1.0, h =     1.0:  0.000e+00  1.766e+01  2.819e+01  3.529e+01  4.043e+01  4.434e+01
+       alpha_ex =   1.0, h =    10.0:  0.000e+00  3.871e-01  5.816e-01  7.008e-01  7.821e-01  8.416e-01
+       alpha_ex =   1.0, h =   100.0:  0.000e+00  3.947e-03  5.921e-03  7.127e-03  7.949e-03  8.550e-03
+       alpha_ex =   1.0, h =  1000.0:  0.000e+00  3.948e-05  5.922e-05  7.128e-05  7.951e-05  8.551e-05
+  ok   alpha_ex = 1.0: the excess is positive and below 1e-3 alpha_ex at h = 1000
+       alpha_ex =  10.0, h =     1.0:  0.000e+00  1.766e+02  2.819e+02  3.529e+02  4.043e+02  4.434e+02
+       alpha_ex =  10.0, h =    10.0:  0.000e+00  3.871e+00  5.816e+00  7.008e+00  7.821e+00  8.416e+00
+       alpha_ex =  10.0, h =   100.0:  0.000e+00  3.947e-02  5.921e-02  7.127e-02  7.949e-02  8.550e-02
+       alpha_ex =  10.0, h =  1000.0:  0.000e+00  3.948e-04  5.922e-04  7.128e-04  7.951e-04  8.551e-04
+  ok   alpha_ex = 10.0: the excess is positive and below 1e-3 alpha_ex at h = 1000
+T. tube cage: solid torus of core radius R_*(Lk) and tube radius a; positions in the disc free; E_N for N = 1..6
+       Lk=0 a=0.25 alpha_ex=  0.1  E_N:     6.68319  20.79236  46.18496  84.51034 137.29009 205.63666
+       Lk=0 a=0.25 alpha_ex=  0.1  E_N/N:   6.68319  10.39618  15.39499  21.12758  27.45802  34.27278
+       Lk=0 a=0.25 alpha_ex=  0.1  E_N - E_(N-1), N = 2..6:  14.10918  25.39260  38.32537  52.77975  68.34657
+       Lk=0 a=0.25 alpha_ex=  0.1  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=0 a=0.25 alpha_ex=  0.1  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 25.39260 < mu < 38.32537; N = 2 for 14.10918 < mu < 25.39260; N = 4 for 38.32537 < mu < 52.77975
+  ok   Lk=0 a=0.25 alpha_ex=  0.1: E_N/N > E_1 for N >= 2 and increasing
+       Lk=0 a=0.25 alpha_ex=  0.1  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 22 starts); N=4: on wall 4, inside 0 (best reached by 21 starts); N=5: on wall 5, inside 0 (best reached by 20 starts); N=6: on wall 6, inside 0 (best reached by 10 starts)
+       Lk=0 a=0.25 alpha_ex=  1.0  E_N:    10.28319  94.61432 289.58808 615.04095 1085.24355 1711.16169
+       Lk=0 a=0.25 alpha_ex=  1.0  E_N/N:  10.28319  47.30716  96.52936 153.76024 217.04871 285.19362
+       Lk=0 a=0.25 alpha_ex=  1.0  E_N - E_(N-1), N = 2..6:  84.33114 194.97376 325.45286 470.20260 625.91814
+       Lk=0 a=0.25 alpha_ex=  1.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=0 a=0.25 alpha_ex=  1.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 194.97376 < mu < 325.45286; N = 2 for 84.33114 < mu < 194.97376; N = 4 for 325.45286 < mu < 470.20260
+  ok   Lk=0 a=0.25 alpha_ex=  1.0: E_N/N > E_1 for N >= 2 and increasing
+       Lk=0 a=0.25 alpha_ex=  1.0  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 23 starts); N=4: on wall 4, inside 0 (best reached by 23 starts); N=5: on wall 5, inside 0 (best reached by 21 starts); N=6: on wall 6, inside 0 (best reached by 10 starts)
+       Lk=0 a=0.25 alpha_ex= 10.0  E_N:    46.28319 832.81285 2723.61036 5920.32564 10564.76683 16766.40437
+       Lk=0 a=0.25 alpha_ex= 10.0  E_N/N:  46.28319 416.40643 907.87012 1480.08141 2112.95337 2794.40073
+       Lk=0 a=0.25 alpha_ex= 10.0  E_N - E_(N-1), N = 2..6: 786.52967 1890.79751 3196.71527 4644.44119 6201.63755
+       Lk=0 a=0.25 alpha_ex= 10.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=0 a=0.25 alpha_ex= 10.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 1890.79751 < mu < 3196.71527; N = 2 for 786.52967 < mu < 1890.79751; N = 4 for 3196.71527 < mu < 4644.44119
+  ok   Lk=0 a=0.25 alpha_ex= 10.0: E_N/N > E_1 for N >= 2 and increasing
+       Lk=0 a=0.25 alpha_ex= 10.0  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 23 starts); N=4: on wall 4, inside 0 (best reached by 23 starts); N=5: on wall 5, inside 0 (best reached by 18 starts); N=6: on wall 6, inside 0 (best reached by 11 starts)
+       Lk=0 a=0.75 alpha_ex=  0.1  E_N:     6.68319  15.25913  28.82902  44.51944  63.44336  85.68153
+       Lk=0 a=0.75 alpha_ex=  0.1  E_N/N:   6.68319   7.62956   9.60967  11.12986  12.68867  14.28026
+       Lk=0 a=0.75 alpha_ex=  0.1  E_N - E_(N-1), N = 2..6:   8.57594  13.56989  15.69042  18.92393  22.23817
+       Lk=0 a=0.75 alpha_ex=  0.1  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=0 a=0.75 alpha_ex=  0.1  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 13.56989 < mu < 15.69042; N = 2 for 8.57594 < mu < 13.56989; N = 4 for 15.69042 < mu < 18.92393
+  ok   Lk=0 a=0.75 alpha_ex=  0.1: E_N/N > E_1 for N >= 2 and increasing
+       Lk=0 a=0.75 alpha_ex=  0.1  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 2, inside 1 (best reached by 6 starts); N=4: on wall 4, inside 0 (best reached by 21 starts); N=5: on wall 4, inside 1 (best reached by 22 starts); N=6: on wall 5, inside 1 (best reached by 19 starts)
+       Lk=0 a=0.75 alpha_ex=  1.0  E_N:    10.28319  35.04963  81.59067 151.99787 251.14472 381.46131
+       Lk=0 a=0.75 alpha_ex=  1.0  E_N/N:  10.28319  17.52481  27.19689  37.99947  50.22894  63.57688
+       Lk=0 a=0.75 alpha_ex=  1.0  E_N - E_(N-1), N = 2..6:  24.76644  46.54104  70.40720  99.14685 130.31659
+       Lk=0 a=0.75 alpha_ex=  1.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=0 a=0.75 alpha_ex=  1.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 46.54104 < mu < 70.40720; N = 2 for 24.76644 < mu < 46.54104; N = 4 for 70.40720 < mu < 99.14685
+  ok   Lk=0 a=0.75 alpha_ex=  1.0: E_N/N > E_1 for N >= 2 and increasing
+       Lk=0 a=0.75 alpha_ex=  1.0  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 22 starts); N=4: on wall 4, inside 0 (best reached by 22 starts); N=5: on wall 5, inside 0 (best reached by 23 starts); N=6: on wall 6, inside 0 (best reached by 23 starts)
+       Lk=0 a=0.75 alpha_ex= 10.0  E_N:    46.28319 212.04910 576.98066 1194.94436 2100.42660 3318.56753
+       Lk=0 a=0.75 alpha_ex= 10.0  E_N/N:  46.28319 106.02455 192.32689 298.73609 420.08532 553.09459
+       Lk=0 a=0.75 alpha_ex= 10.0  E_N - E_(N-1), N = 2..6: 165.76591 364.93156 617.96371 905.48224 1218.14092
+       Lk=0 a=0.75 alpha_ex= 10.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=0 a=0.75 alpha_ex= 10.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 364.93156 < mu < 617.96371; N = 2 for 165.76591 < mu < 364.93156; N = 4 for 617.96371 < mu < 905.48224
+  ok   Lk=0 a=0.75 alpha_ex= 10.0: E_N/N > E_1 for N >= 2 and increasing
+       Lk=0 a=0.75 alpha_ex= 10.0  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 20 starts); N=4: on wall 4, inside 0 (best reached by 22 starts); N=5: on wall 5, inside 0 (best reached by 23 starts); N=6: on wall 6, inside 0 (best reached by 23 starts)
+       Lk=1 a=0.25 alpha_ex=  0.1  E_N:     9.25760  29.23042  65.20827 119.78470 195.06448 292.61763
+       Lk=1 a=0.25 alpha_ex=  0.1  E_N/N:   9.25760  14.61521  21.73609  29.94618  39.01290  48.76961
+       Lk=1 a=0.25 alpha_ex=  0.1  E_N - E_(N-1), N = 2..6:  19.97282  35.97785  54.57643  75.27978  97.55315
+       Lk=1 a=0.25 alpha_ex=  0.1  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=1 a=0.25 alpha_ex=  0.1  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 35.97785 < mu < 54.57643; N = 2 for 19.97282 < mu < 35.97785; N = 4 for 54.57643 < mu < 75.27978
+  ok   Lk=1 a=0.25 alpha_ex=  0.1: E_N/N > E_1 for N >= 2 and increasing
+       Lk=1 a=0.25 alpha_ex=  0.1  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 22 starts); N=4: on wall 4, inside 0 (best reached by 23 starts); N=5: on wall 5, inside 0 (best reached by 19 starts); N=6: on wall 6, inside 0 (best reached by 12 starts)
+       Lk=1 a=0.25 alpha_ex=  1.0  E_N:    12.85760 132.79036 411.14534 876.39064 1548.79478 2443.95175
+       Lk=1 a=0.25 alpha_ex=  1.0  E_N/N:  12.85760  66.39518 137.04845 219.09766 309.75896 407.32529
+       Lk=1 a=0.25 alpha_ex=  1.0  E_N - E_(N-1), N = 2..6: 119.93277 278.35497 465.24530 672.40415 895.15696
+       Lk=1 a=0.25 alpha_ex=  1.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=1 a=0.25 alpha_ex=  1.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 278.35497 < mu < 465.24530; N = 2 for 119.93277 < mu < 278.35497; N = 4 for 465.24530 < mu < 672.40415
+  ok   Lk=1 a=0.25 alpha_ex=  1.0: E_N/N > E_1 for N >= 2 and increasing
+       Lk=1 a=0.25 alpha_ex=  1.0  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 22 starts); N=4: on wall 4, inside 0 (best reached by 23 starts); N=5: on wall 5, inside 0 (best reached by 10 starts); N=6: on wall 6, inside 0 (best reached by 10 starts)
+       Lk=1 a=0.25 alpha_ex= 10.0  E_N:    48.85760 1168.38601 3870.51156 8442.44272 15086.09440 23957.29062
+       Lk=1 a=0.25 alpha_ex= 10.0  E_N/N:  48.85760 584.19301 1290.17052 2110.61068 3017.21888 3992.88177
+       Lk=1 a=0.25 alpha_ex= 10.0  E_N - E_(N-1), N = 2..6: 1119.52842 2702.12555 4571.93115 6643.65169 8871.19622
+       Lk=1 a=0.25 alpha_ex= 10.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=1 a=0.25 alpha_ex= 10.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 2702.12555 < mu < 4571.93115; N = 2 for 1119.52842 < mu < 2702.12555; N = 4 for 4571.93115 < mu < 6643.65169
+  ok   Lk=1 a=0.25 alpha_ex= 10.0: E_N/N > E_1 for N >= 2 and increasing
+       Lk=1 a=0.25 alpha_ex= 10.0  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 22 starts); N=4: on wall 4, inside 0 (best reached by 17 starts); N=5: on wall 5, inside 0 (best reached by 16 starts); N=6: on wall 6, inside 0 (best reached by 15 starts)
+       Lk=1 a=0.75 alpha_ex=  0.1  E_N:     9.25760  21.51891  39.77313  62.01574  90.00384 123.95771
+       Lk=1 a=0.75 alpha_ex=  0.1  E_N/N:   9.25760  10.75946  13.25771  15.50393  18.00077  20.65962
+       Lk=1 a=0.75 alpha_ex=  0.1  E_N - E_(N-1), N = 2..6:  12.26132  18.25422  22.24261  27.98810  33.95387
+       Lk=1 a=0.75 alpha_ex=  0.1  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=1 a=0.75 alpha_ex=  0.1  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 18.25422 < mu < 22.24261; N = 2 for 12.26132 < mu < 18.25422; N = 4 for 22.24261 < mu < 27.98810
+  ok   Lk=1 a=0.75 alpha_ex=  0.1: E_N/N > E_1 for N >= 2 and increasing
+       Lk=1 a=0.75 alpha_ex=  0.1  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 22 starts); N=4: on wall 4, inside 0 (best reached by 22 starts); N=5: on wall 5, inside 0 (best reached by 21 starts); N=6: on wall 6, inside 0 (best reached by 22 starts)
+       Lk=1 a=0.75 alpha_ex=  1.0  E_N:    12.85760  52.86161 135.67070 268.62701 457.68891 707.38786
+       Lk=1 a=0.75 alpha_ex=  1.0  E_N/N:  12.85760  26.43081  45.22357  67.15675  91.53778 117.89798
+       Lk=1 a=0.75 alpha_ex=  1.0  E_N - E_(N-1), N = 2..6:  40.00401  82.80909 132.95630 189.06190 249.69895
+       Lk=1 a=0.75 alpha_ex=  1.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=1 a=0.75 alpha_ex=  1.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 82.80909 < mu < 132.95630; N = 2 for 40.00401 < mu < 82.80909; N = 4 for 132.95630 < mu < 189.06190
+  ok   Lk=1 a=0.75 alpha_ex=  1.0: E_N/N > E_1 for N >= 2 and increasing
+       Lk=1 a=0.75 alpha_ex=  1.0  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 22 starts); N=4: on wall 4, inside 0 (best reached by 23 starts); N=5: on wall 5, inside 0 (best reached by 23 starts); N=6: on wall 6, inside 0 (best reached by 21 starts)
+       Lk=1 a=0.75 alpha_ex= 10.0  E_N:    48.85760 361.61731 1094.47740 2332.25265 4132.62191 6540.08511
+       Lk=1 a=0.75 alpha_ex= 10.0  E_N/N:  48.85760 180.80865 364.82580 583.06316 826.52438 1090.01418
+       Lk=1 a=0.75 alpha_ex= 10.0  E_N - E_(N-1), N = 2..6: 312.75971 732.86009 1237.77525 1800.36926 2407.46320
+       Lk=1 a=0.75 alpha_ex= 10.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       Lk=1 a=0.75 alpha_ex= 10.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 732.86009 < mu < 1237.77525; N = 2 for 312.75971 < mu < 732.86009; N = 4 for 1237.77525 < mu < 1800.36926
+  ok   Lk=1 a=0.75 alpha_ex= 10.0: E_N/N > E_1 for N >= 2 and increasing
+       Lk=1 a=0.75 alpha_ex= 10.0  N=2: on wall 2, inside 0 (best reached by 23 starts); N=3: on wall 3, inside 0 (best reached by 22 starts); N=4: on wall 4, inside 0 (best reached by 22 starts); N=5: on wall 5, inside 0 (best reached by 21 starts); N=6: on wall 6, inside 0 (best reached by 22 starts)
+H. link confinement T(N,N): N congruent (1,1) torus curves, every pair linked once; R0 and a free
+       alpha_ex=  0.1  E_N:     6.68319  19.52500  39.42847  67.58975 104.83004 151.81558
+       alpha_ex=  0.1  E_N/N:   6.68319   9.76250  13.14282  16.89744  20.96601  25.30260
+       alpha_ex=  0.1  E_N - E_(N-1), N = 2..6:  12.84182  19.90347  28.16128  37.24030  46.98553
+       alpha_ex=  0.1  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       alpha_ex=  0.1  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 19.90347 < mu < 28.16128; N = 2 for 12.84182 < mu < 19.90347; N = 4 for 28.16128 < mu < 37.24030
+  ok   alpha_ex=  0.1: E_N/N > e_1 for N >= 2
+       alpha_ex=  0.1  N=2: R0=0.9638, a/R0=0.4394; N=3: R0=0.9732, a/R0=0.5057; N=4: R0=0.9816, a/R0=0.5444; N=5: R0=0.9876, a/R0=0.5688; N=6: R0=0.9918, a/R0=0.5849
+       alpha_ex=  1.0  E_N:    10.28319  71.64295 200.97708 412.20788 714.21845 1113.80723
+       alpha_ex=  1.0  E_N/N:  10.28319  35.82147  66.99236 103.05197 142.84369 185.63454
+       alpha_ex=  1.0  E_N - E_(N-1), N = 2..6:  61.35976 129.33414 211.23080 302.01056 399.58878
+       alpha_ex=  1.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       alpha_ex=  1.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 129.33414 < mu < 211.23080; N = 2 for 61.35976 < mu < 129.33414; N = 4 for 211.23080 < mu < 302.01056
+  ok   alpha_ex=  1.0: E_N/N > e_1 for N >= 2
+       alpha_ex=  1.0  N=2: R0=0.9878, a/R0=0.5693; N=3: R0=0.9976, a/R0=0.6068; N=4: R0=1.0012, a/R0=0.6204; N=5: R0=1.0029, a/R0=0.6271; N=6: R0=1.0040, a/R0=0.6311
+       alpha_ex= 10.0  E_N:    46.28319 584.21914 1806.50806 3848.67148 6798.91794 10725.06314
+       alpha_ex= 10.0  E_N/N:  46.28319 292.10957 602.16935 962.16787 1359.78359 1787.51052
+       alpha_ex= 10.0  E_N - E_(N-1), N = 2..6: 537.93596 1222.28891 2042.16342 2950.24646 3926.14520
+       alpha_ex= 10.0  E_N/N strictly increasing in N: True; marginal cost increasing (convex): True; argmin of E_N/N: N = 1
+       alpha_ex= 10.0  with an ADDED reward mu per strand, N = 3 minimises E_N - mu N exactly for 1222.28891 < mu < 2042.16342; N = 2 for 537.93596 < mu < 1222.28891; N = 4 for 2042.16342 < mu < 2950.24646
+  ok   alpha_ex= 10.0: E_N/N > e_1 for N >= 2
+       alpha_ex= 10.0  N=2: R0=0.9953, a/R0=0.5983; N=3: R0=1.0015, a/R0=0.6215; N=4: R0=1.0036, a/R0=0.6296; N=5: R0=1.0046, a/R0=0.6336; N=6: R0=1.0052, a/R0=0.6361
+  ok   rule H, N = 2, alpha_ex = 1: 160 and 320 points agree (71.64294676, 71.64294676)
+Q. a budget of linking Q shared among unconfined circles of Theorem 4.1 (mutual energy -> 0 at separation);
+   total energy minus 4 alpha_ex per strand, so each added strand costs a further 4 alpha_ex
+       E_Lk - 4 alpha_ex: Lk=0: 6.283185, Lk=1: 8.857596, Lk=2: 13.932863, Lk=3: 19.657882
+       Q = 2: (2,): 13.932863; (1, 1): 17.715192
+       Q = 2: least within the circle family: partition (2,) (N = 1)
+  ok   Q = 2: one strand carrying all the linking costs least within the circle family (subadditivity)
+       Q = 3: (3,): 19.657882; (1, 2): 22.790459; (1, 1, 1): 26.572788
+       Q = 3: least within the circle family: partition (3,) (N = 1)
+  ok   Q = 3: one strand carrying all the linking costs least within the circle family (subadditivity)
+L. a budget of length 2 pi rho Lambda in a ball of radius rho = 1; N coaxial circles, or one strand wound p times
+   (N components need N >= Lambda, and N > Lambda when N >= 2; a dash marks an infeasible case)
+       alpha_ex =   0.1, Lambda = 0.8: rings E_N:    6.84026   19.36583   40.25872   69.26792  106.28394  151.25258
+                                           coil  E_p:     -        22.06400   49.51114   91.93841  151.18325  228.76666
+       -> least over N components: N = 1 (smallest feasible N is 1); best coil p = 2, E = 22.06400, above the best rings
+       alpha_ex =   0.1, Lambda = 1.5: rings E_N:     -        15.56863   28.77528   46.89286   69.60603   96.78331
+                                           coil  E_p:     -        18.94484   33.09188   58.67452   94.47624  141.46813
+       -> least over N components: N = 2 (smallest feasible N is 2); best coil p = 2, E = 18.94484, above the best rings
+       alpha_ex =   0.1, Lambda = 2.5: rings E_N:     -          -        31.20468   44.34583   62.15271   83.32920
+                                           coil  E_p:     -          -        52.87995   52.41598   70.55362  103.55286
+       -> least over N components: N = 3 (smallest feasible N is 3); best coil p = 4, E = 52.41598, above the best rings
+       alpha_ex =   0.1, Lambda = 3.5: rings E_N:     -          -          -        59.01306   66.50001   83.38214
+                                           coil  E_p:     -          -          -       130.33782   94.16798  102.73435
+       -> least over N components: N = 4 (smallest feasible N is 4); best coil p = 5, E = 94.16798, above the best rings
+       alpha_ex =   1.0, Lambda = 0.8: rings E_N:   10.44026   29.66720   61.77057  104.32487  156.28872  217.12603
+                                           coil  E_p:     -        46.68427  108.66835  206.23275  345.95289  533.35816
+       -> least over N components: N = 1 (smallest feasible N is 1); best coil p = 2, E = 46.68427, above the best rings
+       alpha_ex =   1.0, Lambda = 1.5: rings E_N:     -        37.87659   66.64745  108.05885  156.59358  212.23997
+                                           coil  E_p:     -        70.25747   89.86013  170.25881  287.33505  445.09226
+       -> least over N components: N = 2 (smallest feasible N is 2); best coil p = 2, E = 70.25747, above the best rings
+       alpha_ex =   1.0, Lambda = 2.5: rings E_N:     -          -       137.68840  155.57495  195.43105  242.68136
+                                           coil  E_p:     -          -       354.89082  243.61762  262.67461  406.87842
+       -> least over N components: N = 3 (smallest feasible N is 3); best coil p = 4, E = 243.61762, above the best rings
+       alpha_ex =   1.0, Lambda = 3.5: rings E_N:     -          -          -       360.20185  336.20335  370.59772
+                                           coil  E_p:     -          -          -      1074.06488  622.53642  547.13020
+       -> least over N components: N = 5 (smallest feasible N is 4); best coil p = 6, E = 547.13020, above the best rings
+       alpha_ex =  10.0, Lambda = 0.8: rings E_N:   46.44026  129.94889  247.39736  387.57301  546.60836  722.21246
+                                           coil  E_p:     -       267.75507  652.20917 1303.51344 2264.01104 3566.27968
+       -> least over N components: N = 1 (smallest feasible N is 1); best coil p = 2, E = 267.75507, above the best rings
+       alpha_ex =  10.0, Lambda = 1.5: rings E_N:     -       260.95616  368.72607  504.12823  646.05244  804.01578
+                                           coil  E_p:     -       583.38369  632.67796 1267.53950 2205.39320 3478.01377
+       -> least over N components: N = 2 (smallest feasible N is 2); best coil p = 2, E = 583.38369, above the best rings
+       alpha_ex =  10.0, Lambda = 2.5: rings E_N:     -          -      1202.52566 1254.94988 1385.90879 1531.54888
+                                           coil  E_p:     -          -      3374.99942 2155.63405 2180.73276 3439.79993
+       -> least over N components: N = 3 (smallest feasible N is 3); best coil p = 4, E = 2155.63405, above the best rings
+       alpha_ex =  10.0, Lambda = 3.5: rings E_N:     -          -          -      3372.08506 3030.13369 3153.77376
+                                           coil  E_p:     -          -          -      10511.33545 5906.22079 4991.08869
+       -> least over N components: N = 5 (smallest feasible N is 4); best coil p = 6, E = 4991.08869, above the best rings
+   the N (<= 6) of least energy among N coaxial circles, as the stipulated ratio Lambda varies:
+       alpha_ex =   0.1: 0.5:1 0.75:1 1:1 1.25:2 1.5:2 1.75:2 2:3 2.25:3 2.5:3 2.75:3 3:4 3.25:4 3.5:4 3.75:5 4:5 4.25:5 4.5:6 4.75:6
+       alpha_ex =   0.1: least relative margin between the best N and the runner-up: 0.031 (at Lambda = 4.5); fewest starts (of 30) reaching a reported value: 14
+       alpha_ex =   0.1: N = 3 has the least energy for Lambda in [2.0, 2.25, 2.5, 2.75]
+  ok   alpha_ex = 0.1: the selected N takes at least four different values as Lambda varies
+       alpha_ex =   1.0: 0.5:1 0.75:1 1:1 1.25:2 1.5:2 1.75:2 2:3 2.25:3 2.5:3 2.75:4 3:4 3.25:4 3.5:5 3.75:5 4:5 4.25:6 4.5:6 4.75:6
+       alpha_ex =   1.0: least relative margin between the best N and the runner-up: 0.013 (at Lambda = 4.0); fewest starts (of 30) reaching a reported value: 5
+       alpha_ex =   1.0: N = 3 has the least energy for Lambda in [2.0, 2.25, 2.5]
+  ok   alpha_ex = 1.0: the selected N takes at least four different values as Lambda varies
+       alpha_ex =  10.0: 0.5:1 0.75:1 1:1 1.25:2 1.5:2 1.75:2 2:3 2.25:3 2.5:3 2.75:4 3:4 3.25:5 3.5:5 3.75:5 4:6 4.25:6 4.5:6 4.75:6
+       alpha_ex =  10.0: least relative margin between the best N and the runner-up: 0.000 (at Lambda = 3.25); fewest starts (of 30) reaching a reported value: 6
+       alpha_ex =  10.0: N = 3 has the least energy for Lambda in [2.0, 2.25, 2.5]
+  ok   alpha_ex = 10.0: the selected N takes at least four different values as Lambda varies
+  ok   Proposition B1 holds in all 105 computed cases with Lk = 0: E_N/N > e_1
+strands.py: all checks passed
+
+real	4m46.542s
+user	4m44.530s
+sys	0m0.039s

@@ -37,6 +37,7 @@ python -m pytest                    # the tests, about ten seconds; the PDF test
 | `source/2026-12-10/` | The text of 10 December 2026 with the 47 edits proposed after review (`changes.md`, `edits.json`), frozen and checked by hash |
 | `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, and the wiki's pages in `docs/wiki/` |
 | `proofs/` | `local-minimality/`: the computer-assisted part of the proof of Proposition 4.5 (exact second variation in sympy, positivity in ball arithmetic), its log `run.txt` and the full argument `proof.md` |
+| `proofs/obstructions/` | The attempt of 14 December 2026 on the four obstructions of Section 6: a note, scripts and an independent verification for each, with proposed wordings that are not in the paper (`README.md` there) |
 | `tests/` | The tests, run before every pull request |
 
 ## Decisions

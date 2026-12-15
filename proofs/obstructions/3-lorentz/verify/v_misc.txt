@@ -1,0 +1,13 @@
+(a) C5 at alpha_T, alpha_K, alpha_theta, lambda = 0.7, 0.3, 1.1, 5 (Lk = 0, R = 0.65465367): det of the independent symbol is a constant (1.7966667) times the claimed factorisation over 18 random complex W, n <= 31; deviation 4.1e-40
+    n = 1: P(n) = 12.8; non-real roots of the cubic: 2
+    n = 2: P(n) = 170.225; non-real roots of the cubic: 2
+    n = 5: P(n) = 6211.9; non-real roots of the cubic: 2
+(b) A2: L(static jets) = -|gamma'| x (density of F_C at alpha_ex = 0, coded from Section 2) on 5 random static jets, any W^0: relative difference 3.6e-121
+(c) A1(3): the fresh Lagrangian is unchanged by a boost composed with a rotation on 4 random moving jets: 3.4e-120
+(e) C3: the symbol of (A1) about the straight filament is diag(a_T x/2 - a_K x^2 (twice), a_th x - lam, a_th x), x = omega^2 - k^2, with no off-diagonal entry: largest deviation 6.2e-39 at 6 random (omega, k)
+(d) Moebius energy by an independent quadrature: circle 4.000000 (exact 4)
+    beta = 0.3: ellipse 4.01098; note 4.010979; 4 sqrt(1 - beta^2) = 3.81576
+    beta = 0.6: ellipse 4.24865; note 4.248648; 4 sqrt(1 - beta^2) = 3.20000
+    beta = 0.8: ellipse 5.36786; note 5.367861; 4 sqrt(1 - beta^2) = 2.40000
+
+all checks of v_misc.py passed
