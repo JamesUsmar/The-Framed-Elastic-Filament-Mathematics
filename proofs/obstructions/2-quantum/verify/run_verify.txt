@@ -1,0 +1,52 @@
+verify_a.py: independent checks of Part A
+VA1  max over {-1,0,1}^4 and over the 16 vertices of |A(B+B') + A'(B-B')| = 2 (multi-affine, so 2 on the cube)
+VA2  20000 seeded models with rational responses in [-1,1] (seed 7741): Theorem A2 and the pair-by-pair accounting of its proof hold in all; least slack 0
+VA3  sharpness: a two-state model with B local has S = 4 with eps_A = 1, eps_B = 0, and its mixtures with a local S = 2 model have S = 2 + 2p with eps_A + eps_B = p: Theorem A2 is attained for every S in [2, 4].
+     Hence (i) any |S| > 2 needs only eps_A + eps_B >= (|S| - 2)/2 > 0; (ii) sqrt2 - 1 = 0.414214 is the least SUM at |S| = 2 sqrt 2, one station may have eps = 0; (iii) the example matches the number S only, not the four singlet correlations.
+VA4  Peres-Mermin square (numpy, exact small integers): line products [1, 1, 1, 1, 1, -1]; consistent assignments 0 of 512
+VA5  hemisphere model: exact (sympy) P(+|a) = cos(b)/2 + 1/2; Monte Carlo (2e6 points, 4 angles) agrees to 4.0e-04
+VA6  cross term / (L1 L2 / d^2) on 20 seeded pairs of circles: largest ratio 0.8946 <= 1 (an ENERGY bound; it says nothing about the response eps of Theorem A2)
+all checks of verify_a.py passed
+
+verify_b_modes.py: first-principles check of note.md B1, B2, B4 (no use of filament/minimality.py)
+  equilibrium Lk = 0: R, r0 = (1.0, 1.0)
+  equilibrium Lk = 1: R, r0 = (1.4006317157210053, 0.9871741498113246)
+  Lk = +0: M_z = 6.283185 M_par = 3.141593 I_perp = 6.283185 g = +0.000000 I_theta = 6.283185 I_eff = 6.283185; I_33 = 0.000000, I_3theta = +0.000000 (isotropy: I_33 I_theta - I_3theta^2 = 8.9e-26)
+  Lk = +1: M_z = 8.800429 M_par = 6.586030 I_perp = 12.920270 g = +3.061522 I_theta = 8.576130 I_eff = 11.497119; I_33 = 8.576130, I_3theta = +8.576130 (isotropy: I_33 I_theta - I_3theta^2 = -1.4e-14)
+  Lk = -1: M_z = 8.800429 M_par = 6.586030 I_perp = 12.920270 g = -3.061522 I_theta = 8.576130 I_eff = 11.497119; I_33 = 8.576130, I_3theta = -8.576130 (isotropy: I_33 I_theta - I_3theta^2 = -1.4e-14)
+inertias of note.md B4 reproduced from true rigid motions of R^3 (sign of g and of the rotation-phase coupling are conventions)
+  Lk = +0 n = 0: omega = 0.000000 0.000000 1.000000 6.324555   |diff from note| = 3.5e-07; |mass - Lemma B1| = 2.8e-10
+  Lk = +0 n = 1: omega = 0.000000 0.000000 1.414214 6.403124   |diff from note| = 4.5e-07; |mass - Lemma B1| = 1.1e-10
+  Lk = +0 n = 2: omega = 1.669999 3.000000 4.148626 6.633250   |diff from note| = 6.1e-07; |mass - Lemma B1| = 9.6e-11
+  Lk = +0 n = 3: omega = 2.809279 7.000000 8.000000 9.061343   |diff from note| = 1.2e-06; |mass - Lemma B1| = 2.0e-10
+  Lk = +0 n = 4: omega = 3.864975 7.483315 14.999998 16.033149   |diff from note| = 3.0e-06; |mass - Lemma B1| = 8.0e-11
+  Lk = +1 n = 0: omega = 0.000000 0.000000 0.706851 6.244512   |diff from note| = 1.1e-07; |mass - Lemma B1| = 1.4e-09
+  Lk = +1 n = 1: omega = 0.000000 0.000000 0.981019 6.288405   |diff from note| = 2.3e-07; |mass - Lemma B1| = 2.2e-10
+  Lk = +1 n = 2: omega = 0.806222 1.731889 2.220597 6.418776   |diff from note| = 4.7e-07; |mass - Lemma B1| = 3.8e-10
+  Lk = +1 n = 3: omega = 1.866179 3.712529 4.969832 6.637878   |diff from note| = 5.4e-07; |mass - Lemma B1| = 6.5e-10
+  Lk = +1 n = 4: omega = 2.662414 6.715390 7.115896 8.809152   |diff from note| = 2.1e-06; |mass - Lemma B1| = 2.5e-10
+  Lk = -1 n = 0: omega = 0.000000 0.000000 0.706851 6.244512   |diff from note| = 1.1e-07; |mass - Lemma B1| = 1.4e-09
+  Lk = -1 n = 1: omega = 0.000000 0.000000 0.981019 6.288405   |diff from note| = 2.3e-07; |mass - Lemma B1| = 2.2e-10
+  Lk = -1 n = 2: omega = 0.806222 1.731889 2.220597 6.418776   |diff from note| = 4.7e-07; |mass - Lemma B1| = 3.8e-10
+  Lk = -1 n = 3: omega = 1.866179 3.712529 4.969832 6.637878   |diff from note| = 5.4e-07; |mass - Lemma B1| = 6.5e-10
+  Lk = -1 n = 4: omega = 2.662414 6.715390 7.115896 8.809152   |diff from note| = 2.1e-06; |mass - Lemma B1| = 2.5e-10
+frequencies of note.md B2 reproduced from first principles; worst difference 3.0e-06
+all checks of verify_b_modes.py passed
+
+verify_b_sums.py: independent check of note.md B3 and of the coefficients of B4
+  Lk = 0, symbolic: a2, a1, a0, a_-1, a_-2 = [2, 2, -1, 39/2, 1/2]
+  Lk = 0: c(N=1000, 2000, 4000) = -12.581507, -12.586206, -12.588538; extrapolated -12.590869 / -12.590856; note says -12.590856
+  Lk = +-1: a2 = 1.019488, a1 = 1.427927, a0 = -0.63727, a_-1 = 26.2390; note says 1.019488, 1.427927, -0.637263, 26.236824
+  Lk = +-1: c(N=400, 800) = -24.34149, -24.35777; extrapolated -24.3740; note says -24.373290
+  Lk = 0: 0.106103 Lambda^3 L + 0.159155 Lambda^2 L + 1.000000 Lambda^2 + O(Lambda)
+  Lk = +-1: 0.106103 Lambda^3 L + 0.159155 Lambda^2 L + 1.000000 Lambda^2 + O(Lambda)
+  so at order Lambda^2 there is, besides [sqrt(2 a_th/nu)/(2 pi)] Lambda^2 L, a length-independent term sqrt(2 a_K/mu) Lambda^2 (same in both sectors) that note.md B3 as first written omitted
+  spectrum coefficients 1/(2 I_theta), 1/(2 I_eff): 0.079577, 0.079577, 0.058301, 0.043489
+all checks of verify_b_sums.py passed
+
+verify_b_wkb.py: independent re-evaluation of the action of the path of quantise.py Q6
+  60 vertices, N = 128; winding number of psi at the vertices: first +1.000, last +0.000; smallest |psi| over all vertices = 0.0068 at vertex 20
+  energy on the 128-point grid: S over all of F > E_1 = 3.7521; S up to the first exit = 3.7521; highest F - E_1 = 2.5310; kinetic length under the barrier = 3.0427
+  continuum energy of the band-limited path (4x grid): S over all of F > E_1 = 3.7521; S up to the first exit = 3.7521; highest F - E_1 = 2.5310; kinetic length under the barrier = 3.0427
+  the note's S of about 3.75 is the action of a genuine path of the circular family joining winding 1 to winding 0; it is an upper estimate of that family's least action and nothing more
+all checks of verify_b_wkb.py passed

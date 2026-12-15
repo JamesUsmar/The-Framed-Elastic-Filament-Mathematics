@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added (14 December 2026, night)
+
+- `proofs/obstructions/`: the attempt on the four obstructions of Section 6, with what was proved, computed and not shown for each, and a proposed wording for each item. The paper is unchanged.
+
 ### Changed (14 December 2026, evening)
 
 - F19 is decided. A computer-assisted proof (`proofs/local-minimality/`) shows that the circles X*(0), X*(+1) and X*(−1) at λ = 20 are strict local minimisers of F_C modulo rigid motions, reparametrisations and constant rotations of the normal field, in W^{2,2} × W^{1,2}. On the author's answer, Theorem 4.4 says so, and a new Section 4.4 states and proves it as Proposition 4.5, with a paragraph in plain words, a schematic (Figure 3) and a plot of the coercivity ratio by Fourier mode (Figure 4).

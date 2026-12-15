@@ -1,0 +1,72 @@
+== python proofs/obstructions/1-dynamics/verify/verify_static.py
+  trial 0: dG by 5-point difference = +7.002375639038, Lemma 1 = +7.002375634010, relative difference 7.2e-10; tangential part of xi up to 0.76
+  trial 1: dG by 5-point difference = +24.815712088251, Lemma 1 = +24.815712089476, relative difference 4.9e-11; tangential part of xi up to 0.63
+  trial 2: dG by 5-point difference = +20.408223548152, Lemma 1 = +20.408223545697, relative difference 1.2e-10; tangential part of xi up to 0.57
+  trial 3: dG by 5-point difference = +19.793746659074, Lemma 1 = +19.793746679701, relative difference 1.0e-09; tangential part of xi up to 0.87
+A. Lemma 1 holds in arbitrary parametrisation with tangential variations: worst relative difference 1.0e-09
+  Lk = +0, (mu, nu) = (1.0, 1.0): Jacobian of the flow's right-hand side against -M^-1 H_n, n = 0..6: largest relative entry difference 4.9e-07
+  Lk = +0, (mu, nu) = (1.7, 0.6): Jacobian of the flow's right-hand side against -M^-1 H_n, n = 0..6: largest relative entry difference 4.9e-07
+  Lk = +0: least positive sigma over n <= 3000 = 1.000000000 at n = 0; sqrt = 1.000000000
+  Lk = +0: energy-space weights: least positive = 0.431022548 at n = 2, next = 0.529412 at n = 2
+  Lk = +1, (mu, nu) = (1.0, 1.0): Jacobian of the flow's right-hand side against -M^-1 H_n, n = 0..6: largest relative entry difference 4.9e-07
+  Lk = +1, (mu, nu) = (1.7, 0.6): Jacobian of the flow's right-hand side against -M^-1 H_n, n = 0..6: largest relative entry difference 4.9e-07
+  Lk = +1: least positive sigma over n <= 3000 = 0.499638135 at n = 0; sqrt = 0.706850858
+  Lk = +1: energy-space weights: least positive = 0.133107425 at n = 2, next = 0.315605 at n = 3
+  Lk = -1, (mu, nu) = (1.0, 1.0): Jacobian of the flow's right-hand side against -M^-1 H_n, n = 0..6: largest relative entry difference 4.9e-07
+  Lk = -1, (mu, nu) = (1.7, 0.6): Jacobian of the flow's right-hand side against -M^-1 H_n, n = 0..6: largest relative entry difference 4.9e-07
+  Lk = -1: least positive sigma over n <= 3000 = 0.499638135 at n = 0; sqrt = 0.706850858
+  Lk = -1: energy-space weights: least positive = 0.133107425 at n = 2, next = 0.315605 at n = 3
+B, C, D. Frame orientation, linearised flow, eigenvalue table, sigma_*, energy-space rates and the (mu, nu) table reproduce.
+E. det(H_n - s M) at Lk = 0 = (-n**2 + nu*s - 40)*(mu*s - n**4 + 2*n**2 - 1)*(-mu*n**2*s + mu*nu*s**2 + n**6 - n**4*nu*s - n**4)  (symbolic in n, mu, nu): the closed form of the note holds for every n.
+   smaller root of the (w, theta) quadratic >= n^2 (n^2-1)/(nu n^2 + mu); at mu = nu = 1 this is increasing in n >= 1 and equals 12/5 at n = 2; the other branches are (n^2-1)^2 >= 9 and 40 + n^2 for n >= 2; n = 0: {0, 0, 1, 40}; n = 1: {0, 0, 2, 41}. Hence sigma_* = 1 exactly at Lk = 0, mu = nu = 1.
+   principal part S(0) for Lk = 1, symbolic R, r0: [[1/R, 0, 0, 0], [0, 1/R, 0, 0], [0, 0, 1/R, 0], [0, 0, 0, r0**2/R]]
+   so the large-n generalised eigenvalues are 2 alpha_K n^4/(mu R^4) (twice) and 2 alpha_theta n^2/(nu R^2) (twice) to leading order [exact leading symbols; the size of the correction is not bounded here].
+verify_static.py: all checks passed.
+== python proofs/obstructions/1-dynamics/verify/verify_conservative.py
+test fields: tangential speed <gamma_t, T> up to 0.764 (not the normal gauge); min |v| = 0.751
+Lemma 7: dS/d eps by 5-point difference = -97.75290408517 (step doubled: -97.75290408435); formula = -97.75290408522; relative difference 5.2e-13
+         potential part alone: relative difference 2.2e-12; kinetic part alone: 5.3e-11 (kinetic part = +3.270018)
+Lemma 8 / Prop. 3: energy  d(T+G)/dt = int(<E_gamma,V> + <E_v,zeta>) ds: largest |lhs - rhs| = 3.6e-13, largest |lhs| = 18.126
+Lemma 8 / Prop. 3: dissipation identity  dG/dt = int(<A_perp,V> + <B,zeta>) ds: largest |lhs - rhs| = 2.7e-13, largest |lhs| = 18.194
+Lemma 8 / Prop. 3: linear momentum  dP/dt = int(E_gamma - <E_v, nabla_s v> T) ds: largest |lhs - rhs| = 1.5e-13, largest |lhs| = 1.396
+Lemma 8 / Prop. 3: angular momentum  dJ/dt = int(gamma x (...) + <E_v, T x v> T) ds: largest |lhs - rhs| = 1.7e-13, largest |lhs| = 6.955
+Lemma 8 / Prop. 3: U(1) charge  dQ/dt = int <E_v, T x v> ds: largest |lhs - rhs| = 5.6e-14, largest |lhs| = 0.285
+Section 2: int |P v_t|^2 ds differs from int |zeta|^2 ds by up to 0.522 on this (non-normal-gauge) field.
+verify_conservative.py: all checks passed.
+== python proofs/obstructions/1-dynamics/verify/verify_orbit.py
+  Lk = +0, translation x: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +1.0000, +0.0000, +0.0000, +0.0000, -0.0000, +0.0000; theta in mode 1: 0.0000; |H_0 c_0|, |H_1 c_1| = 1.4e-11, 6.6e-11
+  Lk = +0, translation y: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, +1.0000, +0.0000, +0.0000, -0.0000, +0.0000; theta in mode 1: 0.0000; |H_0 c_0|, |H_1 c_1| = 1.7e-11, 1.8e-11
+  Lk = +0, translation z: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +1.0000, -0.0000, -0.0000, +0.0000; theta in mode 1: 0.0000; |H_0 c_0|, |H_1 c_1| = 0.0e+00, 1.3e-16
+  Lk = +0, rotation about x: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.0000, +0.0000, +1.0000, -0.0000; theta in mode 1: 1.0000; |H_0 c_0|, |H_1 c_1| = 0.0e+00, 2.5e-11
+  Lk = +0, rotation about y: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.0000, -1.0000, +0.0000, +0.0000; theta in mode 1: 1.0000; |H_0 c_0|, |H_1 c_1| = 0.0e+00, 2.5e-11
+  Lk = +0, rotation of v: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.0000, +0.0000, -0.0000, +1.0000; theta in mode 1: 0.0000; |H_0 c_0|, |H_1 c_1| = 0.0e+00, 1.5e-16
+  Lk = +0: determinant of the 6 x 6 matrix = +1.000000 (non-zero: X = T + Sigma is a direct sum).
+  Lk = +1, translation x: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.7140, -0.0000, +0.0000, +0.0000, -0.0000, -0.0000; theta in mode 1: 0.7140; |H_0 c_0|, |H_1 c_1| = 1.9e-11, 2.9e-11
+  Lk = +1, translation y: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, +0.7140, +0.0000, +0.0000, -0.0000, +0.0000; theta in mode 1: 0.7140; |H_0 c_0|, |H_1 c_1| = 3.8e-12, 8.6e-11
+  Lk = +1, translation z: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.7140, -0.0000, +0.0000, +0.0000; theta in mode 1: 0.0000; |H_0 c_0|, |H_1 c_1| = 0.0e+00, 1.0e-16
+  Lk = +1, rotation about x: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.0000, +0.0000, +1.0000, +0.0000; theta in mode 1: 1.0000; |H_0 c_0|, |H_1 c_1| = 1.4e-11, 1.9e-11
+  Lk = +1, rotation about y: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.0000, -1.0000, +0.0000, -0.0000; theta in mode 1: 1.0000; |H_0 c_0|, |H_1 c_1| = 2.4e-11, 7.0e-11
+  Lk = +1, rotation of v: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.0000, +0.0000, -0.0000, +1.0000; theta in mode 1: 0.0000; |H_0 c_0|, |H_1 c_1| = 2.8e-11, 3.2e-11
+  Lk = +1: determinant of the 6 x 6 matrix = +0.363939 (non-zero: X = T + Sigma is a direct sum).
+  Lk = -1, translation x: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.7140, -0.0000, +0.0000, +0.0000, -0.0000, +0.0000; theta in mode 1: 0.7140; |H_0 c_0|, |H_1 c_1| = 1.9e-11, 2.9e-11
+  Lk = -1, translation y: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, +0.7140, +0.0000, +0.0000, -0.0000, -0.0000; theta in mode 1: 0.7140; |H_0 c_0|, |H_1 c_1| = 3.8e-12, 8.6e-11
+  Lk = -1, translation z: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.7140, -0.0000, +0.0000, +0.0000; theta in mode 1: 0.0000; |H_0 c_0|, |H_1 c_1| = 0.0e+00, 1.0e-16
+  Lk = -1, rotation about x: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.0000, +0.0000, +1.0000, +0.0000; theta in mode 1: 1.0000; |H_0 c_0|, |H_1 c_1| = 1.4e-11, 1.9e-11
+  Lk = -1, rotation about y: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.0000, -1.0000, +0.0000, -0.0000; theta in mode 1: 1.0000; |H_0 c_0|, |H_1 c_1| = 2.4e-11, 7.0e-11
+  Lk = -1, rotation of v: (u_1c, u_1s, w_0, w_1c, w_1s, theta_0) = +0.0000, -0.0000, +0.0000, +0.0000, -0.0000, +1.0000; theta in mode 1: 0.0000; |H_0 c_0|, |H_1 c_1| = 2.8e-11, 3.2e-11
+  Lk = -1: determinant of the 6 x 6 matrix = +0.363939 (non-zero: X = T + Sigma is a direct sum).
+verify_orbit.py: all checks passed.
+== python proofs/obstructions/1-dynamics/verify/verify_gap.py
+Lk = +1: (a) the four leading principal minors of D(H_(1/t) - s0 M)D, s0 = 0.6, are positive on [0, 1/2] (sub-intervals used: [1, 1, 4, 8]); so H_n - 0.6 M > 0 for every n >= 2.
+        (b) n = 1: non-zero eigenvalues [0.962398414991 +/- 2.66e-13] and [39.5440342611 +/- 9.94e-12], both > 0.6 (given the two-dimensional kernel).
+        (c) n = 0: eigenvalues 0, 0, [0.499638134898401 +/- 4.33e-16], [38.9939291890 +/- 9.33e-13].
+        Hence sigma_* = [0.499638134898 +/- 4.01e-13] is attained at n = 0 only, over all n >= 0.
+Lk = -1: (a) the four leading principal minors of D(H_(1/t) - s0 M)D, s0 = 0.6, are positive on [0, 1/2] (sub-intervals used: [1, 1, 4, 8]); so H_n - 0.6 M > 0 for every n >= 2.
+        (b) n = 1: non-zero eigenvalues [0.962398414991 +/- 2.66e-13] and [39.5440342611 +/- 9.94e-12], both > 0.6 (given the two-dimensional kernel).
+        (c) n = 0: eigenvalues 0, 0, [0.499638134898401 +/- 4.33e-16], [38.9939291890 +/- 9.33e-13].
+        Hence sigma_* = [0.499638134898 +/- 4.01e-13] is attained at n = 0 only, over all n >= 0.
+Lk = +0: (a) the four leading principal minors of D(H_(1/t) - s0 M)D, s0 = 1.5, are positive on [0, 1/2] (sub-intervals used: [1, 1, 4, 5]); so H_n - 1.5 M > 0 for every n >= 2.
+        (b) n = 1: non-zero eigenvalues 2.00000000000 and 41.0000000000, both > 1.5 (given the two-dimensional kernel).
+        (c) n = 0: eigenvalues 0, 0, 1.00000000000000, 40.0000000000.
+        Hence sigma_* = 1.00000000000 is attained at n = 0 only, over all n >= 0.
+verify_gap.py: all checks passed.

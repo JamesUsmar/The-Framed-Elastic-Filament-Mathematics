@@ -1,0 +1,262 @@
+a_static_reduction.py: exact checks of the covariant Lagrangian (a modelling choice; see note.md, Section A)
+A1  static reduction for an arbitrary static curve and field (symbolic identities)
+  ok  -det h = |gamma'|^2, so sqrt(-det h) d sigma = ds
+  ok  H^0 = 0
+  ok  H^1 = K^1, the curvature vector of the paper
+  ok  H^2 = K^2, the curvature vector of the paper
+  ok  H^3 = K^3, the curvature vector of the paper
+  ok  H.H = |gamma' x gamma''|^2 / |gamma'|^6 = |K|^2
+  ok  V^0 = 0 whatever W^0 is (the time direction is tangent to a static worldsheet)
+  ok  V^1 = v^1 = (w - (w.T)T)^1
+  ok  V^2 = v^2 = (w - (w.T)T)^2
+  ok  V^3 = v^3 = (w - (w.T)T)^3
+  ok  (D_tau V)^0 = 0
+  ok  (D_tau V)^1 = 0
+  ok  (D_tau V)^2 = 0
+  ok  (D_tau V)^3 = 0
+  ok  (D_sigma V)^0 = 0
+  ok  (D_sigma V)^1 = |gamma'| (nabla_s^perp v)^1, with the paper's d_s v + (v.K)T
+  ok  (D_sigma V)^2 = |gamma'| (nabla_s^perp v)^2, with the paper's d_s v + (v.K)T
+  ok  (D_sigma V)^3 = |gamma'| (nabla_s^perp v)^3, with the paper's d_s v + (v.K)T
+  ok  h^{ab} D_aV.D_bV = |nabla_s^perp v|^2
+  ok  V.V = |v|^2
+  the density alpha_T + alpha_K H.H + alpha_theta DD + (lambda/4)(V.V-1)^2 is linear in the three pieces just
+  checked, so L d sigma = -(integrand of G) ds on every static configuration: S_static = -int dt G[gamma, v]
+A5 (static half)  terms that vanish on every static configuration
+  ok  h_ts = 0 on a static worldsheet, so h^{ts} = 0
+  ok  N = A_ab A^ab - (A^a_a)^2 = 0 when A_tt = A_ts = 0 and h^{ts} = 0 (static configurations)
+  ok  II.II - H.H = 0 when (X_tt)^perp = (X_ts)^perp = 0 and h^{ts} = 0 (static configurations)
+  ok  N = 0 exactly at a static rational test point, through covariant.pieces itself
+  ok  II.II - H.H = 0 exactly at a static rational test point, through covariant.pieces itself
+A2  the closed forms against their definitions on a non-static configuration (exact rationals)
+  -det h = 7501998992065917739/6523179064652250000 > 0: the test worldsheet is timelike at the test point
+  ok  D_tau V = P d_tau(P W) = P[W_a - h^(cd) X_ac (X_d.W)], four components equal exactly
+  ok  D_sigma V = P d_sigma(P W) = P[W_a - h^(cd) X_ac (X_d.W)], four components equal exactly
+  ok  H = h^{ab}(X_ab)^perp equals the Laplace-Beltrami operator of X on the worldsheet, four components
+A5 (non-static half)  the terms that vanish on static configurations do not vanish here
+  ok  N = 0.00222190455896 (non-zero, exact rational)
+  ok  II.II - H.H = 0.143622022468 (non-zero, exact rational)
+A3  invariance under exact rational Lorentz maps and a translation
+  ok  -det h, H.H, DD, V.V, II.II, N unchanged under: boost beta = 3/5 along x, with a translation
+  ok  -det h, H.H, DD, V.V, II.II, N unchanged under: rotation about z, with a translation
+  ok  -det h, H.H, DD, V.V, II.II, N unchanged under: rotation about x, with a translation
+  ok  -det h, H.H, DD, V.V, II.II, N unchanged under: time reversal Theta, with a translation
+  ok  -det h, H.H, DD, V.V, II.II, N unchanged under: parity, with a translation
+  ok  -det h, H.H, DD, V.V, II.II, N unchanged under: boost . rot_z . rot_x . boost, with a translation
+A4  covariance under a reparametrisation of the worldsheet
+  ok  -det h' = J^2 (-det h), J = 536167/544320
+  ok  H.H, DD, V.V, II.II, N unchanged: L d tau d sigma is a reparametrisation-invariant density
+all checks of a_static_reduction.py passed
+
+b_boosted_circle.py: energy-momentum of boosted circles under the covariant action (a modelling choice)
+parameters read from params/model.json: {'alpha_T': 0.5, 'alpha_K': 0.5, 'alpha_theta': 0.5, 'lambda': 20.0}
+
+Lk = +0: R_* = 1.000000000000, r_0 = 1.000000000000, M := G[X_*] = E_Lk at alpha_ex = 0 = 6.283185307180
+  beta                     gauge        E = P^0         p_x           p_y           p_z          sqrt(E^2-p^2)   closed integral of L / expected (-M per unit tau; -M sqrt(1-beta^2) per unit t)
+  (0.0, 0.0, 0.0)          co-moving     6.283185307   0.000000000   0.000000000   0.000000000     6.283185307   1.000000000000
+  (0.0, 0.0, 0.0)          laboratory    6.283185307   0.000000000   0.000000000   0.000000000     6.283185307   1.000000000000
+  (0.6, 0.0, 0.0)          co-moving     7.853981634   4.712388980   0.000000000   0.000000000     6.283185307   1.000000000000
+  (0.6, 0.0, 0.0)          laboratory    7.853981634   4.712388980  -0.000000000   0.000000000     6.283185307   1.000000000000
+  (0.0, 0.0, 0.8)          co-moving    10.471975512   0.000000000   0.000000000   8.377580410     6.283185307   1.000000000000
+  (0.0, 0.0, 0.8)          laboratory   10.471975512   0.000000000   0.000000000   8.377580410     6.283185307   1.000000000000
+  (0.3, -0.4, 0.5)         co-moving     8.885765876   2.665729763  -3.554306351   4.442882938     6.283185307   1.000000000000
+  (0.3, -0.4, 0.5)         laboratory    8.885765876   2.665729763  -3.554306351   4.442882938     6.283185307   1.000000000000
+  (0.0, 0.95, 0.0)         co-moving    20.122297265  -0.000000000  19.116182402   0.000000000     6.283185307   1.000000000000
+  (0.0, 0.95, 0.0)         laboratory   20.122297265   0.000000000  19.116182402   0.000000000     6.283185307   1.000000000000
+
+Lk = +1: R_* = 1.400631715721, r_0 = 0.987174149811, M := G[X_*] = E_Lk at alpha_ex = 0 = 8.857595960069
+  beta                     gauge        E = P^0         p_x           p_y           p_z          sqrt(E^2-p^2)   closed integral of L / expected (-M per unit tau; -M sqrt(1-beta^2) per unit t)
+  (0.0, 0.0, 0.0)          co-moving     8.857595960   0.000000000   0.000000000   0.000000000     8.857595960   1.000000000000
+  (0.0, 0.0, 0.0)          laboratory    8.857595960   0.000000000   0.000000000   0.000000000     8.857595960   1.000000000000
+  (0.6, 0.0, 0.0)          co-moving    11.071994950   6.643196970  -0.000000000  -0.000000000     8.857595960   1.000000000000
+  (0.6, 0.0, 0.0)          laboratory   11.071994950   6.643196970  -0.000000000  -0.000000000     8.857595960   1.000000000000
+  (0.0, 0.0, 0.8)          co-moving    14.762659933   0.000000000  -0.000000000  11.810127947     8.857595960   1.000000000000
+  (0.0, 0.0, 0.8)          laboratory   14.762659933   0.000000000  -0.000000000  11.810127947     8.857595960   1.000000000000
+  (0.3, -0.4, 0.5)         co-moving    12.526532337   3.757959701  -5.010612935   6.263266168     8.857595960   1.000000000000
+  (0.3, -0.4, 0.5)         laboratory   12.526532337   3.757959701  -5.010612935   6.263266168     8.857595960   1.000000000000
+  (0.0, 0.95, 0.0)         co-moving    28.367009765  -0.000000000  26.948659277   0.000000000     8.857595960   1.000000000000
+  (0.0, 0.95, 0.0)         laboratory   28.367009765  -0.000000000  26.948659277   0.000000000     8.857595960   1.000000000000
+
+Lk = -1: R_* = 1.400631715721, r_0 = 0.987174149811, M := G[X_*] = E_Lk at alpha_ex = 0 = 8.857595960069
+  beta                     gauge        E = P^0         p_x           p_y           p_z          sqrt(E^2-p^2)   closed integral of L / expected (-M per unit tau; -M sqrt(1-beta^2) per unit t)
+  (0.0, 0.0, 0.0)          co-moving     8.857595960   0.000000000   0.000000000   0.000000000     8.857595960   1.000000000000
+  (0.0, 0.0, 0.0)          laboratory    8.857595960   0.000000000   0.000000000   0.000000000     8.857595960   1.000000000000
+  (0.6, 0.0, 0.0)          co-moving    11.071994950   6.643196970  -0.000000000   0.000000000     8.857595960   1.000000000000
+  (0.6, 0.0, 0.0)          laboratory   11.071994950   6.643196970  -0.000000000   0.000000000     8.857595960   1.000000000000
+  (0.0, 0.0, 0.8)          co-moving    14.762659933  -0.000000000   0.000000000  11.810127947     8.857595960   1.000000000000
+  (0.0, 0.0, 0.8)          laboratory   14.762659933  -0.000000000   0.000000000  11.810127947     8.857595960   1.000000000000
+  (0.3, -0.4, 0.5)         co-moving    12.526532337   3.757959701  -5.010612935   6.263266168     8.857595960   1.000000000000
+  (0.3, -0.4, 0.5)         laboratory   12.526532337   3.757959701  -5.010612935   6.263266168     8.857595960   1.000000000000
+  (0.0, 0.95, 0.0)         co-moving    28.367009765  -0.000000000  26.948659277  -0.000000000     8.857595960   1.000000000000
+  (0.0, 0.95, 0.0)         laboratory   28.367009765  -0.000000000  26.948659277  -0.000000000     8.857595960   1.000000000000
+
+largest relative difference from P^mu = M (gamma_L, gamma_L beta), sqrt(E^2 - p^2) = M and L = -M sqrt(1 - beta^2): 1.27e-14
+all checks of b_boosted_circle.py passed
+
+c_fluctuations.py: fluctuations under added dynamics (every equation of motion here is a modelling choice)
+parameters read from params/model.json: {'alpha_T': 0.5, 'alpha_K': 0.5, 'alpha_theta': 0.5, 'lambda': 20.0}
+C1  covariant action about the straight static filament (symbolic)
+  ok  background value L = -alpha_T (tension of the straight filament)
+  ok  the part of L linear in the jets vanishes at the background: it is a solution
+  ok  D(omega,k) = diag(d_y, d_y, d_rho, d_theta), d_y = alpha_T x - 2 alpha_K x^2, d_rho = 2 alpha_theta x - 2 lambda, d_theta = 2 alpha_theta x, x = omega^2 - k^2
+      branches: y: omega^2 = k^2 and omega^2 = k^2 + alpha_T/(2 alpha_K);  rho: omega^2 = k^2 + lambda/alpha_theta;  theta: omega^2 = k^2
+      every symbol is a function of omega^2 - k^2 alone: one cone, the cone of the Minkowski metric put in by hand
+C2  the family K of kinetic completions with the static part of G (symbolic)
+  ok  the covariant action of C1 is the member mu = alpha_T, a = alpha_K, b = 2 alpha_K, nu_rho = nu_theta = 2 alpha_theta
+  ok  a = b = 0: omega^2 = (alpha_T k^2 + 2 alpha_K k^4)/mu for the shape modes
+  ok  a = b = 0: group velocity ~ 2 k sqrt(2 alpha_K/mu), unbounded: the top-degree part of the symbol is -alpha_K k^4, with no omega in it, so the only characteristics are the lines t = const
+  ok  normal field: omega^2 = 2 alpha_theta k^2/nu_theta (phase), omega^2 = (2 alpha_theta k^2 + 2 lambda)/nu_rho (modulus): speeds sqrt(2 alpha_theta/nu_theta) and sqrt(2 alpha_theta/nu_rho)
+  ok  a > 0: the two characteristic speeds squared are (b +- sqrt(b^2 - 4 a alpha_K))/(2a); they coincide iff b^2 = 4 a alpha_K
+  ok  fourth order in time: the top-degree part is -a(omega^2 - c^2 k^2)^2 iff a = alpha_K/c^4 and b = 2 alpha_K/c^2
+  ok    and with mu = alpha_T/c^2 the whole symbol is a function of omega^2 - c^2 k^2: the covariant member, branches omega^2 = c^2 k^2 and omega^2 = c^2 k^2 + alpha_T c^2/(2 alpha_K)
+  ok  a = 0, b > 0: omega^2 = (alpha_T k^2 + 2 alpha_K k^4)/(mu + 2 b k^2); omega/k -> sqrt(alpha_K/b) as k -> infinity
+  ok    limit of omega^2/k^2 is alpha_K/b
+  ok  TUNING (second order in time): a = 0, b = alpha_K/c^2, mu = alpha_T/c^2 gives omega^2 = c^2 k^2 exactly for the shape modes
+  ok    there the symbol factorises as (alpha_T + 2 alpha_K k^2)(omega^2 - c^2 k^2)/(2 c^2): an elliptic factor times the wave symbol
+      with nu_rho = nu_theta = 2 alpha_theta/c^2 as well, all four polarisations then have the one speed c at linear order
+      about the straight filament (five kinetic coefficients, four conditions, one free speed c).
+C3  the energy of the shape sector of family K (symbolic)
+  ok  identity d_t(energy density) + d_s(flux) = -y_t * (Euler-Lagrange expression), for an arbitrary y(t, s)
+  ok  mean energy density of y = A cos(ks - omega t) is (A^2/2)(omega dD/d omega - D), D the symbol of C2; on a solution D = 0, so its sign is the sign of omega dD/d omega
+  ok  covariant member, branch omega^2 = k^2: mean energy density = +alpha_T A^2 k^2 / 2 > 0
+  ok  covariant member, branch omega^2 = k^2 + alpha_T/(2 alpha_K): mean energy density = -alpha_T A^2 omega^2 / 2 < 0
+  ok  tuned second-order member: mean energy density = A^2 k^2 (alpha_T + 2 alpha_K k^2)/2 > 0 on its only branch
+C4  covariant action about the circles of Theorem 4.1
+  ok  frame formula for -det h, H.H, DD, V.V agrees with covariant.pieces on a moving configuration (largest difference 1.1e-41; DD = 0.366476)
+  ok  D_n(omega) is even in omega (time-reversal invariance): a polynomial in omega^2
+  ok  background: L = -[R(alpha_T + (lambda/4)(r0^2-1)^2) + (alpha_K + alpha_theta Lk^2 r0^2)/R], so 2 pi L = -E_Lk of Theorem 4.1
+  ok  linear part: no term in w, theta or in any first time derivative; the terms in derivatives of higher order integrate to zero
+  ok  R D_n(omega) equals the closed form stated in note.md, Section C4, entry by entry, for symbolic R, r0, Lk, n and coefficients
+      R D_n = -R H_n + W K_n - 2 alpha_K W^2 diag(1,1,0,0),  W = R^2 omega^2
+
+  Lk = 0, any alpha_T, alpha_K, alpha_theta, lambda > 0 (R_*^2 = alpha_K/alpha_T, r_0 = 1): exact factorisation
+  ok  the blocks decouple into u, rho and (w, theta)
+  ok  u: R D_uu = -2 alpha_K [W^2 - 2 n^2 W + (n^2 - 1)^2], roots W = n^2 +- sqrt(2 n^2 - 1); at n = 0, W^2 = -1
+      so the breathing mode obeys R_*^4 d^4u/dt^4 + u = 0, with the growing solution exp(t/(sqrt(2) R_*)) cos(t/(sqrt(2) R_*))
+  ok  rho: R D_rhorho = 2 alpha_theta W - 2 alpha_theta n^2 - 2 lambda R_*^2: one real positive root, positive energy
+  ok  (w, theta): det = -4 alpha_theta [alpha_K z^3 - alpha_K z^2 - (2 alpha_K - alpha_theta) n^2 z + alpha_theta n^4], z = W - n^2
+  ok  discriminant of the cubic = -alpha_K n^4 P(n), P = 27 alpha_K alpha_theta^2 n^4 + (-32 alpha_K^3 + 12 alpha_K^2 alpha_theta - 6 alpha_K alpha_theta^2 + 4 alpha_theta^3) n^2 - 4 alpha_K^3 - alpha_K alpha_theta^2
+      P(n) > 0 for all large n whatever the coefficients (its leading coefficient is positive), and a cubic with negative
+      discriminant has one real root and two non-real roots: the (w, theta) block has non-real omega^2 for all large n
+  ok  with z = n^(4/3) zeta the cubic is n^4 [alpha_K zeta^3 + alpha_theta - alpha_K zeta^2 n^(-4/3) - (2 alpha_K - alpha_theta) zeta n^(-2/3)]: as n -> infinity its roots tend to those of alpha_K zeta^3 + alpha_theta = 0
+      hence Im W ~ (sqrt(3)/2)(alpha_theta/alpha_K)^(1/3) n^(4/3) and Im omega ~ (sqrt(3)/4)(alpha_theta/alpha_K)^(1/3) n^(1/3)/R_*: unbounded in n
+  ok  at alpha_K = alpha_theta = 1/2: P(n) = (n^2 - 1)(27 n^2 + 5)/8 > 0 for every n >= 2: a non-real pair of roots W for every n >= 2
+
+  Lk = +0 at the paper's parameters: R_* = 1.0000000000, r_0 = 1.0000000000
+  ok  exact R_*, r_0 agree with filament/circle.py
+  ok  the linear terms in u and rho vanish exactly at (R_*, r_0): the circle solves the equations of the covariant action
+  ok  value, gradient and Hessian of L in the jets are the same at phi = 0.3 and phi = 2.1 (finite differences, 40 digits)
+  ok  D_n(0) = -H_n of filament/minimality.py for n = 0..200 (largest difference / (1 + n^4): 0.0e+00)
+  ok  the exact blocks agree with the finite-difference Hessian of the Lagrangian for n = 0..12 (1.9e-16)
+    n   roots W = R^2 omega^2 of det D_n = 0 (a complex pair is shown once, as re+-im i)
+        kinds in the same order: + positive energy, g negative energy, c complex, 0 zero mode, n negative
+     0  0.00000  0.00000  0.00000+-1.00000i  1.00000  40.00000     c00cg+
+     1  0.00000  0.00000  2.00000  2.00000  2.00000  41.00000     00ggg+
+     2  1.30746  1.35425  5.84627+-1.59173i  6.64575  44.00000     ++ccg+
+     3  4.33955  4.87689  11.83023+-3.06106i  13.12311  49.00000     ++ccg+
+     4  9.16986  10.43224  19.91507+-4.70672i  21.56776  56.00000     ++ccg+
+     5  15.83380  18.00000  30.08310+-6.50749i  32.00000  65.00000     ++ccg+
+     6  24.35378  27.57385  42.32311+-8.44387i  44.42615  76.00000     ++ccg+
+     7  34.74568  39.15114  56.62716+-10.50079i  58.84886  89.00000     ++ccg+
+     8  47.02153  52.73057  72.98923+-12.66651i  75.26943  104.00000     ++ccg+
+    12  115.13111  127.05893  158.93445+-22.25408i  160.94107  184.00000     ++ccg+
+    20  343.60293  371.73341  428.26659  428.69854+-44.87116i  440.00000     ++gcc+
+    50  2311.61600  2429.29639  2540.00000  2570.70361  2594.69200+-155.59672i     +++gcc
+   100  9528.99840  9858.58218  10040.00000  10141.41782  10236.00080+-395.74882i     +++gcc
+   200  38819.32988  39717.15906  40040.00000  40282.84094  40590.83506+-1003.03367i     +++gcc
+    FINDING: omega^2 is not real and non-negative for 200 of the modes n = 0..200; the modes without such a root: n = [1]
+             a non-real root is certified in ball arithmetic for 199 of these modes; not isolated (multiple root W = 0 or failure) for n = [0]
+             growth rate Im omega: n=0: 0.7071, n=2: 0.3262, n=3: 0.4414, n=5: 0.5898, n=10: 0.8149, n=20: 1.0821, n=50: 1.5266, n=100: 1.9554, n=200: 2.4891; largest over n <= 200: 2.4891 at n = 200
+             Im W / n^(4/3) at n = 200: 0.8576   (limit for Lk = 0: sqrt(3)/2 (alpha_theta/alpha_K)^(1/3) = 0.8660)
+             modes of real positive omega^2 with negative energy, n = 0..200: 203
+
+  Lk = +1 at the paper's parameters: R_* = 1.4006317157, r_0 = 0.9871741498
+  ok  exact R_*, r_0 agree with filament/circle.py
+  ok  the linear terms in u and rho vanish exactly at (R_*, r_0): the circle solves the equations of the covariant action
+  ok  value, gradient and Hessian of L in the jets are the same at phi = 0.3 and phi = 2.1 (finite differences, 40 digits)
+  ok  D_n(0) = -H_n of filament/minimality.py for n = 0..200 (largest difference / (1 + n^4): 2.2e-16)
+  ok  the exact blocks agree with the finite-difference Hessian of the Lagrangian for n = 0..12 (1.1e-15)
+    n   roots W = R^2 omega^2 of det D_n = 0 (a complex pair is shown once, as re+-im i)
+        kinds in the same order: + positive energy, g negative energy, c complex, 0 zero mode, n negative
+     0  0.00000  0.00000  0.48759+-1.29839i  1.97451  76.47009     00ccg+
+     1  0.00000  0.00000  1.67569+-1.12511i  4.54675  77.52167     00ccg+
+     2  0.55206  1.63614  5.44986+-1.54466i  9.65612  80.67575     ++ccg+
+     3  2.99610  5.18532  11.29494+-2.41693i  16.71803  85.93046     ++ccg+
+     4  7.33635  10.66502  19.20697+-3.53230i  25.72187  93.28261     ++ccg+
+     5  13.56802  18.09244  29.17708+-4.81505i  36.67750  102.72768     ++ccg+
+     6  21.69138  27.48106  41.19574+-6.22633i  49.59603  114.25983     ++ccg+
+     7  31.70879  38.84084  55.25545+-7.74078i  64.48738  127.87188     ++ccg+
+     8  43.62363  52.17901  71.35103+-9.33925i  81.35979  143.55531     ++ccg+
+    12  110.33703  125.40221  156.05848+-16.29553i  168.77246  226.79113     ++ccg+
+    20  336.00001  367.60699  423.55187+-31.20884i  439.87682  488.83223     ++ccg+
+    50  2293.84031  2415.58130  2576.51053+-9.78363i  2608.48856+-120.86053i     ++cccc
+   100  9497.52031  9829.06313  10062.29745  10171.95934  10259.28978+-350.20435i     +++gcc
+   200  38768.04699  39656.36466  40060.71662  40345.36693  40624.46230+-932.43790i     +++gcc
+    FINDING: omega^2 is not real and non-negative for 201 of the modes n = 0..200; the modes without such a root: n = []
+             a non-real root is certified in ball arithmetic for 199 of these modes; not isolated (multiple root W = 0 or failure) for n = [0, 1]
+             growth rate Im omega: n=0: 0.4788, n=2: 0.2339, n=3: 0.2553, n=5: 0.3171, n=10: 0.4332, n=20: 0.5410, n=50: 0.8445, n=100: 1.2341, n=200: 1.6514; largest over n <= 200: 1.6514 at n = 200
+             Im W / n^(4/3) at n = 200: 0.7972
+             modes of real positive omega^2 with negative energy, n = 0..200: 179
+
+  Lk = -1 at the paper's parameters: R_* = 1.4006317157, r_0 = 0.9871741498
+  ok  exact R_*, r_0 agree with filament/circle.py
+  ok  the linear terms in u and rho vanish exactly at (R_*, r_0): the circle solves the equations of the covariant action
+  ok  value, gradient and Hessian of L in the jets are the same at phi = 0.3 and phi = 2.1 (finite differences, 40 digits)
+  ok  D_n(0) = -H_n of filament/minimality.py for n = 0..200 (largest difference / (1 + n^4): 2.2e-16)
+  ok  the exact blocks agree with the finite-difference Hessian of the Lagrangian for n = 0..12 (1.1e-15)
+    n   roots W = R^2 omega^2 of det D_n = 0 (a complex pair is shown once, as re+-im i)
+        kinds in the same order: + positive energy, g negative energy, c complex, 0 zero mode, n negative
+     0  0.00000  0.00000  0.48759+-1.29839i  1.97451  76.47009     00ccg+
+     1  0.00000  0.00000  1.67569+-1.12511i  4.54675  77.52167     00ccg+
+     2  0.55206  1.63614  5.44986+-1.54466i  9.65612  80.67575     ++ccg+
+     3  2.99610  5.18532  11.29494+-2.41693i  16.71803  85.93046     ++ccg+
+     4  7.33635  10.66502  19.20697+-3.53230i  25.72187  93.28261     ++ccg+
+     5  13.56802  18.09244  29.17708+-4.81505i  36.67750  102.72768     ++ccg+
+     6  21.69138  27.48106  41.19574+-6.22633i  49.59603  114.25983     ++ccg+
+     7  31.70879  38.84084  55.25545+-7.74078i  64.48738  127.87188     ++ccg+
+     8  43.62363  52.17901  71.35103+-9.33925i  81.35979  143.55531     ++ccg+
+    12  110.33703  125.40221  156.05848+-16.29553i  168.77246  226.79113     ++ccg+
+    20  336.00001  367.60699  423.55187+-31.20884i  439.87682  488.83223     ++ccg+
+    50  2293.84031  2415.58130  2576.51053+-9.78363i  2608.48856+-120.86053i     ++cccc
+   100  9497.52031  9829.06313  10062.29745  10171.95934  10259.28978+-350.20435i     +++gcc
+   200  38768.04699  39656.36466  40060.71662  40345.36693  40624.46230+-932.43790i     +++gcc
+    FINDING: omega^2 is not real and non-negative for 201 of the modes n = 0..200; the modes without such a root: n = []
+             a non-real root is certified in ball arithmetic for 199 of these modes; not isolated (multiple root W = 0 or failure) for n = [0, 1]
+             growth rate Im omega: n=0: 0.4788, n=2: 0.2339, n=3: 0.2553, n=5: 0.3171, n=10: 0.4332, n=20: 0.5410, n=50: 0.8445, n=100: 1.2341, n=200: 1.6514; largest over n <= 200: 1.6514 at n = 200
+             Im W / n^(4/3) at n = 200: 0.7972
+             modes of real positive omega^2 with negative energy, n = 0..200: 179
+
+C5  model N about the circles: (mu R^2 u_tt, mu R^2 w_tt, nu rho_tt, nu r0^2 theta_tt) R = -H_n (u, w, rho, theta)
+    with mu = alpha_T and nu = 2 alpha_theta (the low-velocity inertia of the covariant action; an illustrative choice)
+  Lk = +0:   n    omega^2 (ascending)                                   shape: omega R^2/(n^2 sqrt(2 alpha_K/mu))   field: omega R/(n sqrt(2 alpha_theta/nu))
+             2          2.9003        18.0000        33.0997        44.0000     1.01704 1.17260     0.85152 2.12132
+             5         23.9804        65.0000      1152.0000      1251.0196     0.96000 1.00041     0.97940 1.61245
+            20        398.9988       440.0000    318402.0000    320001.0012     0.99750 1.00000     0.99875 1.04881
+           100       9999.0000     10040.0000 199960002.0000 200000001.0000     0.99990 1.00000     0.99995 1.00200
+           400     159999.0000    160040.0000 51199360002.0000 51200000001.0000     0.99999 1.00000     1.00000 1.00012
+    the two largest omega grow like n^2 (shape, no finite speed); the two smallest like n (normal field, one speed)
+  Lk = +1:   n    omega^2 (ascending)                                   shape: omega R^2/(n^2 sqrt(2 alpha_K/mu))   field: omega R/(n sqrt(2 alpha_theta/nu))
+             2          0.8199         4.9609         9.4342        41.2889     1.06519 2.22838     0.63412 1.55981
+             5         11.5527        52.1875       253.1269       371.9089     0.88280 1.07007     0.95213 2.02366
+            20        194.7909       251.4769     78902.3224     86975.0697     0.97413 1.02275     0.97741 1.11056
+           100       5012.8490      5220.5135  51456161.1098  52468875.8543     0.99507 1.00481     0.99167 1.01200
+           400      81170.0052     81986.5454 13271256267.9975 13336079048.1491     0.99878 1.00121     0.99761 1.00262
+    the two largest omega grow like n^2 (shape, no finite speed); the two smallest like n (normal field, one speed)
+
+C6  the Einstein tensor of an arbitrary metric in two dimensions (symbolic)
+  ok  R_ab - (R/2) g_ab = 0 identically for g = [[A, B], [B, C]] with arbitrary functions A, B, C
+
+all checks of c_fluctuations.py passed
+
+d_moebius.py: the Moebius energy of the time slice of a moving circle (floating point)
+D1  round circle: E_M = 4.00000000 (grids differ by 4.4e-07); the paper's normalisation is 4
+    circle of radius 1.7: E_M = 4.00000000 (scale invariance)
+D2  slice of a circle moving in its plane with speed beta: the ellipse with axes sqrt(1 - beta^2) and 1
+    beta     E_M[slice]     needed for boost invariance, 4 sqrt(1-beta^2)     E_M[slice] - 4
+    0.10       4.000125       3.979950                                   +0.000125
+    0.30       4.010979       3.815757                                   +0.010979
+    0.60       4.248648       3.200000                                   +0.248648
+    0.80       5.367861       2.400000                                   +1.367861
+    0.90       7.959388       1.743560                                   +3.959388
+    moving at right angles to its plane the slice is the circle itself: E_M = 4 against the needed 4 sqrt(1-beta^2)
+all checks of d_moebius.py passed

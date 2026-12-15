@@ -1,0 +1,67 @@
+Step 1. Nine random chart configurations (three for each of Lk = 0, 1, -1; modes <= 3, grid 128).
+  geometric G against the integral of the proof script's integrand L: largest relative difference 3.46e-16
+  Lemma 1, int(<A_perp, xi_perp> + <B, eta_tilde>) ds, against the complex-step derivative of G: 8.24e-15
+  Lemma 1 against the central-difference derivative of the integral of L: 4.87e-07
+Step 2. Invariant kinetic form int (mu |V|^2 + nu |zeta|^2) ds at the circles, on chart modes n <= 4, with mu = 1.7, nu = 0.6: largest entry of (Gram matrix - stated form) = 1.78e-14. So M = R diag(mu R^2, mu R^2, nu, nu r0^2), the same for every n.
+Step 3. Generalised eigenvalues sigma of H_n x = sigma M x (mu = nu = 1). They are the decay rates of the linearised L2 gradient flow and the squared frequencies omega^2 of the linearised conservative law.
+  Lk = +0: R_* = 1.000000000000, r_0 = 1.000000000000
+    n = 0: sigma = 0.000000, 0.000000, 1.000000, 40.000000   omega = 0.000000, 0.000000, 1.000000, 6.324555
+    n = 1: sigma = 0.000000, 0.000000, 2.000000, 41.000000   omega = 0.000000, 0.000000, 1.414214, 6.403124
+    n = 2: sigma = 2.788897, 9.000000, 17.211103, 44.000000   omega = 1.669999, 3.000000, 4.148627, 6.633250
+    n = 3: sigma = 7.892049, 49.000000, 64.000000, 82.107951   omega = 2.809279, 7.000000, 8.000000, 9.061344
+    n = 4: sigma = 14.938032, 56.000000, 225.000000, 257.061968   omega = 3.864975, 7.483315, 15.000000, 16.033152
+    n = 5: sigma = 23.960136, 65.000000, 576.000000, 626.039864   omega = 4.894909, 8.062258, 24.000000, 25.020789
+    n = 6: sigma = 34.972267, 76.000000, 1225.000000, 1297.027733   omega = 5.913735, 8.717798, 35.000000, 36.014271
+    zero eigenvalues: two at n = 0 (real modes w_0, theta_0) and two at n = 1 (complex; four real modes): six real zero modes; none for 2 <= n <= 3000. Smallest eigenvalue / largest in a block, over all n: 0.0e+00.
+    least positive sigma over n <= 3000: 1.000000000 at n = 0  (least positive omega = 1.000000000)
+    n = 3000: sigma / (2 alpha_K n^4 / (mu R^4)) and sigma / (2 alpha_theta n^2 / (nu R^2)) are within 4.4e-06 of 1 (two eigenvalues each).
+  Lk = +1: R_* = 1.400631715721, r_0 = 0.987174149811
+    n = 0: sigma = 0.000000, 0.000000, 0.499638, 38.993929   omega = 0.000000, 0.000000, 0.706851, 6.244512
+    n = 1: sigma = -0.000000, -0.000000, 0.962398, 39.544034   omega = 0.000000, 0.000000, 0.981019, 6.288405
+    n = 2: sigma = 0.649994, 2.999438, 4.931051, 41.200679   omega = 0.806222, 1.731889, 2.220597, 6.418776
+    n = 3: sigma = 3.482624, 13.782876, 24.699234, 44.061423   omega = 1.866179, 3.712530, 4.969832, 6.637878
+    n = 4: sigma = 7.088445, 45.096472, 50.635982, 77.601187   omega = 2.662413, 6.715391, 7.115896, 8.809154
+    n = 5: sigma = 11.528703, 52.130272, 126.876667, 186.086243   omega = 3.395394, 7.220130, 11.263954, 13.641343
+    n = 6: sigma = 16.897204, 58.112814, 275.547440, 380.193300   omega = 4.110621, 7.623176, 16.599622, 19.498546
+    zero eigenvalues: two at n = 0 (real modes w_0, theta_0) and two at n = 1 (complex; four real modes): six real zero modes; none for 2 <= n <= 3000. Smallest eigenvalue / largest in a block, over all n: -7.4e-17.
+    least positive sigma over n <= 3000: 0.499638135 at n = 0  (least positive omega = 0.706850858)
+    n = 3000: sigma / (2 alpha_K n^4 / (mu R^4)) and sigma / (2 alpha_theta n^2 / (nu R^2)) are within 6.7e-04 of 1 (two eigenvalues each).
+  Lk = -1: R_* = 1.400631715721, r_0 = 0.987174149811
+    n = 0: sigma = 0.000000, 0.000000, 0.499638, 38.993929   omega = 0.000000, 0.000000, 0.706851, 6.244512
+    n = 1: sigma = -0.000000, -0.000000, 0.962398, 39.544034   omega = 0.000000, 0.000000, 0.981019, 6.288405
+    n = 2: sigma = 0.649994, 2.999438, 4.931051, 41.200679   omega = 0.806222, 1.731889, 2.220597, 6.418776
+    n = 3: sigma = 3.482624, 13.782876, 24.699234, 44.061423   omega = 1.866179, 3.712530, 4.969832, 6.637878
+    n = 4: sigma = 7.088445, 45.096472, 50.635982, 77.601187   omega = 2.662413, 6.715391, 7.115896, 8.809154
+    n = 5: sigma = 11.528703, 52.130272, 126.876667, 186.086243   omega = 3.395394, 7.220130, 11.263954, 13.641343
+    n = 6: sigma = 16.897204, 58.112814, 275.547440, 380.193300   omega = 4.110621, 7.623176, 16.599622, 19.498546
+    zero eigenvalues: two at n = 0 (real modes w_0, theta_0) and two at n = 1 (complex; four real modes): six real zero modes; none for 2 <= n <= 3000. Smallest eigenvalue / largest in a block, over all n: -7.4e-17.
+    least positive sigma over n <= 3000: 0.499638135 at n = 0  (least positive omega = 0.706850858)
+    n = 3000: sigma / (2 alpha_K n^4 / (mu R^4)) and sigma / (2 alpha_theta n^2 / (nu R^2)) are within 6.7e-04 of 1 (two eigenvalues each).
+  Lk = 0 closed forms, sigma in {(n^2-1)^2/mu, (2 lambda + n^2)/nu, roots of s^2 - (n^4/mu + n^2/nu) s + n^4 (n^2-1)/(mu nu)}: agree with the blocks to 4.5e-16 for n < 40 at (mu, nu) = (1, 1) and (2.5, 0.3).
+  Dependence on the added constants (least positive sigma, mode):
+    mu = 1.0, nu = 1.0: Lk = 0: 1.000000 at n = 0; Lk = 1: 0.499638 at n = 0
+    mu = 10.0, nu = 1.0: Lk = 0: 0.100000 at n = 0; Lk = 1: 0.049979 at n = 0
+    mu = 1.0, nu = 10.0: Lk = 0: 0.298101 at n = 2; Lk = 1: 0.098055 at n = 2
+    mu = 0.1, nu = 1.0: Lk = 0: 2.981015 at n = 2; Lk = 1: 0.980553 at n = 2
+    mu = 1.0, nu = 0.1: Lk = 0: 1.000000 at n = 0; Lk = 1: 0.499793 at n = 0
+  Number of positive eigenvalues of H_n itself, Lk = 1, n = 0..7: [2, 2, 4, 4, 4, 4, 4, 4] (this count does not depend on M: Sylvester's law of inertia).
+  Energy-space (Sobolev) gradient flow: generalised eigenvalues of H_n x = sigma W_n x, W_n = diag(1+n^4, 1+n^4, 1+n^2, 1+n^2).
+    Lk = +0: least positive sigma = 0.431022548 at n = 2; at n = 3000: 0.999667, 1.000000, 1.000004, 1.000333
+    Lk = +1: least positive sigma = 0.133107425 at n = 2; at n = 3000: 0.695751, 0.713733, 0.713982, 0.714197
+    Lk = -1: least positive sigma = 0.133107425 at n = 2; at n = 3000: 0.695751, 0.713733, 0.713982, 0.714197
+Step 4. Space-time torus 160 x 160, test fields that solve nothing, arbitrary parametrisation, mu = 1.3, nu = 0.7.
+  dS/d eps by complex step = -0.731814383282; -int int (<E_gamma, xi_perp> + <E_v, eta_tilde>) ds dt = -0.731814383282; relative difference 7.28e-15
+  energy: d(T+G)/dt = int(<E_gamma,V> + <E_v,zeta>) ds: largest |lhs - rhs| over time = 9.75e-13 (largest |lhs| = 30.555)
+  dissipation identity: dG/dt = int(<A_perp,V> + <B,zeta>) ds: largest |lhs - rhs| over time = 8.42e-13 (largest |lhs| = 30.756)
+  linear momentum: dP/dt = int(E_gamma - <E_v, nabla_s v> T) ds: largest |lhs - rhs| over time = 1.55e-13 (largest |lhs| = 2.694)
+  angular momentum: dJ/dt = int(gamma x (...) + <E_v, T x v> T) ds: largest |lhs - rhs| over time = 2.41e-13 (largest |lhs| = 3.179)
+  U(1) charge: dQ/dt = int <E_v, T x v> ds, Q = nu int <T x v, zeta> ds: largest |lhs - rhs| over time = 8.75e-14 (largest |lhs| = 1.517)
+  On a solution E_gamma = 0 and E_v = 0, so T + G, P, J and Q are constant in time.
+Step 5. Galerkin truncation (modes n <= 5, grid 64, 44 real coefficients) of two gradient flows of G in the chart, mu = nu = 1; start = circle + random perturbation (all modes, symmetry directions included).
+  Lk = +0, L2 (invariant) metric: G - G(circle) from 3.357925e-01 to 5.33e-15 at t = 12.000, non-increasing at all 121 sampled times; fitted decay rate of the excess on [6/sigma, 10/sigma] = 1.999978 against 2 sigma_min = 2.000000; |grad G| at the end = 2.6e-07; the end state is not the starting circle but a displaced copy: w_0 = +0.01080, theta_0 = +0.04100, u_1 = (+0.01610, +0.00747), w_1 = (-0.00092, +0.00492).
+  Lk = +0, energy-space (Sobolev) metric: G - G(circle) from 3.357925e-01 to 4.44e-15 at t = 27.841, non-increasing at all 121 sampled times; fitted decay rate of the excess on [6/sigma, 10/sigma] = 0.897165 against 2 sigma_min = 0.862045; |grad G| at the end = 2.4e-07; the end state is not the starting circle but a displaced copy: w_0 = +0.01093, theta_0 = +0.04086, u_1 = (+0.01576, +0.00778), w_1 = (-0.00109, +0.00498).
+  Lk = +1, L2 (invariant) metric: G - G(circle) from 1.227442e-01 to 0.00e+00 at t = 24.017, non-increasing at all 121 sampled times; fitted decay rate of the excess on [6/sigma, 10/sigma] = 1.000069 against 2 sigma_min = 0.999276; |grad G| at the end = 9.9e-08; the end state is not the starting circle but a displaced copy: w_0 = -0.02145, theta_0 = -0.02960, u_1 = (-0.00070, +0.00568), w_1 = (+0.01337, -0.00296).
+  Lk = +1, energy-space (Sobolev) metric: G - G(circle) from 1.227442e-01 to 3.55e-15 at t = 90.153, non-increasing at all 121 sampled times; fitted decay rate of the excess on [6/sigma, 10/sigma] = 0.266052 against 2 sigma_min = 0.266215; |grad G| at the end = 1.0e-07; the end state is not the starting circle but a displaced copy: w_0 = -0.02144, theta_0 = -0.02964, u_1 = (-0.00176, +0.00734), w_1 = (+0.01177, -0.00364).
+  Lk = -1, L2 (invariant) metric: G - G(circle) from 5.100836e-02 to 1.42e-14 at t = 24.017, non-increasing at all 121 sampled times; fitted decay rate of the excess on [6/sigma, 10/sigma] = 1.000071 against 2 sigma_min = 0.999276; |grad G| at the end = 4.9e-07; the end state is not the starting circle but a displaced copy: w_0 = +0.00661, theta_0 = -0.03042, u_1 = (+0.00827, +0.00410), w_1 = (-0.02617, +0.01823).
+  Lk = -1, energy-space (Sobolev) metric: G - G(circle) from 5.100836e-02 to 1.78e-15 at t = 90.153, non-increasing at all 121 sampled times; fitted decay rate of the excess on [6/sigma, 10/sigma] = 0.265736 against 2 sigma_min = 0.266215; |grad G| at the end = 8.6e-08; the end state is not the starting circle but a displaced copy: w_0 = +0.00666, theta_0 = -0.03049, u_1 = (+0.00751, -0.00003), w_1 = (-0.03103, +0.01873).
+All guards passed.

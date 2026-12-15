@@ -1,0 +1,27 @@
+Rigorous enclosures (python-flint, 600 bits) of the roots W of det(R D_n), paper's parameters
+
+Lk = +0: R_* = 1.00000000000000, r_0 = 1.00000000000000
+  n =   2: certified non-real pair W = [5.846271906 +/- 6.15e-11] +- [1.591733659 +/- 3.45e-10] i; Im omega >= [0.32620018 +/- 3.23e-9]
+  n =  20: certified non-real pair W = [428.6985357 +/- 3.92e-8] +- [44.87115765 +/- 4.30e-9] i; Im omega >= [1.0821039 +/- 1.99e-8]
+  n = 200: certified non-real pair W = [40590.83506 +/- 9.21e-7] +- [1003.033667 +/- 1.90e-7] i; Im omega >= [2.4890773 +/- 2.07e-8]
+  n = 2..200: every mode has a certified pair of non-real roots W (199 modes)
+  n = 0: (u, rho) block decouples exactly; its cubic has 2 certified non-real roots: W = [+/- 3.56e-38] +- [1.000000000 +/- 1e-14] i, Im omega >= [0.70710678 +/- 1.19e-9]
+  n = 1: the quotient by W^2 has a multiple root; roots not isolated (for Lk = 0 it is W = 2, triple)
+
+Lk = +1: R_* = [1.40063171572101 +/- 4.62e-15], r_0 = [0.987174149811325 +/- 4.27e-16]
+  n =   2: certified non-real pair W = [5.449861013 +/- 2.28e-10] +- [1.544662618 +/- 1.20e-10] i; Im omega >= [0.23391158 +/- 4.14e-9]
+  n =  20: certified non-real pair W = [423.5518738 +/- 6.80e-9] +- [31.20884457 +/- 4.59e-9] i; Im omega >= [0.54097388 +/- 2.07e-9]
+  n = 200: certified non-real pair W = [40624.46230 +/- 4.86e-6] +- [932.4378994 +/- 3.70e-8] i; Im omega >= [1.6513668 +/- 3.68e-8]
+  n = 2..200: every mode has a certified pair of non-real roots W (199 modes)
+  n = 0: (u, rho) block decouples exactly; its cubic has 2 certified non-real roots: W = [0.4875938871 +/- 2.52e-11] +- [1.298386532 +/- 2.85e-10] i, Im omega >= [0.47876277 +/- 9.63e-10]
+  n = 1 (conditional on dim ker H_1 >= 2, so that W^2 divides the determinant): 2 certified non-real roots: W = [1.675689228 +/- 4.76e-10] +- [1.125108525 +/- 5.87e-11] i
+
+Lk = -1: R_* = [1.40063171572101 +/- 4.62e-15], r_0 = [0.987174149811325 +/- 4.27e-16]
+  n =   2: certified non-real pair W = [5.449861013 +/- 2.28e-10] +- [1.544662618 +/- 1.20e-10] i; Im omega >= [0.23391158 +/- 4.14e-9]
+  n =  20: certified non-real pair W = [423.5518738 +/- 6.80e-9] +- [31.20884457 +/- 4.59e-9] i; Im omega >= [0.54097388 +/- 2.07e-9]
+  n = 200: certified non-real pair W = [40624.46230 +/- 4.86e-6] +- [932.4378994 +/- 3.70e-8] i; Im omega >= [1.6513668 +/- 3.68e-8]
+  n = 2..200: every mode has a certified pair of non-real roots W (199 modes)
+  n = 0: (u, rho) block decouples exactly; its cubic has 2 certified non-real roots: W = [0.4875938871 +/- 2.52e-11] +- [1.298386532 +/- 2.85e-10] i, Im omega >= [0.47876277 +/- 9.63e-10]
+  n = 1 (conditional on dim ker H_1 >= 2, so that W^2 divides the determinant): 2 certified non-real roots: W = [1.675689228 +/- 4.76e-10] +- [1.125108525 +/- 5.87e-11] i
+
+all checks of v_balls.py passed

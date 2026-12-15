@@ -1,0 +1,47 @@
+Independent check of C4-C6 (fresh Lagrangian, different chart, finite-difference quadratic form)
+
+Lk = +0: R = 1.0, r0 = 1.0; -2 pi L0 = E_Lk = 6.283185307; (phi-averaged) quadratic form agrees between two sets of angles to 1.6e-52; gradient in u, rho: 5.0e-41, 2.0e-39
+  det(symbol) / det(note's R D_n) is the constant (0.0625 + 5.44952956409e-42j) over 24 random complex W, n <= 57: largest relative deviation 1.1e-39
+  n =   0: roots W = -1.057512e-59, 1.057512e-59, 1.0, 40.0, (-5.125e-40 + 1.0j), (-5.125e-40 - 1.0j)
+           non-real: 2, real negative: 0, largest Im omega = 0.707107
+  n =   1: roots W = -4.375e-40, 5.625e-41, 2.0, 2.0, 2.0, 41.0
+           non-real: 0, real negative: 0, largest Im omega = 2.09165e-20
+  n =   2: roots W = 1.307456, 1.354249, 6.645751, 44.0, (5.846272 + 1.591734j), (5.846272 - 1.591734j)
+           non-real: 2, real negative: 0, largest Im omega = 0.3262
+  n =  20: roots W = 343.6029, 371.7334, 428.2666, 440.0, (428.6985 + 44.87116j), (428.6985 - 44.87116j)
+           non-real: 2, real negative: 0, largest Im omega = 1.0821
+  n = 200: roots W = 38819.33, 39717.16, 40040.0, 40282.84, (40590.84 - 1003.034j), (40590.84 + 1003.034j)
+           non-real: 2, real negative: 0, largest Im omega = 2.48908
+  breathing mode: D_uu(n = 0) is proportional to W^2 + 1 (checked at W = 2, 5 against W = 1)
+
+Lk = +1: R = 1.40063171572, r0 = 0.987174149811; -2 pi L0 = E_Lk = 8.85759596; (phi-averaged) quadratic form agrees between two sets of angles to 8.3e-33; gradient in u, rho: 7.0e-41, 2.8e-39
+  det(symbol) / det(note's R D_n) is the constant (0.0162399314763 + 3.73437308408e-19j) over 24 random complex W, n <= 57: largest relative deviation 3.3e-14
+  n =   0: roots W = -6.939883e-60, 6.939883e-60, 1.974513, 76.47009, (0.4875939 + 1.298387j), (0.4875939 - 1.298387j)
+           non-real: 2, real negative: 0, largest Im omega = 0.478763
+  n =   1: roots W = 2.425449e-33, 3.799547e-33, 4.54675, 77.52167, (1.675689 - 1.125109j), (1.675689 + 1.125109j)
+           non-real: 2, real negative: 0, largest Im omega = 0.295531
+  n =   2: roots W = 0.5520586, 1.636143, 9.656116, 80.67575, (5.449861 + 1.544663j), (5.449861 - 1.544663j)
+           non-real: 2, real negative: 0, largest Im omega = 0.233912
+  n =  20: roots W = 336.0, 367.607, 439.8768, 488.8322, (423.5519 - 31.20884j), (423.5519 + 31.20884j)
+           non-real: 2, real negative: 0, largest Im omega = 0.540974
+  n = 200: roots W = 38768.05, 39656.36, 40060.72, 40345.37, (40624.46 + 932.4379j), (40624.46 - 932.4379j)
+           non-real: 2, real negative: 0, largest Im omega = 1.65137
+
+Lk = -1: R = 1.40063171572, r0 = 0.987174149811; -2 pi L0 = E_Lk = 8.85759596; (phi-averaged) quadratic form agrees between two sets of angles to 8.3e-33; gradient in u, rho: 7.0e-41, 2.8e-39
+  det(symbol) / det(note's R D_n) is the constant (0.0162399314763 + 1.32510190235e-19j) over 24 random complex W, n <= 57: largest relative deviation 3.4e-14
+  n =   0: roots W = -6.939883e-60, 6.939883e-60, 1.974513, 76.47009, (0.4875939 + 1.298387j), (0.4875939 - 1.298387j)
+           non-real: 2, real negative: 0, largest Im omega = 0.478763
+  n =   1: roots W = 2.425449e-33, 3.799547e-33, 4.54675, 77.52167, (1.675689 - 1.125109j), (1.675689 + 1.125109j)
+           non-real: 2, real negative: 0, largest Im omega = 0.295531
+  n =   2: roots W = 0.5520586, 1.636143, 9.656116, 80.67575, (5.449861 + 1.544663j), (5.449861 - 1.544663j)
+           non-real: 2, real negative: 0, largest Im omega = 0.233912
+  n =  20: roots W = 336.0, 367.607, 439.8768, 488.8322, (423.5519 - 31.20884j), (423.5519 + 31.20884j)
+           non-real: 2, real negative: 0, largest Im omega = 0.540974
+  n = 200: roots W = 38768.05, 39656.36, 40060.72, 40345.37, (40624.46 + 932.4379j), (40624.46 - 932.4379j)
+           non-real: 2, real negative: 0, largest Im omega = 1.65137
+
+Independent check of A4 (energy-momentum of a boosted circle, co-moving parameters)
+  Lk = 0: P^mu = ['7.456769078', '2.237030723', '-1.491353816', '2.982707631'], M gamma (1, beta) = ['7.456769078', '2.237030723', '-1.491353816', '2.982707631']; relative error 4.6e-17; sqrt(E^2 - p^2) = 6.28318530718, M = 6.28318530718
+  Lk = 1: P^mu = ['10.51203242', '3.153609726', '-2.102406484', '4.204812968'], M gamma (1, beta) = ['10.51203242', '3.153609726', '-2.102406484', '4.204812968']; relative error 1.3e-17; sqrt(E^2 - p^2) = 8.85759596007, M = 8.85759596007
+
+all checks of v_independent.py passed
