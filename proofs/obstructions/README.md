@@ -76,6 +76,8 @@ Emergent Lorentzian geometry. $F_C$ is defined on a static Euclidean arena $\mat
 
 (This is a proposal for James to decide; it changes what the paper says. No person has checked the supporting note.)
 
+**Einstein's route (15 December 2026).** `3-lorentz/einstein-route.md` assesses whether Einstein's own route to the field equations is an avenue. It reframes the finding as a conditional target statement and does not change it.
+
 ## 4. N = 3 selection and charge normalisation
 
 Directory: `4-n3-charge/`.
