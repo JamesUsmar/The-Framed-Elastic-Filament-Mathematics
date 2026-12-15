@@ -10,7 +10,7 @@ James answered these on decision cards in the Claude Project on 14 December 2026
 | --- | --- | --- |
 | F1, the title | The proposed title | Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament: A Reduced One-Field Model Related to Archematrix Mechanics |
 | F10, the size \|v\| | The proposed wording | We take the radial modulus r = \|v\| as the amplitude/inversion degree of freedom; this is a modelling choice, and unlike a two-well inversion depth the modulus cannot change sign. |
-| F24, Section 6 | A fuller wording that names the barrier, then tightened to “a lower bound on” it | While Theorems 3.1–4.4 settle existence, the stability of circular states and a lower bound on the energy barrier between them for F_C, four fundamental mathematical obstructions remain completely open … |
+| F24, Section 6 | A fuller wording that names the barrier, then tightened to “a lower bound on” it | While Theorems 3.1–4.4 settle existence, the stability of circular states and a lower bound on the energy barrier between them for F_C, four fundamental mathematical obstructions remain … (the words “completely open” were dropped on 15 December 2026, with the rewriting of Section 6 recorded below) |
 
 On F24, his card wrote “Theorems 1–3”. The paper numbers its theorems by section (3.1, 4.1 and 4.4), so the source keeps its cross-references, `Theorems~\ref{thm:existence}--\ref{thm:barrier}`, which print “Theorems 3.1–4.4”.
 
@@ -44,11 +44,19 @@ These follow from computation and change no claim; say if you object.
 - **Paragraphs in plain words** end every section, as the project's instructions ask, and **two figures** are added: Figure 1, the Lk = 2 stability window, and Figure 2, the energy along the phase-slip path with the bounds of Theorem 4.4. Both are plots of computed numbers. Their words are Claude's and wait on your reading.
 - **House style.** The paper is set in the house style of PAM: Helvetica at 10 pt, A4 with 2.2 cm margins, a title page with the abstract, the contents on their own page, “Page N of M”.
 
+## Answered on 15 December 2026
+
+**Section 6, the four obstructions.** After the attempt of 14 December (`proofs/obstructions/`), James was asked on a decision card “Rewrite Section 6 to say what is now proved about each obstruction?” and answered “Yes, all four items”. Section 6 now states, for each obstruction, what F_C lacks, what holds once structure is added and what stays open, with Remark 6.1 (the CHSH bound). Before the wordings went in they were checked against the notes by five further AI sessions and narrowed where they claimed more than the notes show; the changes from the wordings he saw are listed in `proofs/obstructions/README.md`. The section says that the supporting record has not been refereed. No person has checked the notes.
+
+Two things in it are still his to settle. The section names the CHSH combination and quotes the quantum value 2√2 as the standard one without a citation; a reference for each would need resolving and reading. And Section 5 still says that a comparison across N = 2, 3, 4 “remains open”, which is true in general but does not point to item 4 of Section 6, where one such comparison is reported; a forward reference there would change Section 5.
+
+Asked on the same day whether Einstein's route to the field equations should enter the paper, he chose “Keep it as a note only” (`proofs/obstructions/3-lorentz/einstein-route.md`).
+
 ## Later, and yours
 
 - **A DOI** for the paper. `paper/manifest.json` has `"doi": null`; the title page prints it once it is set.
 - **A licence.** None has been chosen. PAM's manuscript is under CC BY 4.0.
 - **A version and a release.** Naming the first version and releasing it are yours.
 - **The bound M(ρ_c).** Proposition 4.3 rests on it and says so. Deriving it needs mathematics that has not been supplied.
-- **Sources for named results** used without citation: Michell and Zajac, Eckhaus, Kato, Bogomol'nyi, Fenchel, Rellich–Kondrachov, Langer–Ambegaokar, the string method, Bell and Kochen–Specker. Each would need resolving and reading before it is cited.
+- **Sources for named results** used without citation: Michell and Zajac, Eckhaus, Kato, Bogomol'nyi, Fenchel, Rellich–Kondrachov, Langer–Ambegaokar, the string method, and the CHSH inequality with its quantum value. Each would need resolving and reading before it is cited.
 - **A page of key points** after the title page, as PAM has, would need your words signed off.

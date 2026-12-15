@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (15 December 2026)
+
+- Section 6 is rewritten on the author's answer of 15 December 2026 (“Yes, all four items”). Each of the four obstructions now says what F_C lacks, what holds once structure is added to it and what stays open, on the notes of `proofs/obstructions/`; Remark 6.1 proves the CHSH bound for a local classical completion; the paragraph in plain words follows. No obstruction is removed. The wordings proposed on 14 December were checked sentence by sentence against the notes before they went in and were narrowed where they said more than the notes show. No number, figure or result changes.
+
 ### Added (14 December 2026, night)
 
 - `proofs/obstructions/`: the attempt on the four obstructions of Section 6, with what was proved, computed and not shown for each, and a proposed wording for each item. The paper is unchanged.
