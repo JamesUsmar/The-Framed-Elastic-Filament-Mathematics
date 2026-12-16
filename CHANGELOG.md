@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (16 December 2026)
+
+- On the author's answer of 16 December 2026, Section 6 cites Clauser, Horne, Shimony and Holt (1969) for the CHSH combination, with the entry in the bibliography and its row in `registers/references.csv`, and Section 5 points forward to item 4 of Section 6 from Remark 5.2 and from its paragraph in plain words. The quantum value 2√2 is still quoted as the standard one without a citation: the source proposed for it (Cirel'son 1980, doi 10.1007/BF00417500) could not be opened, so it is held.
+
 ### Changed (15 December 2026)
 
 - Section 6 is rewritten on the author's answer of 15 December 2026 (“Yes, all four items”). Each of the four obstructions now says what F_C lacks, what holds once structure is added to it and what stays open, on the notes of `proofs/obstructions/`; Remark 6.1 proves the CHSH bound for a local classical completion; the paragraph in plain words follows. No obstruction is removed. The wordings proposed on 14 December were checked sentence by sentence against the notes before they went in and were narrowed where they said more than the notes show. No number, figure or result changes.
