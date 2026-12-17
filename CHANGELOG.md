@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Changed (17 December 2026, night): three wordings from the review of 16 December, on the author's answer
+
+- On the author's answer of 17 December 2026 (“Apply all three”; rows R2 to R4 of `registers/decisions.csv`):
+  - Every printed lower bound of Theorem 4.4, its proof, the abstract, the paragraph in plain words and Table 2 is rounded down: 0.919 is now 0.918, 1.407 is 1.406, 1.4067 is 1.4066, 3.9811 is 3.9810, 3.49322 is 3.49321, 3.98107 is 3.98106 and 1.40666 is 1.40665. `filament/values.py` has a format `floorN` whose guard stops the build if the printed text would stand above the value, with a test that makes it fail.
+  - Remark 5.2 says that only the cube root of the full twist in B₃ comes from a rigid twist, since σ₁σ₂σ₁ exchanges two corners and fixes the third, and that a rigid twist of an N-strand cage gives N-ths of the full twist for every N; Proposition 5.1 says that Δ² generates the centre of B_N for N ≥ 3; Section 5's paragraph in plain words follows. The note of `proofs/obstructions/4-n3-charge/` that quoted the old remark says so.
+  - Theorem 3.1 states coercivity on the constant-speed slice with γ(0) = 0, as its proof already fixes.
+
 ### Changed (17 December 2026, late evening): the project's instructions in place
 
 - The author put the proposed instructions of the paper's Claude Project into the project word for word; `docs/project-instructions.md`, `CLAUDE.md`, the README, `docs/decisions-for-james.md` and the wiki's page “Open decisions” say so. Nothing in the paper, the results or the figures changes.

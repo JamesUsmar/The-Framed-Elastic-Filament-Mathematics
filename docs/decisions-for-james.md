@@ -83,7 +83,9 @@ On 17 December 2026 James renamed this repository JamesUsmar/The-Framed-Elastic-
 4. **Three readings of the house style for rendered figures** (section 7 there): a rendered figure is a JPEG with its Blender file and no SVG; the studio and the geometry are shared modules that hold no figure; the tests of the studio may run where the tests run.
 5. **The layout of his PC's folder** (`docs/local-pc.md`): seven folders, from the clone of the repository to the releases, with Blender's Python environment kept outside OneDrive.
 
-## Open: four questions from the review of 16 December 2026
+## The review of 16 December 2026: three answered on 17 December, one choice left
+
+On 17 December 2026 James answered questions 2 to 4 below on a decision card, “Apply all three”, and the paper now carries each proposed wording (rows R2 to R4 of `registers/decisions.csv`). Lower bounds are printed rounded down by the format `floorN` of `filament/values.py`, which stops the build if a printed lower bound would stand above its value; upper bounds keep their formats. The tables below keep the wordings as they were put to him.
 
 On 16 December 2026 James supplied a referee-style review of the paper (six pages, “major revision”) with a pasted summary whose links carry a ChatGPT tag. It is not peer review, and no person has checked it. Claude treated each finding as a claim to test against the code and the text. Four of them call for a change of wording, which is yours to make. For each, the current text, the proposal and what the finding rests on:
 
@@ -126,7 +128,7 @@ Proposition 5.1 would say “… a power of Δ², which generates the centre of 
 | Current | … F_C is coercive on the constant-speed slice of W^{2,2}(S¹; ℝ³) × W^{1,2}(S¹; ℝ³), weakly lower semicontinuous, and attains a global minimiser … |
 | Proposed | … F_C is coercive on the constant-speed slice of W^{2,2}(S¹; ℝ³) × W^{1,2}(S¹; ℝ³) with γ(0) = 0, weakly lower semicontinuous, and attains a global minimiser … |
 
-The recommendation for questions 2 to 4 is the proposed wording, and for question 1 to keep the corrected caption.
+The recommendation for questions 2 to 4 was the proposed wording, which he chose, and for question 1 to keep the corrected caption; the choice of question 1, to replot Figure 13 on the path of Figure 12, stays open.
 
 Not proposed, and not in the paper: the review's suggestion that the Möbius energy adds (2π²/3) α_ex (n³ − n) to the bending blocks (checked by quadrature for n = 2, 3, 4; the argument in function spaces and the preprint it cites were not checked); its stronger lower bound 1.6413 (not checked); and four works of earlier research it says the paper should cite (not opened; the bibliography is yours).
 
