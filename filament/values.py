@@ -6,7 +6,8 @@ path a dotted list of keys and list indices) and how it is printed.
 
 The formats: ``fN`` fixed with N decimals; ``+fN`` the same with a sign always shown; ``gN`` (``g`` alone is ``g6``)
 the shortest form to N significant figures; ``int`` a whole number; ``sciN`` a mantissa with N decimals times a
-power of ten in LaTeX; ``ceilN`` the value rounded up at N decimals, for an upper bound; ``raw`` the declared text
+power of ten in LaTeX; ``ceilN`` the value rounded up at N decimals, for an upper bound; ``floorN`` the value rounded down at N decimals,
+for a lower bound; ``raw`` the declared text
 as it stands; ``stability`` the words of Table 1's last column, read from a row of ``results/circle.json``.
 
 What it reads: ``paper/values.json``, ``params/``, ``results/`` (through ``results.load``, which checks the manifest)
@@ -14,11 +15,12 @@ and ``paper/manifest.json``. What it writes: nothing; ``ledger`` gives the rows 
 ``build/value_ledger.csv``.
 
 Guards: a key used in the paper that the registry lacks, a source that is not there, a format that is not known,
-and a ``ceil`` bound that is not above its value each stop the build with a ``GuardError``.
+a ``ceil`` bound that is not above its value and a ``floor`` bound that is above it each stop the build with a ``GuardError``.
 """
 from __future__ import annotations
 
 import math
+from decimal import Decimal
 import re
 from typing import Any
 
@@ -103,6 +105,13 @@ def fmt(value: Any, spec: str) -> str:
         if not bound > value:
             raise GuardError(f"the bound {bound} is not above {value}")
         return f"{bound:.{n}f}"
+    m = re.fullmatch(r"floor(\d+)", spec)
+    if m:
+        n = int(m.group(1))
+        text = f"{math.floor(value * 10 ** n) / 10 ** n:.{n}f}"
+        if Decimal(text) > Decimal(value):
+            raise GuardError(f"the lower bound {text} is above {value!r}")
+        return text
     raise GuardError(f"unknown format {spec!r}")
 
 
