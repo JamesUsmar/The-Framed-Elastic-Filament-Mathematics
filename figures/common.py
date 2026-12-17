@@ -15,14 +15,19 @@ Guards (each stops the script with a ``FigureError`` and writes nothing):
   figure in another face (``lettering``);
 * a result file must be the one ``results/MANIFEST.json`` records, byte for byte, and the manifest must match
   ``params/``, so that a figure cannot be drawn from a result edited by hand or left behind by a change of a
-  parameter (``result``);
+  parameter, and a figure that asks for a result file that does not exist stops (``result``);
 * a figure that was drawn from files that have since changed is reported as stale (``stale``).
+
+The SVG that ``save`` writes is the same on every run: matplotlib names each clip path and each shared shape by a
+hash that is not always the same from one run to the next, so the names are replaced by numbers in the order in which
+they are defined (``_steady_names``).
 
 How it is used: a figure's script calls ``style()`` first, draws with matplotlib, and ends with ``save``; the script
 of a rendered figure opens a ``Stage`` of ``figures/studio.py`` and ends with its ``finish``.
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -85,7 +90,9 @@ def style() -> None:
 
 
 def result(name: str) -> dict[str, Any]:
-    """A result file, after checking it against ``results/MANIFEST.json``. Stops if it does not match."""
+    """A result file, after checking it against ``results/MANIFEST.json``. Stops if it does not exist or does not match."""
+    if not (RESULTS / name).is_file():
+        raise FigureError(f"there is no result file results/{name}")
     try:
         return results.load(name)
     except GuardError as error:
@@ -130,7 +137,26 @@ def save(fig, script: str, names: list[str], kind: str) -> None:
     stem = path.with_suffix("")
     fig.savefig(stem.with_suffix(".png"), metadata={"Software": None})
     fig.savefig(stem.with_suffix(".svg"), metadata={"Date": None, "Creator": None})
+    _steady_names(stem.with_suffix(".svg"))
     write_record(path, names, kind)
+
+
+def _steady_names(svg: Path) -> None:
+    """Rename the hashed names of an SVG (its clip paths, shared shapes and hatches, named by matplotlib with a letter
+    and ten hexadecimal digits) ``clip1``, ``shape1``, ... in the order in which they are defined, and every reference
+    to them, so that the file does not change from run to run while the picture does not."""
+    text = svg.read_text(encoding="utf-8")
+    kinds = {"p": "clip", "m": "shape", "h": "hatch"}
+    names: dict[str, str] = {}
+    for found in re.findall(r'\bid="([a-z][0-9a-f]{10})"', text):
+        if found not in names:
+            kind = kinds.get(found[0], "name")
+            names[found] = f"{kind}{sum(v.startswith(kind) for v in names.values()) + 1}"
+    if names:
+        pattern = re.compile(r'(?<=\bid=")[a-z][0-9a-f]{10}(?=")|(?<=url\(#)[a-z][0-9a-f]{10}(?=\))'
+                             r'|(?<=href="#)[a-z][0-9a-f]{10}(?=")')
+        text = pattern.sub(lambda m: names.get(m.group(0), m.group(0)), text)
+        svg.write_text(text, encoding="utf-8")
 
 
 def picture(script: Path) -> Path | None:

@@ -4,11 +4,11 @@ What it is for: a rendered model of the identity Lk(gamma, v-hat) = Wr[gamma] + 
 quotes for a framed curve. Three closed curves gamma stand side by side, each a blue tube, and each carries a unit
 normal field shown as a band, as in Figure 4: the band runs from the curve to the curve pushed along the field,
 gamma + WIDTH v / |v|, an orange tube, and its two faces have different colours. All three framed curves have
-linking number 1. What differs is how that 1 is shared between the writhe Wr, which is computed from the curve
-alone (how the curve itself coils in space), and the twist Tw (how the field turns about the curve). From left to
-right: a flat ring, whose writhe is zero, so that its band has one full twist; a loop bent out of its plane, with
-about half of each; and a loop close to a figure of eight, one stretch passing over the other, whose band is
-almost untwisted.
+linking number 1. What differs is how that 1 is shared between the writhe Wr, which depends on the curve alone, and
+the twist Tw, which depends on the curve and its field, as the notation Wr[gamma] and Tw[gamma, v-hat] of Section 2
+says. From left to right: a flat ring, whose writhe is zero, so that its band has one full twist; a loop bent out
+of its plane, with about half of each; and a loop close to a figure of eight, one stretch passing over the other,
+whose band is almost untwisted.
 
 The two loops on the right are the curve SIZE (-s A sin 2 phi, sin phi, H cos^M phi), turned and placed so that it
 is seen clearly; s = +1 or -1 is the sense of the frame of ``figures/geometry.py``, so that the writhe is positive
@@ -80,7 +80,8 @@ WIDTH = 0.30                 # the width of the band: how far a curve is pushed 
 TUBE, EDGE = 0.046, 0.034    # the radii of the blue tube on a curve and of the orange tube on the pushed curve
 SIDES = 24                   # the sides of a tube's cross-section
 THICKNESS = 0.012            # the thickness of the band
-FRONT, BACK = "#c9d7ea", "#f0d9c8"   # the two faces of the band: the front one paler blue, the back one sand-coloured
+FRONT, BACK = "#46679e", "#e4b68c"   # the two faces of the band, as in Figure 4: deep blue towards T x v, sand-coloured
+                                     # away from it, told apart by their lightness as well as by their colour
 RADIUS = 1.0                 # the radius of the flat ring
 # The three curves from left to right. A coiled loop is SIZE (-s A sin 2 phi, sin phi, H cos^M phi), rolled about
 # its long axis and then turned about the vertical, in degrees; start is psi0 in degrees (psi = k phi + psi0), and

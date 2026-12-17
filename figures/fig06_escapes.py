@@ -3,21 +3,23 @@
 What it is for: a rendered model of the first lines and of Steps 1 and 3 of the proof of Theorem 3.1. The proof
 takes a sequence of loops gamma_n, each with its field, whose energy stays below a bound, F_C <= M, and shows that
 a subsequence of it settles towards a limiting loop that is still embedded. Four scenes stand in a row, one for
-each way in which a sequence of loops could fail to do so. In each, a solid blue tube is a loop, an admissible
-shape, and thinner tubes of frosted grey are copies of it, shown for reference, that run towards a limit that is
-not reached:
+each of four ways in which a sequence of loops could fail to do so; the proof's other bounds, which keep the loops
+from crumpling without limit and control their fields, are not shown. In each scene a solid blue tube is a loop, an
+admissible shape, and thinner tubes of frosted grey are copies of it, shown for reference, that run towards a limit
+that is not reached:
 
 * growing without limit: larger and larger copies about the solid loop. The tension term gives L <= M / alpha_T.
 * shrinking to a point: smaller and smaller copies inside the solid loop, down to a dot. The bending term gives,
   with Fenchel's theorem, L >= 4 pi^2 alpha_K / M.
 * touching itself: copies whose waist narrows until, in the last of them, the two stretches of the loop meet. The
-  Moebius term gives E_M <= M / alpha_ex, which keeps the limit embedded.
+  Moebius term gives E_M <= M / alpha_ex, alpha_ex being positive as Definition 2.2 fixes it, and that bound keeps
+  the limit embedded.
 * sliding away: copies of the loop moved farther and farther to one side, away from the camera. This is not a
   matter of energy, which does not change when a loop is moved: the proof moves each loop back, gamma_n(0) = 0.
 
 The figure shows the curve alone and no field v, because these steps of the proof concern the curve. Every shape is
-chosen for illustration and nothing is to scale: no loop is a minimiser of F_C, the copies are a list of shapes and
-not a motion, the bound M has no value here and nothing measured is lettered. The loop is the flat curve
+chosen for illustration and nothing is to scale: no loop is offered as a minimiser of F_C, the copies are a list of
+shapes and not a motion, the bound M has no value here and nothing measured is lettered. The loop is the flat curve
 (h(sin phi) cos phi, HALF_LENGTH sin phi), whose half-width h narrows to a waist across its middle. In the first two
 scenes the copies are that loop made larger or smaller about its middle. In the third they are the loop with its
 waist closed half way and all the way; they leave the solid loop only about the waist, and at its two ends their
@@ -27,15 +29,16 @@ copies are the same curve moved.
 Sources: that a bound on the Moebius energy keeps the limit of the loops embedded is the statement for which Step 3
 cites Freedman, He and Wang (doi:10.2307/2946626) and von der Mosel (doi:10.1016/S0294-1449(99)80010-9), the entries
 Freedman1994 and vonderMosel1999 of the paper. The Moebius energies in the record are computed by
-``geometry.mobius_energy``, which follows the first of them.
+``geometry.mobius_energy``, which follows the first of them, at points equally spaced along each loop
+(``even_points``): at points spaced unequally its sum converges only slowly.
 
 What it reads: ``params/model.json`` (through ``common``, for the record of inputs only); no result is drawn.
 What it writes: ``figures/fig06_escapes.jpg``, ``.blend`` and ``.json``; the record holds, for each scene, the
 length, the bending integral and the Moebius energy of every loop drawn, the solid loop first (the Moebius energy
 of the last copy of the third scene, whose stretches meet, is not computed), the change of each Moebius energy when
-every second point of the loop is left out, which says how far that energy is to be trusted, the radius of the
-solid loop's tightest bend and the least distance between two of its points far apart along it, and also the least
-widths of the waist in the third scene, the distances by which the copies of the fourth are moved, and the
+every second of its equally spaced points is left out, which says how far that energy is to be trusted, the radius
+of the solid loop's tightest bend and the least distance between two of its points far apart along it, and also the
+least widths of the waist in the third scene, the distances by which the copies of the fourth are moved, and the
 rectangle of the floor that each scene covers.
 
 Guards (each stops the script and nothing is written): those of ``figures/studio.py``, and
@@ -44,8 +47,10 @@ Guards (each stops the script and nothing is written): those of ``figures/studio
   every copy, for its thinner tube, but of the last copy of the third scene, which is asked only not to fold on
   itself (``require_embedded``, in ``scene``);
 * every loop drawn is resolved by its points, the upper third of its harmonics being negligible beside its largest,
-  so that the derivatives behind the lengths and the bends are accurate (``require_resolved``, in ``scene``), and
-  the number of its points is even, so that every second point is the loop at half as many (``measures``);
+  so that the derivatives behind the lengths and the bends are accurate (``require_resolved``, in ``scene``), the
+  number of its points is even, so that every second point is the loop at half as many (``measures``), and the
+  points at which its Moebius energy is computed lie equally spaced along it, to 1e-9 of their spacing
+  (``even_points``);
 * in the first scene the lengths (``geometry.length``) rise strictly from the solid loop through its copies, and in
   the second they fall strictly while the bending integrals rise strictly (``require_strictly``); the copies of
   both scenes are the solid loop made larger or smaller about one point, which in the second is the dot
@@ -101,6 +106,7 @@ ROOM = (0.0, 0.0, 0.17, 0.075)       # the parts of the picture kept free at its
 TOLERANCE = 1e-9             # for what is said to be equal, or zero
 RESOLVED = 1e-9              # a loop is resolved by its points when the upper third of its harmonics is below this
                              # share of its largest harmonic
+PASSES = 8                   # the passes of Newton's method that space a loop's points equally along it
 TITLE_Y, RELATION_Y, HEAD_Y = 0.112, 0.036, 0.935    # the baselines of the lettering, as fractions of the height
 HYPOTHESIS = r"for loops with energy $F_C \leq M$"   # the bound under which the relations lettered hold
 SCENES = (("growing without limit", r"$L \leq M/\alpha_T$"),
@@ -144,13 +150,40 @@ def require_resolved(curve: np.ndarray, what: str) -> None:
                                  f"{tail:.1e} of its largest")
 
 
+def even_points(curve: np.ndarray) -> np.ndarray:
+    """The same loop at as many points, but equally spaced along it, read from its harmonics.
+
+    The loop's points are equally spaced in phi and resolve it (``require_resolved``), so that its harmonics give
+    it at every phi. The distance along it from its first point is the integral of its speed, also written by its
+    harmonics, and each of PASSES passes of Newton's method moves every point by the error of its distance divided
+    by the speed there. Stops unless, after the last pass, no point's distance along the loop is off by more than
+    the share TOLERANCE of the spacing.
+    """
+    count = len(curve)
+    wave = np.fft.fftfreq(count, 1 / count)
+    shape = np.fft.fft(curve, axis=0) / count
+    harmonic = np.fft.fft(geometry.tangent(curve)[1]) / count
+    mean, others = float(harmonic[0].real), wave != 0
+    phi = geometry.angles(count)
+    wanted = mean * phi
+    for done in range(PASSES + 1):
+        turn = np.exp(1j * np.outer(phi, wave[others]))
+        error = mean * phi + np.real((turn - 1.0) @ (harmonic[others] / (1j * wave[others]))) - wanted
+        if done < PASSES:
+            phi = phi - error / (mean + np.real(turn @ harmonic[others]))
+    if not float(np.abs(error).max()) <= TOLERANCE * mean * 2 * np.pi / count:
+        raise common.FigureError(f"the points of a loop could not be spaced equally along it: a distance along it is "
+                                 f"off by {np.abs(error).max():.2e}")
+    return np.real(np.exp(1j * np.outer(phi, wave)) @ shape)
+
+
 def measures(curve: np.ndarray, meets: bool = False) -> dict:
     """The length of a loop, its bending integral (of |K|^2 ds) and, unless its stretches meet, its Moebius energy.
 
-    With the Moebius energy goes its change when every second point of the loop is left out. The sum by which
-    ``geometry.mobius_energy`` computes the energy is not exact for a finite number of points, and that change says
-    how far the number is to be trusted. Stops if the number of points is odd, because every second point of the
-    loop is then not the loop at half as many points.
+    The Moebius energy is computed at points equally spaced along the loop (``even_points``), at which the sum of
+    ``geometry.mobius_energy`` is accurate. With it goes its change when every second of those points is left out,
+    which says how far the number is to be trusted. Stops if the number of points is odd, because every second
+    point of the loop is then not the loop at half as many points.
     """
     if len(curve) % 2:
         raise common.FigureError(f"a loop has {len(curve)} points, an odd number, so that every second point of it "
@@ -158,8 +191,9 @@ def measures(curve: np.ndarray, meets: bool = False) -> dict:
     out = {"length": geometry.length(curve), "bending": float((geometry.curvature(curve) ** 2).sum(1) @ steps(curve)),
            "Moebius": None, "halved": None}
     if not meets:
-        out["Moebius"] = geometry.mobius_energy(curve)
-        out["halved"] = abs(geometry.mobius_energy(curve[::2]) - out["Moebius"])
+        even = even_points(curve)
+        out["Moebius"] = geometry.mobius_energy(even)
+        out["halved"] = abs(geometry.mobius_energy(even[::2]) - out["Moebius"])
     return out
 
 

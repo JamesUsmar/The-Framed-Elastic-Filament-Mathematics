@@ -532,7 +532,7 @@ def main() -> None:
     stage.computed["height of the base, which is arbitrary"] = BASE[2]
 
     slab = made[1]["slabs"][-1]
-    stage.label("each crossing adds\n" r"$2\pi\alpha_{\mathrm{ex}}$ to the floor",
+    stage.label("each crossing adds\n" r"$2\pi\alpha_{\mathrm{ex}}$ to the" "\nenergy floor",
                 slab[0] + np.array([0.5 * SLAB[0], -0.15, 0.0]), offset=(12, 0), ha="left", va="center", leader=True,
                 size=common.SMALL_PT)
     stage.label("the same for\nevery knot", np.array([-0.5 * PITCH + 0.10, -0.35, BASE[2]]), offset=(0, 18),

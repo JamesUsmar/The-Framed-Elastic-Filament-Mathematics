@@ -3,12 +3,14 @@
 What it is for: a rendered model of one framed filament (gamma, v), shown five times side by side, each copy
 painted along its tube by the density, per unit of arc length, of one term of the functional F_C of equation (4):
 the length (density 1), the bending |K|^2, the turning and stretching of the arrow |nabla_s^perp v|^2 (the
-covariant derivative of equation (2)), the arrow's size (|v|^2 - 1)^2, and the Moebius self-repulsion, whose
-density integrates to E_M. A pale tube means little of that cost there and a dark one much. Each copy is painted
-on its own scale, from the least value of its density to the greatest, so that shades cannot be compared between
-copies; the first is one mid shade throughout, because every stretch of the loop costs the same length. The arrows
-v are drawn on the third and fourth copies only, whose terms depend on v; the other three terms depend on the curve
-alone. The weights alpha and lambda of equation (4) are not used, and no number is lettered.
+covariant derivative of equation (2)), how far the arrow's size is from one (|v|^2 - 1)^2, and the Moebius
+self-repulsion, whose density integrates to E_M. A pale tube means little of that cost there and a dark one much.
+The fourth copy is lettered as the section's plain words name its term, how far the arrow's size is from one: it is greatest
+where |v| is furthest from one, on this shape where the arrow is shortest. Each copy is painted on its own scale,
+from the least value of its density to the greatest, so that shades cannot be compared between copies; the first
+is one mid shade throughout, because every stretch of the loop costs the same length. The arrows v are drawn on
+the third and fourth copies only, whose terms depend on v; the other three terms depend on the curve alone. The
+weights alpha and lambda of equation (4) are not used, and no number is lettered.
 
 The shape is chosen for illustration; it was not found by minimising F_C or anything else. The curve is
 (h(sin phi) cos phi + LEAN cos 2 phi, HALF_LENGTH sin phi, HEIGHT + w(phi)), an oval whose half-width h tapers
@@ -77,13 +79,13 @@ PITCH = 2.05                 # the distance between neighbouring copies
 LOW, HIGH = common.PALE, "#0b3d91"   # the paint: pale where a density is least, deep navy where it is greatest
 TOLERANCE = 1e-3             # the numerical tolerance of the guard on the Moebius energy
 NEAR = 0.03                  # how near its place a density's greatest value must be, as a share of the loop's length
-WORDS_Y, SYMBOLS_Y, KEY_Y = 0.192, 0.080, 0.925   # the baselines of the two rows of lettering and the key's height
+WORDS_Y, SYMBOLS_Y, KEY_Y = (0.238, 0.176), 0.068, 0.925   # baselines: two lines of words, the symbols; the key's height
 KEY_HALF = (0.045, 0.014)    # half the width and half the height of the key's bar, as fractions of the picture
-COSTS = (("length", "length", "$L$", False),
-         ("bending", "bending", r"$\int\,|K|^2\,ds$", False),
-         ("turning and stretching", "turning and stretching", r"of the arrow  $\int\,|\nabla_s^\perp v|^2\,ds$", True),
-         ("size", "size of the arrow", r"$\int\,(|v|^2-1)^2\,ds$", True),
-         ("self-repulsion", "self-repulsion", "$E_M$", False))   # the term, its two lines, whether v is drawn
+COSTS = (("length", ("length",), "$L$", False),
+         ("bending", ("bending",), r"$\int\,|K|^2\,ds$", False),
+         ("turning and stretching", ("turning and stretching", "of the arrow"), r"$\int\,|\nabla_s^\perp v|^2\,ds$", True),
+         ("size", ("how far the arrow's", "size is from one"), r"$\int\,(|v|^2-1)^2\,ds$", True),
+         ("self-repulsion", ("self-repulsion",), "$E_M$", False))   # the term, its words, its symbol, whether v is drawn
 
 
 def loop(phi: np.ndarray) -> np.ndarray:
@@ -304,10 +306,12 @@ def main() -> None:
 
     # a long lens from the front, so that the five copies are seen from nearly the same side and look alike
     stage.camera(azimuth=0, elevation=38, fit=np.concatenate(seen), lens=200, margin=1.05,
-                 room=(0.0, 0.0, 0.27, 0.02))
+                 room=(0.0, 0.0, 0.34, 0.02))
     for foot, (_, words, symbol, _) in zip(feet, COSTS):
-        stage.label(words, (stage.project(foot)[0], WORDS_Y), va="baseline", size=common.SMALL_PT)
-        stage.label(symbol, (stage.project(foot)[0], SYMBOLS_Y), va="baseline", size=common.SMALL_PT)
+        x = stage.project(foot)[0]
+        for line, y in zip(words, WORDS_Y[-len(words):]):      # one line of words stands on the lower baseline
+            stage.label(line, (x, y), va="baseline", size=common.SMALL_PT)
+        stage.label(symbol, (x, SYMBOLS_Y), va="baseline", size=common.SMALL_PT)
     key(stage, 0.5 * (stage.project(heads[0])[0] + stage.project(heads[1])[0]), KEY_Y)
 
     stage.computed.update(record)

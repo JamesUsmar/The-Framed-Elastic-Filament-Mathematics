@@ -20,9 +20,11 @@ Guards: those of ``figures/studio.py``, and nothing is written unless
 * the field is normal to the closed curve at every point (``geometry.require_normal``);
 * at P the vectors e1, e2 and T are orthonormal and right-handed (e1 x e2 = T) and v . T = 0, each to 1e-9;
 * the tube drawn is one unbroken stretch of the closed curve through P, and the other arrows stand on it;
-* the plate, as built, is centred at P and perpendicular to T, and the arrows e1, e2 and v end inside it;
-* the arc, as built, lies in the plate at one distance from P and runs from e1 to v, and the angle it subtends
-  at P, from its first point to the tip of its head, is atan2(v . e2, v . e1) to 1e-9;
+* the plate, measured on its mesh against P and the tangent of the curve there, is centred at P and perpendicular
+  to T, and the arrows e1, e2 and v end inside it;
+* the points the arc is built from lie in the plate at one distance from P, start on e1 and turn steadily towards
+  e2, and the tip of its head touches the shaft of v, so that the angle from its first point to the tip, with the
+  angle the shaft's radius subtends there, is atan2(v . e2, v . e1) to 1e-9;
 * the arrow built for v at P reaches LENGTH |v| from P along v, those for e1, e2 and T reach LENGTH along them,
   and each arrow of the field at another point reaches LENGTH |v| from its foot (measured on the meshes, to 1e-6);
 * no arrow at another point of the stretch touches the plate, and no mesh of the model goes below the floor;
@@ -47,7 +49,7 @@ FLAT = -0.2                  # u = FLAT cos(2 (phi - pi)): seen from above, the 
 WAVES, RISE, POWER = 5, 0.60, 3      # w: WAVES smooth humps of height RISE, each cos^(2 POWER), one of them at P,
 SLOPE = 0.05                 # and a slow wave SLOPE sin(WAVES (phi - pi)), on which the curve climbs through P
 THETA = 55.0                 # the angle of v at P in the frame, in degrees
-TURN = 1.5                   # the angle of the field is THETA - TURN sin(phi - pi), in radians: it falls along the stretch
+TURN = 1.5                   # the angle of the field is radians(THETA) - TURN sin(phi - pi): it falls along the stretch
 MODULUS = (1.12, 0.24, 3)    # |v| = a + b cos(m (phi - pi)): longer than a frame vector at P, shorter away from it
 BEHIND, AHEAD = 3.0, 1.45    # the stretch drawn: this far along the curve behind P and ahead of it
 SPOTS = (-2.65, -2.15, -1.65, -1.15, 0.7, 1.15)      # the other arrows of the field: distances along the curve from P
@@ -57,7 +59,7 @@ SHAFTS = {"T": 0.019, "e1": 0.011, "e2": 0.011, "v": 0.024, "field": 0.016}     
 PLATE, GLASS, BEVEL = 0.74, 0.016, 0.0045    # the plate's radius, its thickness and the width of its bevelled edge
 TINT = "#ecf3fc"             # the plate's glass: paler than the studio's, so that the grey arrows in it keep their contrast
 CLEAR = 0.07                 # the height of the model's lowest point above the floor
-ARC, ARC_TUBE, ARC_HEAD = 0.24, 0.0065, (0.020, 0.060)   # the arc of theta: its radius, its thickness, its head (radius, length)
+ARC, ARC_TUBE, ARC_HEAD = 0.24, 0.0065, (0.022, 0.068)   # the arc of theta: its radius, its thickness, its head (radius, length)
 VIEW, ELEVATION = 46.0, 26.0         # the camera: degrees to the side of the tangent at P, and degrees above the floor
 TOLERANCE, MESH = 1e-9, 1e-6         # for what is computed, and for what is measured on a mesh (held in single precision)
 
@@ -105,49 +107,73 @@ def points_of(made) -> np.ndarray:
 
 
 def plate(stage: studio.Stage, centre: np.ndarray, normal: np.ndarray):
-    """The glass plate that stands for the normal plane: a round disc with a bevelled edge, centred and facing as given.
-
-    Stops unless the mesh built lies between the two planes half the plate's thickness from the centre along the
-    normal, reaches both of them and reaches the plate's radius from the centre: that is, unless the plate is
-    centred at the point and perpendicular to the normal.
-    """
+    """The glass plate that stands for the normal plane: a round disc with a bevelled edge, centred and facing as given."""
     half = GLASS / 2
     profile = [(0.0, -half), (PLATE - BEVEL, -half), (PLATE, -half + BEVEL), (PLATE, half - BEVEL), (PLATE - BEVEL, half),
                (0.0, half)]
-    made = stage.turned(profile, centre, normal, stage.glass(TINT), name="Normal plane at P", sides=192)
-    relative = points_of(made) - centre
-    axial = relative @ normal
-    radial = np.linalg.norm(relative - axial[:, None] * normal, axis=1)
+    return stage.turned(profile, centre, normal, stage.glass(TINT), name="Normal plane at P", sides=192)
+
+
+def require_plate(made, point: np.ndarray, tangent: np.ndarray) -> None:
+    """Stop unless the plate built is centred at the point of the curve and perpendicular to its tangent there.
+
+    It is measured on the mesh, against the point and the tangent of the curve and not against what the plate was
+    built from: the mesh must lie between the two planes half the plate's thickness from the point along the
+    tangent, reach both of them, and reach the plate's radius from the point.
+    """
+    half = GLASS / 2
+    relative = points_of(made) - point
+    axial = relative @ tangent
+    radial = np.linalg.norm(relative - axial[:, None] * tangent, axis=1)
     if abs(axial.max() - half) > MESH or abs(axial.min() + half) > MESH or abs(radial.max() - PLATE) > MESH:
         raise common.FigureError("the plate is not centred at P and perpendicular to T")
-    return made
+
+
+def shaft_angle() -> float:
+    """The angle that the radius of the shaft of v subtends at P from the distance ARC.
+
+    The arc of theta stops short of v's axis by this angle, so that the tip of its head touches the shaft of v
+    instead of being hidden inside it.
+    """
+    return math.asin(SHAFTS["v"] / ARC)
 
 
 def angle_arc(stage: studio.Stage, centre: np.ndarray, first: np.ndarray, second: np.ndarray, angle: float,
               material) -> np.ndarray:
     """A thin arc with an arrowhead, in the plane of two unit vectors, from the first towards the second through an angle.
 
-    The arc is centred at the given point and has the radius ARC; its head is a small cone whose tip stands at the
-    angle given. Returns the points the arc was built from, the last of which is the tip of the head.
+    The arc is centred at the given point and has the radius ARC. It starts on the first vector, and its head is a
+    small cone whose tip stands at the given angle less ``shaft_angle()``, on the surface of the shaft of the arrow
+    drawn along that angle. Returns the points the arc was built from, the last of which is the tip of the head.
     """
     radius, tall = ARC_HEAD
-    sweep = np.linspace(0.0, angle - tall / ARC, 48)
+    end = angle - shaft_angle()
+    sweep = np.linspace(0.0, end - tall / ARC, 48)
     line = centre + ARC * (np.cos(sweep)[:, None] * first + np.sin(sweep)[:, None] * second)
-    tip = centre + ARC * (math.cos(angle) * first + math.sin(angle) * second)
+    tip = centre + ARC * (math.cos(end) * first + math.sin(end) * second)
     stage.tube(line, ARC_TUBE, material, closed=False, sides=12, name="Arc of theta")
     stage.cone(line[-1], tip - line[-1], radius, material, name="Head of the arc of theta")
     return np.concatenate([line, tip[None, :]])
 
 
 def require_arc(built: np.ndarray, centre: np.ndarray, at: dict) -> None:
-    """Stop unless the arc built lies in the plate at one distance from P and subtends the angle theta from e1 to v."""
+    """Stop unless the arc built lies in the plate at one distance from P and marks the angle theta from e1 to v.
+
+    It must start on e1, turn steadily towards e2, and end with the tip of its head on the surface of the shaft of v:
+    at the distance of the shaft's radius from v's axis, on the side of e1, so that the angle from its first point
+    to the tip, with ``shaft_angle()``, is atan2(v . e2, v . e1).
+    """
     relative = built - centre
     if np.abs(relative @ at["T"]).max() > TOLERANCE or np.abs(np.linalg.norm(relative, axis=1) - ARC).max() > TOLERANCE:
         raise common.FigureError("the arc of theta does not lie in the plate at one distance from P")
     turned = np.unwrap(np.arctan2(relative @ at["e2"], relative @ at["e1"]))
-    if abs(turned[0]) > TOLERANCE or abs(turned[-1] - at["theta"]) > TOLERANCE or (np.diff(turned) <= 0).any():
+    axis = at["v"] / np.linalg.norm(at["v"])
+    off_axis = float(np.linalg.norm(relative[-1] - (relative[-1] @ axis) * axis))
+    if (abs(turned[0]) > TOLERANCE or abs(turned[-1] + shaft_angle() - at["theta"]) > TOLERANCE
+            or (np.diff(turned) <= 0).any() or abs(off_axis - SHAFTS["v"]) > TOLERANCE):
         raise common.FigureError(f"the arc drawn runs from {math.degrees(turned[0]):.4f} to {math.degrees(turned[-1]):.4f} "
-                                 f"degrees, and theta at P is {math.degrees(at['theta']):.4f} degrees")
+                                 f"degrees and ends {off_axis:.6f} from the axis of v, and theta at P is "
+                                 f"{math.degrees(at['theta']):.4f} degrees")
 
 
 def require_reach(made, foot: np.ndarray, vector: np.ndarray, name: str) -> None:
@@ -183,7 +209,7 @@ def main() -> None:
 
     orange, grey = stage.enamel(common.ORANGE), stage.material("satin", common.GREY)
     stage.tube(curve[drawn], TUBE, stage.enamel(common.BLUE), closed=False, name="Filament gamma")
-    plate(stage, centre, at["T"])
+    require_plate(plate(stage, centre, at["T"]), curve[here], geometry.tangent(curve)[0][here])
     if LENGTH * max(1.0, at["modulus"]) >= PLATE - BEVEL:
         raise common.FigureError("an arrow drawn in the plate would end outside it")
     for name, material in (("T", stage.metal()), ("e1", grey), ("e2", grey), ("v", orange)):

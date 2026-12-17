@@ -1,13 +1,13 @@
-"""Figure 11: the two ways the ring with Lk = 2 gives way, below and above its window (Section 4.1, Remark 4.2).
+"""Figure 11: the two ways in which the ring with Lk = 2 would give way, below and above its window (Section 4.1, Remark 4.2).
 
 What it is for: a rendered model of three circular equilibria X_*^(2) of Theorem 4.1, the ring whose arrow winds
 twice, side by side at three values of lambda and at alpha_ex = 0: one below the window of Remark 4.2 in which that
 ring is linearly stable, one inside it and one above it. The plot of Figure 10 shows the margins of the two criteria
 against lambda; this figure shows what the ring itself does. The ring in the middle is the undisturbed circle. The
 ring on the left is displaced along the direction in which its energy first falls below the window, where the
-Eckhaus criterion (18) fails: the arrow's size gives way on one side of the ring, and the ring keeps its place. The
+Eckhaus criterion (18) fails: the arrow's size would give way on one side of the ring, and the ring keeps its place. The
 ring on the right is displaced along the direction in which its energy first falls above the window, where the
-Michell criterion (19) fails: the ring buckles out of round and out of its plane. A thin frosted circle marks each of
+Michell criterion (19) fails: the ring would buckle out of round and out of its plane. A thin frosted circle marks each of
 the two displaced rings as it was; on the left, where the curve has not moved, that circle lies inside the tube.
 
 The directions: in the chart of equation (31), gamma = R_*((1 + u) cos phi, (1 + u) sin phi, w) and
@@ -41,12 +41,13 @@ What is to scale and what is not: this is a schematic. The radii R_* of the thre
 arrows are those of the closed form (16) at the three values of lambda, in one scale of length and with one drawn
 length for a vector of modulus one (v has no unit of length of its own), and the photograph, taken with a long lens,
 shows the three at scales that differ by less than one part in a hundred. The two directions are computed
-eigenvectors and their size on the page is arbitrary: each amplitude is chosen so that the change is plain to see
-while the ring as drawn still has less energy than its circle, which a guard holds. The thickness of the tubes, the
-number of arrows, the height at which the rings are held and the distances between them are chosen for
-illustration, and an arrow of modulus less than one is the arrow of modulus one made smaller, thinner as well as
-shorter, which is the studio's rule. Only the direction in which the energy first falls is shown: nothing in the
-picture says what becomes of a ring afterwards, and no eigenvalue is lettered. The analysis is at alpha_ex = 0.
+eigenvectors and their size on the page is arbitrary: each amplitude is exaggerated for illustration, chosen so
+that the change is plain to see while the ring as drawn still has less energy than its circle, which a guard
+holds. The thickness of the tubes, the number of arrows, the height at which the rings are held and the distances
+between them are chosen for illustration, and an arrow of modulus less than one is the arrow of modulus one made
+smaller, thinner as well as shorter, which is the studio's rule. Only the direction in which the energy first falls
+is shown: nothing in the picture says what becomes of a ring afterwards, and no eigenvalue is lettered. The
+analysis is at alpha_ex = 0.
 
 Sources: the equilibria, the two criteria, the window and the blocks of the second variation are the paper's own
 (Theorem 4.1, Remark 4.2 and Proposition 4.5), which cite no work for them. The linking number that a guard measures
@@ -61,13 +62,14 @@ the value above the window, for ``lambda_quoted_r0``, the value inside it, and f
 points of the finite-difference check. The value below the window is half way between ``exists_lk2`` and
 ``stable_lk2_low``. No number is typed.
 What it writes: ``figures/fig11_two_instabilities.jpg``, ``.blend`` and ``.json``; the record holds, for each ring,
-its lambda as used and as lettered, its radius, its modulus and the margins of the two criteria, the least
-eigenvalue of the Hessian of every mode scanned, the range of the arrow's modulus, the linking number measured and
-how far the ring leaves its circle, and, for the two rings displaced, the eigenvalue and the eigenvector, the slide
-and the tilt taken out of it and the vector drawn, the amplitude, how nearly the closed-form Hessian agrees with the
-finite differences, the second difference of the energy along the vector drawn and the energy of the ring as drawn
-less that of its circle; and, for the whole picture, the lengths chosen, the spaces left and the parts of their
-lengths that the camera sees of four arrows of the ring below the window.
+its lambda as used and as lettered, how that lambda was chosen and the numbers it was chosen from (for the value
+below the window, the two numbers read and how far it lies from each), its radius, its modulus and the margins of
+the two criteria, the least eigenvalue of the Hessian of every mode scanned, the range of the arrow's modulus, the
+linking number measured and how far the ring leaves its circle, and, for the two rings displaced, the eigenvalue
+and the eigenvector, the slide and the tilt taken out of it and the vector drawn, the amplitude, how nearly the
+closed-form Hessian agrees with the finite differences, the second difference of the energy along the vector drawn
+and the energy of the ring as drawn less that of its circle; and, for the whole picture, the lengths chosen, the
+spaces left and the parts of their lengths that the camera sees of four arrows of the ring below the window.
 
 Guards (each stops the script and nothing is written): those of ``figures/studio.py`` and of ``figures/common.py``
 on the result read, and
@@ -136,8 +138,8 @@ MODE = {"below": 1, "inside": None, "above": 2}      # the Fourier mode along wh
 RULE = {1: 4, 2: 2}          # the coefficient made greatest to fix a mode's eigenvector: c1 for n = 1, b1 for n = 2
 ZERO_MODES = {1: 4, 2: 0}    # the zero eigenvalues of a mode's Hessian: two slides and two tilts for n = 1, none for 2
 AMPLITUDE = {"below": 0.50, "inside": 0.0, "above": 0.25}    # the size at which each unit eigenvector is drawn
-WORDS = {"below": ("below the window:", "the arrow's size gives way"), "inside": ("inside the window:", "stable"),
-         "above": ("above the window:", "the ring buckles")}           # the two lines of words under each ring
+WORDS = {"below": ("below the window:", "the arrow's size would give way"), "inside": ("inside the window:", "stable"),
+         "above": ("above the window:", "the ring would buckle")}           # the two lines of words under each ring
 # Lengths of the model, in the paper's units, in which the three radii lie between about 1.7 and 2.2.
 TUBE = 0.070                 # the radius of the tube, the same for the three rings
 REFERENCE = 0.040            # the radius of the frosted circle that marks a ring as it was
@@ -545,13 +547,23 @@ def rings() -> list[dict]:
     values = {"below": 0.5 * (windows["exists_lk2"] + windows["stable_lk2_low"]),
               "inside": float(model["lambda_quoted_r0"]), "above": float(model["lambda"])}
     require_places(c, windows, values)
+    chosen = {"below": {"rule": "half way between exists_lk2, the value of lambda above which the circle exists, "
+                                "and stable_lk2_low, the lower edge of the window, both read from results/circle.json",
+                        "exists_lk2 read": windows["exists_lk2"], "stable_lk2_low read": windows["stable_lk2_low"],
+                        "below the edge by": windows["stable_lk2_low"] - values["below"],
+                        "above exists_lk2 by": values["below"] - windows["exists_lk2"]},
+              "inside": {"rule": "lambda_quoted_r0 of params/model.json, the value at which Table 2 quotes r_0",
+                         "edges of the window read": [windows["stable_lk2_low"], windows["stable_lk2_high"]]},
+              "above": {"rule": "lambda of params/model.json, the paper's value",
+                        "stable_lk2_high read": windows["stable_lk2_high"]}}
     made = []
     for name in ("below", "inside", "above"):
         lam, n = values[name], MODE[name]
         require_exists(c, name, lam)
         margins = require_margins(c, name, lam)
         radius, modulus = circle.equilibrium(c, LK, lam)
-        ring = {"name": name, "lambda": lam, "mode": n, "radius": radius, "modulus": modulus, "margins": margins,
+        ring = {"name": name, "lambda": lam, "chosen": chosen[name], "mode": n, "radius": radius,
+                "modulus": modulus, "margins": margins,
                 "least": require_spectrum(c, name, lam), "amplitude": AMPLITUDE[name],
                 "points": arrows(radius) * PER_ARROW, "drawn": np.zeros(8), "taken out": np.zeros(8)}
         if n is not None:
@@ -708,7 +720,7 @@ def rounded(values) -> list[float]:
 def record(ring: dict, scale: float) -> dict:
     """What the figure's record keeps of a ring."""
     kept = {"lambda": ring["lambda"], "lambda as lettered": lettered(ring["lambda"]),
-            "radius R_*": ring["radius"], "modulus r_0": ring["modulus"],
+            "how lambda was chosen": ring["chosen"], "radius R_*": ring["radius"], "modulus r_0": ring["modulus"],
             "margin of the Eckhaus criterion (18)": ring["margins"][0],
             "margin of the Michell criterion (19)": ring["margins"][1],
             f"least eigenvalue of the Hessian of each mode, n = 0 to {SCAN}": rounded(ring["least"]),

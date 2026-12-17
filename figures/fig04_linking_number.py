@@ -7,11 +7,12 @@ each a blue tube. On each, a unit normal field v = cos(theta) e1 + sin(theta) e2
 ``figures/geometry.py`` with theta = Lk phi + theta0, for Lk = 0, 1 and 2. The field is shown as a band that runs
 from the ring to the ring pushed along the field, gamma + WIDTH v / |v|, an orange tube. The two tubes are two
 closed curves: on the first ring the orange one lies inside the blue one and is not linked with it, on the second
-it passes once round the blue one, and on the third twice. The band has two faces of different colours, the paler
-blue one towards T x v and the sand-coloured one away from it: the paler blue one is the upper one where the field
-leans towards the middle of the ring, and the sand-coloured one where it leans away from it. As the field turns,
-the band turns over: the camera sees the paler blue face alone on the first ring, each face once on the second
-and each face twice on the third.
+it passes once round the blue one, and on the third twice. The band has two faces of different colours, a deep
+blue one towards T x v and a lighter, sand-coloured one away from it (chosen to differ in lightness as well as in
+colour, so that they can be told apart in greyscale too): the blue one is the upper one where the field leans
+towards the middle of the ring, and the sand-coloured one where it leans away from it. As the field turns, the
+band turns over: the camera sees the blue face alone on the first ring, each face once on the second and each face
+twice on the third.
 
 The rings, the width of the band, the thickness of the tubes and the angles theta0 are chosen for illustration, the
 angles so that each band is seen clearly from the camera and the picture shows each orange curve crossing its ring
@@ -19,7 +20,8 @@ as seldom as a curve linked Lk times with it can: 2 Lk times, passing under it a
 linking number can be read off the picture. The camera stands higher than in most figures, 55 degrees above the
 floor, because from lower down the orange curve of the third ring is seen nearly end on where it climbs or falls
 along the line of sight. The figure says nothing of energy or stability, and no number is read from a result: the
-three integers lettered are the linking numbers of the shapes drawn, which the guards below compute.
+integer lettered under each ring is the linking number of the framed ring drawn, computed and rounded by the script
+and checked by the guards below.
 
 Sources: the linking number of a curve with the same curve pushed along a normal field is the one of the identity
 Lk = Wr + Tw, for which Section 2 cites Calugareanu (doi:10.21136/CMJ.1961.100486), White (doi:10.2307/2373348) and
@@ -28,9 +30,9 @@ shows the linking number alone, not the writhe or the twist.
 
 What it reads: ``params/model.json`` (through ``common``, for the record of inputs only); no result is drawn.
 What it writes: ``figures/fig04_linking_number.jpg``, ``.blend`` and ``.json``; the record holds, for each ring, the
-Gauss linking integral of its two tubes as drawn, the linking number of the framed curve, how often the two tubes
-cross in the picture, the linking number read off those crossings, how often the face of the band that the camera
-sees changes, and the angle theta0.
+Gauss linking integral of its two tubes as drawn, the linking number of the framed curve and the integer lettered,
+how often the two tubes cross in the picture, the linking number read off those crossings, how often the face of
+the band that the camera sees changes, and the angle theta0.
 
 Guards (each stops the script and nothing is written): those of ``figures/studio.py``, and
 * each curve is a round flat ring (``require_ring``), and each field has modulus one and is normal to its ring
@@ -43,8 +45,8 @@ Guards (each stops the script and nothing is written): those of ``figures/studio
   the tubes do not touch (``require_edges_linked``);
 * each tube, as built, runs along the curve it stands for, and each band, as built, is the strip between its two
   tubes (``require_tube`` and ``require_band``, measured on the meshes);
-* the paler blue face of each band, as built, is the upper one where the field leans towards the middle of the
-  ring and the lower one where it leans away from it, compared wherever the unit field leans by more than a tenth
+* the blue face of each band, as built, is the upper one where the field leans towards the middle of the ring and
+  the lower one where it leans away from it, compared wherever the unit field leans by more than a tenth
   (``require_faces``, measured on the mesh);
 * no mesh of the model reaches the floor, and neighbouring rings stay clear of each other (``require_placed``);
 * as the camera sees them, the centre lines of the two tubes of each ring cross 2 Lk times, the fewest that two
@@ -52,7 +54,7 @@ Guards (each stops the script and nothing is written): those of ``figures/studio
   read off the picture is the integer lettered and the orange curve passes under and over its ring by turns
   (``require_diagram``);
 * the face of each band that the camera sees changes 2 Lk times in one trip round the ring, so that each face is
-  seen Lk times, and on the first ring the paler blue face is seen all the way round (``require_turns_seen``);
+  seen Lk times, and on the first ring the blue face is seen all the way round (``require_turns_seen``);
 * each leader ends on the tube it names, with nothing between that tube and the camera (``require_seen``).
 
 How it is run: ``python figures/fig04_linking_number.py`` from the repository's root; with ``FILAMENT_RENDER=draft``
@@ -73,7 +75,7 @@ RINGS = ((0, 0.0), (1, 0.0), (2, 200.0))     # from left to right: Lk, and theta
 TUBE, EDGE = 0.046, 0.034    # the radii of the blue tube on the ring and of the orange tube on the pushed ring
 SIDES = 24                   # the sides of a tube's cross-section
 THICKNESS = 0.012            # the thickness of the band
-FRONT, BACK = "#c9d7ea", "#f0d9c8"   # the two faces of the band: paler blue towards T x v, sand-coloured away from it
+FRONT, BACK = "#46679e", "#e4b68c"   # the two faces of the band: deep blue towards T x v, sand-coloured away from it
 HEIGHT = 0.42                # the height of the rings' plane above the floor
 PITCH = 2.70                 # the distance between the centres of neighbouring rings
 ELEVATION, LENS = 55.0, 200.0        # the camera: degrees above the floor, and a long lens, so that the three rings
@@ -175,7 +177,7 @@ def require_band(made, curve: np.ndarray, pushoff: np.ndarray) -> None:
 def require_faces(made, front, curve: np.ndarray, field: np.ndarray) -> None:
     """Stop unless the front face of the band built is the upper one just where the field leans towards the ring's middle.
 
-    The front face is the sheet of the mesh that carries the first of its two materials, the paler blue one. Each
+    The front face is the sheet of the mesh that carries the first of its two materials, the blue one. Each
     point of that sheet is compared with the nearest point of the band's two edge curves: it must lie above that
     point where the unit field leans inwards by more than LEAN, and below it where it leans outwards by more.
     """
@@ -190,7 +192,7 @@ def require_faces(made, front, curve: np.ndarray, field: np.ndarray) -> None:
     rise, lean = points[sheet][:, 2] - edges[nearest, 2], lean[nearest % len(curve)]
     told = np.abs(lean) > LEAN
     if not told.any() or (rise[told] * lean[told] <= 0.0).any():
-        raise common.FigureError("the paler blue face of a band is not the upper one where the field leans inwards "
+        raise common.FigureError("the blue face of a band is not the upper one where the field leans inwards "
                                  "and the lower one where it leans outwards")
 
 
@@ -266,7 +268,7 @@ def require_turns_seen(stage: studio.Stage, curve: np.ndarray, pushoff: np.ndarr
     """Stop unless the camera sees each face of a band lk times in one trip round its ring, and the front alone if lk is 0.
 
     Each piece of the band, between two neighbouring rungs from the ring to the pushed ring, shows the camera its
-    front, the paler blue face towards T x v, or its back. The face shown must change 2 lk times round the ring,
+    front, the blue face towards T x v, or its back. The face shown must change 2 lk times round the ring,
     so that the band is seen to turn right over lk times. Returns the number of changes.
     """
     eye = np.array(stage.scene.camera.location[:], dtype=float)
@@ -279,8 +281,8 @@ def require_turns_seen(stage: studio.Stage, curve: np.ndarray, pushoff: np.ndarr
         raise common.FigureError(f"the band of a ring whose field winds {lk} times is to show the camera each of its "
                                  f"faces {lk} times: the face shown changes {changes} times, not {2 * lk}")
     if lk == 0 and not front.all():
-        raise common.FigureError("the band of the ring whose field does not wind is to show the camera its paler "
-                                 "blue face, and it shows the other")
+        raise common.FigureError("the band of the ring whose field does not wind is to show the camera its blue "
+                                 "face, and it shows the other")
     return changes
 
 
@@ -301,9 +303,10 @@ def main() -> None:
     stage = studio.Stage(__file__, extent=PITCH + RADIUS + WIDTH + EDGE, aspect=2.6)
     blue, orange = stage.enamel(common.BLUE), stage.enamel(common.ORANGE)
     front, back = stage.material("satin", FRONT), stage.material("satin", BACK)
-    models, seen, centres, tubes = [], [], [], []
+    models, seen, centres, tubes, lettered = [], [], [], [], []
     for place, (lk, start) in enumerate(RINGS):
         curve, field, number = ring(lk, start)
+        lettered.append(int(round(number)))
         centre = np.array([(place - (len(RINGS) - 1) / 2) * PITCH, 0.0, HEIGHT])
         curve = curve + centre
         pushoff = pushed(curve, field)
@@ -323,18 +326,18 @@ def main() -> None:
         stage.computed[f"Lk = {lk}"] = {
             "Gauss linking integral of the two tubes as drawn": round(integral, 6) + 0.0,
             "linking number of the framed ring": round(number, 6) + 0.0,
-            "theta0 in degrees": start}
+            "lettered": f"Lk = {lettered[-1]}", "theta0 in degrees": start}
     require_placed(models)
     stage.computed["width of the band over the radius of the ring"] = WIDTH / RADIUS
 
     stage.camera(azimuth=0, elevation=ELEVATION, fit=np.concatenate(seen), lens=LENS, margin=1.04, room=ROOM)
-    for (lk, _), centre, named in zip(RINGS, centres, tubes):
+    for (lk, _), centre, named, integer in zip(RINGS, centres, tubes, lettered):
         count, read = require_diagram(stage, named["ring"][0], named["pushed"][0], lk)
         changes = require_turns_seen(stage, named["ring"][0], named["pushed"][0], lk)
         stage.computed[f"Lk = {lk}"].update({"crossings of the two tubes in the picture": count,
                                              "linking number read off those crossings": read,
                                              "changes of the face of the band that the camera sees": changes})
-        stage.label(rf"$Lk = {lk}$", (stage.project(centre)[0], WORDS_Y), va="baseline")
+        stage.label(rf"$Lk = {integer}$", (stage.project(centre)[0], WORDS_Y), va="baseline")
     for words, which, turns, where in NAMES:
         line, made = tubes[NAMED][which]
         at = line[int(round(turns * POINTS)) % POINTS]
