@@ -1,0 +1,176 @@
+{
+  "computed": {
+    "drawn height per unit of mutual energy per loop (SCALE)": 0.059186976,
+    "drawn length of a vector of modulus one": 0.44,
+    "groups": [
+      {
+        "height of the block above its plate": 0.0,
+        "linking numbers measured": [
+          0.0
+        ],
+        "mutual energy per loop, (1/N) sum over i != j of M": 0.0,
+        "ordered pairs": [],
+        "rings": 1
+      },
+      {
+        "height of the block above its plate": 1.18378,
+        "linking numbers measured": [
+          0.0,
+          0.0
+        ],
+        "mutual energy per loop, (1/N) sum over i != j of M": 20.000676669,
+        "ordered pairs": [
+          {
+            "M by quadrature": 20.000676669,
+            "M by the closed form": 20.000676669,
+            "planes apart": 0.9,
+            "relative difference": 1.776e-16,
+            "rings": [
+              1,
+              2
+            ]
+          },
+          {
+            "M by quadrature": 20.000676669,
+            "M by the closed form": 20.000676669,
+            "planes apart": 0.9,
+            "relative difference": 1.776e-16,
+            "rings": [
+              2,
+              1
+            ]
+          }
+        ],
+        "rings": 2
+      },
+      {
+        "height of the block above its plate": 1.9,
+        "linking numbers measured": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mutual energy per loop, (1/N) sum over i != j of M": 32.101657171,
+        "ordered pairs": [
+          {
+            "M by quadrature": 20.000676669,
+            "M by the closed form": 20.000676669,
+            "planes apart": 0.9,
+            "relative difference": 1.776e-16,
+            "rings": [
+              1,
+              2
+            ]
+          },
+          {
+            "M by quadrature": 8.151132419,
+            "M by the closed form": 8.151132419,
+            "planes apart": 1.8,
+            "relative difference": 2.179e-16,
+            "rings": [
+              1,
+              3
+            ]
+          },
+          {
+            "M by quadrature": 20.000676669,
+            "M by the closed form": 20.000676669,
+            "planes apart": 0.9,
+            "relative difference": 1.776e-16,
+            "rings": [
+              2,
+              1
+            ]
+          },
+          {
+            "M by quadrature": 20.000676669,
+            "M by the closed form": 20.000676669,
+            "planes apart": 0.9,
+            "relative difference": 1.776e-16,
+            "rings": [
+              2,
+              3
+            ]
+          },
+          {
+            "M by quadrature": 8.151132419,
+            "M by the closed form": 8.151132419,
+            "planes apart": 1.8,
+            "relative difference": 2.179e-16,
+            "rings": [
+              3,
+              1
+            ]
+          },
+          {
+            "M by quadrature": 20.000676669,
+            "M by the closed form": 20.000676669,
+            "planes apart": 0.9,
+            "relative difference": 1.776e-16,
+            "rings": [
+              3,
+              2
+            ]
+          }
+        ],
+        "rings": 3
+      }
+    ],
+    "height of the lowest ring above the floor": 0.4,
+    "least clear distance between a plate and the reach of the arrows": 0.24,
+    "least clear distance between two rings of a stack": 0.7648,
+    "least height above the floor of a tube or an arrow head": 0.3324,
+    "modulus r_0 of every field, by the closed form (16) at Lk = 0": 1.0,
+    "radius R_* of every ring, by the closed form (16) at Lk = 0": 1.0,
+    "radius of the tube": 0.06,
+    "spacing h of the rings of a stack": 0.9
+  },
+  "figure": "fig22_separate_loops",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig22_separate_loops.py": "9fbb3cfe2dca276f0956e39e362ce052a93f9cf686999da61a41b0b495854201",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "one loop",
+      "x": 0.1199,
+      "y": 0.165
+    },
+    {
+      "text": "two loops",
+      "x": 0.4641,
+      "y": 0.165
+    },
+    {
+      "text": "three loops",
+      "x": 0.8018,
+      "y": 0.165
+    },
+    {
+      "text": "none",
+      "x": 0.2652,
+      "y": 0.3298
+    },
+    {
+      "text": "extra energy per loop\nfrom the other loops",
+      "x": 0.6005,
+      "y": 0.5326
+    },
+    {
+      "text": "$F_C$ extended from one loop to several in one chosen way",
+      "x": 0.5,
+      "y": 0.03
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "engine": "Cycles",
+    "height": 834,
+    "samples": 256,
+    "width": 2000
+  }
+}
