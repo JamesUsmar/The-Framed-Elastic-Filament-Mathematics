@@ -23,8 +23,9 @@ that made it: its output path is set beside the file itself before it is saved.
 
 Guards (each stops the script with a ``FigureError`` and writes nothing): those of ``figures/common.py`` on the
 lettering and on the results read; a figure is a schematic or a plot of computed numbers and nothing else; a mesh
-must be made of finite numbers; a label must fall inside the picture; a camera must have been placed; and the
-render mode must be one of the two above.
+must be made of finite numbers; a label must point inside the picture, its words must not run off the picture and
+the words of two labels must not overlap; a camera must have been placed; and the render mode must be one of the
+two above.
 
 How it is used: a script opens ``Stage(__file__, ...)``, builds its models with the stage's methods, places the
 camera, adds its labels and ends with ``stage.finish(names, kind)``. It needs the package ``bpy`` of
@@ -52,6 +53,7 @@ except ImportError as error:                                    # pragma: no cov
                              "requirements-render.txt)") from error
 
 from matplotlib import patheffects, pyplot as plt               # noqa: E402
+from matplotlib.text import Text                                # noqa: E402
 
 BUILD = common.ROOT / "build"
 MODES = {"final": dict(width=2000, samples=256, threshold=0.015), "draft": dict(width=880, samples=40, threshold=0.08)}
@@ -652,7 +654,7 @@ class Stage:
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
         ax.axis("off")
-        placed = []
+        placed, notes = [], []
         for label in self.labels:
             x, y = self.project(label["at"]) if len(label["at"]) == 3 else label["at"]
             if not (0 <= x <= 1 and 0 <= y <= 1):
@@ -661,18 +663,45 @@ class Stage:
             effects = [patheffects.withStroke(linewidth=2.4, foreground="white", alpha=0.8)] if label["halo"] else []
             arrow = (dict(arrowstyle="-", color=label["colour"], lw=0.6, shrinkA=1.5, shrinkB=0.0)
                      if label["leader"] else None)
-            ax.annotate(label["text"], xy=(x, y), xytext=label["offset"], textcoords="offset points",
-                        ha=label["ha"], va=label["va"], fontsize=label["size"], color=label["colour"],
-                        fontweight=label["weight"], arrowprops=arrow, path_effects=effects, annotation_clip=False)
+            notes.append(ax.annotate(label["text"], xy=(x, y), xytext=label["offset"], textcoords="offset points",
+                                     ha=label["ha"], va=label["va"], fontsize=label["size"], color=label["colour"],
+                                     fontweight=label["weight"], arrowprops=arrow, path_effects=effects,
+                                     annotation_clip=False))
             if label["leader"]:
                 ax.plot([x], [y], marker="o", ms=2.2, color=label["colour"], mec="white", mew=0.4, clip_on=False)
             placed.append({"text": label["text"], "x": round(x, 4), "y": round(y, 4)})
+        try:
+            self._words_fit(fig, notes)
+        except common.FigureError:
+            plt.close(fig)
+            raise
         for draw in self.overlays:
             draw(ax, self.project)
         out.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, format="jpg", dpi=dpi, pil_kwargs=JPEG)
         plt.close(fig)
         return placed
+
+    def _words_fit(self, fig, notes) -> None:
+        """Stop unless the words of every label lie inside the picture and the words of no two labels overlap.
+
+        The boxes compared are those of the words alone, without their leaders, as matplotlib sets them. For the
+        test of overlap each box is drawn in by a tenth of its height all round, so that two rows of words set close
+        under one another are not taken to collide.
+        """
+        fig.canvas.draw()
+        frame, boxes = fig.bbox, []
+        for label, note in zip(self.labels, notes):
+            note.get_window_extent()                                  # places the words by their offset
+            box = Text.get_window_extent(note)
+            if box.x0 < frame.x0 - 0.5 or box.x1 > frame.x1 + 0.5 or box.y0 < frame.y0 - 0.5 or box.y1 > frame.y1 + 0.5:
+                raise common.FigureError(f"the words of the label {label['text']!r} run off the picture")
+            inset = 0.1 * box.height
+            boxes.append((label["text"], box.x0 + inset, box.x1 - inset, box.y0 + inset, box.y1 - inset))
+        for i, (one, ax0, ax1, ay0, ay1) in enumerate(boxes):
+            for other, bx0, bx1, by0, by1 in boxes[i + 1:]:
+                if ax0 < bx1 and bx0 < ax1 and ay0 < by1 and by0 < ay1:
+                    raise common.FigureError(f"the words of the labels {one!r} and {other!r} overlap")
 
     def finish(self, names: list[str], kind: str) -> Path:
         """Photograph the scene, letter the picture, and in the final mode save the Blender file and the record.

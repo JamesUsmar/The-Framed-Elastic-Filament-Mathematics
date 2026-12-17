@@ -100,6 +100,25 @@ def test_a_final_picture_keeps_its_scene_and_its_record(final_stage):
     assert str(ROOT).encode() not in scene and str(ROOT.parent).encode() not in scene
 
 
+def test_the_words_of_labels_must_fit(stage):
+    """A label whose words run off the picture stops the script, and so do two labels whose words overlap; labels set
+    apart inside the picture pass."""
+    stage.sphere((0, 0, 0.3), 0.3, stage.metal())
+    stage.camera(azimuth=0, elevation=20, distance=8.0)
+    stage.label("words that are far too long to fit beside the edge of a picture", (0.97, 0.5), ha="left")
+    with pytest.raises(common.FigureError, match="run off the picture"):
+        stage.finish([], "schematic")
+    stage.labels.clear()
+    stage.label("one", (0.5, 0.5))
+    stage.label("two", (0.5, 0.5), offset=(1, 0))
+    with pytest.raises(common.FigureError, match="overlap"):
+        stage.finish([], "schematic")
+    stage.labels.clear()
+    stage.label("one", (0.3, 0.5))
+    stage.label("two", (0.7, 0.5))
+    assert stage.finish([], "schematic").exists()
+
+
 def test_guards_stop_a_bad_scene(stage):
     """No camera, a curve and a mesh that are not finite, an unknown material, no arrow, a kind that is not allowed and a
     label off the picture."""
