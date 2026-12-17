@@ -1,7 +1,9 @@
 \section{Circular Equilibria, Eckhaus--Michell Stability, and Finite-Barrier Multiplicity}
 \label{sec:stability}
 
-We now analyse the unknotted circular equilibria carrying integer linking number $Lk \in \mathbb{Z}$. Because the round circle is the scale-invariant global minimiser of $E_M$ ($E_M \ge 4$), adding $\alpha_{\mathrm{ex}} E_M$ leaves all circular equilibria intact ($DE_M = 0$) and contributes a non-negative term $D^2 E_M \ge 0$ to the second variation. We therefore compute the exact spectrum at $\alpha_{\mathrm{ex}} = 0$, which serves as a rigorous lower bound for all $\alpha_{\mathrm{ex}} \ge 0$. The criteria of Theorem~\ref{thm:eckhaus_michell} are therefore necessary and sufficient at $\alpha_{\mathrm{ex}} = 0$, and sufficient for every $\alpha_{\mathrm{ex}} > 0$.
+We now analyse the unknotted circular equilibria carrying integer linking number $Lk \in \mathbb{Z}$. Because the round circle is the scale-invariant global minimiser of $E_M$ ($E_M \ge 4$), adding $\alpha_{\mathrm{ex}} E_M$ leaves all circular equilibria intact ($DE_M = 0$) and contributes a non-negative term $D^2 E_M \ge 0$ to the second variation.
+
+We therefore compute the exact spectrum at $\alpha_{\mathrm{ex}} = 0$, which serves as a rigorous lower bound for all $\alpha_{\mathrm{ex}} \ge 0$. The criteria of Theorem~\ref{thm:eckhaus_michell} are therefore necessary and sufficient at $\alpha_{\mathrm{ex}} = 0$, and sufficient for every $\alpha_{\mathrm{ex}} > 0$.
 
 \subsection{Circular equilibria and exact spectral decoupling}
 
@@ -53,7 +55,11 @@ For Fourier mode $n \ge 1$, let $\tilde{u} = a_1\cos n\phi + a_2\sin n\phi$, $\t
 v_c &= (-Lk,\, 0,\, 0,\, n,\, 2Lk/r_0,\, 0,\, 0,\, n), \\
 v_s &= (0,\, -Lk,\, -n,\, 0,\, 0,\, 2Lk/r_0,\, -n,\, 0),
 \end{align}
-added to the diagonal radial block $2\pi[\lambda R_* + (\alpha_\theta/R_*)(n^2 - 6Lk^2)]I_2$ and the $4\times 4$ geometric Michell block of order $n$ with effective twist stiffness $\alpha_\theta r_0^2$. Because the $(d_1, d_2)$ submatrix is invertible for all $n \ge 1$, taking the Schur complement with respect to $(d_1, d_2)$ annihilates $v_c v_c^\top + v_s v_s^\top$ identically. Thus the radial and geometric blocks decouple with zero cross-terms. The radial eigenvalue is smallest at $n = 1$, giving~\eqref{eq:eckhaus}. The $2\times 2$ geometric block at order $n$ has determinant proportional to $\alpha_K^2(n^2 - 1) - \alpha_\theta^2 r_0^4 Lk^2$; at $n = 1$ all four geometric modes are exact rigid-motion zero modes, while for $n \ge 2$ positivity is controlled by $n = 2$, giving~\eqref{eq:michell}.
+added to the diagonal radial block $2\pi[\lambda R_* + (\alpha_\theta/R_*)(n^2 - 6Lk^2)]I_2$ and the $4\times 4$ geometric Michell block of order $n$ with effective twist stiffness $\alpha_\theta r_0^2$.
+
+Because the $(d_1, d_2)$ submatrix is invertible for all $n \ge 1$, taking the Schur complement with respect to $(d_1, d_2)$ annihilates $v_c v_c^\top + v_s v_s^\top$ identically. Thus the radial and geometric blocks decouple with zero cross-terms.
+
+The radial eigenvalue is smallest at $n = 1$, giving~\eqref{eq:eckhaus}. The $2\times 2$ geometric block at order $n$ has determinant proportional to $\alpha_K^2(n^2 - 1) - \alpha_\theta^2 r_0^4 Lk^2$; at $n = 1$ all four geometric modes are exact rigid-motion zero modes, while for $n \ge 2$ positivity is controlled by $n = 2$, giving~\eqref{eq:michell}.
 \end{proof}
 
 \begin{remark}[Re-entrant $Lk = 2$ stability window]
@@ -63,7 +69,7 @@ In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$), $Lk = 2$ is Mich
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig01_stability_window.png}
+\includegraphics[width=\textwidth]{figures/fig10_stability_window.png}
 \caption{Plot of computed numbers: the margins of the Eckhaus criterion~\eqref{eq:eckhaus}, $\lambda R_*^2 - \alpha_\theta(6Lk^2 - 1)$, and of the Michell criterion~\eqref{eq:michell}, $\sqrt{3}\,\alpha_K - \alpha_\theta r_0^2 |Lk|$, for the circle with $Lk = 2$ at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\alpha_{\mathrm{ex}} = 0$, computed from the closed form~\eqref{eq:circ_eq}. The circle is linearly stable where both margins are positive, the shaded window of Remark~\ref{rem:window}.}
 \label{fig:window}
 \end{figure}
@@ -137,7 +143,9 @@ while a numerically computed finite-energy circular phase-slip path has peak ene
 \begin{proof}
 At $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\lambda = \pv{lambda}$, $E_0 = 2\pi + 4\alpha_{\mathrm{ex}} \approx \pv{E0_4} + 4\alpha_{\mathrm{ex}}$, while~\eqref{eq:circ_eq} gives $R_* \approx \pv{R1_4}$, $r_0 \approx \pv{r01_4}$, and $E_{\pm 1} \approx \pv{E1_4} + 4\alpha_{\mathrm{ex}}$; both~\eqref{eq:eckhaus} and~\eqref{eq:michell} hold strictly.
 
-Let $(\gamma_t, v_t)$ be any continuous path in $\mathcal{D}_F$ from $X_*^{(\pm 1)}$ to $X_*^{(0)}$. Since $E_M[\gamma_t] < \infty$, $\gamma_t$ remains embedded for all $t$, so $Lk$ cannot change unless $v_{t_*}(s_0) = 0$ at some instant $t_*$ and point $s_0$. Let $L = L[\gamma_{t_*}]$ and $r_* = \max_{S^1} |v_{t_*}|$. Using $E_M[\gamma_{t_*}] \ge 4$ and Fenchel's inequality, the geometric excess above $E_0$ is at least
+Let $(\gamma_t, v_t)$ be any continuous path in $\mathcal{D}_F$ from $X_*^{(\pm 1)}$ to $X_*^{(0)}$. Since $E_M[\gamma_t] < \infty$, $\gamma_t$ remains embedded for all $t$, so $Lk$ cannot change unless $v_{t_*}(s_0) = 0$ at some instant $t_*$ and point $s_0$.
+
+Let $L = L[\gamma_{t_*}]$ and $r_* = \max_{S^1} |v_{t_*}|$. Using $E_M[\gamma_{t_*}] \ge 4$ and Fenchel's inequality, the geometric excess above $E_0$ is at least
 \begin{equation}
 \Delta_{\mathrm{geom}}(L) := \frac{1}{2}L + \frac{2\pi^2}{L} - 2\pi = \frac{(L - 2\pi)^2}{2L} \ge 0.
 \end{equation}
@@ -152,12 +160,16 @@ Splitting by $L$ and $r_*$ at the fixed cutoff $L_c = \pv{L_cutoff}$:
 \item If $L > 2$ and $r_* \ge 1$, the two-arc Bogomol'nyi bound gives excess $\ge \frac{4}{3}\sqrt{10} \approx \pv{case2_3}$.
 \item If $L > 2$ and $r_* \in [0, 1]$, the phase-modulus energy exceeds both the Bogomol'nyi bound $2\sqrt{10}(r_* - r_*^3/3)$ and the uniform potential bound $\frac{\lambda L}{4}(1 - r_*^2)^2 \ge 10(1 - r_*^2)^2$. Their maximum attains its minimum at $r_* \approx \pv{case3_r_4}$, yielding excess $\ge \pv{case3_4}$.
 \end{enumerate}
-Hence every path reaches at least $E_0 + \pv{case3_4}$, giving $\Delta F \ge \pv{case3_4} - (\pv{E1_4} - \pv{E0_4}) \approx \pv{barrier_cutoff_4} > 0$. Minimising $\Delta_{\mathrm{geom}}(L) + \min_{r_* \in [0,1]} \max\{2\sqrt{10}(r_* - r_*^3/3), 5L(1-r_*^2)^2\}$ numerically over $L > 0$ sharpens the global 3D lower bound to $E_0 + \pv{optimum_4}$ ($\Delta F \ge \pv{barrier_optimum_4}$). Finally, the circular minimum-energy path computed in Section~\ref{sec:audit} connects $X_*^{(+1)}$ to $X_*^{(0)}$ across a saddle at $E_{\mathrm{sad}} = E_0 + \pv{saddle_excess_4}$ ($\Delta F = \pv{saddle_barrier_4}$), of index~1 within the family of planar circular states, which bounds the barrier above.
+Hence every path reaches at least $E_0 + \pv{case3_4}$, giving $\Delta F \ge \pv{case3_4} - (\pv{E1_4} - \pv{E0_4}) \approx \pv{barrier_cutoff_4} > 0$.
+
+Minimising $\Delta_{\mathrm{geom}}(L) + \min_{r_* \in [0,1]} \max\{2\sqrt{10}(r_* - r_*^3/3), 5L(1-r_*^2)^2\}$ numerically over $L > 0$ sharpens the global 3D lower bound to $E_0 + \pv{optimum_4}$ ($\Delta F \ge \pv{barrier_optimum_4}$).
+
+Finally, the circular minimum-energy path computed in Section~\ref{sec:audit} connects $X_*^{(+1)}$ to $X_*^{(0)}$ across a saddle at $E_{\mathrm{sad}} = E_0 + \pv{saddle_excess_4}$ ($\Delta F = \pv{saddle_barrier_4}$), of index~1 within the family of planar circular states, which bounds the barrier above.
 \end{proof}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig02_phase_slip_barrier.png}
+\includegraphics[width=\textwidth]{figures/fig13_phase_slip_barrier.png}
 \caption{Plot of computed numbers: the energy above $E_0$ of the circular states on the phase-slip path of Theorem~\ref{thm:barrier}, each the least energy among planar circular states with the normal field held at $\psi(0) = m$, as $m$ falls from $\pv{path_m_first}$ to $\pv{path_top_m}$, where the energy is highest, at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$ and $\alpha_{\mathrm{ex}} = 0$, with the energy $E_{\pm 1}$ of the start, the saddle, and the two lower bounds of the theorem. The path is one path within the circular family; the lower bounds hold for every path.}
 \label{fig:barrier}
 \end{figure}
@@ -214,18 +226,22 @@ where $H_n$ is Hermitian $4 \times 4$ and polynomial in $n$. The blocks $H_n$ ar
 The symbolic and interval steps of (i)--(iii) are carried out by the script \texttt{proofs/\allowbreak local-minimality/\allowbreak local\_minimality.py} in the code that builds this paper, which stops without output if any of them fails.
 \end{proof}
 
-The proof uses no smoothness of $E_M$, no holomorphic extension and no bound like $M(\rho_c)$. It gives no explicit value of $\varepsilon$, which would need a bound on the third derivative of $G$, and it says nothing about weaker topologies or other parameter values. The circles with $Lk = +1$ and $Lk = -1$ are mirror images, so they have the same blocks. Figure~\ref{fig:coercivity} shows, as floating-point numbers, how far each Fourier mode is from losing positivity on $\Sigma$. The least ratio of $D^2G(0)$ to the norm of $X$ is $\pv{minratio_0}$ for $Lk = 0$ and $\pv{minratio_1}$ for $Lk = \pm 1$, both at $n = \pv{minmode_1}$, and the ratios tend to $\pv{limratio_0}$ and $\pv{limratio_1}$ as $n \to \infty$.
+The proof uses no smoothness of $E_M$, no holomorphic extension and no bound like $M(\rho_c)$. It gives no explicit value of $\varepsilon$, which would need a bound on the third derivative of $G$, and it says nothing about weaker topologies or other parameter values.
+
+The circles with $Lk = +1$ and $Lk = -1$ are mirror images, so they have the same blocks.
+
+Figure~\ref{fig:coercivity} shows, as floating-point numbers, how far each Fourier mode is from losing positivity on $\Sigma$. The least ratio of $D^2G(0)$ to the norm of $X$ is $\pv{minratio_0}$ for $Lk = 0$ and $\pv{minratio_1}$ for $Lk = \pm 1$, both at $n = \pv{minmode_1}$, and the ratios tend to $\pv{limratio_0}$ and $\pv{limratio_1}$ as $n \to \infty$.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig03_minimality_schematic.png}
+\includegraphics[width=\textwidth]{figures/fig15_minimality_schematic.png}
 \caption{Schematic: (a) the coordinates~\eqref{eq:polar_chart} about the circle, with the change of radius $R_*u$, the height $R_*w$ and the angle $Lk\,\varphi + \theta$ of $v$ in the frame $(e_1, e_2)$; (b) a landscape of energy near the circle, whose floor, the orbit of rigid motions and turns of $v$, is flat and is crossed by the slice $\Sigma$; (c) along $\Sigma$ the energy rises at least as $c\,\|\hat{x}\|^2$, the inequality~\eqref{eq:quadratic_growth}. Panels (b) and (c) illustrate the meaning of Proposition~\ref{prop:localmin} and are not plots of $F_C$.}
 \label{fig:localmin_schematic}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig04_coercivity_by_mode.png}
+\includegraphics[width=\textwidth]{figures/fig16_coercivity_by_mode.png}
 \caption{Plot of computed numbers: the least eigenvalue of the block $H_n$ of~\eqref{eq:fourier_blocks}, measured against the norm of $X$ and restricted to the coordinates that $\Sigma$ leaves free, for $n = 0$ to $60$, at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\lambda = \pv{lambda}$, with its limit as $n \to \infty$ (dashed). Every value is positive; the proof of Proposition~\ref{prop:localmin} establishes this in interval arithmetic for every $n$.}
 \label{fig:coercivity}
 \end{figure}
