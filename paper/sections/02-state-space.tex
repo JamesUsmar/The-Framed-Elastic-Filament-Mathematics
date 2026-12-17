@@ -24,6 +24,15 @@ If any local oriented orthonormal normal frame $(e_1, e_2)$ is chosen along $\ga
 \end{equation}
 Thus the intrinsic normal-bundle formulation automatically fixes the covariant phase coupling $q_\theta = 1$ and removes local $SO(2)$ frame-gauge redundancy identically. We take the radial modulus $r = |v|$ as the amplitude/inversion degree of freedom; this is a modelling choice, and unlike a two-well inversion depth the modulus cannot change sign.
 
+Figure~\ref{fig:normal_plane} shows the normal plane at one point of $\gamma$, with an oriented orthonormal frame $(e_1, e_2)$ in it and the vector $v$ given by its modulus $r$ and its angle $\theta$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_normal_plane.jpg}
+\caption{Schematic: the normal plane at a point of $\gamma$, drawn as a glass disc perpendicular to the unit tangent $T$ (steel). In it lie $e_1$ and $e_2$ of an oriented orthonormal normal frame (grey; the frame drawn is right-handed, $e_1 \times e_2 = T$) and $v$ (orange), since $v \cdot T = 0$. The arc marks the angle $\theta$ from $e_1$ to $v$ and the orange arrow's length is $r = |v|$: $v = r(\cos\theta\,e_1 + \sin\theta\,e_2)$. Thinner orange arrows show $v$ elsewhere. All arrows share one scale; curve, field and frame are illustrative.}
+\label{fig:normal_plane}
+\end{figure}
+
 \begin{definition}[Constrained Abelian--Higgs filament functional]
 For fixed positive dimensionless constants $\alpha_T, \alpha_K, \alpha_\theta, \lambda, \alpha_{\mathrm{ex}} > 0$, define
 \begin{equation}
@@ -36,6 +45,15 @@ F_C[\gamma, v] := \alpha_T L[\gamma]
 \end{equation}
 where $L[\gamma] = \int_{S^1}|\dot{\gamma}(u)|\,du$ is the filament length and $E_M[\gamma]$ is the M\"obius self-repulsion energy \cite{Freedman1994} normalised so that every round circle attains the global minimum $E_M[\text{circle}] = 4$. The finite-cost domain is $\mathcal{D}_F = \{X = (\gamma, v) : F_C[X] < \infty\}$.
 \end{definition}
+
+Figure~\ref{fig:five_costs} shows, on one illustrative shape, how each of the five terms of~\eqref{eq:FC} is spread along the loop.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_five_costs.jpg}
+\caption{Schematic: one framed filament shown five times, each copy painted by the density per unit length of one term of~\eqref{eq:FC}: the length $L$ (uniform), the bending $\int_\gamma |K|^2\,ds$, the turning and stretching of the arrow $\int_\gamma |\nabla_s^\perp v|^2\,ds$, how far the arrow's size is from one, $\int_\gamma (|v|^2-1)^2\,ds$, and the self-repulsion $E_M$. Each copy has its own scale, from pale (least) to dark (most). Arrows $v$ appear on the copies whose terms depend on $v$. The shape is illustrative; the shades are computed from it.}
+\label{fig:five_costs}
+\end{figure}
 
 Every term in~\eqref{eq:FC} is invariant under orientation-preserving rigid motions $SE(3)$ and orientation-preserving reparametrisations $\mathrm{Diff}^+(S^1)$, as well as under global $U(1)$ rotations of $v$ in the normal plane, for every $\gamma$: rotation by a fixed angle commutes with $\nabla_s^\perp$. The physical quotient space is
 \begin{equation}
@@ -60,6 +78,23 @@ S_{\mathrm{phase}} := \big\{(\gamma, v) \in \mathcal{D}_F : \min_{S^1}|v| = 0\bi
 \end{equation}
 the normalised vector field $\hat{v} = v/|v|$ defines a framed embedded curve with integer linking number $Lk(\gamma, \hat{v}) = Wr[\gamma] + Tw[\gamma, \hat{v}] \in \mathbb{Z}$ \cite{Calugareanu1961, White1969, Fuller1971}. Crucially, $S_{\mathrm{phase}}$ has \emph{finite} energy under $F_C$, allowing linking number to be metastable rather than permanently frozen.
 
+Figure~\ref{fig:linking_number} shows the linking number $Lk(\gamma, \hat{v})$ on three flat rings whose normal fields wind round them $0$, $1$ and $2$ times. Figure~\ref{fig:twist_and_writhe} shows three framed curves with the same linking number, $Lk = 1$, shared differently between writhe and twist.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_linking_number.jpg}
+\caption{Schematic: three flat round rings $\gamma$ (blue) carrying unit normal fields $v$ that wind round them $0$, $1$ and $2$ times in one trip round the ring, each drawn as a two-faced band from $\gamma$ to the ring pushed along $v$ (orange). The orange curve is linked with $\gamma$ as many times and in the picture crosses it $0$, $2$ and $4$ times, by turns over and under. The integers $Lk(\gamma, \hat{v})$ are computed from the shapes drawn; their proportions are for illustration.}
+\label{fig:linking_number}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_twist_and_writhe.jpg}
+\caption{Schematic: three separate framed curves with the same linking number, $Lk = 1$, shared differently between writhe and twist as the identity $Lk(\gamma, \hat{v}) = Wr[\gamma] + Tw[\gamma, \hat{v}]$ allows, each drawn as in Figure~\ref{fig:linking_number}. Left, a flat ring, whose writhe is $0$; middle, a loop bent out of its plane; right, a loop close to a figure of eight. Under each, the writhe and the twist are computed separately from the curve and field drawn and rounded to two decimals; the shapes are chosen for illustration.}
+\label{fig:twist_and_writhe}
+\end{figure}
+
 \begin{plainwords}
-This section sets the object up precisely. The loop may not cross itself, and the sideways arrow must always stand at right angles to the string. The energy adds up five costs: the length of the loop, how sharply it bends, how quickly the arrow turns or changes size as you move along the loop, how far the arrow's size is from one, and a cost that pushes distant parts of the loop apart so that it cannot pass through itself. Two whole numbers describe a shape and cannot change under a small nudge: the kind of knot the loop is tied in, and the linking number, which counts how many times the arrow winds round the string in one trip round the loop. The linking number can change only if the arrow shrinks to nothing somewhere, and that costs a finite amount of energy rather than an infinite one.
+This section sets the object up precisely. The loop may not cross itself, and the sideways arrow must always stand at right angles to the string. The energy adds up five costs (Figure~\ref{fig:five_costs}): the length of the loop, how sharply it bends, how quickly the arrow turns or changes size as you move along the loop, how far the arrow's size is from one, and a cost that pushes distant parts of the loop apart so that it cannot pass through itself. Two whole numbers describe a shape and cannot change under a small nudge: the kind of knot the loop is tied in, and the linking number, which counts how many times the arrow winds round the string in one trip round the loop (Figure~\ref{fig:linking_number}). The linking number can change only if the arrow shrinks to nothing somewhere, and that costs a finite amount of energy rather than an infinite one.
 \end{plainwords}
+\FloatBarrier

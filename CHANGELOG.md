@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### Added (17 December 2026)
+
+- On the author's request of 16 December 2026, eighteen figures that are photographs of three-dimensional models rendered with Blender's Python module: 1, the framed filament; 2, the normal plane and its frame; 3, the five costs of F_C; 4, the linking number; 5, twist and writhe; 6, four ways a minimising sequence could fail to settle; 7, the energy floors of three knot classes; 8, the circular equilibria with Lk = 0 to 3; 9, the moves and deformations of a circle; 11, the circle with Lk = 2 below, inside and above its window; 12, six states on a path of steepest descent through the phase slip; 14, the barrier of Theorem 4.4 as a landscape; 17, rigid twists of cages of two, three and four strands; 18, tangent discs; 19, two laws of motion; 20, the hypotheses of the CHSH bound; 21, worldsheets under an added action; 22, separate loops under one extension of F_C. Each has its own script, a picture 2000 pixels wide, the Blender file of its scene and a record of its inputs; its caption says whether it is a schematic or a plot of computed numbers, a sentence in the text points to it, and all but Figures 2 and 5 are also pointed to from the paragraphs in plain words. The captions, the lettering and the pointing sentences are proposed for the author's reading.
+- `figures/studio.py`, the shared studio of the rendered figures, which stops a figure whose lettering leaves the picture or whose labels overlap; `figures/geometry.py`, the curves, frames and fields of the models; `requirements-render.txt`, Blender's module, which the build of the paper does not need; and their tests.
+- `filament/barrier.py` computes the two curves of steepest descent from the circular saddle to the circles with Lk = 1 and Lk = 0, in the measure dR² + ∫|dψ|² dφ, into `results/barrier.json` for Figure 12; the results that were there are unchanged.
+- `python -m filament figures --rendered` runs the rendered figures too, and `--only` the scripts whose names contain a given text.
+
+### Changed (17 December 2026)
+
+- On the author's answer of 17 December 2026 the frame of the chart is e1 = e2 × T, pointing to the circle's centre, in `filament/hessian.py`, `filament/minimality.py`, `proofs/local-minimality/` (run again; every guard passed), the sentence of Section 4.4 and panel (a) of Figure 15. Theorem 4.1 is printed as before and Lk is the usual linking number; a test holds the signs that Theorem 4.1 prints.
+- Pagination and paragraphs, on the author's request of 16 December 2026: long paragraphs are split where a sentence ends, with no word changed, in the abstract, in Sections 1, 4, 5 and 7 and in the longer paragraphs in plain words; Section 6's four items are Sections 6.1 to 6.4; the preamble keeps a heading, a statement or a paragraph's first lines from standing alone at the foot of a page and lets more figures share a page.
+- The figures are numbered by their place in the PDF. The four drawn ones are now Figures 10 (the window of Lk = 2), 13 (the phase-slip path), 15 (the schematic of Proposition 4.5) and 16 (the coercivity by Fourier mode), and their files are renamed with them; their pictures are unchanged.
+- Corollary 3.2 and Remark 5.2 have labels, so that captions can refer to them; nothing printed changes.
+- `figures/common.py`: the SVG of a drawn figure no longer changes from run to run, and a figure that asks for a result file that does not exist stops.
+- The account of the circular path in `filament/barrier.py` no longer calls its states the least energy with ψ(0) held; the caption of Figure 13, which does, waits on the author with three other questions from the review he supplied on 16 December 2026 (`docs/decisions-for-james.md`).
+
 ### Changed (16 December 2026)
 
 - On the author's answer of 16 December 2026, Section 6 cites Clauser, Horne, Shimony and Holt (1969) for the CHSH combination, with the entry in the bibliography and its row in `registers/references.csv`, and Section 5 points forward to item 4 of Section 6 from Remark 5.2 and from its paragraph in plain words. The quantum value 2√2 is still quoted as the standard one without a citation: the source proposed for it (Cirel'son 1980, doi 10.1007/BF00417500) could not be opened, so it is held.

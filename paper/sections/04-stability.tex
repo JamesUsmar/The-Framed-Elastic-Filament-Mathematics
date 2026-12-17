@@ -62,6 +62,22 @@ Because the $(d_1, d_2)$ submatrix is invertible for all $n \ge 1$, taking the S
 The radial eigenvalue is smallest at $n = 1$, giving~\eqref{eq:eckhaus}. The $2\times 2$ geometric block at order $n$ has determinant proportional to $\alpha_K^2(n^2 - 1) - \alpha_\theta^2 r_0^4 Lk^2$; at $n = 1$ all four geometric modes are exact rigid-motion zero modes, while for $n \ge 2$ positivity is controlled by $n = 2$, giving~\eqref{eq:michell}.
 \end{proof}
 
+Figure~\ref{fig:circular_equilibria} shows the four circles of Table~\ref{tab:test1} to one scale, with the outcome of the two criteria at $\alpha_{\mathrm{ex}} = 0$. Figure~\ref{fig:fourier_modes} shows, on the circle with $Lk = 0$, the moves that cost no energy and an example from each of the three blocks.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig08_circular_equilibria.jpg}
+\caption{Plot of computed numbers: the circular equilibria of Theorem~\ref{thm:eckhaus_michell} with $Lk = 0, 1, 2, 3$ at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\lambda = \pv{lambda}$ (Table~\ref{tab:test1}), each field $v$ turned through a quarter turn, which changes no term of~\eqref{eq:FC}. Radii $R_*$ are to scale and arrow lengths proportional to $r_0$, both from~\eqref{eq:circ_eq}; tube thickness and arrow count are for illustration. The words give the outcome at $\alpha_{\mathrm{ex}} = 0$ of the arrow-size test, the Eckhaus criterion~\eqref{eq:eckhaus}, and of the bending test, the Michell criterion~\eqref{eq:michell}.}
+\label{fig:circular_equilibria}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_fourier_modes.jpg}
+\caption{Schematic: the circle with $Lk = 0$ of Theorem~\ref{thm:eckhaus_michell}, moved or deformed, with its arrows turned upright, which changes no term of~\eqref{eq:FC}; a frosted circle marks where it was. Upper row, in grey: the moves that cost no energy, the six directions that the slice~\eqref{eq:slice} removes. Lower row: examples from the theorem's three blocks, the homogeneous mode $n = 0$, an internal amplitude mode ($n = 1$) and two geometric bending--writhe modes ($n = 2$), the last with $\delta\theta = -\tilde{w}$. Amounts are exaggerated to be seen.}
+\label{fig:fourier_modes}
+\end{figure}
+
 \begin{remark}[Re-entrant $Lk = 2$ stability window]
 \label{rem:window}
 In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$), $Lk = 2$ is Michell-unstable whenever $\alpha_\theta = \alpha_K$ since $2 > \sqrt{3}$. At finite $\lambda$, however, the coupling~\eqref{eq:circ_eq} depresses $r_0^2$ and softens the effective twist stiffness $\alpha_\theta r_0^2$. For $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, this creates a genuine re-entrant stability window $\pv{lk2_low_4} < \lambda < \pv{lk2_high_4}$ in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations before hardening into $n = 2$ buckling at larger $\lambda$.
@@ -74,8 +90,19 @@ In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$), $Lk = 2$ is Mich
 \label{fig:window}
 \end{figure}
 
+Figure~\ref{fig:two_instabilities} shows the circle with $Lk = 2$ below, inside and above the window of Remark~\ref{rem:window}, and on either side of it the direction in which its energy first falls.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_two_instabilities.jpg}
+\caption{Schematic: the circle with $Lk = 2$ at $\alpha_{\mathrm{ex}} = 0$, below, inside and above the window of Remark~\ref{rem:window}; the value of $\lambda$ below the window lies half way between the window's lower end and $\pv{exists_lk2}$, above which the circle exists. Radii $R_*$ are to scale, arrow lengths proportional to $|v|$, and arrows turned a half turn, which changes no term of~\eqref{eq:FC}. Exaggerated displacements show only the direction in which the energy first falls: left, mode $n = 1$ less a rigid motion, as the Eckhaus criterion~\eqref{eq:eckhaus} fails; right, mode $n = 2$, as the Michell criterion~\eqref{eq:michell} fails.}
+\label{fig:two_instabilities}
+\end{figure}
+
 \begin{plainwords}
-A flat round loop whose arrow winds round it a whole number of times is a balanced shape, and Theorem~\ref{thm:eckhaus_michell} gives its radius and the arrow's size by a formula. To find out whether such a ring is stable, the paper nudges it in every possible way and checks whether the energy always goes up. The nudges fall into separate groups that do not affect one another: changes in the arrow's size, and bendings of the loop. Each group gives one simple test. At the settings used in this paper, rings whose arrow winds once or not at all pass both tests, while rings whose arrow winds two or three times fail the bending test and would buckle. A ring whose arrow winds twice is stable only for a middle range of the setting $\lambda$, the stiffness of the arrow's size, as Figure~\ref{fig:window} shows. The tests are exact when the cost that keeps the loop from passing through itself is switched off; with it switched on they still guarantee stability, but they might miss some rings that are stable.
+A flat round loop whose arrow winds round it a whole number of times is a balanced shape (Figure~\ref{fig:circular_equilibria}), and Theorem~\ref{thm:eckhaus_michell} gives its radius and the arrow's size by a formula. To find out whether such a ring is stable, the paper nudges it in every possible way and checks whether the energy always goes up. The nudges fall into separate groups that do not affect one another: changes in the arrow's size, and bendings of the loop (Figure~\ref{fig:fourier_modes}). Each group gives one simple test.
+
+At the settings used in this paper, rings whose arrow winds once or not at all pass both tests, while rings whose arrow winds two or three times fail the bending test and would buckle. A ring whose arrow winds twice is stable only for a middle range of the setting $\lambda$, the stiffness of the arrow's size, as Figure~\ref{fig:window} shows; Figure~\ref{fig:two_instabilities} shows how it would give way on either side of that range. The tests are exact when the cost that keeps the loop from passing through itself is switched off; with it switched on they still guarantee stability, but they might miss some rings that are stable.
 \end{plainwords}
 
 \FloatBarrier
@@ -167,6 +194,15 @@ Minimising $\Delta_{\mathrm{geom}}(L) + \min_{r_* \in [0,1]} \max\{2\sqrt{10}(r_
 Finally, the circular minimum-energy path computed in Section~\ref{sec:audit} connects $X_*^{(+1)}$ to $X_*^{(0)}$ across a saddle at $E_{\mathrm{sad}} = E_0 + \pv{saddle_excess_4}$ ($\Delta F = \pv{saddle_barrier_4}$), of index~1 within the family of planar circular states, which bounds the barrier above.
 \end{proof}
 
+Figure~\ref{fig:phase_slip_states} shows six planar circular states on one path of steepest descent from the circular saddle of Theorem~\ref{thm:barrier}: $Lk = 1$ from $X_*^{(+1)}$ over the saddle, where $\min|v|$ is small but positive, until $v$ vanishes at one point just beyond it, and $Lk = 0$ from there down to $X_*^{(0)}$. Figure~\ref{fig:barrier_landscape} sets the energies of Theorem~\ref{thm:barrier} as heights in a schematic landscape: no path from a side basin to the middle one stays below the glass, and one computed circular path crosses a pass above it, so the least barrier lies between those two levels.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_phase_slip_states.jpg}
+\caption{Plot of computed numbers: six planar circular states at $\alpha_{\mathrm{ex}} = 0$ on one path of steepest descent, not a motion in time (Section~\ref{sec:obs_dynamics}), from the saddle of Theorem~\ref{thm:barrier} to the circles with $Lk = 1$ and $Lk = 0$. Radii, post heights (energy above $E_0$) and arrow lengths ($|v|$) are to separate scales; the rest is illustrative. The dark arrow is short but non-zero at the saddle, vanishes just beyond it (the ball), then points outwards. The theorem's lower bounds hold for every path.}
+\label{fig:phase_slip_states}
+\end{figure}
+
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig13_phase_slip_barrier.png}
@@ -174,8 +210,17 @@ Finally, the circular minimum-energy path computed in Section~\ref{sec:audit} co
 \label{fig:barrier}
 \end{figure}
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig14_barrier_landscape.jpg}
+\caption{Schematic: the energies of Theorem~\ref{thm:barrier} as heights in a landscape that only illustrates the infinite-dimensional space of states; balls mark the circles with $Lk = -1$, $0$ and $+1$. Only heights are to scale, as energy above $E_0$: the floors; the glass, at the proved level that every path from a side basin to the middle must reach; collars there and at the sharper, numerically optimised level; the passes, at the saddle of one computed circular path, which bounds the barrier above.}
+\label{fig:barrier_landscape}
+\end{figure}
+
 \begin{plainwords}
-In a simpler limit, where the arrow's size is held fixed at one, Proposition~\ref{prop:cauchy} estimates how far a stable ring can be pushed and still be the lowest point near it. That estimate rests on a bound that the paper assumes and does not prove. The last result of the section asks how much extra energy it takes to turn a ring whose arrow winds once into a ring whose arrow does not wind at all. Any way of doing it must make the arrow vanish somewhere, and the paper proves that every way costs at least about $\pv{barrier_cutoff_3}$ units of energy above the starting ring, or about $\pv{barrier_optimum_3}$ once a computer search over the length of the loop is added. A computer also finds one particular way through that keeps the loop round and costs about $\pv{saddle_barrier_3}$, so the least cost lies between those two figures, as Figure~\ref{fig:barrier} shows. Such a barrier is what lets the linking number stay the same for a long time without being fixed for ever.
+In a simpler limit, where the arrow's size is held fixed at one, Proposition~\ref{prop:cauchy} estimates how far a stable ring can be pushed and still be the lowest point near it. That estimate rests on a bound that the paper assumes and does not prove.
+
+The last result of the section asks how much extra energy it takes to turn a ring whose arrow winds once into a ring whose arrow does not wind at all. Any way of doing it must make the arrow vanish somewhere, and the paper proves that every way costs at least about $\pv{barrier_cutoff_3}$ units of energy above the starting ring, or about $\pv{barrier_optimum_3}$ once a computer search over the length of the loop is added. A computer also finds one particular way through that keeps the loop round and costs about $\pv{saddle_barrier_3}$, so the least cost lies between those two figures, as Figure~\ref{fig:barrier} shows. Figure~\ref{fig:phase_slip_states} shows the rings along that way through, and Figure~\ref{fig:barrier_landscape} pictures the result as a landscape. Such a barrier is what lets the linking number stay the same for a long time without being fixed for ever.
 \end{plainwords}
 \FloatBarrier
 
@@ -247,6 +292,10 @@ Figure~\ref{fig:coercivity} shows, as floating-point numbers, how far each Fouri
 \end{figure}
 
 \begin{plainwords}
-A shape is a \emph{local minimum} if every shape close to it has more energy. Earlier in this section the paper showed that each small wobble of the three rings, taken on its own, raises the energy. That is not quite enough, because wobbles can combine, and a ring can also be slid, tilted or have its arrow turned without any change of energy at all. Proposition~\ref{prop:localmin} deals with both. It first puts any nearby shape back in place, by sliding and tilting it and turning its arrow, as panel (b) of Figure~\ref{fig:localmin_schematic} shows. It then shows that the energy rises at least as fast as the square of the distance that is left, as in panel (c). Part of the proof is done by computer, using arithmetic that keeps track of its own rounding errors, so the result is a proof and not an estimate. Figure~\ref{fig:coercivity} shows that every kind of wobble has a safety margin above zero. So the three rings at these settings really are the lowest points near themselves. The proof does not say how far away the nearest shape with less energy might be.
+A shape is a \emph{local minimum} if every shape close to it has more energy. Earlier in this section the paper showed that each small wobble of the three rings, taken on its own, raises the energy. That is not quite enough, because wobbles can combine, and a ring can also be slid, tilted or have its arrow turned without any change of energy at all.
+
+Proposition~\ref{prop:localmin} deals with both. It first puts any nearby shape back in place, by sliding and tilting it and turning its arrow, as panel (b) of Figure~\ref{fig:localmin_schematic} shows. It then shows that the energy rises at least as fast as the square of the distance that is left, as in panel (c).
+
+Part of the proof is done by computer, using arithmetic that keeps track of its own rounding errors, so the result is a proof and not an estimate. Figure~\ref{fig:coercivity} shows that every kind of wobble has a safety margin above zero. So the three rings at these settings really are the lowest points near themselves. The proof does not say how far away the nearest shape with less energy might be.
 \end{plainwords}
 \FloatBarrier

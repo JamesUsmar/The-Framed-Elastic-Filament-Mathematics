@@ -27,10 +27,10 @@
 \definecolor{plainwordsbg}{rgb}{0.93,0.95,0.98}
 \newsavebox{\plainwordsmeasure}
 \newlength{\plainwordsroom}
-\NewEnviron{plainwords}{\sbox{\plainwordsmeasure}{\parbox{\linewidth}{\noindent\textbf{In plain words.}\ {} \BODY}}%
+\NewEnviron{plainwords}{\sbox{\plainwordsmeasure}{\parbox{\linewidth}{\setlength{\parskip}{0.45em}\noindent\textbf{In plain words.}\ {} \BODY}}%
   \par\setlength{\plainwordsroom}{\pagegoal}\addtolength{\plainwordsroom}{-\pagetotal}%
   \ifdim\dimexpr\ht\plainwordsmeasure+\dp\plainwordsmeasure+2\FrameSep\relax>\plainwordsroom\ifdim\plainwordsroom>0pt\newpage\fi\fi
-  \colorlet{shadecolor}{plainwordsbg}\begin{shaded}\noindent\textbf{In plain words.}\ {} \BODY\end{shaded}}
+  \colorlet{shadecolor}{plainwordsbg}\begin{shaded}\setlength{\parskip}{0.45em}\noindent\textbf{In plain words.}\ {} \BODY\end{shaded}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
 \setlist[itemize]{leftmargin=*,topsep=0.25em,itemsep=0.15em}

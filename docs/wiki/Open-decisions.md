@@ -13,4 +13,6 @@ Two are open, and the build uses the proposed wording for each:
 
 Four questions raised by a review the author supplied on 16 December 2026, which is not peer review, wait on his choice of wording: the caption of Figure 13, which describes the states on its path wrongly; lower bounds printed rounded up instead of down; the sentence of Remark 5.2 on halves and thirds; and coercivity in Theorem 3.1, which holds once each curve is moved so that γ(0) = 0. `docs/decisions-for-james.md` sets each out with the current text, the proposed text and what the finding rests on.
 
+The words of the eighteen rendered figures added on 17 December 2026, their captions, the lettering on them and the sentences that point to them, are Claude's and also wait on his reading.
+
 Also the author's: the paper's DOI, its licence, naming a version and releasing it.
