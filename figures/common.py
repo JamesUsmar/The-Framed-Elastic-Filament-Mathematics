@@ -6,7 +6,8 @@ holds what those scripts share, so that each of them is about its picture. It dr
 What it reads: ``results/MANIFEST.json`` and the result files a figure asks for (through ``filament.results.load``),
 and ``params/`` through ``filament.params``. What it writes: through ``save``, ``figNN_topic.png`` for the PDF and
 the LaTeX, ``figNN_topic.svg`` for web pages, and ``figNN_topic.json``, the record of what the figure was drawn from,
-beside its script.
+beside its script. A figure that is rendered as a three-dimensional model is written by ``figures/studio.py``
+instead, as ``figNN_topic.jpg`` with its Blender file, and its record is written here by ``write_record``.
 
 Guards (each stops the script with a ``FigureError`` and writes nothing):
 
@@ -17,7 +18,8 @@ Guards (each stops the script with a ``FigureError`` and writes nothing):
   parameter (``result``);
 * a figure that was drawn from files that have since changed is reported as stale (``stale``).
 
-How it is used: a figure's script calls ``style()`` first, draws with matplotlib, and ends with ``save``.
+How it is used: a figure's script calls ``style()`` first, draws with matplotlib, and ends with ``save``; the script
+of a rendered figure opens a ``Stage`` of ``figures/studio.py`` and ends with its ``finish``.
 """
 from __future__ import annotations
 
@@ -44,6 +46,7 @@ BASE_PT, SMALL_PT = 10.0, 9.0
 DPI = 400
 BLUE, ORANGE = "#2a78d6", "#eb6834"
 INK, GREY, PALE = "#1a1a19", "#6b6b6b", "#dfe7f2"
+KINDS = ("schematic", "plot of computed numbers")
 
 
 class FigureError(RuntimeError):
@@ -97,27 +100,51 @@ def model() -> dict[str, Any]:
         raise FigureError(str(error)) from error
 
 
-def _inputs(script: Path, names: list[str]) -> dict[str, str]:
-    """The SHA-256 of a figure's script, of ``figures/common.py``, of ``params/model.json`` and of each result read."""
-    files = [script, FIGURES / "common.py", PARAMS / "model.json"] + [RESULTS / n for n in names]
+def _inputs(script: Path, names: list[str], extra: tuple | list = ()) -> dict[str, str]:
+    """The SHA-256 of a figure's script, of ``figures/common.py``, of ``params/model.json``, of any further file named
+    and of each result read."""
+    files = [script, FIGURES / "common.py", PARAMS / "model.json"] + list(extra) + [RESULTS / n for n in names]
     return {rel(f): sha256_file(f) for f in files}
+
+
+def write_record(script: str | Path, names: list[str], kind: str, extra: tuple | list = (),
+                 more: dict[str, Any] | None = None) -> None:
+    """Write ``figNN_topic.json``, the record of what a figure was made from, beside its script.
+
+    ``extra`` names further files the figure depends on, whose hashes join those of the record, and ``more`` adds
+    entries that describe the picture. Stops unless the figure is a schematic or a plot of computed numbers.
+    """
+    if kind not in KINDS:
+        raise FigureError(f"a figure is a schematic or a plot of computed numbers, not {kind!r}")
+    path = Path(script).resolve()
+    record = {"figure": path.stem, "kind": kind, "inputs": _inputs(path, names, extra)}
+    record.update(more or {})
+    write_json(path.with_suffix(".json"), record)
 
 
 def save(fig, script: str, names: list[str], kind: str) -> None:
     """Write the figure as PNG and SVG beside its script, with the record of what it was drawn from."""
-    if kind not in ("schematic", "plot of computed numbers"):
+    if kind not in KINDS:
         raise FigureError(f"a figure is a schematic or a plot of computed numbers, not {kind!r}")
     path = Path(script).resolve()
     stem = path.with_suffix("")
     fig.savefig(stem.with_suffix(".png"), metadata={"Software": None})
     fig.savefig(stem.with_suffix(".svg"), metadata={"Date": None, "Creator": None})
-    write_json(stem.with_suffix(".json"), {"figure": path.stem, "kind": kind, "inputs": _inputs(path, names)})
+    write_record(path, names, kind)
+
+
+def picture(script: Path) -> Path | None:
+    """The picture a figure's script has written for the PDF: its PNG, or its JPEG if the figure is rendered."""
+    for suffix in (".png", ".jpg"):
+        if Path(script).with_suffix(suffix).exists():
+            return Path(script).with_suffix(suffix)
+    return None
 
 
 def stale(script: Path) -> list[str]:
     """The inputs of a figure that have changed since it was drawn; empty when it is up to date."""
     record = Path(script).with_suffix(".json")
-    if not record.exists() or not Path(script).with_suffix(".png").exists():
+    if not record.exists() or picture(script) is None:
         return [f"{rel(Path(script))} has not been run"]
     drawn = read_json(record)["inputs"]
     return [f for f, digest in drawn.items() if not (ROOT / f).exists() or sha256_file(ROOT / f) != digest]
