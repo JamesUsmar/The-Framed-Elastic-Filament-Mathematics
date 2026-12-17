@@ -422,7 +422,7 @@ L 34.406364 93.248745
    </g>
    <g id="text_2">
     <!-- $R_* w$ -->
-    <g style="fill: #eb6834" transform="translate(26.217506 108.87113) scale(0.09 -0.09)">
+    <g style="fill: #eb6834" transform="translate(26.217506 112.584445) scale(0.09 -0.09)">
      <defs>
       <path id="Cmmi10-6a" d="M 691 744 
 Q 691 878 727 1053 
@@ -679,7 +679,7 @@ z
    </g>
    <g id="text_6">
     <!-- $Lk\,\varphi+\theta$ -->
-    <g style="fill: #1a1a19" transform="translate(77.14413 74.888142) scale(0.09 -0.09)">
+    <g style="fill: #1a1a19" transform="translate(79.000787 84.375771) scale(0.09 -0.09)">
      <defs>
       <path id="Cmmi10-55" d="M 300 0 
 Q 238 0 238 84 
@@ -9672,8 +9672,8 @@ L 315.828041 146.98976
 " style="fill: none; stroke: #1a1a19; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_11">
-    <!-- orbit: same energy -->
-    <g style="fill: #1a1a19" transform="translate(240.16217 77.719346) scale(0.09 -0.09)">
+    <!-- orbit: -->
+    <g style="fill: #1a1a19" transform="translate(294.572795 63.580346) scale(0.09 -0.09)">
      <defs>
       <path id="NimbusSans-Regular-1b" d="M 1370 666 
 L 704 666 
@@ -9695,18 +9695,20 @@ z
      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(145.1875 0)"/>
      <use xlink:href="#NimbusSans-Regular-55" transform="translate(167.390625 0)"/>
      <use xlink:href="#NimbusSans-Regular-1b" transform="translate(195.09375 0)"/>
-     <use xlink:href="#NimbusSans-Regular-1" transform="translate(222.890625 0)"/>
-     <use xlink:href="#NimbusSans-Regular-54" transform="translate(250.6875 0)"/>
-     <use xlink:href="#NimbusSans-Regular-42" transform="translate(300.59375 0)"/>
-     <use xlink:href="#NimbusSans-Regular-4e" transform="translate(356.1875 0)"/>
-     <use xlink:href="#NimbusSans-Regular-46" transform="translate(439.484375 0)"/>
-     <use xlink:href="#NimbusSans-Regular-1" transform="translate(495.078125 0)"/>
-     <use xlink:href="#NimbusSans-Regular-46" transform="translate(522.875 0)"/>
-     <use xlink:href="#NimbusSans-Regular-4f" transform="translate(578.46875 0)"/>
-     <use xlink:href="#NimbusSans-Regular-46" transform="translate(634.0625 0)"/>
-     <use xlink:href="#NimbusSans-Regular-53" transform="translate(689.65625 0)"/>
-     <use xlink:href="#NimbusSans-Regular-48" transform="translate(722.65625 0)"/>
-     <use xlink:href="#NimbusSans-Regular-5a" transform="translate(777.453125 0)"/>
+    </g>
+    <!-- same energy -->
+    <g style="fill: #1a1a19" transform="translate(262.724045 74.380346) scale(0.09 -0.09)">
+     <use xlink:href="#NimbusSans-Regular-54"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(49.90625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4e" transform="translate(105.5 0)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(188.796875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(244.390625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(272.1875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4f" transform="translate(327.78125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(383.375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(438.96875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-48" transform="translate(471.96875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-5a" transform="translate(526.765625 0)"/>
     </g>
    </g>
    <g id="text_12">
@@ -9756,7 +9758,7 @@ z
    </g>
    <g id="text_13">
     <!-- $X_*$ -->
-    <g style="fill: #2a78d6" transform="translate(245.317741 92.096224) scale(0.1 -0.1)">
+    <g style="fill: #2a78d6" transform="translate(237.28828 94.158268) scale(0.1 -0.1)">
      <defs>
       <path id="Cmmi10-85" d="M 231 0 
 Q 166 0 166 84 

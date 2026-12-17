@@ -82,9 +82,9 @@ NEAR = 0.03                  # how near its place a density's greatest value mus
 WORDS_Y, SYMBOLS_Y, KEY_Y = (0.238, 0.176), 0.068, 0.925   # baselines: two lines of words, the symbols; the key's height
 KEY_HALF = (0.045, 0.014)    # half the width and half the height of the key's bar, as fractions of the picture
 COSTS = (("length", ("length",), "$L$", False),
-         ("bending", ("bending",), r"$\int\,|K|^2\,ds$", False),
-         ("turning and stretching", ("the arrow's turning", "and stretching"), r"$\int\,|\nabla_s^\perp v|^2\,ds$", True),
-         ("size", ("how far the arrow's", "size is from one"), r"$\int\,(|v|^2-1)^2\,ds$", True),
+         ("bending", ("bending",), r"$\int_\gamma\,|K|^2\,ds$", False),
+         ("turning and stretching", ("the arrow's turning", "and stretching"), r"$\int_\gamma\,|\nabla_s^\perp v|^2\,ds$", True),
+         ("size", ("how far the arrow's", "size is from one"), r"$\int_\gamma\,(|v|^2-1)^2\,ds$", True),
          ("self-repulsion", ("self-repulsion",), "$E_M$", False))   # the term, its words, its symbol, whether v is drawn
 
 

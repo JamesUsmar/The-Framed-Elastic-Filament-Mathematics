@@ -2,7 +2,7 @@
   "figure": "fig15_minimality_schematic",
   "inputs": {
     "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
-    "figures/fig15_minimality_schematic.py": "273b9bb4713decffca2a41183242804a0d97c9c496f2ef5a3b15e58913215c53",
+    "figures/fig15_minimality_schematic.py": "839f0390ae940456a572bbde44e6d8661aa3348dddda49c2239a0cd431c30040",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
   },
   "kind": "schematic"

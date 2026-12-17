@@ -50,7 +50,7 @@ def chart(ax) -> None:
     radius, x2, y2, h2 = _curve(p)
     ax.annotate("", xy=(x2, y2), xytext=(x2, y2 - h2), arrowprops=dict(arrowstyle="->", color=common.ORANGE,
                                                                       lw=1.2, shrinkA=0, shrinkB=0))
-    ax.text(x2 - 0.1, y2 - h2 - 0.14, r"$R_* w$", color=common.ORANGE, fontsize=common.SMALL_PT)
+    ax.text(x2 - 0.1, y2 - h2 - 0.2, r"$R_* w$", color=common.ORANGE, fontsize=common.SMALL_PT)
     q = 2.3                                          # where the frame and the normal field are shown, at the back left
     _, xq, yq, _ = _curve(q)
     e1 = -np.array([np.cos(q), TILT * np.sin(q)]) / np.hypot(np.cos(q), TILT * np.sin(q)) * 0.38   # to the centre
@@ -67,7 +67,7 @@ def chart(ax) -> None:
     arc = np.linspace(0, angle, 30)
     ax.plot(xq + 0.5 * (np.cos(arc) * e1[0] + np.sin(arc) * e2[0]),
             yq + 0.5 * (np.cos(arc) * e1[1] + np.sin(arc) * e2[1]), color=common.INK, lw=0.8)
-    ax.text(xq + 0.52, yq + 0.1, r"$Lk\,\varphi+\theta$", fontsize=common.SMALL_PT)
+    ax.text(xq + 0.55, yq - 0.02, r"$Lk\,\varphi+\theta$", fontsize=common.SMALL_PT, va="center")
     ax.text(0.0, -0.66, "the circle (dashed) and a nearby curve", ha="center", fontsize=common.SMALL_PT,
             color=common.GREY)
     ax.set_xlim(-1.35, 1.45)
@@ -88,11 +88,11 @@ def landscape(ax) -> None:
     ax.contourf(s, d, _energy(s, d), levels=12, cmap="Blues", alpha=0.55)
     ax.contour(s, d, _energy(s, d), levels=12, colors=common.GREY, linewidths=0.4)
     ax.plot([-1, 1], [0, 0], color=common.INK, lw=2.0)
-    ax.text(0.98, 0.06, "orbit: same energy", ha="right", fontsize=common.SMALL_PT, color=common.INK)
+    ax.text(0.98, 0.06, "orbit:\nsame energy", ha="right", va="bottom", fontsize=common.SMALL_PT, color=common.INK)
     ax.plot([0, 0], [-1, 1], color=common.ORANGE, lw=2.0)
     ax.text(0.06, 0.45, r"slice $\Sigma$", fontsize=common.SMALL_PT, color=common.ORANGE)
     ax.plot([0], [0], "o", color=common.BLUE, ms=5)
-    ax.text(-0.18, -0.16, r"$X_*$", color=common.BLUE)
+    ax.text(-0.06, -0.08, r"$X_*$", color=common.BLUE, ha="right", va="top")
     ax.set_xlabel("moving the circle, turning $v$")
     ax.set_ylabel("away from the orbit")
     ax.set_xticks([])

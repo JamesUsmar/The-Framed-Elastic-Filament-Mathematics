@@ -56,6 +56,7 @@
 \setlength{\@fpsep}{8pt plus 2fil}
 \setlength{\@fpbot}{0pt plus 1fil}
 \makeatother
+\patchcmd{\thebibliography}{\section*{\refname}}{\section*{\refname}\phantomsection\addcontentsline{toc}{section}{\refname}}{}{\PackageError{paper}{cannot list the references in the contents}{The heading of the bibliography is not the one expected.}}
 \AtBeginEnvironment{thebibliography}{\interlinepenalty=10000}
 \makeatletter
 \newcommand{\printtitle}{\@title}
@@ -86,8 +87,11 @@
 \pretocmd{\subsection}{\Needspace{8\baselineskip}}{}{}
 \pretocmd{\paragraph}{\Needspace{5\baselineskip}}{}{}
 
-\title{\textbf{Topological Metastability and Variational Existence for an Abelian--Higgs Framed Filament}\\[0.5em]
-\large A Reduced One-Field Model Related to Archematrix Mechanics}
+\newcommand{\papertitle}{Topological Metastability and Variational Existence for an Abelian\texorpdfstring{--}{\textendash}Higgs Framed Filament}
+\newcommand{\papersubtitle}{A Reduced One-Field Model Related to Archematrix Mechanics}
+\title{\textbf{\papertitle}\\[0.5em]
+\large \papersubtitle}
+\hypersetup{pdftitle={\papertitle: \papersubtitle},pdfauthor={James Alexander Usmar}}
 \author{{\large James Alexander Usmar}\\
 ORCID ID: 0009-0001-2491-1066\\
 Independent researcher, United Kingdom\\

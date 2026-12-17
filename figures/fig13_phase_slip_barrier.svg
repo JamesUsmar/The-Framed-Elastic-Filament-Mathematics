@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="470.551181pt" height="216pt" viewBox="0 0 470.551181 216" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="470.551181pt" height="259.2pt" viewBox="0 0 470.551181 259.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -15,8 +15,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 216 
-L 470.551181 216 
+   <path d="M 0 259.2 
+L 470.551181 259.2 
 L 470.551181 0 
 L 0 0 
 z
@@ -24,8 +24,8 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 36.508834 182.78976 
-L 467.550941 182.78976 
+    <path d="M 36.508834 176.58228 
+L 467.550941 176.58228 
 L 467.550941 3.00024 
 L 36.508834 3.00024 
 z
@@ -40,12 +40,12 @@ L 0 3.5
 " style="stroke: #1a1a19; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#shape1" x="403.35318" y="182.78976" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape1" x="403.35318" y="176.58228" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
       <!-- 0.2 -->
-      <g style="fill: #1a1a19" transform="translate(397.098884 196.35076) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(397.098884 190.14328) scale(0.09 -0.09)">
        <defs>
         <path id="NimbusSans-Regular-11" d="M 1760 4627 
 C 1338 4627 954 4435 717 4122 
@@ -99,12 +99,12 @@ z
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#shape1" x="311.642094" y="182.78976" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape1" x="311.642094" y="176.58228" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
       <!-- 0.3 -->
-      <g style="fill: #1a1a19" transform="translate(305.387797 196.35076) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(305.387797 190.14328) scale(0.09 -0.09)">
        <defs>
         <path id="NimbusSans-Regular-14" d="M 1414 2131 
 L 1485 2131 
@@ -139,12 +139,12 @@ z
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#shape1" x="219.931007" y="182.78976" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape1" x="219.931007" y="176.58228" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
       <!-- 0.4 -->
-      <g style="fill: #1a1a19" transform="translate(213.67671 196.35076) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(213.67671 190.14328) scale(0.09 -0.09)">
        <defs>
         <path id="NimbusSans-Regular-15" d="M 2093 1120 
 L 2093 0 
@@ -175,12 +175,12 @@ z
     <g id="xtick_4">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#shape1" x="128.21992" y="182.78976" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape1" x="128.21992" y="176.58228" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
       <!-- 0.5 -->
-      <g style="fill: #1a1a19" transform="translate(121.965624 196.35076) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(121.965624 190.14328) scale(0.09 -0.09)">
        <defs>
         <path id="NimbusSans-Regular-16" d="M 3046 4538 
 L 704 4538 
@@ -211,12 +211,12 @@ z
     <g id="xtick_5">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#shape1" x="36.508834" y="182.78976" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape1" x="36.508834" y="176.58228" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
       <!-- 0.6 -->
-      <g style="fill: #1a1a19" transform="translate(30.254537 196.35076) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(30.254537 190.14328) scale(0.09 -0.09)">
        <defs>
         <path id="NimbusSans-Regular-17" d="M 3187 3424 
 C 3078 4179 2592 4627 1901 4627 
@@ -247,7 +247,7 @@ z
     </g>
     <g id="text_6">
      <!-- $m = \psi(0)$, the normal field held at one point -->
-     <g style="fill: #1a1a19" transform="translate(156.779887 210.28976) scale(0.1 -0.1)">
+     <g style="fill: #1a1a19" transform="translate(156.779887 204.08228) scale(0.1 -0.1)">
       <defs>
        <path id="Cmmi10-45" d="M 494 109 
 Q 494 147 500 166 
@@ -762,12 +762,12 @@ L -3.5 0
 " style="stroke: #1a1a19; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#shape2" x="36.508834" y="179.587183" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape2" x="36.508834" y="173.490277" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
       <!-- 2.5 -->
-      <g style="fill: #1a1a19" transform="translate(17.00024 182.867683) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(17.00024 176.770777) scale(0.09 -0.09)">
        <use xlink:href="#NimbusSans-Regular-13"/>
        <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
        <use xlink:href="#NimbusSans-Regular-16" transform="translate(83.390625 0)"/>
@@ -777,12 +777,12 @@ L -3.5 0
     <g id="ytick_2">
      <g id="line2d_7">
       <g>
-       <use xlink:href="#shape2" x="36.508834" y="146.193617" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape2" x="36.508834" y="141.249669" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
       <!-- 3.0 -->
-      <g style="fill: #1a1a19" transform="translate(17.00024 149.474117) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(17.00024 144.530169) scale(0.09 -0.09)">
        <use xlink:href="#NimbusSans-Regular-14"/>
        <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
        <use xlink:href="#NimbusSans-Regular-11" transform="translate(83.390625 0)"/>
@@ -792,12 +792,12 @@ L -3.5 0
     <g id="ytick_3">
      <g id="line2d_8">
       <g>
-       <use xlink:href="#shape2" x="36.508834" y="112.80005" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape2" x="36.508834" y="109.009061" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
       <!-- 3.5 -->
-      <g style="fill: #1a1a19" transform="translate(17.00024 116.08055) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(17.00024 112.289561) scale(0.09 -0.09)">
        <use xlink:href="#NimbusSans-Regular-14"/>
        <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
        <use xlink:href="#NimbusSans-Regular-16" transform="translate(83.390625 0)"/>
@@ -807,12 +807,12 @@ L -3.5 0
     <g id="ytick_4">
      <g id="line2d_9">
       <g>
-       <use xlink:href="#shape2" x="36.508834" y="79.406484" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape2" x="36.508834" y="76.768454" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
       <!-- 4.0 -->
-      <g style="fill: #1a1a19" transform="translate(17.00024 82.686984) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(17.00024 80.048954) scale(0.09 -0.09)">
        <use xlink:href="#NimbusSans-Regular-15"/>
        <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
        <use xlink:href="#NimbusSans-Regular-11" transform="translate(83.390625 0)"/>
@@ -822,12 +822,12 @@ L -3.5 0
     <g id="ytick_5">
      <g id="line2d_10">
       <g>
-       <use xlink:href="#shape2" x="36.508834" y="46.012918" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape2" x="36.508834" y="44.527846" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_11">
       <!-- 4.5 -->
-      <g style="fill: #1a1a19" transform="translate(17.00024 49.293418) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(17.00024 47.808346) scale(0.09 -0.09)">
        <use xlink:href="#NimbusSans-Regular-15"/>
        <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
        <use xlink:href="#NimbusSans-Regular-16" transform="translate(83.390625 0)"/>
@@ -837,12 +837,12 @@ L -3.5 0
     <g id="ytick_6">
      <g id="line2d_11">
       <g>
-       <use xlink:href="#shape2" x="36.508834" y="12.619351" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
+       <use xlink:href="#shape2" x="36.508834" y="12.287238" style="fill: #1a1a19; stroke: #1a1a19; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_12">
       <!-- 5.0 -->
-      <g style="fill: #1a1a19" transform="translate(17.00024 15.899851) scale(0.09 -0.09)">
+      <g style="fill: #1a1a19" transform="translate(17.00024 15.567738) scale(0.09 -0.09)">
        <use xlink:href="#NimbusSans-Regular-16"/>
        <use xlink:href="#NimbusSans-Regular-f" transform="translate(55.59375 0)"/>
        <use xlink:href="#NimbusSans-Regular-11" transform="translate(83.390625 0)"/>
@@ -851,7 +851,7 @@ L -3.5 0
     </g>
     <g id="text_13">
      <!-- $F_C - E_0$ -->
-     <g style="fill: #1a1a19" transform="translate(10.29024 110.545) rotate(-90) scale(0.1 -0.1)">
+     <g style="fill: #1a1a19" transform="translate(10.29024 107.44126) rotate(-90) scale(0.1 -0.1)">
       <defs>
        <path id="Cmmi10-42" d="M 300 0 
 Q 238 0 238 84 
@@ -1043,52 +1043,52 @@ z
     </g>
    </g>
    <g id="line2d_12">
-    <path d="M 36.508834 123.113393 
-L 45.679942 120.707554 
-L 54.851051 118.263682 
-L 64.02216 115.78313 
-L 73.193268 113.26728 
-L 82.364377 110.717543 
-L 91.535486 108.135362 
-L 100.706594 105.522219 
-L 109.877703 102.87963 
-L 119.048812 100.209155 
-L 128.21992 97.5124 
-L 137.391029 94.79102 
-L 146.562138 92.046724 
-L 155.733246 89.281279 
-L 164.904355 86.496519 
-L 174.075464 83.694344 
-L 183.246572 80.876737 
-L 192.417681 78.04576 
-L 201.58879 75.203574 
-L 210.759898 72.35244 
-L 219.931007 69.494734 
-L 229.102116 66.63296 
-L 238.273224 63.769761 
-L 247.444333 60.907943 
-L 256.615442 58.050486 
-L 265.78655 55.200575 
-L 274.957659 52.361623 
-L 284.128768 49.537308 
-L 293.299876 46.731612 
-L 302.470985 43.948874 
-L 311.642094 41.193853 
-L 320.813202 38.471808 
-L 329.984311 35.788611 
-L 339.15542 33.150879 
-L 348.326528 30.566174 
-L 357.497637 28.043263 
-L 366.668746 25.592496 
-L 375.839854 23.226362 
-L 385.010963 20.960335 
-L 394.182072 18.814206 
-L 403.35318 16.814306 
-L 412.524289 14.997346 
-L 421.695398 13.417391 
-L 430.866506 12.158301 
-L 440.037615 11.351179 
-L 449.208724 11.172491 
+    <path d="M 36.508834 118.966322 
+L 45.679942 116.643548 
+L 54.851051 114.284054 
+L 64.02216 111.889146 
+L 73.193268 109.460159 
+L 82.364377 106.998455 
+L 91.535486 104.505428 
+L 100.706594 101.982507 
+L 109.877703 99.431156 
+L 119.048812 96.852884 
+L 128.21992 94.249238 
+L 137.391029 91.621818 
+L 146.562138 88.972272 
+L 155.733246 86.302308 
+L 164.904355 83.613695 
+L 174.075464 80.90827 
+L 183.246572 78.187944 
+L 192.417681 75.454711 
+L 201.58879 72.710655 
+L 210.759898 69.95796 
+L 219.931007 67.198921 
+L 229.102116 64.435953 
+L 238.273224 61.67161 
+L 247.444333 58.9086 
+L 256.615442 56.1498 
+L 265.78655 53.398286 
+L 274.957659 50.657353 
+L 284.128768 47.930552 
+L 293.299876 45.221727 
+L 302.470985 42.535067 
+L 311.642094 39.875166 
+L 320.813202 37.247104 
+L 329.984311 34.656547 
+L 339.15542 32.109887 
+L 348.326528 29.614423 
+L 357.497637 27.178618 
+L 366.668746 24.812467 
+L 375.839854 22.528027 
+L 385.010963 20.340238 
+L 394.182072 18.268208 
+L 403.35318 16.337356 
+L 412.524289 14.58313 
+L 421.695398 13.057725 
+L 430.866506 11.842106 
+L 440.037615 11.062851 
+L 449.208724 10.890333 
 " clip-path="url(#clip1)" style="fill: none; stroke: #2a78d6; stroke-width: 1.2; stroke-linecap: square"/>
     <defs>
      <path id="shape3" d="M 0 1.25 
@@ -1104,112 +1104,100 @@ z
 " style="stroke: #2a78d6"/>
     </defs>
     <g clip-path="url(#clip1)">
-     <use xlink:href="#shape3" x="36.508834" y="123.113393" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="45.679942" y="120.707554" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="54.851051" y="118.263682" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="64.02216" y="115.78313" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="73.193268" y="113.26728" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="82.364377" y="110.717543" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="91.535486" y="108.135362" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="100.706594" y="105.522219" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="109.877703" y="102.87963" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="119.048812" y="100.209155" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="128.21992" y="97.5124" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="137.391029" y="94.79102" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="146.562138" y="92.046724" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="155.733246" y="89.281279" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="164.904355" y="86.496519" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="174.075464" y="83.694344" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="183.246572" y="80.876737" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="192.417681" y="78.04576" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="201.58879" y="75.203574" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="210.759898" y="72.35244" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="219.931007" y="69.494734" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="229.102116" y="66.63296" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="238.273224" y="63.769761" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="247.444333" y="60.907943" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="256.615442" y="58.050486" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="265.78655" y="55.200575" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="274.957659" y="52.361623" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="284.128768" y="49.537308" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="293.299876" y="46.731612" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="302.470985" y="43.948874" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="311.642094" y="41.193853" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="320.813202" y="38.471808" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="329.984311" y="35.788611" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="339.15542" y="33.150879" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="348.326528" y="30.566174" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="357.497637" y="28.043263" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="366.668746" y="25.592496" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="375.839854" y="23.226362" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="385.010963" y="20.960335" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="394.182072" y="18.814206" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="403.35318" y="16.814306" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="412.524289" y="14.997346" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="421.695398" y="13.417391" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="430.866506" y="12.158301" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="440.037615" y="11.351179" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#shape3" x="449.208724" y="11.172491" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="36.508834" y="118.966322" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="45.679942" y="116.643548" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="54.851051" y="114.284054" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="64.02216" y="111.889146" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="73.193268" y="109.460159" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="82.364377" y="106.998455" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="91.535486" y="104.505428" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="100.706594" y="101.982507" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="109.877703" y="99.431156" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="119.048812" y="96.852884" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="128.21992" y="94.249238" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="137.391029" y="91.621818" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="146.562138" y="88.972272" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="155.733246" y="86.302308" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="164.904355" y="83.613695" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="174.075464" y="80.90827" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="183.246572" y="78.187944" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="192.417681" y="75.454711" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="201.58879" y="72.710655" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="210.759898" y="69.95796" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="219.931007" y="67.198921" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="229.102116" y="64.435953" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="238.273224" y="61.67161" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="247.444333" y="58.9086" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="256.615442" y="56.1498" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="265.78655" y="53.398286" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="274.957659" y="50.657353" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="284.128768" y="47.930552" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="293.299876" y="45.221727" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="302.470985" y="42.535067" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="311.642094" y="39.875166" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="320.813202" y="37.247104" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="329.984311" y="34.656547" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="339.15542" y="32.109887" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="348.326528" y="29.614423" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="357.497637" y="27.178618" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="366.668746" y="24.812467" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="375.839854" y="22.528027" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="385.010963" y="20.340238" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="394.182072" y="18.268208" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="403.35318" y="16.337356" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="412.524289" y="14.58313" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="421.695398" y="13.057725" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="430.866506" y="11.842106" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="440.037615" y="11.062851" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#shape3" x="449.208724" y="10.890333" style="fill: #2a78d6; stroke: #2a78d6"/>
     </g>
    </g>
    <g id="line2d_13">
-    <path d="M 36.508834 174.617509 
-L 467.550941 174.617509 
+    <path d="M 36.508834 168.692187 
+L 467.550941 168.692187 
 " clip-path="url(#clip1)" style="fill: none; stroke: #6b6b6b; stroke-linecap: square"/>
    </g>
    <g id="line2d_14">
-    <path d="M 36.508834 113.253183 
-L 467.550941 113.253183 
+    <path d="M 36.508834 109.446548 
+L 467.550941 109.446548 
 " clip-path="url(#clip1)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #eb6834"/>
    </g>
    <g id="line2d_15">
-    <path d="M 36.508834 80.670804 
-L 467.550941 80.670804 
+    <path d="M 36.508834 77.989122 
+L 467.550941 77.989122 
 " clip-path="url(#clip1)" style="fill: none; stroke: #eb6834; stroke-linecap: square"/>
    </g>
    <g id="line2d_16">
-    <path d="M 36.508834 11.148489 
-L 467.550941 11.148489 
+    <path d="M 36.508834 10.867159 
+L 467.550941 10.867159 
 " clip-path="url(#clip1)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #1a1a19"/>
    </g>
    <g id="patch_3">
-    <path d="M 36.508834 182.78976 
+    <path d="M 36.508834 176.58228 
 L 36.508834 3.00024 
 " style="fill: none; stroke: #1a1a19; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
-    <path d="M 36.508834 182.78976 
-L 467.550941 182.78976 
+    <path d="M 36.508834 176.58228 
+L 467.550941 176.58228 
 " style="fill: none; stroke: #1a1a19; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="legend_1">
-    <g id="patch_5">
-     <path d="M 262.350941 178.28976 
-L 461.250941 178.28976 
-Q 463.050941 178.28976 463.050941 176.48976 
-L 463.050941 109.853197 
-Q 463.050941 108.053197 461.250941 108.053197 
-L 262.350941 108.053197 
-Q 260.550941 108.053197 260.550941 109.853197 
-L 260.550941 176.48976 
-Q 260.550941 178.28976 262.350941 178.28976 
-z
-" style="fill: #ffffff"/>
-    </g>
-    <g id="line2d_17">
-     <path d="M 264.150941 115.06476 
-L 273.150941 115.06476 
-L 282.150941 115.06476 
+  </g>
+  <g id="legend_1">
+   <g id="line2d_17">
+    <path d="M 48.345591 218.493 
+L 57.345591 218.493 
+L 66.345591 218.493 
 " style="fill: none; stroke: #2a78d6; stroke-width: 1.2; stroke-linecap: square"/>
-     <g>
-      <use xlink:href="#shape3" x="273.150941" y="115.06476" style="fill: #2a78d6; stroke: #2a78d6"/>
-     </g>
+    <g>
+     <use xlink:href="#shape3" x="57.345591" y="218.493" style="fill: #2a78d6; stroke: #2a78d6"/>
     </g>
-    <g id="text_14">
-     <!-- circular phase-slip path -->
-     <g style="fill: #1a1a19" transform="translate(289.350941 118.21476) scale(0.09 -0.09)">
-      <defs>
-       <path id="NimbusSans-Regular-44" d="M 3014 2227 
+   </g>
+   <g id="text_14">
+    <!-- circular states held at $\psi(0) = m$ -->
+    <g style="fill: #1a1a19" transform="translate(73.545591 221.643) scale(0.09 -0.09)">
+     <defs>
+      <path id="NimbusSans-Regular-44" d="M 3014 2227 
 C 2989 2554 2918 2765 2790 2950 
 C 2560 3264 2157 3450 1690 3450 
 C 781 3450 198 2733 198 1619 
@@ -1223,7 +1211,7 @@ C 2131 2957 2413 2694 2477 2227
 L 3014 2227 
 z
 " transform="scale(0.015625)"/>
-       <path id="NimbusSans-Regular-56" d="M 3085 0 
+      <path id="NimbusSans-Regular-56" d="M 3085 0 
 L 3085 3354 
 L 2554 3354 
 L 2554 1453 
@@ -1238,7 +1226,7 @@ L 2605 0
 L 3085 0 
 z
 " transform="scale(0.015625)"/>
-       <path id="NimbusSans-Regular-54" d="M 2803 2419 
+      <path id="NimbusSans-Regular-54" d="M 2803 2419 
 C 2797 3078 2362 3450 1587 3450 
 C 806 3450 301 3046 301 2426 
 C 301 1901 570 1651 1363 1459 
@@ -1258,51 +1246,50 @@ C 1997 2957 2227 2771 2240 2419
 L 2803 2419 
 z
 " transform="scale(0.015625)"/>
-       <path id="NimbusSans-Regular-e" d="M 1818 1997 
-L 294 1997 
-L 294 1536 
-L 1818 1536 
-L 1818 1997 
-z
-" transform="scale(0.015625)"/>
-      </defs>
-      <use xlink:href="#NimbusSans-Regular-44"/>
-      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(50 0)"/>
-      <use xlink:href="#NimbusSans-Regular-53" transform="translate(72.203125 0)"/>
-      <use xlink:href="#NimbusSans-Regular-44" transform="translate(105.09375 0)"/>
-      <use xlink:href="#NimbusSans-Regular-56" transform="translate(155.1875 0)"/>
-      <use xlink:href="#NimbusSans-Regular-4d" transform="translate(210.78125 0)"/>
-      <use xlink:href="#NimbusSans-Regular-42" transform="translate(232.984375 0)"/>
-      <use xlink:href="#NimbusSans-Regular-53" transform="translate(288.578125 0)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(321.875 0)"/>
-      <use xlink:href="#NimbusSans-Regular-51" transform="translate(349.671875 0)"/>
-      <use xlink:href="#NimbusSans-Regular-49" transform="translate(405.265625 0)"/>
-      <use xlink:href="#NimbusSans-Regular-42" transform="translate(460.859375 0)"/>
-      <use xlink:href="#NimbusSans-Regular-54" transform="translate(516.453125 0)"/>
-      <use xlink:href="#NimbusSans-Regular-46" transform="translate(566.453125 0)"/>
-      <use xlink:href="#NimbusSans-Regular-e" transform="translate(623.25 0)"/>
-      <use xlink:href="#NimbusSans-Regular-54" transform="translate(656.140625 0)"/>
-      <use xlink:href="#NimbusSans-Regular-4d" transform="translate(706.140625 0)"/>
-      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(728.34375 0)"/>
-      <use xlink:href="#NimbusSans-Regular-51" transform="translate(750.546875 0)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(806.140625 0)"/>
-      <use xlink:href="#NimbusSans-Regular-51" transform="translate(833.9375 0)"/>
-      <use xlink:href="#NimbusSans-Regular-42" transform="translate(889.53125 0)"/>
-      <use xlink:href="#NimbusSans-Regular-55" transform="translate(944.03125 0)"/>
-      <use xlink:href="#NimbusSans-Regular-49" transform="translate(971.234375 0)"/>
-     </g>
+     </defs>
+     <use xlink:href="#NimbusSans-Regular-44"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(49.999954 0)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(72.199936 0)"/>
+     <use xlink:href="#NimbusSans-Regular-44" transform="translate(105.499908 0)"/>
+     <use xlink:href="#NimbusSans-Regular-56" transform="translate(155.499863 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(211.099808 0)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(233.299789 0)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(288.899734 0)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(322.199707 0)"/>
+     <use xlink:href="#NimbusSans-Regular-54" transform="translate(349.99968 0)"/>
+     <use xlink:href="#NimbusSans-Regular-55" transform="translate(399.999634 0)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(427.799606 0)"/>
+     <use xlink:href="#NimbusSans-Regular-55" transform="translate(483.399551 0)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(511.199524 0)"/>
+     <use xlink:href="#NimbusSans-Regular-54" transform="translate(566.799469 0)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(616.799423 0)"/>
+     <use xlink:href="#NimbusSans-Regular-49" transform="translate(644.599396 0)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(700.199341 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(755.799286 0)"/>
+     <use xlink:href="#NimbusSans-Regular-45" transform="translate(777.999268 0)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(833.599213 0)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(861.399185 0)"/>
+     <use xlink:href="#NimbusSans-Regular-55" transform="translate(916.99913 0)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(944.799103 0)"/>
+     <use xlink:href="#Cmmi10-1f" transform="translate(972.599075 0)"/>
+     <use xlink:href="#Cmr10-77" transform="translate(1037.686966 0)"/>
+     <use xlink:href="#Cmr10-28" transform="translate(1076.505325 0)"/>
+     <use xlink:href="#Cmr10-44" transform="translate(1126.505325 0)"/>
+     <use xlink:href="#Cmr10-29" transform="translate(1185.323742 0)"/>
+     <use xlink:href="#Cmmi10-45" transform="translate(1283.009346 0)"/>
     </g>
-    <g id="line2d_18">
-     <path d="M 264.150941 128.57376 
-L 273.150941 128.57376 
-L 282.150941 128.57376 
+   </g>
+   <g id="line2d_18">
+    <path d="M 48.345591 232.002 
+L 57.345591 232.002 
+L 66.345591 232.002 
 " style="fill: none; stroke: #6b6b6b; stroke-linecap: square"/>
-    </g>
-    <g id="text_15">
-     <!-- $E_{\pm1} - E_0$, the state with $Lk = \pm 1$ -->
-     <g style="fill: #1a1a19" transform="translate(289.350941 131.72376) scale(0.09 -0.09)">
-      <defs>
-       <path id="Cmsy10-8" d="M 481 0 
+   </g>
+   <g id="text_15">
+    <!-- $E_{\pm1} - E_0$, the state with $Lk = \pm 1$ -->
+    <g style="fill: #1a1a19" transform="translate(73.545591 235.152) scale(0.09 -0.09)">
+     <defs>
+      <path id="Cmsy10-8" d="M 481 0 
 Q 428 0 393 37 
 Q 359 75 359 128 
 Q 359 175 393 215 
@@ -1336,7 +1323,7 @@ Q 4547 0 4500 0
 L 481 0 
 z
 " transform="scale(0.015625)"/>
-       <path id="Cmr10-64" d="M 594 0 
+      <path id="Cmr10-64" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -1352,7 +1339,7 @@ L 2694 0
 L 594 0 
 z
 " transform="scale(0.015625)"/>
-       <path id="NimbusSans-Regular-58" d="M 3546 0 
+      <path id="NimbusSans-Regular-58" d="M 3546 0 
 L 4531 3354 
 L 3930 3354 
 L 3264 742 
@@ -1368,7 +1355,7 @@ L 2938 0
 L 3546 0 
 z
 " transform="scale(0.015625)"/>
-       <path id="Cmmi10-55" d="M 300 0 
+      <path id="Cmmi10-55" d="M 300 0 
 Q 238 0 238 84 
 Q 241 100 250 139 
 Q 259 178 276 201 
@@ -1403,7 +1390,7 @@ Q 3550 0 3500 0
 L 300 0 
 z
 " transform="scale(0.015625)"/>
-       <path id="Cmmi10-3e" d="M 341 116 
+      <path id="Cmmi10-3e" d="M 341 116 
 Q 341 153 347 172 
 L 1275 3872 
 Q 1300 3981 1306 4044 
@@ -1462,48 +1449,48 @@ Q 456 -72 398 -17
 Q 341 38 341 116 
 z
 " transform="scale(0.015625)"/>
-      </defs>
-      <use xlink:href="#Cmmi10-6f" transform="translate(0 0.09375)"/>
-      <use xlink:href="#Cmsy10-8" transform="translate(73.779297 -14.906212) scale(0.7)"/>
-      <use xlink:href="#Cmr10-64" transform="translate(128.15918 -14.906212) scale(0.7)"/>
-      <use xlink:href="#Cmsy10-11" transform="translate(188.879652 0.09375)"/>
-      <use xlink:href="#Cmmi10-6f" transform="translate(286.565256 0.09375)"/>
-      <use xlink:href="#Cmr10-28" transform="translate(360.344553 -14.906212) scale(0.7)"/>
-      <use xlink:href="#NimbusSans-Regular-d" transform="translate(401.064969 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(428.864941 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-55" transform="translate(456.664914 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-49" transform="translate(484.464886 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-46" transform="translate(540.064832 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(595.664777 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-54" transform="translate(623.464749 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-55" transform="translate(673.464703 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-42" transform="translate(701.264676 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-55" transform="translate(756.864621 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-46" transform="translate(784.664593 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(840.264539 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-58" transform="translate(868.064511 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(940.264447 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-55" transform="translate(962.464429 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-49" transform="translate(990.264401 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(1045.864346 0.09375)"/>
-      <use xlink:href="#Cmmi10-55" transform="translate(1073.664319 0.09375)"/>
-      <use xlink:href="#Cmmi10-3e" transform="translate(1141.681897 0.09375)"/>
-      <use xlink:href="#Cmr10-29" transform="translate(1213.683907 0.09375)"/>
-      <use xlink:href="#Cmsy10-8" transform="translate(1311.369511 0.09375)"/>
-      <use xlink:href="#Cmr10-64" transform="translate(1389.055058 0.09375)"/>
-     </g>
+     </defs>
+     <use xlink:href="#Cmmi10-6f" transform="translate(0 0.09375)"/>
+     <use xlink:href="#Cmsy10-8" transform="translate(73.779297 -14.906212) scale(0.7)"/>
+     <use xlink:href="#Cmr10-64" transform="translate(128.15918 -14.906212) scale(0.7)"/>
+     <use xlink:href="#Cmsy10-11" transform="translate(188.879652 0.09375)"/>
+     <use xlink:href="#Cmmi10-6f" transform="translate(286.565256 0.09375)"/>
+     <use xlink:href="#Cmr10-28" transform="translate(360.344553 -14.906212) scale(0.7)"/>
+     <use xlink:href="#NimbusSans-Regular-d" transform="translate(401.064969 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(428.864941 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-55" transform="translate(456.664914 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-49" transform="translate(484.464886 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(540.064832 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(595.664777 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-54" transform="translate(623.464749 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-55" transform="translate(673.464703 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(701.264676 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-55" transform="translate(756.864621 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(784.664593 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(840.264539 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-58" transform="translate(868.064511 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(940.264447 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-55" transform="translate(962.464429 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-49" transform="translate(990.264401 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(1045.864346 0.09375)"/>
+     <use xlink:href="#Cmmi10-55" transform="translate(1073.664319 0.09375)"/>
+     <use xlink:href="#Cmmi10-3e" transform="translate(1141.681897 0.09375)"/>
+     <use xlink:href="#Cmr10-29" transform="translate(1213.683907 0.09375)"/>
+     <use xlink:href="#Cmsy10-8" transform="translate(1311.369511 0.09375)"/>
+     <use xlink:href="#Cmr10-64" transform="translate(1389.055058 0.09375)"/>
     </g>
-    <g id="line2d_19">
-     <path d="M 264.150941 142.08276 
-L 273.150941 142.08276 
-L 282.150941 142.08276 
+   </g>
+   <g id="line2d_19">
+    <path d="M 48.345591 245.511 
+L 57.345591 245.511 
+L 66.345591 245.511 
 " style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #eb6834"/>
-    </g>
-    <g id="text_16">
-     <!-- lower bound at $L_c = 2$, $\Delta F \geq 0.919$ -->
-     <g style="fill: #1a1a19" transform="translate(289.350941 145.23276) scale(0.09 -0.09)">
-      <defs>
-       <path id="NimbusSans-Regular-43" d="M 346 4666 
+   </g>
+   <g id="text_16">
+    <!-- lower bound at $L_c = 2$, $\Delta F \geq 0.918$ -->
+    <g style="fill: #1a1a19" transform="translate(73.545591 248.661) scale(0.09 -0.09)">
+     <defs>
+      <path id="NimbusSans-Regular-43" d="M 346 4666 
 L 346 0 
 L 826 0 
 L 826 429 
@@ -1521,7 +1508,7 @@ C 1242 352 877 864 877 1651
 C 877 2438 1242 2950 1811 2950 
 z
 " transform="scale(0.015625)"/>
-       <path id="Cmmi10-7f" d="M 750 763 
+      <path id="Cmmi10-7f" d="M 750 763 
 Q 750 484 892 290 
 Q 1034 97 1300 97 
 Q 1681 97 2032 272 
@@ -1554,7 +1541,7 @@ Q 1034 2022 892 1576
 Q 750 1131 750 763 
 z
 " transform="scale(0.015625)"/>
-       <path id="Cmr10-31" d="M 319 0 
+      <path id="Cmr10-31" d="M 319 0 
 L 319 172 
 Q 319 188 331 206 
 L 1325 1306 
@@ -1595,7 +1582,7 @@ L 2694 0
 L 319 0 
 z
 " transform="scale(0.015625)"/>
-       <path id="Cmr10-6" d="M 347 0 
+      <path id="Cmr10-6" d="M 347 0 
 Q 294 0 294 50 
 Q 297 56 298 59 
 Q 300 63 300 72 
@@ -1615,7 +1602,7 @@ L 2456 3909
 L 769 513 
 z
 " transform="scale(0.015625)"/>
-       <path id="Cmsy10-1d" d="M 653 -878 
+      <path id="Cmsy10-1d" d="M 653 -878 
 Q 600 -878 565 -837 
 Q 531 -797 531 -750 
 Q 531 -697 565 -659 
@@ -1644,7 +1631,7 @@ Q 606 366 568 403
 Q 531 441 531 494 
 z
 " transform="scale(0.015625)"/>
-       <path id="Cmmi10-33" d="M 538 353 
+      <path id="Cmmi10-33" d="M 538 353 
 Q 538 497 644 600 
 Q 750 703 891 703 
 Q 978 703 1062 656 
@@ -1656,7 +1643,7 @@ Q 750 0 644 106
 Q 538 213 538 353 
 z
 " transform="scale(0.015625)"/>
-       <path id="Cmr10-16" d="M 722 269 
+      <path id="Cmr10-16" d="M 722 269 
 Q 897 63 1331 63 
 Q 1575 63 1786 228 
 Q 1997 394 2113 634 
@@ -1704,165 +1691,7 @@ Q 941 1947 1094 1751
 Q 1247 1556 1563 1556 
 z
 " transform="scale(0.015625)"/>
-      </defs>
-      <use xlink:href="#NimbusSans-Regular-4d" transform="translate(0 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-50" transform="translate(22.199982 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-58" transform="translate(77.799927 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-46" transform="translate(149.999863 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-53" transform="translate(205.599808 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(238.89978 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-43" transform="translate(266.699753 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-50" transform="translate(322.299698 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-56" transform="translate(377.899643 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(433.499588 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-45" transform="translate(489.099533 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(544.699478 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-42" transform="translate(572.499451 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-55" transform="translate(628.099396 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(655.899368 0.09375)"/>
-      <use xlink:href="#Cmmi10-55" transform="translate(683.699341 0.09375)"/>
-      <use xlink:href="#Cmmi10-7f" transform="translate(751.716919 -14.906212) scale(0.7)"/>
-      <use xlink:href="#Cmr10-29" transform="translate(807.686415 0.09375)"/>
-      <use xlink:href="#Cmr10-31" transform="translate(905.372019 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-d" transform="translate(955.372019 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(983.171992 0.09375)"/>
-      <use xlink:href="#Cmr10-6" transform="translate(1010.971964 0.09375)"/>
-      <use xlink:href="#Cmmi10-42" transform="translate(1094.272745 0.09375)"/>
-      <use xlink:href="#Cmsy10-1d" transform="translate(1178.579443 0.09375)"/>
-      <use xlink:href="#Cmr10-28" transform="translate(1276.265047 0.09375)"/>
-      <use xlink:href="#Cmmi10-33" transform="translate(1326.265047 0.09375)"/>
-      <use xlink:href="#Cmr10-16" transform="translate(1353.950594 0.09375)"/>
-      <use xlink:href="#Cmr10-64" transform="translate(1403.950594 0.09375)"/>
-      <use xlink:href="#Cmr10-16" transform="translate(1453.950594 0.09375)"/>
-     </g>
-    </g>
-    <g id="line2d_20">
-     <path d="M 264.150941 155.59176 
-L 273.150941 155.59176 
-L 282.150941 155.59176 
-" style="fill: none; stroke: #eb6834; stroke-linecap: square"/>
-    </g>
-    <g id="text_17">
-     <!-- lower bound minimised over $L$, $\Delta F \geq 1.407$ -->
-     <g style="fill: #1a1a19" transform="translate(289.350941 158.74176) scale(0.09 -0.09)">
-      <defs>
-       <path id="NimbusSans-Regular-57" d="M 1824 0 
-L 3110 3354 
-L 2509 3354 
-L 1562 634 
-L 666 3354 
-L 64 3354 
-L 1242 0 
-L 1824 0 
-z
-" transform="scale(0.015625)"/>
-       <path id="Cmr10-3b" d="M 178 1056 
-L 178 1281 
-L 2156 4231 
-Q 2178 4263 2222 4263 
-L 2316 4263 
-Q 2388 4263 2388 4191 
-L 2388 1281 
-L 3016 1281 
-L 3016 1056 
-L 2388 1056 
-L 2388 428 
-Q 2388 297 2575 261 
-Q 2763 225 3009 225 
-L 3009 0 
-L 1247 0 
-L 1247 225 
-Q 1494 225 1681 261 
-Q 1869 297 1869 428 
-L 1869 1056 
-L 178 1056 
-z
-M 391 1281 
-L 1906 1281 
-L 1906 3547 
-L 391 1281 
-z
-" transform="scale(0.015625)"/>
-       <path id="Cmr10-7f" d="M 1113 166 
-Q 1113 522 1175 862 
-Q 1238 1203 1358 1536 
-Q 1478 1869 1648 2189 
-Q 1819 2509 2022 2791 
-L 2606 3603 
-L 1875 3603 
-Q 738 3603 703 3572 
-Q 619 3469 544 2981 
-L 359 2981 
-L 569 4325 
-L 756 4325 
-L 756 4306 
-Q 756 4191 1147 4156 
-Q 1538 4122 1913 4122 
-L 3103 4122 
-L 3103 3956 
-Q 3103 3950 3101 3947 
-Q 3100 3944 3097 3938 
-L 2216 2700 
-Q 1891 2219 1809 1631 
-Q 1728 1044 1728 166 
-Q 1728 41 1637 -50 
-Q 1547 -141 1422 -141 
-Q 1294 -141 1203 -50 
-Q 1113 41 1113 166 
-z
-" transform="scale(0.015625)"/>
-      </defs>
-      <use xlink:href="#NimbusSans-Regular-4d" transform="translate(0 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-50" transform="translate(22.199982 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-58" transform="translate(77.799927 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-46" transform="translate(149.999863 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-53" transform="translate(205.599808 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(238.89978 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-43" transform="translate(266.699753 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-50" transform="translate(322.299698 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-56" transform="translate(377.899643 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(433.499588 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-45" transform="translate(489.099533 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(544.699478 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4e" transform="translate(572.499451 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(655.799377 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4f" transform="translate(677.999359 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(733.599304 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4e" transform="translate(755.799286 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(839.099213 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-54" transform="translate(861.299194 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-46" transform="translate(911.299149 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-45" transform="translate(966.899094 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(1022.499039 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-50" transform="translate(1050.299011 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-57" transform="translate(1105.898956 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-46" transform="translate(1155.898911 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-53" transform="translate(1211.498856 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(1244.798828 0.09375)"/>
-      <use xlink:href="#Cmmi10-55" transform="translate(1272.598801 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-d" transform="translate(1340.616379 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(1368.416351 0.09375)"/>
-      <use xlink:href="#Cmr10-6" transform="translate(1396.216324 0.09375)"/>
-      <use xlink:href="#Cmmi10-42" transform="translate(1479.517105 0.09375)"/>
-      <use xlink:href="#Cmsy10-1d" transform="translate(1563.823803 0.09375)"/>
-      <use xlink:href="#Cmr10-64" transform="translate(1661.509407 0.09375)"/>
-      <use xlink:href="#Cmmi10-33" transform="translate(1711.509407 0.09375)"/>
-      <use xlink:href="#Cmr10-3b" transform="translate(1739.194954 0.09375)"/>
-      <use xlink:href="#Cmr10-28" transform="translate(1789.194954 0.09375)"/>
-      <use xlink:href="#Cmr10-7f" transform="translate(1839.194954 0.09375)"/>
-     </g>
-    </g>
-    <g id="line2d_21">
-     <path d="M 264.150941 169.10076 
-L 273.150941 169.10076 
-L 282.150941 169.10076 
-" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #1a1a19"/>
-    </g>
-    <g id="text_18">
-     <!-- circular saddle, $\Delta F = 2.448$ -->
-     <g style="fill: #1a1a19" transform="translate(289.350941 172.25076) scale(0.09 -0.09)">
-      <defs>
-       <path id="Cmr10-4d" d="M 269 972 
+      <path id="Cmr10-4d" d="M 269 972 
 Q 269 1356 522 1651 
 Q 775 1947 1172 2144 
 L 934 2297 
@@ -1914,40 +1743,222 @@ Q 750 3631 750 3431
 Q 750 3131 1056 2925 
 z
 " transform="scale(0.015625)"/>
-      </defs>
-      <use xlink:href="#NimbusSans-Regular-44" transform="translate(0 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4a" transform="translate(49.999954 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-53" transform="translate(72.199936 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-44" transform="translate(105.499908 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-56" transform="translate(155.499863 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4d" transform="translate(211.099808 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-42" transform="translate(233.299789 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-53" transform="translate(288.899734 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(322.199707 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-54" transform="translate(349.99968 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-42" transform="translate(399.999634 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-45" transform="translate(455.599579 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-45" transform="translate(511.199524 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-4d" transform="translate(566.799469 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-46" transform="translate(588.999451 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-d" transform="translate(644.599396 0.09375)"/>
-      <use xlink:href="#NimbusSans-Regular-1" transform="translate(672.399368 0.09375)"/>
-      <use xlink:href="#Cmr10-6" transform="translate(700.199341 0.09375)"/>
-      <use xlink:href="#Cmmi10-42" transform="translate(783.500122 0.09375)"/>
-      <use xlink:href="#Cmr10-29" transform="translate(867.80682 0.09375)"/>
-      <use xlink:href="#Cmr10-31" transform="translate(965.492424 0.09375)"/>
-      <use xlink:href="#Cmmi10-33" transform="translate(1015.492424 0.09375)"/>
-      <use xlink:href="#Cmr10-3b" transform="translate(1043.177971 0.09375)"/>
-      <use xlink:href="#Cmr10-3b" transform="translate(1093.177971 0.09375)"/>
-      <use xlink:href="#Cmr10-4d" transform="translate(1143.177971 0.09375)"/>
-     </g>
+     </defs>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(0 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-50" transform="translate(22.199982 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-58" transform="translate(77.799927 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(149.999863 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(205.599808 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(238.89978 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-43" transform="translate(266.699753 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-50" transform="translate(322.299698 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-56" transform="translate(377.899643 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4f" transform="translate(433.499588 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-45" transform="translate(489.099533 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(544.699478 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(572.499451 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-55" transform="translate(628.099396 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(655.899368 0.09375)"/>
+     <use xlink:href="#Cmmi10-55" transform="translate(683.699341 0.09375)"/>
+     <use xlink:href="#Cmmi10-7f" transform="translate(751.716919 -14.906212) scale(0.7)"/>
+     <use xlink:href="#Cmr10-29" transform="translate(807.686415 0.09375)"/>
+     <use xlink:href="#Cmr10-31" transform="translate(905.372019 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-d" transform="translate(955.372019 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(983.171992 0.09375)"/>
+     <use xlink:href="#Cmr10-6" transform="translate(1010.971964 0.09375)"/>
+     <use xlink:href="#Cmmi10-42" transform="translate(1094.272745 0.09375)"/>
+     <use xlink:href="#Cmsy10-1d" transform="translate(1178.579443 0.09375)"/>
+     <use xlink:href="#Cmr10-28" transform="translate(1276.265047 0.09375)"/>
+     <use xlink:href="#Cmmi10-33" transform="translate(1326.265047 0.09375)"/>
+     <use xlink:href="#Cmr10-16" transform="translate(1353.950594 0.09375)"/>
+     <use xlink:href="#Cmr10-64" transform="translate(1403.950594 0.09375)"/>
+     <use xlink:href="#Cmr10-4d" transform="translate(1453.950594 0.09375)"/>
+    </g>
+   </g>
+   <g id="line2d_20">
+    <path d="M 226.905591 218.493 
+L 235.905591 218.493 
+L 244.905591 218.493 
+" style="fill: none; stroke: #eb6834; stroke-linecap: square"/>
+   </g>
+   <g id="text_17">
+    <!-- lower bound minimised over $L$, $\Delta F \geq 1.406$ -->
+    <g style="fill: #1a1a19" transform="translate(252.105591 221.643) scale(0.09 -0.09)">
+     <defs>
+      <path id="NimbusSans-Regular-57" d="M 1824 0 
+L 3110 3354 
+L 2509 3354 
+L 1562 634 
+L 666 3354 
+L 64 3354 
+L 1242 0 
+L 1824 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Cmr10-3b" d="M 178 1056 
+L 178 1281 
+L 2156 4231 
+Q 2178 4263 2222 4263 
+L 2316 4263 
+Q 2388 4263 2388 4191 
+L 2388 1281 
+L 3016 1281 
+L 3016 1056 
+L 2388 1056 
+L 2388 428 
+Q 2388 297 2575 261 
+Q 2763 225 3009 225 
+L 3009 0 
+L 1247 0 
+L 1247 225 
+Q 1494 225 1681 261 
+Q 1869 297 1869 428 
+L 1869 1056 
+L 178 1056 
+z
+M 391 1281 
+L 1906 1281 
+L 1906 3547 
+L 391 1281 
+z
+" transform="scale(0.015625)"/>
+      <path id="Cmr10-45" d="M 1600 -141 
+Q 1203 -141 937 70 
+Q 672 281 526 617 
+Q 381 953 325 1322 
+Q 269 1691 269 2069 
+Q 269 2575 466 3084 
+Q 663 3594 1045 3928 
+Q 1428 4263 1953 4263 
+Q 2172 4263 2361 4180 
+Q 2550 4097 2658 3936 
+Q 2766 3775 2766 3547 
+Q 2766 3416 2677 3327 
+Q 2588 3238 2456 3238 
+Q 2331 3238 2240 3328 
+Q 2150 3419 2150 3547 
+Q 2150 3672 2240 3762 
+Q 2331 3853 2456 3853 
+L 2491 3853 
+Q 2409 3969 2261 4023 
+Q 2113 4078 1953 4078 
+Q 1759 4078 1595 3993 
+Q 1431 3909 1300 3765 
+Q 1169 3622 1081 3448 
+Q 994 3275 945 3053 
+Q 897 2831 884 2637 
+Q 872 2444 872 2150 
+Q 984 2413 1190 2580 
+Q 1397 2747 1656 2747 
+Q 1941 2747 2175 2631 
+Q 2409 2516 2578 2311 
+Q 2747 2106 2836 1843 
+Q 2925 1581 2925 1313 
+Q 2925 938 2758 598 
+Q 2591 259 2287 59 
+Q 1984 -141 1600 -141 
+z
+M 1600 63 
+Q 1847 63 1997 175 
+Q 2147 288 2217 473 
+Q 2288 659 2305 848 
+Q 2322 1038 2322 1313 
+Q 2322 1675 2287 1931 
+Q 2253 2188 2100 2383 
+Q 1947 2578 1631 2578 
+Q 1372 2578 1205 2403 
+Q 1038 2228 961 1961 
+Q 884 1694 884 1447 
+Q 884 1363 891 1319 
+Q 891 1309 889 1303 
+Q 888 1297 884 1288 
+Q 884 1013 940 731 
+Q 997 450 1156 256 
+Q 1316 63 1600 63 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(0 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-50" transform="translate(22.199982 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-58" transform="translate(77.799927 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(149.999863 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(205.599808 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(238.89978 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-43" transform="translate(266.699753 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-50" transform="translate(322.299698 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-56" transform="translate(377.899643 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4f" transform="translate(433.499588 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-45" transform="translate(489.099533 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(544.699478 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4e" transform="translate(572.499451 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(655.799377 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4f" transform="translate(677.999359 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(733.599304 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4e" transform="translate(755.799286 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(839.099213 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-54" transform="translate(861.299194 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(911.299149 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-45" transform="translate(966.899094 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(1022.499039 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-50" transform="translate(1050.299011 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-57" transform="translate(1105.898956 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(1155.898911 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(1211.498856 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(1244.798828 0.09375)"/>
+     <use xlink:href="#Cmmi10-55" transform="translate(1272.598801 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-d" transform="translate(1340.616379 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(1368.416351 0.09375)"/>
+     <use xlink:href="#Cmr10-6" transform="translate(1396.216324 0.09375)"/>
+     <use xlink:href="#Cmmi10-42" transform="translate(1479.517105 0.09375)"/>
+     <use xlink:href="#Cmsy10-1d" transform="translate(1563.823803 0.09375)"/>
+     <use xlink:href="#Cmr10-64" transform="translate(1661.509407 0.09375)"/>
+     <use xlink:href="#Cmmi10-33" transform="translate(1711.509407 0.09375)"/>
+     <use xlink:href="#Cmr10-3b" transform="translate(1739.194954 0.09375)"/>
+     <use xlink:href="#Cmr10-28" transform="translate(1789.194954 0.09375)"/>
+     <use xlink:href="#Cmr10-45" transform="translate(1839.194954 0.09375)"/>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <path d="M 226.905591 232.002 
+L 235.905591 232.002 
+L 244.905591 232.002 
+" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #1a1a19"/>
+   </g>
+   <g id="text_18">
+    <!-- circular saddle, $\Delta F = 2.448$ -->
+    <g style="fill: #1a1a19" transform="translate(252.105591 235.152) scale(0.09 -0.09)">
+     <use xlink:href="#NimbusSans-Regular-44" transform="translate(0 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(49.999954 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(72.199936 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-44" transform="translate(105.499908 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-56" transform="translate(155.499863 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(211.099808 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(233.299789 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(288.899734 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(322.199707 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-54" transform="translate(349.99968 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(399.999634 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-45" transform="translate(455.599579 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-45" transform="translate(511.199524 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(566.799469 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(588.999451 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-d" transform="translate(644.599396 0.09375)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(672.399368 0.09375)"/>
+     <use xlink:href="#Cmr10-6" transform="translate(700.199341 0.09375)"/>
+     <use xlink:href="#Cmmi10-42" transform="translate(783.500122 0.09375)"/>
+     <use xlink:href="#Cmr10-29" transform="translate(867.80682 0.09375)"/>
+     <use xlink:href="#Cmr10-31" transform="translate(965.492424 0.09375)"/>
+     <use xlink:href="#Cmmi10-33" transform="translate(1015.492424 0.09375)"/>
+     <use xlink:href="#Cmr10-3b" transform="translate(1043.177971 0.09375)"/>
+     <use xlink:href="#Cmr10-3b" transform="translate(1093.177971 0.09375)"/>
+     <use xlink:href="#Cmr10-4d" transform="translate(1143.177971 0.09375)"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
   <clipPath id="clip1">
-   <rect x="36.508834" y="3.00024" width="431.042107" height="179.78952"/>
+   <rect x="36.508834" y="3.00024" width="431.042107" height="173.58204"/>
   </clipPath>
  </defs>
 </svg>

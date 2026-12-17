@@ -37,7 +37,7 @@
   "figure": "fig03_five_costs",
   "inputs": {
     "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
-    "figures/fig03_five_costs.py": "776718900eb979647697dc3fb245ad02513ee1caf321083ecf34da63807e6713",
+    "figures/fig03_five_costs.py": "eb68a60ba14768f47f4bb8af418d1e5cd32875cf418135c2bbb842b9562e43db",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
     "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
@@ -60,7 +60,7 @@
       "y": 0.176
     },
     {
-      "text": "$\\int\\,|K|^2\\,ds$",
+      "text": "$\\int_\\gamma\\,|K|^2\\,ds$",
       "x": 0.3152,
       "y": 0.068
     },
@@ -75,7 +75,7 @@
       "y": 0.176
     },
     {
-      "text": "$\\int\\,|\\nabla_s^\\perp v|^2\\,ds$",
+      "text": "$\\int_\\gamma\\,|\\nabla_s^\\perp v|^2\\,ds$",
       "x": 0.5002,
       "y": 0.068
     },
@@ -90,7 +90,7 @@
       "y": 0.176
     },
     {
-      "text": "$\\int\\,(|v|^2-1)^2\\,ds$",
+      "text": "$\\int_\\gamma\\,(|v|^2-1)^2\\,ds$",
       "x": 0.6852,
       "y": 0.068
     },

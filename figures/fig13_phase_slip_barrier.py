@@ -1,9 +1,11 @@
-"""Figure 13: the energy along the circular phase-slip path, with the bounds of Theorem 4.4 (Section 4.3).
+"""Figure 13: energy along one circular path towards the phase-slip saddle, and the bounds of Theorem 4.4 (Section 4.3).
 
-What it is for: it shows, as a plot of computed numbers, the energy above E_0 of the constrained circular minima on
-the path from the state with Lk = 1 up to the highest of them, the energy E_{+-1} of that state, the saddle, and the two lower bounds that
-the theorem proves for every path. It claims no more than Theorem 4.4: the path is one path within the family of
-planar circular states.
+What it is for: it shows, as a plot of computed numbers, the energy above E_0 of the planar circular states found with
+psi(0) held at m, each by lowering the energy from the state before, starting at the state with Lk = 1, as m falls to
+the highest of them (Part 2 of ``filament/barrier.py``); the energy E_{+-1} of the states with Lk = +-1, the saddle,
+and the two lower bounds that the theorem proves for every path. It claims no more than Theorem 4.4: the path is one
+path within the family of planar circular states, and it is not the path of steepest descent that Figure 12 draws.
+The lower bounds are printed rounded down and the saddle to the nearest digit, so that each printed inequality holds.
 
 What it reads: ``results/barrier.json`` (the path, the saddle and the bounds), checked against
 ``results/MANIFEST.json``, and ``params/model.json``. What it writes: ``figures/fig13_phase_slip_barrier.png``,
@@ -16,9 +18,16 @@ How it is run: ``python figures/fig13_phase_slip_barrier.py`` from the repositor
 """
 from __future__ import annotations
 
+import math
+
 from matplotlib import pyplot as plt
 
 import common
+
+
+def down(value: float) -> float:
+    """``value`` rounded down to three decimals, so that a lower bound printed with three decimals still holds."""
+    return math.floor(value * 1000) / 1000
 
 
 def main() -> None:
@@ -34,19 +43,19 @@ def main() -> None:
     gap = bound["gap"]
     if max(excess) > saddle["excess"] + 1e-9 or max(excess) < bound["optimum"]:
         raise common.FigureError("the path's highest point is not between the optimised lower bound and the saddle")
-    fig, ax = plt.subplots(figsize=(common.TEXT_WIDTH_IN, 3.0), constrained_layout=True)
-    ax.plot(m, excess, color=common.BLUE, marker="o", ms=2.5, lw=1.2, label="circular phase-slip path")
+    fig, ax = plt.subplots(figsize=(common.TEXT_WIDTH_IN, 3.6), constrained_layout=True)
+    ax.plot(m, excess, color=common.BLUE, marker="o", ms=2.5, lw=1.2, label=r"circular states held at $\psi(0) = m$")
     levels = ((gap, common.GREY, "solid", r"$E_{\pm1} - E_0$, the state with $Lk = \pm 1$"),
               (bound["at_cutoff"], common.ORANGE, "dashed", f"lower bound at $L_c = {cutoff:g}$, "
-               rf"$\Delta F \geq {bound['barrier_cutoff']:.3f}$"),
-              (bound["optimum"], common.ORANGE, "solid", rf"lower bound minimised over $L$, $\Delta F \geq {bound['barrier_optimum']:.3f}$"),
+               rf"$\Delta F \geq {down(bound['barrier_cutoff']):.3f}$"),
+              (bound["optimum"], common.ORANGE, "solid", rf"lower bound minimised over $L$, $\Delta F \geq {down(bound['barrier_optimum']):.3f}$"),
               (saddle["excess"], common.INK, "dotted", rf"circular saddle, $\Delta F = {saddle['barrier']:.3f}$"))
     for level, colour, style, label in levels:
         ax.axhline(level, color=colour, ls=style, lw=1.0, label=label)
     ax.set_xlim(max(m), min(m) - 0.02)
     ax.set_xlabel(r"$m = \psi(0)$, the normal field held at one point")
     ax.set_ylabel(r"$F_C - E_0$")
-    ax.legend(loc="lower right", fontsize=common.SMALL_PT, frameon=True, facecolor="white", edgecolor="none", framealpha=1)
+    fig.legend(loc="outside lower center", ncols=2, fontsize=common.SMALL_PT, frameon=False)
     common.save(fig, __file__, ["barrier.json"], "plot of computed numbers")
 
 
