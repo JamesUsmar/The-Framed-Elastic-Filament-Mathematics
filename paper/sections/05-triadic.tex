@@ -5,7 +5,7 @@ A central speculative question in one-substrate filament programmes is whether a
 
 \begin{proposition}[Rigid twist of a symmetric $N$-gon cage]
 \label{prop:cage}
-In a braid-readable confinement chamber, let $N \ge 2$ strands meet every transverse slice at the vertices of a regular $N$-gon, and let the end slices differ by a rigid rotation through $2\pi k/N$ ($k \in \mathbb{Z}$). The resulting braid in $B_N$ is periodic: its $N$-th power is $\Delta^{\pm 2k}$, where $\Delta^2$ generates the centre of $B_N$, and it is conjugate to $\delta_N^{\pm k}$ where $\delta_N = \sigma_{N-1}\cdots\sigma_1$ \cite{Artin1947, Birman2007}. Rigid twists of one cage commute.
+In a braid-readable confinement chamber, let $N \ge 2$ strands meet every transverse slice at the vertices of a regular $N$-gon, and let the end slices differ by a rigid rotation through $2\pi k/N$ ($k \in \mathbb{Z}$). The resulting braid in $B_N$ is periodic: its $N$-th power is $\Delta^{\pm 2k}$, where $\Delta^2$ generates the centre of $B_N$ for $N \ge 3$, and it is conjugate to $\delta_N^{\pm k}$ where $\delta_N = \sigma_{N-1}\cdots\sigma_1$ \cite{Artin1947, Birman2007}. Rigid twists of one cage commute.
 \end{proposition}
 
 Figure~\ref{fig:twisted_cages} shows such cages with $k = 1$ for $N = 2$, $3$ and $4$ strands.
@@ -19,7 +19,7 @@ Figure~\ref{fig:twisted_cages} shows such cages with $k = 1$ for $N = 2$, $3$ an
 
 \begin{remark}[Why periodic twisting cannot select $N = 3$]
 \label{rem:periodic}
-In $B_3$, $\eta_3 = \sigma_1\sigma_2\sigma_1 = \Delta$ satisfies $\delta_3^3 = \Delta^2 = \eta_3^2$: the full twist admits both a cube root and a square root. Rigid twisting of a 3-strand cage therefore supplies halves as readily as thirds and cannot defeat a dyadic ($N = 2$) comparator.
+In $B_3$ the full twist has both a cube root and a square root, $\delta_3^3 = \Delta^2 = (\sigma_1\sigma_2\sigma_1)^2$. Only the cube root comes from a rigid twist: $\sigma_1\sigma_2\sigma_1$ exchanges two corners of the triangle and fixes the third, so it is not a rigid turn of the cage. A rigid twist of an $N$-strand cage gives $N$-ths of the full twist for every $N$, so rigid twisting alone does not single out $N = 3$ against a dyadic ($N = 2$) comparator.
 
 Conversely, if caging is stipulated to force a common normal cross-section meeting all $N$ strands in pairwise tangent discs of equal radius, then $N \le 3$ follows with no free parameters (at most three points in a plane are pairwise equidistant), but that condition is an external geometric stipulation rather than a consequence of $F_C$.
 
@@ -36,6 +36,6 @@ Figure~\ref{fig:tangent_discs} shows the plane geometry behind the bound $N \le 
 \end{figure}
 
 \begin{plainwords}
-One hope in programmes of this kind is that bundles of exactly three strands would be singled out by the mathematics itself. This section gives two simple facts that limit that hope. Twisting a regular bundle of strands round as a rigid whole always makes a very regular braid (Figure~\ref{fig:twisted_cages}), and for three strands such twisting produces halves just as easily as thirds, so on its own it cannot prefer three strands to two. Demanding that every strand touch every other strand equally does allow at most three (Figure~\ref{fig:tangent_discs}), but that demand is added from outside and is not produced by the energy rule. Whether the energy rule itself prefers three strands is left open in general; Section~\ref{sec:obstructions} says what is known for one way of putting several strands together.
+One hope in programmes of this kind is that bundles of exactly three strands would be singled out by the mathematics itself. This section gives two simple facts that limit that hope. Twisting a regular bundle of strands round as a rigid whole always makes a very regular braid (Figure~\ref{fig:twisted_cages}), and it splits a full turn into as many equal steps as there are strands, whatever their number, so on its own it cannot prefer three strands to two. Demanding that every strand touch every other strand equally does allow at most three (Figure~\ref{fig:tangent_discs}), but that demand is added from outside and is not produced by the energy rule. Whether the energy rule itself prefers three strands is left open in general; Section~\ref{sec:obstructions} says what is known for one way of putting several strands together.
 \end{plainwords}
 \FloatBarrier

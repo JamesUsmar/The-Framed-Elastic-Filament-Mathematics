@@ -99,3 +99,7 @@ def test_formats():
     assert values.fmt(1.0791878, "ceil2") == "1.08"
     with pytest.raises(GuardError):
         values.fmt(1.08, "ceil2")
+    assert values.fmt(1.406659, "floor3") == "1.406"
+    assert values.fmt(0.918805, "floor3") == "0.918"
+    with pytest.raises(GuardError):  # 1.4 is stored just below 1.4, so "1.4" would claim more than the value
+        values.fmt(1.4, "floor1")
