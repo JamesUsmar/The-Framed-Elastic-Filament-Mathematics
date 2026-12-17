@@ -54,7 +54,7 @@ These follow from computation and change no claim; say if you object.
 | Now | A version that respects Einstein's special relativity can be written down by hand once the cost that stops the loop passing through itself is left out; no version that keeps that cost has been built. Under the one such version examined, small wobbles grow on the round loop whose arrow does not wind, a computer check finds the same at one setting for the loops whose arrow winds once, and nothing here produces gravity. |
 
 Section 6.1 states the first only for the circles with Lk = 0 and ±1, computer-assisted (those with Lk = 2 and 3 fail the bending test at λ = 20); Section 6.3 says that no invariant replacement for the Möbius term is constructed, not that none exists, and proves the growth for X*(0) only, with X*(±1) computer-assisted at one setting. Say if you want the old words back.
-- **House style.** The paper is set in the house style of PAM: Helvetica at 10 pt, A4 with 2.2 cm margins, a title page with the abstract, the contents on their own page, “Page N of M”.
+- **House style.** The paper is set in the house style of PAM: Helvetica at 10 pt, A4 with 2.2 cm margins, a title page with the abstract, the contents on their own page, “Page N of M”. `docs/product-description.md` sets it out clause by clause, with where the paper stands.
 
 ## Answered on 15 December 2026
 
@@ -71,7 +71,17 @@ On 16 December 2026 James asked for the paper to be easier to read, with better 
 - **The frame of Theorem 4.1.** The code and one sentence of Section 4.4 used the mirror image of the frame whose vectors Theorem 4.1 prints. He chose “Use e1 = e2 × T”: Theorem 4.1 stays as printed, Lk is the usual linking number, and the sentence of Section 4.4, the code's frame and panel (a) of the minimality schematic follow it. With that frame the Hessian of the code matches the printed block to 1e-9; the spectrum and every conclusion on stability are unchanged.
 - **Figures for Section 6.** He chose “Make all four”, as schematics, one for each of Sections 6.1 to 6.4.
 
-He also chose to render the final pictures on his own computer. Until the Claude app there offers the paper's folder, they are rendered in the cloud at the size of the paper, 2000 pixels wide.
+He also chose to render the final pictures on his own computer. The app there did not yet offer the paper's folder, so the eighteen were rendered in the cloud at the size of the paper, 2000 pixels wide. On 17 December 2026 he made it a rule that every render is made on his PC (`docs/local-pc.md`); they are made again there at the next change to a rendered figure or to the studio.
+
+## Open: the paper's project of its own (17 December 2026)
+
+On 17 December 2026 James renamed this repository JamesUsmar/The-Framed-Elastic-Filament-Mathematics and asked for the paper to have a Claude Project of its own, with its sources and instructions; for his PC to hold the working files, intermediate products and releases; for Blender on his PC to do all rendering; and for PAM's house style to be reviewed and added to the new project's directions. Five things from that are his.
+
+1. **The project's instructions.** `docs/project-instructions.md` is the proposed text. The instructions field is his: it counts once he has pasted it, and he may change any of it.
+2. **The title and the new name.** The repository is now called *The Framed Elastic Filament Mathematics*. The paper's title, which he chose on 14 December 2026 (F1), and the running header, “Abelian–Higgs Framed Filament”, are unchanged. They change only if he says so.
+3. **What the house style asks for and the paper lacks** (`docs/product-description.md`, section 6): a page of key points and a précis for general readers after the title page, whose words he signs off, and a declarations section (the generative-AI statement, data and code, the licence). Claude can draft either from the paper's own statements, for his reading.
+4. **Three readings of the house style for rendered figures** (section 7 there): a rendered figure is a JPEG with its Blender file and no SVG; the studio and the geometry are shared modules that hold no figure; the tests of the studio may run where the tests run.
+5. **The layout of his PC's folder** (`docs/local-pc.md`): seven folders, from the clone of the repository to the releases, with Blender's Python environment kept outside OneDrive.
 
 ## Open: four questions from the review of 16 December 2026
 

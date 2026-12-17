@@ -1,8 +1,12 @@
-# Abelian–Higgs Framed Filament
+# The Framed Elastic Filament Mathematics
 
 The paper *Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament: A Reduced One-Field Model Related to Archematrix Mechanics* by James Alexander Usmar (ORCID 0009-0001-2491-1066), and the Python build that produces its LaTeX, its PDF and its figures. Every number the paper prints is declared in `params/` or computed into `results/` and placed by the build; nothing numerical is typed into the LaTeX.
 
 The paper is a companion to *Principles of Archematrix Mechanics* ([JamesUsmar/Principles-of-Archematrix-Mechanics](https://github.com/JamesUsmar/Principles-of-Archematrix-Mechanics)). It studies one reduced model: a closed elastic filament in ℝ³ carrying a single section of its normal bundle, scored by the functional F_C. It proves existence of minimisers in every knot class, gives the circular equilibria and their Eckhaus and Michell stability criteria in closed form, and bounds the energy barrier between linking sectors. It drops PAM's caging and routing fields, its hard thickness and its burdens, and it does not change PAM's manuscript.
+
+## Where the work is done
+
+This repository, JamesUsmar/The-Framed-Elastic-Filament-Mathematics, holds everything that can be built and goes into GitHub, and is the source of truth. The author's PC holds the temporary working files, the intermediate products and the releases, in the folder that [`docs/local-pc.md`](docs/local-pc.md) describes, and every Blender render of a figure is made there; a cloud session renders none. The paper has a Claude Project of its own, whose proposed instructions are [`docs/project-instructions.md`](docs/project-instructions.md). Its house style, clause by clause with where the paper stands, is [`docs/product-description.md`](docs/product-description.md).
 
 ## Status
 
@@ -24,7 +28,7 @@ python -m filament decisions        # the open decisions and the option the buil
 python -m pytest                    # the tests; the PDF test is skipped without LaTeX, the studio's without Blender
 ```
 
-Most figures are photographs of three-dimensional models, rendered with Blender's Python module. The build of the paper does not need it: their pictures are kept in `figures/`, and the check “figures” says when one is out of date. To make them again:
+Most figures are photographs of three-dimensional models, rendered with Blender's Python module. The build of the paper does not need it: their pictures are kept in `figures/`, and the check “figures” says when one is out of date. They are made again on the author's PC, as [`docs/local-pc.md`](docs/local-pc.md) says, with:
 
 ```
 pip install -r requirements-render.txt          # Blender as a Python module (bpy), which needs Python 3.13
@@ -44,7 +48,7 @@ FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick sm
 | `figures/` | One script per figure, `figNN_topic.py`, numbered as the PDF prints it. A drawn figure writes PNG for the PDF, SVG for web pages and a JSON record of the hashes of its inputs; a figure rendered with Blender writes a JPEG for the PDF, the Blender file `.blend` that holds its scene, and the record. `common.py` holds the lettering and the guards, `geometry.py` the curves and frames of the models, `studio.py` the shared studio of the rendered figures |
 | `registers/` | `references.csv` (every cited work, its DOI and the record of its resolution); `decisions.csv` (the open choices) |
 | `source/2026-12-10/` | The text of 10 December 2026 with the 47 edits proposed after review (`changes.md`, `edits.json`), frozen and checked by hash |
-| `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, and the wiki's pages in `docs/wiki/` |
+| `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, `product-description.md` (the house style), `project-instructions.md` (the proposed instructions of the Claude Project), `local-pc.md` (the folder on the author's PC and rendering there), and the wiki's pages in `docs/wiki/` |
 | `proofs/` | `local-minimality/`: the computer-assisted part of the proof of Proposition 4.5 (exact second variation in sympy, positivity in ball arithmetic), its log `run.txt` and the full argument `proof.md` |
 | `proofs/obstructions/` | The attempt of 14 December 2026 on the four obstructions of Section 6: a note, scripts and an independent verification for each, with the wordings proposed then; Section 6 of the paper has carried them, tightened after a further check, since the author's answer of 15 December 2026 (`README.md` there) |
 | `tests/` | The tests, run before every pull request |

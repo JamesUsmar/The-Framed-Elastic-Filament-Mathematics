@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Changed (17 December 2026, evening): the repository renamed, and the paper's project of its own
+
+- The author renamed the repository JamesUsmar/The-Framed-Elastic-Filament-Mathematics. `CITATION.cff`, the README and the wiki's home page give the new name. The paper's title and its running header are unchanged.
+- `docs/product-description.md`: the house style of *Principles of Archematrix Mechanics*, reviewed that day at the author's request, carried over clause by clause with where this paper stands, and two clauses for rendered figures: F10, Claude's proposal of how a rendered figure is made and kept, and F11, the author's rule that every render is made on his PC. The paper meets the house style in its settings, equations, figures and code; it has no page of key points, no declarations and no DOI yet, and nothing checks its preamble against the settings.
+- `docs/project-instructions.md`: the proposed instructions of the paper's Claude Project, from those of the PAM project, with the house style.
+- `docs/local-pc.md` and the wiki's page “Working on the PC”: the folder on the author's PC, its layout, the set-up of Blender there and how figures are rendered and sent back. `CLAUDE.md`, the README, `docs/build-pipeline.md` and the wiki's page “Building and checking” say that figures are rendered on the PC.
+- `docs/decisions-for-james.md` and the wiki's page “Open decisions” list what the new project leaves to the author.
+- Nothing in the paper, the results or the figures changes.
+
 ### Added (17 December 2026)
 
 - On the author's request of 16 December 2026, eighteen figures that are photographs of three-dimensional models rendered with Blender's Python module: 1, the framed filament; 2, the normal plane and its frame; 3, the five costs of F_C; 4, the linking number; 5, twist and writhe; 6, four ways a minimising sequence could fail to settle; 7, the energy floors of three knot classes; 8, the circular equilibria with Lk = 0 to 3; 9, the moves and deformations of a circle; 11, the circle with Lk = 2 below, inside and above its window; 12, six states on a path of steepest descent through the phase slip; 14, the barrier of Theorem 4.4 as a landscape; 17, rigid twists of cages of two, three and four strands; 18, tangent discs; 19, two laws of motion; 20, the hypotheses of the CHSH bound; 21, worldsheets under an added action; 22, separate loops under one extension of F_C. Each has its own script, a picture 2000 pixels wide, the Blender file of its scene and a record of its inputs; its caption says whether it is a schematic or a plot of computed numbers, a sentence in the text points to it, and all but Figures 2 and 5 are also pointed to from the paragraphs in plain words. The captions, the lettering and the pointing sentences are proposed for the author's reading.
