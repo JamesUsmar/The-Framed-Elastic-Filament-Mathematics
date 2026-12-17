@@ -7,7 +7,8 @@ covariant derivative of equation (2)), how far the arrow's size is from one (|v|
 self-repulsion, whose density integrates to E_M. A pale tube means little of that cost there and a dark one much.
 The fourth copy is lettered as the section's plain words name its term, how far the arrow's size is from one: it is greatest
 where |v| is furthest from one, on this shape where the arrow is shortest. Each copy is painted on its own scale,
-from the least value of its density to the greatest, so that shades cannot be compared between copies; the first
+from the least value of its density to the greatest, so that shades cannot be compared between copies, as the key
+under the five says; the first
 is one mid shade throughout, because every stretch of the loop costs the same length. The arrows v are drawn on
 the third and fourth copies only, whose terms depend on v; the other three terms depend on the curve alone. The
 weights alpha and lambda of equation (4) are not used, and no number is lettered.
@@ -79,8 +80,12 @@ PITCH = 2.05                 # the distance between neighbouring copies
 LOW, HIGH = common.PALE, "#0b3d91"   # the paint: pale where a density is least, deep navy where it is greatest
 TOLERANCE = 1e-3             # the numerical tolerance of the guard on the Moebius energy
 NEAR = 0.03                  # how near its place a density's greatest value must be, as a share of the loop's length
-WORDS_Y, SYMBOLS_Y, KEY_Y = (0.238, 0.176), 0.068, 0.925   # baselines: two lines of words, the symbols; the key's height
-KEY_HALF = (0.045, 0.014)    # half the width and half the height of the key's bar, as fractions of the picture
+ASPECT = 2.6                 # the width of the picture over its height
+WORDS_Y, SYMBOLS_Y, KEY_Y = (0.345, 0.291), 0.196, 0.062   # baselines: two lines of words, the symbols; the key's height
+KEY_HALF = (0.060, 0.013)    # half the width and half the height of the key's bar, as fractions of the picture
+KEY_X = 0.425                # the middle of the key's bar, set so that the whole key is about centred
+KEY_WORDS = ("cost at each point:  least", "most", "each loop has its own scale")
+KEY_NOTE_X = 0.580           # where the key's last words start
 COSTS = (("length", ("length",), "$L$", False),
          ("bending", ("bending",), r"$\int_\gamma\,|K|^2\,ds$", False),
          ("turning and stretching", ("the arrow's turning", "and stretching"), r"$\int_\gamma\,|\nabla_s^\perp v|^2\,ds$", True),
@@ -262,9 +267,9 @@ def paint(values: np.ndarray) -> np.ndarray:
     return studio.ramp(values, LOW, HIGH)
 
 
-def key(stage: studio.Stage, x: float, y: float) -> None:
-    """Add the key to the picture: a bar of the paint from least to greatest, between the words less and more."""
-    half_width, half_height = KEY_HALF
+def key(stage: studio.Stage) -> None:
+    """Add the key under all five copies: a bar of the paint from least to greatest, what it measures, and its scale."""
+    (half_width, half_height), x, y = KEY_HALF, KEY_X, KEY_Y
 
     def draw(ax, project) -> None:
         """Draw the bar of the key over the photograph."""
@@ -277,13 +282,15 @@ def key(stage: studio.Stage, x: float, y: float) -> None:
         ax.set_ylim(0, 1)
 
     stage.overlay(draw)
-    stage.label("less", (x - half_width, y), offset=(-4, 0), ha="right", size=common.SMALL_PT)
-    stage.label("more", (x + half_width, y), offset=(4, 0), ha="left", size=common.SMALL_PT)
+    before, after, scale = KEY_WORDS
+    stage.label(before, (x - half_width, y), offset=(-4, 0), ha="right", size=common.SMALL_PT)
+    stage.label(after, (x + half_width, y), offset=(4, 0), ha="left", size=common.SMALL_PT)
+    stage.label(scale, (KEY_NOTE_X, y), ha="left", size=common.SMALL_PT)
 
 
 def main() -> None:
     """Build the five painted copies, photograph them and letter them."""
-    stage = studio.Stage(__file__, extent=2 * PITCH + 1.0, aspect=3.0)
+    stage = studio.Stage(__file__, extent=2 * PITCH + 1.0, aspect=ASPECT)
     curve, field, density, record = measured()
     chosen = np.arange(ARROWS) * POINTS // ARROWS
     tips = curve[chosen] + LENGTH * field[chosen]
@@ -291,8 +298,8 @@ def main() -> None:
     require_above_floor(tips, HEAD * SHAFT, "an arrow")
 
     middle = 0.5 * float(curve[:, 0].min() + curve[:, 0].max())
-    near, far = curve[np.argmin(curve[:, 1])], curve[np.argmax(curve[:, 1])]
-    painted, seen, feet, heads = stage.material("painted"), [], [], []
+    near = curve[np.argmin(curve[:, 1])]
+    painted, seen, feet = stage.material("painted"), [], []
     for place, (name, _, _, with_field) in enumerate(COSTS):
         shift = np.array([(place - (len(COSTS) - 1) / 2) * PITCH, 0.0, 0.0])
         stage.tube(curve + shift, TUBE, painted, colours=paint(density[name]), name=f"Filament painted by {name}")
@@ -302,17 +309,16 @@ def main() -> None:
                          head=HEAD, full=LENGTH, name=f"Normal field v on the copy painted by {name}")
             seen.append(tips + shift)
         feet.append(np.array([middle, near[1], near[2]]) + shift)
-        heads.append(np.array([middle, far[1], far[2]]) + shift)
 
     # a long lens from the front, so that the five copies are seen from nearly the same side and look alike
     stage.camera(azimuth=0, elevation=38, fit=np.concatenate(seen), lens=200, margin=1.05,
-                 room=(0.0, 0.0, 0.34, 0.02))
+                 room=(0.0, 0.0, 0.43, 0.02))
     for foot, (_, words, symbol, _) in zip(feet, COSTS):
         x = stage.project(foot)[0]
         for line, y in zip(words, WORDS_Y[-len(words):]):      # one line of words stands on the lower baseline
             stage.label(line, (x, y), va="baseline", size=common.SMALL_PT)
         stage.label(symbol, (x, SYMBOLS_Y), va="baseline", size=common.SMALL_PT)
-    key(stage, 0.5 * (stage.project(heads[0])[0] + stage.project(heads[1])[0]), KEY_Y)
+    key(stage)
 
     stage.computed.update(record)
     stage.finish([], "schematic")

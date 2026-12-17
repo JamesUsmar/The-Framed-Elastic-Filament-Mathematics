@@ -239,12 +239,13 @@ def main() -> None:
     stage.computed["theta_at_P_degrees"] = round(math.degrees(at["theta"]), 6)
     stage.computed["modulus_at_P"] = round(at["modulus"], 6)
 
-    stage.label(r"$T$", marks["T"], offset=(7, -6), ha="left", va="center")
-    stage.label(r"$e_1$", marks["e1"], offset=(7, 2), ha="left", va="center")
-    stage.label(r"$e_2$", marks["e2"], offset=(-3, 7), ha="center", va="bottom")
-    stage.label(r"$v$", marks["v"], offset=(8, -3), ha="left", va="center")
+    glass = ("Normal plane at P",)                  # the clear plate, on which the names of the vectors are read
+    stage.label(r"$T$", marks["T"], offset=(7, -6), ha="left", va="center", over=glass)
+    stage.label(r"$e_1$", marks["e1"], offset=(7, 2), ha="left", va="center", over=glass)
+    stage.label(r"$e_2$", marks["e2"], offset=(-3, 7), ha="center", va="bottom", over=glass)
+    stage.label(r"$v$", marks["v"], offset=(8, -3), ha="left", va="center", over=glass)
     middle = 0.45 * at["theta"]
-    stage.label(r"$\theta$", centre + 1.42 * ARC * (math.cos(middle) * at["e1"] + math.sin(middle) * at["e2"]))
+    stage.label(r"$\theta$", centre + 1.42 * ARC * (math.cos(middle) * at["e1"] + math.sin(middle) * at["e2"]), over=glass)
     stage.label(r"$r = |v|$", centre + 0.62 * LENGTH * at["v"], offset=(62, 14), ha="left", va="center", leader=True)
     low = math.radians(222.0)
     stage.label("the normal plane", centre + 0.62 * PLATE * (math.cos(low) * at["e1"] + math.sin(low) * at["e2"]),
