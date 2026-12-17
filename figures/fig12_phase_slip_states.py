@@ -113,7 +113,6 @@ from __future__ import annotations
 from typing import Callable
 
 import numpy as np
-from matplotlib import patheffects
 from matplotlib.font_manager import FontProperties
 from matplotlib.textpath import TextPath
 
@@ -159,6 +158,7 @@ AZIMUTH, ELEVATION, LENS = 0.0, 36.0, 300.0      # the camera: degrees round the
 ROOM = (0.022, 0.0, 0.215, 0.015)        # the parts of the picture kept free at its left, right, bottom and top
 MARGIN = 1.02                # the camera's margin about the model
 LINES = (0.150, 0.091, 0.032)            # the baselines of the lines of lettering, as fractions of the picture's height
+WORD_AT = 0.62               # the middle of the mark's word, as a share of its arrow from the foot, clear of the plate
 WORD_GAP, TICK = 0.011, 0.006            # the mark: from its arrow to its word, and half its foot, in picture widths
 NOT_ZERO = 0.05              # the saddle's least modulus must exceed this, for the arrow not to be zero at the top
 VANISHES = 1e-6              # the modulus below which the field is said to vanish at a point
@@ -762,7 +762,8 @@ def require_lettering(stage: studio.Stage, rings: list[dict], shapes: list[dict]
         raise common.FigureError(f"the mark of the energy is {y1 - y0:.4f} of the picture high, and the highest "
                                  f"post {post:.4f}")
     left = min(x0, x1) - WORD_GAP - 1.2 * size(MARKED) / page
-    if not (y0 >= ceiling and y1 <= 1 - INSIDE and width(MARKED) / tall <= y1 - y0 and left >= INSIDE):
+    if not (y0 >= ceiling and y1 <= 1 - INSIDE and width(MARKED) / tall <= 2 * min(WORD_AT, 1 - WORD_AT) * (y1 - y0)
+            and left >= INSIDE):
         raise common.FigureError("the mark of the energy, or its word, does not lie inside the picture above the "
                                  "lettering")
     first = shapes[0]
@@ -783,7 +784,6 @@ def energy_mark(foot: np.ndarray, top: np.ndarray) -> Callable:
     The arrow runs from the place of ``foot``, a point at the level of the plate's top, to the place of ``top``,
     the same point raised by the height of the highest post.
     """
-    halo = [patheffects.withStroke(linewidth=2.4, foreground="white", alpha=0.8)]
 
     def draw(ax, project) -> None:
         """Draw the arrow, a short foot under it, and the word on its side along it, reading upwards."""
@@ -792,9 +792,9 @@ def energy_mark(foot: np.ndarray, top: np.ndarray) -> Callable:
                     arrowprops=dict(arrowstyle="-|>,head_length=0.6,head_width=0.24", color=common.INK, lw=0.8,
                                     shrinkA=0.0, shrinkB=0.0))
         ax.plot([x0 - TICK, x0 + TICK], [y0, y0], color=common.INK, lw=0.8, solid_capstyle="butt")
-        ax.text(0.5 * (x0 + x1) - WORD_GAP, 0.5 * (y0 + y1), MARKED, ha="right", va="center",
+        ax.text(x0 + WORD_AT * (x1 - x0) - WORD_GAP, y0 + WORD_AT * (y1 - y0), MARKED, ha="right", va="center",
                 rotation=float(np.degrees(np.arctan2((y1 - y0) / ASPECT, x1 - x0))), fontsize=size(MARKED),
-                color=common.INK, path_effects=halo)
+                color=common.INK)
 
     return draw
 

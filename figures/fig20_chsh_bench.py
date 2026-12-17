@@ -341,6 +341,9 @@ def gauge_lettering(stage: studio.Stage, marks: dict[str, np.ndarray], bound: in
     return values
 
 
+DIAL_PARTS = ("Dial", "Scale arc", "Tick", "Needle hub", "Station", "Bench")   # what the numbers of a dial stand on
+
+
 def main() -> None:
     """Check the bound and the gauge, build the bench and its instruments, photograph them and letter them."""
     bound, values = require_bound()
@@ -374,7 +377,7 @@ def main() -> None:
         stage.label(setting, s["gate"], offset=offset_to(stage, s["gate"], y=TOP_ROW), va="bottom", leader=True)
         stage.label(outcome, s["needle_middle"], offset=offset_to(stage, s["needle_middle"], x=x), ha=ha, leader=True)
         for end, point in zip(s["ends"], s["end_points"]):
-            stage.label(f"${end:+.0f}$", point, size=common.SMALL_PT, halo=False)
+            stage.label(f"${end:+.0f}$", point, size=common.SMALL_PT, over=DIAL_PARTS)
     on_gauge = gauge_lettering(stage, built, bound)
 
     stage.computed.update({

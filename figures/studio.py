@@ -9,10 +9,15 @@ relief, a sheet, turned solids, shells, boxes), the camera, and the lettering. I
 How a picture is made. The scene is path traced by Cycles and written as a PNG; the lettering is then laid over it
 with matplotlib in Nimbus Sans, the face of the paper's other figures, at the points to which the camera projects
 the labelled points of the scene, so that the letters are sharp at any size and are the size of the paper's text.
+Words are plain dark ink on the bare backdrop, with no outline, and a leader is ink where it crosses something light
+and white where it crosses something dark.
 
 What it reads: ``params/model.json`` and the result files a figure asks for, through ``figures/common.py``, and the
 environment variable ``FILAMENT_RENDER``: ``final`` (the default) renders at the size of the paper, and ``draft``
 renders a small, quick picture into ``build/drafts/`` and writes nothing else.
+
+``FILAMENT_DEVICE`` says what renders it: ``CPU`` (the default) or ``GPU``, the first kind of graphics card of
+``CARDS`` that this machine has.
 
 What it writes: through ``Stage.finish``, beside the figure's script, ``figNN_topic.jpg`` for the PDF and the LaTeX,
 ``figNN_topic.blend``, the Blender file of the scene as it was photographed, and ``figNN_topic.json``, the record of
@@ -23,9 +28,11 @@ that made it: its output path is set beside the file itself before it is saved.
 
 Guards (each stops the script with a ``FigureError`` and writes nothing): those of ``figures/common.py`` on the
 lettering and on the results read; a figure is a schematic or a plot of computed numbers and nothing else; a mesh
-must be made of finite numbers; a label must point inside the picture, its words must not run off the picture and
-the words of two labels must not overlap; a camera must have been placed; and the render mode must be one of the
-two above.
+must be made of finite numbers; a label must point inside the picture, its words must not run off the picture, the
+words of two labels must not overlap, and no words may lie over a model, unless the label names that model as their
+place (``_words_clear``, which looks at a mask of the models rendered with the same camera); a camera must have been
+placed; and the render mode and the device must be among those above, with a graphics card present if one is asked for.
+What a script letters through ``overlay`` is held to the same rules as a label.
 
 How it is used: a script opens ``Stage(__file__, ...)``, builds its models with the stage's methods, places the
 camera, adds its labels and ends with ``stage.finish(names, kind)``. It needs the package ``bpy`` of
@@ -52,14 +59,18 @@ except ImportError as error:                                    # pragma: no cov
     raise common.FigureError("the rendered figures need Blender's Python module (pip install -r "
                              "requirements-render.txt)") from error
 
-from matplotlib import patheffects, pyplot as plt               # noqa: E402
+from matplotlib import pyplot as plt                            # noqa: E402
+from matplotlib.collections import LineCollection              # noqa: E402
 from matplotlib.text import Text                                # noqa: E402
 
 BUILD = common.ROOT / "build"
 MODES = {"final": dict(width=2000, samples=256, threshold=0.015), "draft": dict(width=880, samples=40, threshold=0.08)}
+CARDS = ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL")   # the kinds of graphics card, in the order they are tried
 BACKDROP, STEEL, GLASS = "#eceae6", "#c5c8cd", "#dfe9f5"
 GREEN, PURPLE, YELLOW = "#1f9d6e", "#8760c4", "#e2aa1f"
 JPEG = dict(quality=93, subsampling=0, optimize=True)
+CLEAR_PT = 1.5               # the bare backdrop kept round all words, in printer's points
+DARK = 0.10                  # the relative luminance below which a leader is drawn in white and not in ink
 
 
 def mode() -> str:
@@ -68,6 +79,34 @@ def mode() -> str:
     if asked not in MODES:
         raise common.FigureError(f"FILAMENT_RENDER is 'final' or 'draft', not {asked!r}")
     return asked
+
+
+def device() -> str:
+    """What is to render, as ``FILAMENT_DEVICE`` asks: ``CPU`` (the default) or ``GPU``. Stops on anything else."""
+    asked = os.environ.get("FILAMENT_DEVICE", "CPU")
+    if asked not in ("CPU", "GPU"):
+        raise common.FigureError(f"FILAMENT_DEVICE is 'CPU' or 'GPU', not {asked!r}")
+    return asked
+
+
+def use_card() -> str:
+    """Set Cycles to the first kind of graphics card in ``CARDS`` that has one; returns the kind and the card's name.
+
+    Only graphics cards are switched on, not the processor beside them. Stops if the machine has none.
+    """
+    preferences = bpy.context.preferences.addons["cycles"].preferences
+    for kind in CARDS:
+        try:
+            found = [one for one in preferences.get_devices_for_type(kind) if one.type == kind]
+            if found:
+                preferences.compute_device_type = kind
+        except (TypeError, ValueError):                               # a kind this build of Blender does not know
+            continue
+        if found:
+            for one in preferences.devices:
+                one.use = one.type == kind
+            return f"{kind}: {', '.join(one.name for one in found)}"
+    raise common.FigureError("FILAMENT_DEVICE is 'GPU', but Blender finds no graphics card it can use")
 
 
 def linear(colour: str | Sequence[float]) -> tuple[float, float, float, float]:
@@ -180,11 +219,12 @@ class Stage:
     # ----- the scene -----------------------------------------------------------------------------------------
 
     def _render(self, aspect: float, look: str, exposure: float) -> None:
-        """Cycles on the processor, a fixed seed, the picture's size for the mode, and the colour management."""
+        """Cycles on the device asked for, a fixed seed, the picture's size for the mode, and the colour management."""
         setting = MODES[self.mode]
         scene, cycles = self.scene, self.scene.cycles
         scene.render.engine = "CYCLES"
-        cycles.device = "CPU"
+        cycles.device = device()
+        self.device = use_card() if cycles.device == "GPU" else "CPU"
         cycles.samples = setting["samples"]
         cycles.use_adaptive_sampling = True
         cycles.adaptive_threshold = setting["threshold"]
@@ -625,15 +665,16 @@ class Stage:
 
     def label(self, text: str, at, offset=(0.0, 0.0), ha: str = "center", va: str = "center",
               size: float = common.BASE_PT, colour: str = common.INK, leader: bool = False,
-              weight: str = "normal", halo: bool = True) -> None:
+              weight: str = "normal", over: Sequence[str] = ()) -> None:
         """Lettering at a point of the scene (three numbers) or of the picture (two fractions from its lower left).
 
         The offset moves the text from the point, in printer's points on the printed page; with ``leader`` a thin
-        line joins the text to the point.
+        line joins the text to the point. Words must stand clear of every model but those whose names begin with
+        one of ``over``, on which they belong, as the numbers of a dial do.
         """
         self.labels.append(dict(text=text, at=[float(c) for c in at], offset=(float(offset[0]), float(offset[1])),
                                 ha=ha, va=va, size=float(size), colour=colour, leader=leader, weight=weight,
-                                halo=halo))
+                                over=tuple(over)))
 
     def overlay(self, draw: Callable) -> None:
         """Ask for more to be drawn over the picture: ``draw(ax, project)`` is called with the axes of the overlay.
@@ -660,48 +701,137 @@ class Stage:
             if not (0 <= x <= 1 and 0 <= y <= 1):
                 plt.close(fig)
                 raise common.FigureError(f"the label {label['text']!r} falls outside the picture, at ({x:.2f}, {y:.2f})")
-            effects = [patheffects.withStroke(linewidth=2.4, foreground="white", alpha=0.8)] if label["halo"] else []
-            arrow = (dict(arrowstyle="-", color=label["colour"], lw=0.6, shrinkA=1.5, shrinkB=0.0)
-                     if label["leader"] else None)
             notes.append(ax.annotate(label["text"], xy=(x, y), xytext=label["offset"], textcoords="offset points",
                                      ha=label["ha"], va=label["va"], fontsize=label["size"], color=label["colour"],
-                                     fontweight=label["weight"], arrowprops=arrow, path_effects=effects,
-                                     annotation_clip=False))
+                                     fontweight=label["weight"], annotation_clip=False))
             if label["leader"]:
                 ax.plot([x], [y], marker="o", ms=2.2, color=label["colour"], mec="white", mew=0.4, clip_on=False)
             placed.append({"text": label["text"], "x": round(x, 4), "y": round(y, 4)})
+        for draw in self.overlays:
+            draw(ax, self.project)
+        words = [note for note in ax.texts if note.get_text().strip()]         # the labels first, then the overlays'
+        over = [label["over"] for label in self.labels] + [()] * (len(words) - len(notes))
         try:
-            self._words_fit(fig, notes)
+            boxes = self._words_fit(fig, words)
+            self._words_clear(rendered, [word.get_text() for word in words], boxes, over, dpi / 72)
         except common.FigureError:
             plt.close(fig)
             raise
-        for draw in self.overlays:
-            draw(ax, self.project)
+        for label, spot, box in zip(self.labels, placed, boxes):
+            if label["leader"]:
+                self._leader(ax, picture, box, (spot["x"] * width, spot["y"] * height), label["colour"], dpi / 72)
         out.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, format="jpg", dpi=dpi, pil_kwargs=JPEG)
         plt.close(fig)
         return placed
 
-    def _words_fit(self, fig, notes) -> None:
-        """Stop unless the words of every label lie inside the picture and the words of no two labels overlap.
+    def _mask(self, out: Path, without: Sequence[str] = ()) -> np.ndarray:
+        """Where the models stand in the picture: an array of its size, true wherever a model covers the backdrop.
+
+        The scene is rendered again with the same camera and size, the backdrop and the models whose names begin with
+        one of ``without`` hidden and every other model opaque, whatever it is made of, so that glass counts too and
+        shadows do not. Every setting changed for it is put back, also on an error. The mask is written to ``out``.
+        """
+        scene, cycles, render = self.scene, self.scene.cycles, self.scene.render
+        hidden = [made for made in scene.objects if made.name.startswith(("Backdrop", *without))]
+        flat = bpy.data.materials.new("Mask")
+        if flat.node_tree is None:
+            flat.use_nodes = True
+        tree = flat.node_tree
+        tree.nodes.clear()
+        surface = tree.nodes.new("ShaderNodeOutputMaterial").inputs["Surface"]
+        tree.links.new(tree.nodes.new("ShaderNodeEmission").outputs["Emission"], surface)
+        wanted = [(made, "hide_render", True) for made in hidden]
+        wanted += [(render, "film_transparent", True), (render, "filepath", str(out)),
+                   (render.image_settings, "color_mode", "RGBA"), (cycles, "samples", 1),
+                   (cycles, "use_adaptive_sampling", False), (cycles, "use_denoising", False),
+                   (self._camera.data.dof, "use_dof", False), (bpy.context.view_layer, "material_override", flat)]
+        kept = [(owner, name, getattr(owner, name)) for owner, name, _ in wanted]
+        try:
+            for owner, name, value in wanted:
+                setattr(owner, name, value)
+            bpy.ops.render.render(write_still=True)
+        finally:
+            for owner, name, value in kept:
+                setattr(owner, name, value)
+            bpy.data.materials.remove(flat)
+        return plt.imread(out)[..., 3] > 0.5
+
+    def _words_clear(self, rendered: Path, words: list[str], boxes: list, over: list[tuple], point: float) -> None:
+        """Stop if any words of the picture lie over a model, or within ``CLEAR_PT`` of one.
+
+        ``over`` gives, for each piece of lettering, the beginnings of the names of the models it is meant to stand
+        on, which are left out of the mask for it; ``point`` is the pixels of a printer's point.
+        """
+        masks, pad = {}, CLEAR_PT * point
+        for text, box, allowed in zip(words, boxes, over):
+            if allowed not in masks:
+                name = f"{rendered.stem}_mask{len(masks) or ''}.png"
+                masks[allowed] = self._mask(rendered.with_name(name), allowed)
+            mask = masks[allowed]
+            height, width = mask.shape
+            left, right = max(math.floor(box.x0 - pad), 0), min(math.ceil(box.x1 + pad), width)
+            top, bottom = max(math.floor(height - box.y1 - pad), 0), min(math.ceil(height - box.y0 + pad), height)
+            if mask[top:bottom, left:right].any():
+                raise common.FigureError(f"the words {text!r} lie over a model, or within {CLEAR_PT:g} points of one")
+
+    @staticmethod
+    def _leader(ax, picture: np.ndarray, box, end: tuple[float, float], colour: str, point: float) -> None:
+        """Draw the thin line from the words to what they name: in their colour, or white where what is under it is dark.
+
+        ``box`` and ``end`` are in pixels from the lower left of the picture, and ``point`` is the pixels of a
+        printer's point. The line runs towards the middle of the words and stops just short of them.
+        """
+        height, width = picture.shape[:2]
+        end, middle = np.asarray(end, dtype=float), np.array([0.5 * (box.x0 + box.x1), 0.5 * (box.y0 + box.y1)])
+        half = np.array([0.5 * (box.x1 - box.x0), 0.5 * (box.y1 - box.y0)]) + 2.5 * point
+        away = end - middle
+        share = float(np.min(half / np.maximum(np.abs(away), 1e-9)))
+        if share >= 1:
+            return
+        start = middle + share * away
+        count = max(int(np.linalg.norm(end - start) / (0.5 * point)), 2)
+        line = start + np.linspace(0, 1, count + 1)[:, None] * (end - start)
+        mids = 0.5 * (line[:-1] + line[1:])
+        across = np.clip(mids[:, 0].astype(int), 0, width - 1)
+        down = np.clip(height - 1 - mids[:, 1].astype(int), 0, height - 1)
+        srgb = picture[down, across, :3].astype(float)
+        light = np.where(srgb <= 0.04045, srgb / 12.92, ((srgb + 0.055) / 1.055) ** 2.4) @ [0.2126, 0.7152, 0.0722]
+        window = min(9, count)                                        # about four points, so that a fleck is passed over
+        padded = np.pad(light, (window // 2, window - 1 - window // 2), mode="edge")
+        dark = np.convolve(padded, np.ones(window) / window, mode="valid") < DARK
+        line = line / [width, height]
+        turns = [0, *(np.flatnonzero(np.diff(dark)) + 1), count]
+        for a, b in zip(turns[:-1], turns[1:]):                       # a white stretch under six points is only a fleck
+            if b - a < 12:
+                dark[a:b] = False
+        turns = [0, *(np.flatnonzero(np.diff(dark)) + 1), count]
+        runs = [line[a:b + 1] for a, b in zip(turns[:-1], turns[1:])]
+        ax.add_collection(LineCollection(runs, colors=["white" if dark[a] else colour for a in turns[:-1]],
+                                         linewidths=0.6, capstyle="butt", zorder=2.5), autolim=False)
+
+    def _words_fit(self, fig, notes) -> list:
+        """Stop unless all lettering, of the labels and of the overlays, lies inside the picture and no two pieces overlap.
 
         The boxes compared are those of the words alone, without their leaders, as matplotlib sets them. For the
         test of overlap each box is drawn in by a tenth of its height all round, so that two rows of words set close
-        under one another are not taken to collide.
+        under one another are not taken to collide. Returns the box of each piece, in pixels.
         """
         fig.canvas.draw()
-        frame, boxes = fig.bbox, []
-        for label, note in zip(self.labels, notes):
+        frame, boxes, whole = fig.bbox, [], []
+        for note in notes:
             note.get_window_extent()                                  # places the words by their offset
             box = Text.get_window_extent(note)
             if box.x0 < frame.x0 - 0.5 or box.x1 > frame.x1 + 0.5 or box.y0 < frame.y0 - 0.5 or box.y1 > frame.y1 + 0.5:
-                raise common.FigureError(f"the words of the label {label['text']!r} run off the picture")
+                raise common.FigureError(f"the words {note.get_text()!r} run off the picture")
+            whole.append(box)
             inset = 0.1 * box.height
-            boxes.append((label["text"], box.x0 + inset, box.x1 - inset, box.y0 + inset, box.y1 - inset))
+            boxes.append((note.get_text(), box.x0 + inset, box.x1 - inset, box.y0 + inset, box.y1 - inset))
         for i, (one, ax0, ax1, ay0, ay1) in enumerate(boxes):
             for other, bx0, bx1, by0, by1 in boxes[i + 1:]:
                 if ax0 < bx1 and bx0 < ax1 and ay0 < by1 and by0 < ay1:
-                    raise common.FigureError(f"the words of the labels {one!r} and {other!r} overlap")
+                    raise common.FigureError(f"the words {one!r} and {other!r} overlap")
+        return whole
 
     def finish(self, names: list[str], kind: str) -> Path:
         """Photograph the scene, letter the picture, and in the final mode save the Blender file and the record.
@@ -736,7 +866,7 @@ class Stage:
             bpy.context.preferences.filepaths.save_version = 0
             bpy.ops.wm.save_as_mainfile(filepath=str(stem.with_suffix(".blend")), compress=True, check_existing=False)
             render = {"blender": bpy.app.version_string, "engine": "Cycles", "samples": self.scene.cycles.samples,
-                      "width": self.scene.render.resolution_x, "height": self.scene.render.resolution_y}
+                      "device": self.device, "width": self.scene.render.resolution_x, "height": self.scene.render.resolution_y}
             common.write_record(self.script, names, kind, extra=[common.FIGURES / "studio.py",
                                                                  common.FIGURES / "geometry.py"],
                                 more={"render": render, "labels": placed, "computed": self.computed})

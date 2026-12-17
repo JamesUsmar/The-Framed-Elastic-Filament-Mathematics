@@ -82,7 +82,6 @@ from __future__ import annotations
 from typing import Callable
 
 import numpy as np
-from matplotlib import patheffects
 from matplotlib.font_manager import FontProperties
 from matplotlib.textpath import TextPath
 
@@ -650,15 +649,13 @@ def require_clear_lettering(pieces: list[dict], views: list[np.ndarray]) -> floa
 def headings(pieces: list[dict]) -> Callable:
     """What ``stage.overlay`` is to draw over the picture: the two row headings on their sides, and their rules."""
     width, height = page()
-    halo = [patheffects.withStroke(linewidth=2.4, foreground="white", alpha=0.8)]
 
     def draw(ax, project) -> None:
         """Set each heading on its side, reading upwards, and rule a thin line beside its row."""
         for piece in pieces:
             if "rule" in piece:
                 ax.text(piece["x"] / width, piece["y"] / height, piece["text"], rotation=90, ha="center",
-                        va="center", fontsize=piece["size"], fontweight=piece["weight"], color=common.INK,
-                        path_effects=halo)
+                        va="center", fontsize=piece["size"], fontweight=piece["weight"], color=common.INK)
                 ax.plot([RULE / width] * 2, [end / height for end in piece["rule"]], color=common.INK, lw=0.6,
                         solid_capstyle="butt")
 
