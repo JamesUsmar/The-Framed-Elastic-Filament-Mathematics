@@ -18,7 +18,8 @@ What it writes: through ``Stage.finish``, beside the figure's script, ``figNN_to
 ``figNN_topic.blend``, the Blender file of the scene as it was photographed, and ``figNN_topic.json``, the record of
 what the figure was made from. The Blender file is self-contained (every material is procedural and no picture or
 other file is linked), holds an empty at each labelled point and a text block that says which script made it, and
-opens in the version of Blender named in ``requirements-render.txt`` or a later one.
+opens in the version of Blender named in ``requirements-render.txt`` or a later one. It holds no path of the machine
+that made it: its output path is set beside the file itself before it is saved.
 
 Guards (each stops the script with a ``FigureError`` and writes nothing): those of ``figures/common.py`` on the
 lettering and on the results read; a figure is a schematic or a plot of computed numbers and nothing else; a mesh
@@ -702,6 +703,7 @@ class Stage:
                        f"It was built by the script {common.rel(self.script)} with figures/studio.py, and running\n"
                        "that script builds it again. The lettering of the figure is not in the scene: it is laid\n"
                        "over the rendered picture by the script, at the empties named 'Label: ...'.\n")
+            self.scene.render.filepath = f"//{stem.name}"          # beside the Blender file, wherever it is opened
             bpy.context.preferences.filepaths.save_version = 0
             bpy.ops.wm.save_as_mainfile(filepath=str(stem.with_suffix(".blend")), compress=True, check_existing=False)
             render = {"blender": bpy.app.version_string, "engine": "Cycles", "samples": self.scene.cycles.samples,

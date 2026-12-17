@@ -1,4 +1,6 @@
 """Tests of the studio of the rendered figures; skipped where Blender's Python module is not installed."""
+import io
+import json
 import sys
 from pathlib import Path
 
@@ -23,6 +25,20 @@ def stage(monkeypatch):
     yield studio.Stage(str(SCRIPT), extent=1.5, aspect=2.0)
     for left in (studio.BUILD / "drafts" / "fig00_test_scene.jpg", studio.BUILD / "render" / "fig00_test_scene.png"):
         left.unlink(missing_ok=True)
+
+
+@pytest.fixture
+def final_stage(monkeypatch):
+    """A small, quick stage in the final mode, whose script exists only for the test, and no trace of it afterwards."""
+    monkeypatch.setenv("FILAMENT_RENDER", "final")
+    monkeypatch.setitem(studio.MODES, "final", dict(width=160, samples=4, threshold=0.5))
+    SCRIPT.write_text('"""A scene made by the tests of the studio."""\n', encoding="utf-8")
+    try:
+        yield studio.Stage(str(SCRIPT), extent=1.5, aspect=2.0)
+    finally:
+        for suffix in (".py", ".jpg", ".blend", ".json"):
+            SCRIPT.with_suffix(suffix).unlink(missing_ok=True)
+        (studio.BUILD / "render" / "fig00_test_scene.png").unlink(missing_ok=True)
 
 
 def test_colours():
@@ -60,6 +76,28 @@ def test_a_draft_writes_only_a_draft(stage):
     assert not any(SCRIPT.with_suffix(suffix).exists() for suffix in (".jpg", ".blend", ".json"))
     x, y = stage.project(ring.mean(0))
     assert 0.3 < x < 0.7 and 0.3 < y < 0.7
+
+
+def test_a_final_picture_keeps_its_scene_and_its_record(final_stage):
+    """In the final mode the picture, the Blender file and the record are written beside the script; the record names
+    what the picture was made from, and the Blender file holds no path of the machine that made it."""
+    import zstandard
+
+    ring = geometry.circle(1.0, 64) + np.array([0.0, 0.0, 0.4])
+    final_stage.tube(ring, 0.05, final_stage.enamel(common.BLUE))
+    final_stage.camera(azimuth=-20, elevation=30, fit=ring)
+    final_stage.label("a ring", ring[0], offset=(0, 6))
+    picture = final_stage.finish([], "schematic")
+    assert picture == SCRIPT.with_suffix(".jpg") and picture.stat().st_size > 1000
+    record = json.loads(SCRIPT.with_suffix(".json").read_text(encoding="utf-8"))
+    assert record["kind"] == "schematic" and record["render"]["width"] == 160
+    assert {"figures/fig00_test_scene.py", "figures/common.py", "figures/studio.py", "figures/geometry.py",
+            "params/model.json"} == set(record["inputs"])
+    assert record["labels"] == [{"text": "a ring", "x": record["labels"][0]["x"], "y": record["labels"][0]["y"]}]
+    packed = SCRIPT.with_suffix(".blend").read_bytes()
+    scene = zstandard.ZstdDecompressor().stream_reader(io.BytesIO(packed), read_across_frames=True).read()
+    assert scene.startswith(b"BLENDER") and b"//fig00_test_scene" in scene
+    assert str(ROOT).encode() not in scene and str(ROOT.parent).encode() not in scene
 
 
 def test_guards_stop_a_bad_scene(stage):
