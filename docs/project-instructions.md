@@ -1,6 +1,6 @@
 # Instructions for the Claude Project
 
-On 17 December 2026 James renamed this repository JamesUsmar/The-Framed-Elastic-Filament-Mathematics and asked for the paper to be spun out of the Claude Project of *Principles of Archematrix Mechanics* (PAM) into a project of its own, with its sources and instructions. The text between the rules below is Claude's proposal for that project's instructions. It follows the instructions of the PAM project, as they read on 17 December 2026, adapted to this paper, and it carries the house style of `docs/product-description.md`. The instructions field is James's: the text counts once he has pasted it there, and he may change any of it.
+On 17 December 2026 James renamed this repository JamesUsmar/The-Framed-Elastic-Filament-Mathematics and asked for the paper to be spun out of the Claude Project of *Principles of Archematrix Mechanics* (PAM) into a project of its own, with its sources and instructions. The text between the rules below is that project's instructions. Claude proposed it from the instructions of the PAM project, as they read on 17 December 2026, adapted to this paper and carrying the house style of `docs/product-description.md`; James put it into the project's instructions field, word for word, on 17 December 2026. The field is his, and he may change any of it; if he does, this copy follows.
 
 ---
 
