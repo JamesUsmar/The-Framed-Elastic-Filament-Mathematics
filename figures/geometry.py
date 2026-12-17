@@ -116,6 +116,13 @@ def normal_field(points: np.ndarray, modulus, angle) -> np.ndarray:
     return modulus[:, None] * (np.cos(angle)[:, None] * e1 + np.sin(angle)[:, None] * e2)
 
 
+def covariant_derivative(points: np.ndarray, field: np.ndarray) -> np.ndarray:
+    """The normal-bundle covariant derivative of equation (2): the part of dv/ds that lies in the normal plane."""
+    unit, speed = tangent(points)
+    rate = deriv(np.asarray(field, dtype=float)) / speed[:, None]
+    return rate - (rate * unit).sum(1)[:, None] * unit
+
+
 def require_normal(points: np.ndarray, field: np.ndarray, tolerance: float = 1e-9) -> None:
     """Stop unless the field is normal to the curve at every point (v . T = 0, the constraint of Definition 2.1)."""
     unit, _ = tangent(points)

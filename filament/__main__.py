@@ -3,7 +3,10 @@
 Commands:
 
 * ``results`` writes ``results/`` from ``params/``; ``results --check`` recomputes and compares, writing nothing.
-* ``figures`` runs every figure's script, ``figures/figNN_topic.py``, each on its own.
+* ``figures`` runs the script of every drawn figure, ``figures/figNN_topic.py``, each on its own. The figures that are
+  rendered as three-dimensional models take minutes each and need Blender's Python module
+  (``requirements-render.txt``), so they are run only when asked: ``figures --rendered`` runs them too, and
+  ``figures --only NAME`` runs the scripts whose names contain NAME, of either kind.
 * ``check`` runs the checks of ``filament.checks`` and stops on the first list of problems.
 * ``build`` runs the checks, assembles ``build/<basename>.tex`` and compiles the PDF.
 * ``decisions`` prints the open decisions of ``registers/decisions.csv`` and the option the build uses for each.
@@ -37,7 +40,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     r = sub.add_parser("results", help="write results/ from params/")
     r.add_argument("--check", action="store_true", help="recompute and compare; write nothing")
-    sub.add_parser("figures", help="run every figure's script")
+    f = sub.add_parser("figures", help="run the figures' scripts")
+    f.add_argument("--rendered", action="store_true", help="also run the figures rendered with Blender")
+    f.add_argument("--only", default=None, help="run only the scripts whose names contain this text")
     sub.add_parser("check", help="run the checks")
     sub.add_parser("build", help="run the checks and build the LaTeX and the PDF")
     sub.add_parser("decisions", help="list the open decisions")
@@ -55,6 +60,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "figures":
             for script in sorted(FIGURES.glob("fig[0-9][0-9]_*.py")):
+                if args.only is not None and args.only not in script.name:
+                    continue
+                if args.only is None and checks.is_rendered(script) and not args.rendered:
+                    print(f"left as it is (rendered; use --rendered) {script.name}")
+                    continue
                 print(f"running {script.name}")
                 subprocess.run([sys.executable, str(script)], cwd=ROOT, check=True)
             return 0

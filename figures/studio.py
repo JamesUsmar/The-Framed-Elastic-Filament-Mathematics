@@ -4,7 +4,7 @@ What it is for: the figures that show a three-dimensional model are rendered wit
 ``figures/figNN_topic.py``, which runs on its own. This module holds what those scripts share, so that each of them
 is about its model: an empty stage with a seamless backdrop and three softboxes (``Stage``), the materials the models
 are made of, the builders that turn arrays of numbers into meshes (a tube swept along a curve, arrows, a ribbon, a
-relief, turned solids, boxes), the camera, and the lettering. It contains no model of its own.
+relief, a sheet, turned solids, shells, boxes), the camera, and the lettering. It contains no model of its own.
 
 How a picture is made. The scene is path traced by Cycles and written as a PNG; the lettering is then laid over it
 with matplotlib in Nimbus Sans, the face of the paper's other figures, at the points to which the camera projects
@@ -53,7 +53,7 @@ except ImportError as error:                                    # pragma: no cov
 from matplotlib import patheffects, pyplot as plt               # noqa: E402
 
 BUILD = common.ROOT / "build"
-MODES = {"final": dict(width=2000, samples=320, threshold=0.012), "draft": dict(width=880, samples=40, threshold=0.08)}
+MODES = {"final": dict(width=2000, samples=256, threshold=0.015), "draft": dict(width=880, samples=40, threshold=0.08)}
 BACKDROP, STEEL, GLASS = "#eceae6", "#c5c8cd", "#dfe9f5"
 GREEN, PURPLE, YELLOW = "#1f9d6e", "#8760c4", "#e2aa1f"
 JPEG = dict(quality=93, subsampling=0, optimize=True)
@@ -154,8 +154,8 @@ class Stage:
     """
 
     def __init__(self, script: str, extent: float, aspect: float = 16 / 9, backdrop: str = BACKDROP,
-                 light: float = 1.0, world: float = 0.22, look: str = "AgX - Medium High Contrast",
-                 exposure: float = 0.0):
+                 light: float = 1.0, world: float = 0.16, look: str = "AgX - Punchy",
+                 exposure: float = 0.45):
         """Empty Blender, set up Cycles for the mode asked for, and build the backdrop and the lights."""
         self.script = Path(script).resolve()
         self.extent = float(extent)
@@ -231,10 +231,10 @@ class Stage:
         s, power = self.extent, self._light
         turn = np.array([[math.cos(azimuth), -math.sin(azimuth), 0.0], [math.sin(azimuth), math.cos(azimuth), 0.0],
                          [0.0, 0.0, 1.0]])
-        boxes = [("Key softbox", (-0.62, -0.55, 0.56), 9.0, (3.6, 2.6), 560.0, (1.0, 0.975, 0.94)),
-                 ("Fill softbox", (0.78, -0.50, 0.37), 10.0, (6.5, 4.5), 150.0, (0.93, 0.96, 1.0)),
+        boxes = [("Key softbox", (-0.60, -0.50, 0.63), 9.0, (2.8, 2.0), 680.0, (1.0, 0.975, 0.94)),
+                 ("Fill softbox", (0.78, -0.50, 0.37), 10.0, (6.5, 4.5), 110.0, (0.93, 0.96, 1.0)),
                  ("Rim softbox", (0.30, 0.80, 0.52), 10.0, (4.5, 2.4), 300.0, (1.0, 1.0, 1.0)),
-                 ("Top softbox", (0.0, 0.0, 1.0), 9.5, (8.0, 8.0), 170.0, (1.0, 1.0, 1.0))]
+                 ("Top softbox", (0.0, 0.0, 1.0), 9.5, (8.0, 8.0), 110.0, (1.0, 1.0, 1.0))]
         for name, direction, distance, size, watts, colour in boxes:
             data = bpy.data.lights.new(name, "AREA")
             data.shape = "RECTANGLE"
@@ -474,6 +474,38 @@ class Stage:
         verts, faces = _lathe(profile, sides)
         return self._object(name, _place(verts, base, axis), faces, material, sharp=sharp)
 
+    def cone(self, base, vector, radius: float, material, name: str = "Cone", sides: int = 48):
+        """A cone standing on a disc of the given radius centred at the base point, its apex at base + vector."""
+        height = float(np.linalg.norm(vector))
+        verts, faces = _lathe([(0, 0), (radius, 0), (0.04 * radius, height), (0, height)], sides)
+        return self._object(name, _place(verts, base, vector), faces, material)
+
+    def shell(self, base, axis, radius: float, height: float, wall: float, material, name: str = "Shell",
+              sides: int = 96):
+        """A round tube with a thin wall and open ends, such as a glass chamber: its inner radius and its height are given."""
+        profile = [(radius, 0.0), (radius + wall, 0.0), (radius + wall, height), (radius, height), (radius, 0.0)]
+        verts, faces = _lathe(profile, sides)
+        return self._object(name, _place(verts, base, axis), faces, material)
+
+    def sheet(self, grid, material, closed=(False, False), colours=None, name: str = "Sheet"):
+        """A thin surface through a grid of points of shape (M, N, 3), closed along either direction if asked.
+
+        It has no thickness, so it suits a ``ghost`` or a ``matte`` material and not ``glass``. Colours, one linear
+        RGBA for each point, are painted on it for a ``painted`` material.
+        """
+        grid = np.asarray(grid, dtype=float)
+        if grid.ndim != 3 or grid.shape[2] != 3:
+            raise common.FigureError(f"the sheet {name!r} needs a grid of points of shape (M, N, 3), not {grid.shape}")
+        m, n = grid.shape[:2]
+        faces = []
+        for i in range(m if closed[0] else m - 1):
+            k = (i + 1) % m
+            for j in range(n if closed[1] else n - 1):
+                jn = (j + 1) % n
+                faces.append((i * n + j, k * n + j, k * n + jn, i * n + jn))
+        paint = None if colours is None else np.asarray(colours, dtype=float).reshape(-1, 4)
+        return self._object(name, grid.reshape(-1, 3), faces, material, colours=paint, sharp=None)
+
     def arrow(self, start, vector, material, shaft: float, name: str = "Arrow", head: float = 2.6,
               head_length: float = 7.0):
         """One arrow from a point along a vector: a round shaft of the given radius and a conical head."""
@@ -498,7 +530,8 @@ class Stage:
                 continue
             a = shaft * min(1.0, length / full)
             tip = min(head_length * a, 0.5 * length)
-            v, f = _lathe([(0, 0), (a, 0), (a, length - tip), (head * a, length - tip), (0, length)], sides)
+            v, f = _lathe([(0, 0), (a, 0), (a, length - tip), (head * a, length - tip), (0.08 * a, length),
+                           (0, length)], sides)
             offset = sum(len(block) for block in verts)
             verts.append(_place(v, origin, vector))
             faces.extend(tuple(i + offset for i in face) for face in f)

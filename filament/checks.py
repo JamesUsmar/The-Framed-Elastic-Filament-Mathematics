@@ -21,9 +21,11 @@ The checks:
 * ``references`` — every ``\\cite`` has an entry, every entry is cited, ends with ``\\doi{...}``, and that DOI is the
   one ``registers/references.csv`` records with a resolution check.
 * ``equations`` — no ``\\[ ... \\]``, no starred mathematical environment, no typed equation number.
-* ``figures`` — each included picture is ``figures/figNN_topic.png`` with its script beside it, numbered as the PDF
-  numbers it, up to date with its inputs, placed with ``[!htbp]``, captioned as a schematic or a plot of computed
-  numbers, labelled, referred to in the text, with a ``\\FloatBarrier`` before the next heading.
+* ``figures`` — each included picture is ``figures/figNN_topic.png``, or ``figures/figNN_topic.jpg`` for a figure
+  rendered as a three-dimensional model, with its script beside it (and, for a rendered figure, the Blender file of
+  its scene), numbered as the PDF numbers it, up to date with its inputs, placed with ``[!htbp]``, captioned as a
+  schematic or a plot of computed numbers, labelled, referred to in the text, with a ``\\FloatBarrier`` before the
+  next heading; and every figure's script in ``figures/`` is used by the paper.
 * ``plain words`` — every section ends with a paragraph in plain words.
 * ``product`` — the assembled LaTeX carries no drafting or history of its development, and no comment lines.
 """
@@ -181,6 +183,11 @@ def check_equations() -> list[str]:
     return problems
 
 
+def is_rendered(script) -> bool:
+    """Whether a figure's script renders a three-dimensional model with ``figures/studio.py`` (it then needs Blender)."""
+    return bool(re.search(r"^import studio$", script.read_text(encoding="utf-8"), re.M))
+
+
 def check_figures() -> list[str]:
     """The figures the paper includes are drawn by their scripts, up to date, and set as the rules ask."""
     import importlib.util
@@ -188,14 +195,16 @@ def check_figures() -> list[str]:
     common = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(common)
     problems = []
+    included: set[str] = set()
     text = "".join(_parts().values())
     figures = re.findall(r"\\begin\{figure\}(\[[^\]]*\])(.*?)\\end\{figure\}", text, re.S)
     for number, (placement, body) in enumerate(figures, start=1):
-        path = re.search(r"\\includegraphics(?:\[[^\]]*\])?\{figures/(fig(\d\d)_[a-z0-9_]+)\.png\}", body)
+        path = re.search(r"\\includegraphics(?:\[[^\]]*\])?\{figures/(fig(\d\d)_[a-z0-9_]+)\.(png|jpg)\}", body)
         if not path:
-            problems.append(f"figure {number}: not included as figures/figNN_topic.png")
+            problems.append(f"figure {number}: not included as figures/figNN_topic.png or .jpg")
             continue
-        stem, nn = path.groups()
+        stem, nn, suffix = path.groups()
+        included.add(stem)
         if int(nn) != number:
             problems.append(f"figure {number}: its file is numbered {nn}")
         script = FIGURES / f"{stem}.py"
@@ -203,6 +212,11 @@ def check_figures() -> list[str]:
             problems.append(f"figure {number}: no script figures/{stem}.py")
         else:
             problems += [f"figure {number}: {item} has changed since it was drawn" for item in common.stale(script)]
+            rendered = is_rendered(script)
+            if rendered != (suffix == "jpg"):
+                problems.append(f"figure {number}: a rendered figure is included as .jpg and a drawn one as .png")
+            if rendered and not (FIGURES / f"{stem}.blend").exists():
+                problems.append(f"figure {number}: the Blender file figures/{stem}.blend is missing")
         if placement != "[!htbp]":
             problems.append(f"figure {number}: placed with {placement}, not [!htbp]")
         caption = re.search(r"\\caption\{(.*)\}\s*\\label\{([^}]*)\}", body, re.S)
@@ -213,6 +227,8 @@ def check_figures() -> list[str]:
             problems.append(f"figure {number}: the caption does not say whether it is a schematic or a plot")
         if text.count(f"\\ref{{{caption.group(2)}}}") < 1:
             problems.append(f"figure {number}: no sentence refers to it")
+    problems += [f"figures/{script.name} is not a figure of the paper" for script in sorted(FIGURES.glob("fig[0-9][0-9]_*.py"))
+                 if script.stem not in included]
     for name, part in _parts().items():
         chunks = re.split(r"\\(?:sub)?section\{", part)
         for chunk in chunks[:-1]:

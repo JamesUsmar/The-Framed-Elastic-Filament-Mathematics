@@ -1,4 +1,4 @@
-"""Figure 1: the re-entrant stability window of the circle with Lk = 2 (Remark 4.2, Section 4.1).
+"""Figure 10: the re-entrant stability window of the circle with Lk = 2 (Remark 4.2, Section 4.1).
 
 What it is for: it shows, as a plot of computed numbers, the margins of the Eckhaus criterion, equation (18), and of
 the Michell criterion, equation (19), against lambda for the circle with Lk = 2 at the declared coefficients and
@@ -7,12 +7,12 @@ alpha_ex = 0, with the window where both are positive shaded. It claims no more 
 What it reads: ``params/model.json`` (the coefficients) and ``results/circle.json`` (the edges of the window and the
 existence threshold, checked against ``results/MANIFEST.json``). The curves are evaluated from the closed form of
 equation (16) by ``filament.circle``, the same code that wrote the results. What it writes:
-``figures/fig01_stability_window.png``, ``.svg`` and ``.json``.
+``figures/fig10_stability_window.png``, ``.svg`` and ``.json``.
 
 Guards: those of ``figures/common.py``; and the script stops if the margins it draws do not change sign at the edges
 that ``results/circle.json`` records.
 
-How it is run: ``python figures/fig01_stability_window.py`` from the repository's root.
+How it is run: ``python figures/fig10_stability_window.py`` from the repository's root.
 """
 from __future__ import annotations
 

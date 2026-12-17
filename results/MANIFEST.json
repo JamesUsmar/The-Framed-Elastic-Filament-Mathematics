@@ -1,7 +1,7 @@
 {
-  "commit": "70ff25a+dirty",
+  "commit": "caabb5e+dirty",
   "files": {
-    "barrier.json": "6417b2373768ae774c0ef25c028804f99b1b8000e5a9b1398ed63bf175c0ecf4",
+    "barrier.json": "7c3b0e37fed31723001a8fa674ecc1c87536331d4a17a4612484841fb9553b70",
     "circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447",
     "minimality.json": "1743f6894fbc8be0bd2e78ba8307156a97e9eafd99b7beef0e0e577ef5a2fa51"
   },

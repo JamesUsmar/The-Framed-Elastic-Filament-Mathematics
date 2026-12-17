@@ -1,4 +1,4 @@
-"""Figure 2: the energy along the circular phase-slip path, with the bounds of Theorem 4.4 (Section 4.3).
+"""Figure 13: the energy along the circular phase-slip path, with the bounds of Theorem 4.4 (Section 4.3).
 
 What it is for: it shows, as a plot of computed numbers, the energy above E_0 of the constrained circular minima on
 the path from the state with Lk = 1 up to the highest of them, the energy E_{+-1} of that state, the saddle, and the two lower bounds that
@@ -6,13 +6,13 @@ the theorem proves for every path. It claims no more than Theorem 4.4: the path 
 planar circular states.
 
 What it reads: ``results/barrier.json`` (the path, the saddle and the bounds), checked against
-``results/MANIFEST.json``, and ``params/model.json``. What it writes: ``figures/fig02_phase_slip_barrier.png``,
+``results/MANIFEST.json``, and ``params/model.json``. What it writes: ``figures/fig13_phase_slip_barrier.png``,
 ``.svg`` and ``.json``.
 
 Guards: those of ``figures/common.py``; and the script stops if the highest point of the path lies above the saddle
 or below the optimised lower bound, either of which would contradict the results it draws.
 
-How it is run: ``python figures/fig02_phase_slip_barrier.py`` from the repository's root.
+How it is run: ``python figures/fig13_phase_slip_barrier.py`` from the repository's root.
 """
 from __future__ import annotations
 

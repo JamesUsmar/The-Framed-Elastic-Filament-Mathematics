@@ -8,7 +8,9 @@ is half of equation (24) and is why the convention of the norm matters (open dec
 
 The method: F_C with alpha_ex = 0 is evaluated on N points of the circle with spectral derivatives, for the curve
 R((1 + u) cos phi, (1 + u) sin phi, w) and the normal field v = r (cos theta e1 + sin theta e2), e2 being the vertical
-projected onto the normal plane; a perturbation in one Fourier mode n gives an 8 x 8 Hessian in the cosine and sine
+projected onto the normal plane and e1 = e2 x T, so that (e1, e2, T) is right-handed, e1 points to the centre of the
+circle, and the signs of the Hessian are those of the vectors v_c and v_s printed in the proof of Theorem 4.1 (the
+author's choice of 17 December 2026; ``tests/test_numerics.py`` holds the signs); a perturbation in one Fourier mode n gives an 8 x 8 Hessian in the cosine and sine
 coefficients of (u, w, delta r, delta theta), built by central differences and improved by one Richardson step; the
 phase is eliminated by Schur complement. It was first written by Claude for the review of 10 December 2026 kept in
 the repository of Principles of Archematrix Mechanics (review/2026-12-10-abelian-higgs-filament-paper/scripts/
@@ -51,7 +53,7 @@ def energy(grid: Grid, c: Coefficients, u, w, dr, dth, radius: float, r0: float,
     vertical = np.array([0.0, 0.0, 1.0])[:, None] * np.ones(grid.n)
     e2 = vertical - (tangent * vertical).sum(0) * tangent
     e2 /= np.linalg.norm(e2, axis=0)
-    e1 = np.cross(tangent.T, e2.T).T
+    e1 = np.cross(e2.T, tangent.T).T          # e1 = e2 x T: (e1, e2, T) is right-handed, e1 points to the centre
     r = r0 + dr
     theta = lk * grid.phi + dth
     v = r * (np.cos(theta) * e1 + np.sin(theta) * e2)

@@ -2,7 +2,7 @@
 
 What it reads: ``params/model.json`` and ``params/quoted.json``. What it writes: ``results/circle.json`` (the
 circular equilibria, Table 1, the stability windows, Proposition 4.3), ``results/barrier.json`` (the lower bound and
-the saddle of Theorem 4.4), ``results/minimality.json`` (the numbers printed beside Proposition 4.5) and ``results/MANIFEST.json`` (the SHA-256 of each, the parameter files they were made
+the saddle of Theorem 4.4, and the path of steepest descent from the saddle to the two circles), ``results/minimality.json`` (the numbers printed beside Proposition 4.5) and ``results/MANIFEST.json`` (the SHA-256 of each, the parameter files they were made
 from and the commit). No seed is needed: nothing here is sampled.
 
 How it is run: ``python -m filament results`` writes; ``python -m filament results --check`` recomputes and compares,
@@ -93,11 +93,12 @@ def compute_circle() -> dict[str, Any]:
 
 
 def compute_barrier() -> dict[str, Any]:
-    """The lower bound and the circular saddle of Theorem 4.4."""
+    """The lower bound and the circular saddle of Theorem 4.4, and the path of descent from the saddle to the circles."""
     p = model()
     c, lam = coefficients(), p["lambda"]
-    return {"lower_bound": barrier.lower_bound(c, lam, p["L_cutoff"]),
-            "saddle": barrier.saddle(c, lam, p["grid_saddle"])}
+    saddle = barrier.saddle(c, lam, p["grid_saddle"])
+    return {"lower_bound": barrier.lower_bound(c, lam, p["L_cutoff"]), "saddle": saddle,
+            "descent": barrier.descent(c, lam, p["grid_saddle"], saddle["state"])}
 
 
 def compute_minimality() -> dict[str, Any]:

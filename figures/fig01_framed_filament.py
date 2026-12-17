@@ -25,7 +25,7 @@ import studio
 
 POINTS = 480                 # points of the curve
 ARROWS = 40                  # arrows drawn along it
-HEIGHT = 0.52                # the height of the loop's middle above the floor
+HEIGHT = 0.46                # the height of the loop's middle above the floor
 LENGTH = 0.44                # the drawn length of a vector of modulus one (v has no unit of length of its own)
 
 
@@ -50,9 +50,9 @@ def main() -> None:
                  name="Normal field v")
     tips = curve[chosen] + LENGTH * field[chosen]
     stage.camera(azimuth=-24, elevation=27, fit=np.concatenate([curve, tips]), lens=80, margin=1.12)
-    at = chosen[31]
+    at = chosen[14]
     stage.label(r"the curve $\gamma$", curve[chosen[24]], offset=(-30, -26), ha="right", leader=True)
-    stage.label(r"the normal field $v$", curve[at] + LENGTH * field[at], offset=(26, 20), ha="left", leader=True)
+    stage.label(r"the normal field $v$", curve[at] + 0.55 * LENGTH * field[at], offset=(-34, 30), ha="right", leader=True)
     stage.finish([], "schematic")
 
 

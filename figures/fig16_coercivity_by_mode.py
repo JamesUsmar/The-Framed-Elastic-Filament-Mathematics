@@ -1,4 +1,4 @@
-"""Figure 4: the coercivity ratio of each Fourier mode on the slice, for the circles of Proposition 4.5 (Section 4.4).
+"""Figure 16: the coercivity ratio of each Fourier mode on the slice, for the circles of Proposition 4.5 (Section 4.4).
 
 What it is for: it shows, as a plot of computed numbers, the least eigenvalue of the Fourier block H_n of the second
 variation, measured against the norm of X = H^2 x H^2 x H^1 x H^1 and restricted to the coordinates that the slice
@@ -7,12 +7,12 @@ ratios), with the limit of each as n -> infinity. Every ratio is positive, which
 proof; the proof itself establishes positivity in ball arithmetic, and these floating-point numbers only illustrate it.
 
 What it reads: ``results/minimality.json``, checked against ``results/MANIFEST.json``, and ``params/model.json``.
-What it writes: ``figures/fig04_coercivity_by_mode.png``, ``.svg`` and ``.json``.
+What it writes: ``figures/fig16_coercivity_by_mode.png``, ``.svg`` and ``.json``.
 
 Guards: those of ``figures/common.py``; and the script stops if any ratio it draws is not positive, or if the least
 ratio it finds is not the one the results record.
 
-How it is run: ``python figures/fig04_coercivity_by_mode.py`` from the repository's root.
+How it is run: ``python figures/fig16_coercivity_by_mode.py`` from the repository's root.
 """
 from __future__ import annotations
 

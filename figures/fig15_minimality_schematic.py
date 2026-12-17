@@ -1,20 +1,20 @@
-"""Figure 3: the chart and the slice of Proposition 4.5, and what a minimum modulo symmetries looks like (Section 4.4).
+"""Figure 15: the chart and the slice of Proposition 4.5, and what a minimum modulo symmetries looks like (Section 4.4).
 
 What it is for: a schematic in three panels. (a) The coordinates of the proof: a curve near the circle is written by its
 polar angle phi, with u the relative change of radius and w the height, and the normal field v is written as
-(r0 + rho)(cos(Lk phi + theta) e1 + sin(Lk phi + theta) e2) in the frame e1 (outward) and e2 (the vertical projected
-onto the normal plane). (b) A made-up energy landscape drawn as contours of a trough: along its floor the configurations are the circle
+(r0 + rho)(cos(Lk phi + theta) e1 + sin(Lk phi + theta) e2) in the frame e2 (the vertical projected onto the normal
+plane) and e1 = e2 x T, which points to the centre of the circle. (b) A made-up energy landscape drawn as contours of a trough: along its floor the configurations are the circle
 moved rigidly or with v turned by a constant angle, and the energy is the same; the slice Sigma crosses the floor at
 the circle. (c) Along the slice the energy rises at least as c times the square of the distance, which is the
 inequality of Proposition 4.5. Panels (b) and (c) picture the meaning of the proposition; they are not plots of F_C,
 and the figure claims no more than the proposition.
 
 What it reads: ``params/model.json`` (through ``common``, for the record of inputs only); no result is drawn.
-What it writes: ``figures/fig03_minimality_schematic.png``, ``.svg`` and ``.json``.
+What it writes: ``figures/fig15_minimality_schematic.png``, ``.svg`` and ``.json``.
 
 Guards: those of ``figures/common.py``.
 
-How it is run: ``python figures/fig03_minimality_schematic.py`` from the repository's root.
+How it is run: ``python figures/fig15_minimality_schematic.py`` from the repository's root.
 """
 from __future__ import annotations
 
@@ -53,9 +53,9 @@ def chart(ax) -> None:
     ax.text(x2 - 0.1, y2 - h2 - 0.14, r"$R_* w$", color=common.ORANGE, fontsize=common.SMALL_PT)
     q = 2.3                                          # where the frame and the normal field are shown, at the back left
     _, xq, yq, _ = _curve(q)
-    e1 = np.array([np.cos(q), TILT * np.sin(q)]) / np.hypot(np.cos(q), TILT * np.sin(q)) * 0.38
+    e1 = -np.array([np.cos(q), TILT * np.sin(q)]) / np.hypot(np.cos(q), TILT * np.sin(q)) * 0.38   # to the centre
     e2 = np.array([0.0, 0.38])
-    for vec, name, off in ((e1, r"$e_1$", (-0.12, -0.04)), (e2, r"$e_2$", (0.03, 0.02))):
+    for vec, name, off in ((e1, r"$e_1$", (0.03, -0.09)), (e2, r"$e_2$", (-0.13, 0.0))):
         ax.annotate("", xy=(xq + vec[0], yq + vec[1]), xytext=(xq, yq),
                     arrowprops=dict(arrowstyle="->", color=common.GREY, lw=1.0, shrinkA=0, shrinkB=0))
         ax.text(xq + vec[0] + off[0], yq + vec[1] + off[1], name, color=common.GREY, fontsize=common.SMALL_PT)
@@ -63,11 +63,11 @@ def chart(ax) -> None:
     v = (np.cos(angle) * e1 + np.sin(angle) * e2) * 1.5
     ax.annotate("", xy=(xq + v[0], yq + v[1]), xytext=(xq, yq),
                 arrowprops=dict(arrowstyle="-|>", color=common.INK, lw=1.4, shrinkA=0, shrinkB=0))
-    ax.text(xq + v[0] - 0.12, yq + v[1] + 0.02, r"$v$", color=common.INK)
+    ax.text(xq + v[0] + 0.04, yq + v[1] - 0.02, r"$v$", color=common.INK)
     arc = np.linspace(0, angle, 30)
     ax.plot(xq + 0.5 * (np.cos(arc) * e1[0] + np.sin(arc) * e2[0]),
             yq + 0.5 * (np.cos(arc) * e1[1] + np.sin(arc) * e2[1]), color=common.INK, lw=0.8)
-    ax.text(xq - 0.82, yq + 0.3, r"$Lk\,\varphi+\theta$", fontsize=common.SMALL_PT)
+    ax.text(xq + 0.52, yq + 0.1, r"$Lk\,\varphi+\theta$", fontsize=common.SMALL_PT)
     ax.text(0.0, -0.66, "the circle (dashed) and a nearby curve", ha="center", fontsize=common.SMALL_PT,
             color=common.GREY)
     ax.set_xlim(-1.35, 1.45)
