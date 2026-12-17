@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (17 December 2026, late evening): the project's instructions in place
+
+- The author put the proposed instructions of the paper's Claude Project into the project word for word; `docs/project-instructions.md`, `CLAUDE.md`, the README, `docs/decisions-for-james.md` and the wiki's page “Open decisions” say so. Nothing in the paper, the results or the figures changes.
+
 ### Changed (17 December 2026, evening): the repository renamed, and the paper's project of its own
 
 - The author renamed the repository JamesUsmar/The-Framed-Elastic-Filament-Mathematics. `CITATION.cff`, the README and the wiki's home page give the new name. The paper's title and its running header are unchanged.
