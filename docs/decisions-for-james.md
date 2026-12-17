@@ -75,9 +75,9 @@ He also chose to render the final pictures on his own computer. The app there di
 
 ## Open: the paper's project of its own (17 December 2026)
 
-On 17 December 2026 James renamed this repository JamesUsmar/The-Framed-Elastic-Filament-Mathematics and asked for the paper to have a Claude Project of its own, with its sources and instructions; for his PC to hold the working files, intermediate products and releases; for Blender on his PC to do all rendering; and for PAM's house style to be reviewed and added to the new project's directions. Five things from that are his.
+On 17 December 2026 James renamed this repository JamesUsmar/The-Framed-Elastic-Filament-Mathematics and asked for the paper to have a Claude Project of its own, with its sources and instructions; for his PC to hold the working files, intermediate products and releases; for Blender on his PC to do all rendering; and for PAM's house style to be reviewed and added to the new project's directions. Five things from that are his. The first is settled.
 
-1. **The project's instructions.** `docs/project-instructions.md` is the proposed text. The instructions field is his: it counts once he has pasted it, and he may change any of it.
+1. **The project's instructions.** He put the proposed text of `docs/project-instructions.md` into the new project's instructions, word for word, on 17 December 2026, with the handover and the README of the project's pack.
 2. **The title and the new name.** The repository is now called *The Framed Elastic Filament Mathematics*. The paper's title, which he chose on 14 December 2026 (F1), and the running header, “Abelian–Higgs Framed Filament”, are unchanged. They change only if he says so.
 3. **What the house style asks for and the paper lacks** (`docs/product-description.md`, section 6): a page of key points and a précis for general readers after the title page, whose words he signs off, and a declarations section (the generative-AI statement, data and code, the licence). Claude can draft either from the paper's own statements, for his reading.
 4. **Three readings of the house style for rendered figures** (section 7 there): a rendered figure is a JPEG with its Blender file and no SVG; the studio and the geometry are shared modules that hold no figure; the tests of the studio may run where the tests run.

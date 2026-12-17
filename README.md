@@ -6,7 +6,7 @@ The paper is a companion to *Principles of Archematrix Mechanics* ([JamesUsmar/P
 
 ## Where the work is done
 
-This repository, JamesUsmar/The-Framed-Elastic-Filament-Mathematics, holds everything that can be built and goes into GitHub, and is the source of truth. The author's PC holds the temporary working files, the intermediate products and the releases, in the folder that [`docs/local-pc.md`](docs/local-pc.md) describes, and every Blender render of a figure is made there; a cloud session renders none. The paper has a Claude Project of its own, whose proposed instructions are [`docs/project-instructions.md`](docs/project-instructions.md). Its house style, clause by clause with where the paper stands, is [`docs/product-description.md`](docs/product-description.md).
+This repository, JamesUsmar/The-Framed-Elastic-Filament-Mathematics, holds everything that can be built and goes into GitHub, and is the source of truth. The author's PC holds the temporary working files, the intermediate products and the releases, in the folder that [`docs/local-pc.md`](docs/local-pc.md) describes, and every Blender render of a figure is made there; a cloud session renders none. The paper has a Claude Project of its own, whose instructions are copied in [`docs/project-instructions.md`](docs/project-instructions.md). Its house style, clause by clause with where the paper stands, is [`docs/product-description.md`](docs/product-description.md).
 
 ## Status
 
@@ -48,7 +48,7 @@ FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick sm
 | `figures/` | One script per figure, `figNN_topic.py`, numbered as the PDF prints it. A drawn figure writes PNG for the PDF, SVG for web pages and a JSON record of the hashes of its inputs; a figure rendered with Blender writes a JPEG for the PDF, the Blender file `.blend` that holds its scene, and the record. `common.py` holds the lettering and the guards, `geometry.py` the curves and frames of the models, `studio.py` the shared studio of the rendered figures |
 | `registers/` | `references.csv` (every cited work, its DOI and the record of its resolution); `decisions.csv` (the open choices) |
 | `source/2026-12-10/` | The text of 10 December 2026 with the 47 edits proposed after review (`changes.md`, `edits.json`), frozen and checked by hash |
-| `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, `product-description.md` (the house style), `project-instructions.md` (the proposed instructions of the Claude Project), `local-pc.md` (the folder on the author's PC and rendering there), and the wiki's pages in `docs/wiki/` |
+| `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, `product-description.md` (the house style), `project-instructions.md` (the instructions of the Claude Project), `local-pc.md` (the folder on the author's PC and rendering there), and the wiki's pages in `docs/wiki/` |
 | `proofs/` | `local-minimality/`: the computer-assisted part of the proof of Proposition 4.5 (exact second variation in sympy, positivity in ball arithmetic), its log `run.txt` and the full argument `proof.md` |
 | `proofs/obstructions/` | The attempt of 14 December 2026 on the four obstructions of Section 6: a note, scripts and an independent verification for each, with the wordings proposed then; Section 6 of the paper has carried them, tightened after a further check, since the author's answer of 15 December 2026 (`README.md` there) |
 | `tests/` | The tests, run before every pull request |
