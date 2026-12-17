@@ -21,7 +21,7 @@
           0.0,
           0.95
         ],
-        "closed-form Hessian against finite differences, relative": 3.217629280629316e-11,
+        "closed-form Hessian against finite differences, relative": 2.7757994058610314e-11,
         "eigenvector x (a1, a2, b1, b2, c1, c2, d1, d2)": [
           0.0,
           0.465872258,
@@ -32,10 +32,10 @@
           -0.785498426,
           0.0
         ],
-        "energy of the ring as drawn less that of its circle": -0.0024996764308635733,
-        "energy of the undisturbed ring less E_2 of Theorem 4.1": -3.552713678800501e-15,
+        "energy of the ring as drawn less that of its circle": -0.002499676430861797,
+        "energy of the undisturbed ring less E_2 of Theorem 4.1": -5.329070518200751e-15,
         "greatest change of the distance from the axis, in radii": 0.11646806442968805,
-        "greatest height above or below the plane, in radii": 0.10183984466862865,
+        "greatest height above or below the plane, in radii": 0.10183984466862876,
         "how lambda was chosen": {
           "rule": "lambda of params/model.json, the paper's value",
           "stable_lk2_high read": 7.115186354763736
@@ -43,11 +43,11 @@
         "lambda": 20.0,
         "lambda as lettered": "$\\lambda = 20$",
         "least and greatest modulus of the arrow drawn": [
-          0.9777864812918784,
+          0.9777864812918783,
           0.9796302696708837
         ],
         "least distance between two far parts of the ring": 3.115962,
-        "least eigenvalue of that mode's Hessian": -0.5640438719357695,
+        "least eigenvalue of that mode's Hessian": -0.5640438719358138,
         "least eigenvalue of the Hessian of each mode, n = 0 to 12": [
           0.0,
           0.0,
@@ -71,8 +71,8 @@
         "modulus r_0": 0.978708375481381,
         "radius R_*": 2.1788117186724563,
         "scale in the picture": 0.056952,
-        "second difference of the energy along the vector drawn": -0.5640360356551355,
-        "second variation x^T H x along the eigenvector": -0.5640438719357428,
+        "second difference of the energy along the vector drawn": -0.5640360321024218,
+        "second variation x^T H x along the eigenvector": -0.5640438719357421,
         "slide and tilt taken out of it": [
           0.0,
           0.0,
@@ -115,11 +115,11 @@
           0.0,
           -0.362340874
         ],
-        "energy of the ring as drawn less that of its circle": -0.003809531246787401,
+        "energy of the ring as drawn less that of its circle": -0.0038095312467891773,
         "energy of the undisturbed ring less E_2 of Theorem 4.1": 0.0,
-        "fall of the arrow's modulus, as a part of r_0": 0.2896816003207579,
+        "fall of the arrow's modulus, as a part of r_0": 0.2896816003207576,
         "greatest change of the distance from the axis, in radii": 2.220446049250313e-16,
-        "greatest height above or below the plane, in radii": 3.5664003736932263e-17,
+        "greatest height above or below the plane, in radii": 4.3393532626880936e-17,
         "how lambda was chosen": {
           "above exists_lk2 by": 0.053880597014925424,
           "below the edge by": 0.053880597014925424,
@@ -130,11 +130,11 @@
         "lambda": 3.8938805970149253,
         "lambda as lettered": "$\\lambda = 3.89$",
         "least and greatest modulus of the arrow drawn": [
-          0.5648467811313618,
-          1.0255576949076348
+          0.564846781131362,
+          1.0255576949076346
         ],
         "least distance between two far parts of the ring": 2.37935,
-        "least eigenvalue of that mode's Hessian": -0.47037083667600715,
+        "least eigenvalue of that mode's Hessian": -0.47037083667601304,
         "least eigenvalue of the Hessian of each mode, n = 0 to 12": [
           0.0,
           -0.470370837,
@@ -159,7 +159,7 @@
         "radius R_*": 1.6715500579125093,
         "scale in the picture": 0.057089,
         "second difference of the energy along the vector drawn": -0.47036907702135977,
-        "second variation x^T H x along the eigenvector": -0.4703708366760039,
+        "second variation x^T H x along the eigenvector": -0.4703708366760031,
         "slide and tilt taken out of it": [
           0.724681748,
           0.0,
@@ -202,7 +202,7 @@
         "lambda as lettered": "$\\lambda = 4.5$",
         "least and greatest modulus of the arrow drawn": [
           0.861919090146743,
-          0.8619190901467433
+          0.8619190901467434
         ],
         "least eigenvalue of the Hessian of each mode, n = 0 to 12": [
           0.0,
@@ -230,10 +230,10 @@
   },
   "figure": "fig11_two_instabilities",
   "inputs": {
-    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/common.py": "fe7a81e604be8bc8cb49f4852c7d838eaad138161a77f0dc39243dd31c4efbb5",
     "figures/fig11_two_instabilities.py": "2a89a45679e24b4396bbd69514c8051ff98ebdb4bee5e50377f8350d6eff7860",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
-    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "figures/studio.py": "67839337506fd59e021102bee4f06afb7c8f63408f0c4a6239f44c0b849ab83e",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
     "results/circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447"
   },
@@ -287,6 +287,7 @@
   ],
   "render": {
     "blender": "5.3.1",
+    "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
     "engine": "Cycles",
     "height": 770,
     "samples": 256,

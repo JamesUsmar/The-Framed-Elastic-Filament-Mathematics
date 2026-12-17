@@ -19,7 +19,7 @@
           0.0
         ],
         "eckhaus": true,
-        "linking number measured on the drawn field": 0.0,
+        "linking number measured on the drawn field": -0.0,
         "margin of the Eckhaus criterion (18)": 20.5,
         "margin of the Michell criterion (19)": 0.866025404,
         "michell": true,
@@ -111,10 +111,10 @@
   },
   "figure": "fig08_circular_equilibria",
   "inputs": {
-    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/common.py": "fe7a81e604be8bc8cb49f4852c7d838eaad138161a77f0dc39243dd31c4efbb5",
     "figures/fig08_circular_equilibria.py": "96969fa3aff47e24a57e8572c3178ccaef44047973db63698538d167ba642452",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
-    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "figures/studio.py": "67839337506fd59e021102bee4f06afb7c8f63408f0c4a6239f44c0b849ab83e",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
     "results/circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447"
   },
@@ -183,6 +183,7 @@
   ],
   "render": {
     "blender": "5.3.1",
+    "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
     "engine": "Cycles",
     "height": 666,
     "samples": 256,
