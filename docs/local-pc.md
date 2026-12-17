@@ -38,6 +38,13 @@ A Remote Control session started in the folder that the Claude desktop app serve
 5. The environment: `py -3.13 -m venv $env:LOCALAPPDATA\filament-render\venv`, then, in the clone, `& $env:LOCALAPPDATA\filament-render\venv\Scripts\python.exe -m pip install -r requirements-render.txt`.
 6. A first draft, as a test: in the clone, `$env:FILAMENT_RENDER = "draft"` and then the environment's `python.exe figures\fig03_five_costs.py`, which writes `build\drafts\fig03_five_costs.jpg` and nothing else. It is copied into `03 Renders`.
 
+## What the set-up of 17 December 2026 found
+
+- Git for Windows converts line endings when it checks files out, unless told not to. That changed the bytes of the data files in the first clone, so that the hashes their records hold no longer matched. The repository's `.gitattributes` (`* -text`) now has every file checked out byte for byte, whatever git is set to.
+- A folder that a session of the Claude desktop app creates under `%LOCALAPPDATA%` can be kept in a private copy that James's own terminal does not see. The environment was therefore made again from a terminal, so that it is in the real `%LOCALAPPDATA%`.
+- The four Nimbus Sans files installed on the PC are byte for byte those of the Ubuntu package `fonts-urw-base35`, version 20200910-8, that the cloud uses, so the lettering is the same wherever a figure is made.
+- The LaTeX on the PC cannot run the build's compile step, which needs Perl, so the PDF is built by a cloud session; on the PC the test of the PDF fails for that reason.
+
 ## Rendering
 
 The commands are those of the README, run with the environment's Python in the clone (PowerShell):
@@ -51,8 +58,10 @@ Remove-Item Env:FILAMENT_RENDER; & $py -m filament figures --only fig08         
 & $py -m pytest                                                                   # the tests; the PDF's is skipped without LaTeX
 ```
 
-A final picture is 2000 pixels wide with 256 samples, path traced on the processor; each takes minutes. Then the work is committed on a `claude/` branch and pushed, and a pull request is opened. The PDF is built from the pushed pictures by a session that has LaTeX, in the cloud or on the PC; the PC needs LaTeX only to build the PDF itself.
+A final picture is 2000 pixels wide with 256 samples. On the processor each takes minutes; on the graphics card, asked for with `$env:FILAMENT_DEVICE = "GPU"` before the commands above, it is much quicker, and the figure's record names the card. Then the work is committed on a `claude/` branch and pushed, and a pull request is opened. The PDF is built from the pushed pictures by a session that has LaTeX, in the cloud or on the PC; the PC needs LaTeX only to build the PDF itself.
 
-The studio renders on the processor because `figures/studio.py` sets it so. A graphics card would be much quicker. Letting the studio use one changes `figures/studio.py`, whose hash every rendered figure's record holds, so all eighteen go out of date at once; that change is made together with rendering all eighteen again on the PC, in one pull request.
+The processor is the default, so that a session that does not ask for the card renders as before. With `FILAMENT_DEVICE=GPU` the studio uses the graphics card alone, of the first kind that Blender finds among OptiX, CUDA, HIP, oneAPI and Metal, and stops if there is none. On 17 December 2026 Blender found the PC's NVIDIA card through OptiX and CUDA, and a draft rendered on it differed from the same draft rendered on the processor by 0.14 of a level in 255, on average.
+
+A figure stops, and writes nothing, if its words touch a model or a line drawn over the picture: words stand in clear space, with no outline behind them (`docs/product-description.md`, clause F12). The message names the words; they are moved by the smallest step that clears them, and the draft is looked at again.
 
 Blender keeps a backup, `.blend1`, when it saves over a file. None is kept in the repository (`test_no_stray_blender_backup_is_kept`).

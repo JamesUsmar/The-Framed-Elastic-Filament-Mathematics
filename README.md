@@ -33,6 +33,7 @@ Most figures are photographs of three-dimensional models, rendered with Blender'
 ```
 pip install -r requirements-render.txt          # Blender as a Python module (bpy), which needs Python 3.13
 python -m filament figures --rendered           # every figure, the rendered ones too: minutes each, on the processor
+FILAMENT_DEVICE=GPU python -m filament figures --rendered   # the same on a graphics card, much quicker
 python -m filament figures --only fig08         # the scripts whose names contain fig08
 FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick small draft, in build/drafts/
 ```
