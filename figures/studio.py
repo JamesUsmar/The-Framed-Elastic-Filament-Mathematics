@@ -32,7 +32,10 @@ must be made of finite numbers; a label must point inside the picture, its words
 words of two labels must not overlap, and no words may lie over a model, unless the label names that model as their
 place (``_words_clear``, which looks at a mask of the models rendered with the same camera); a camera must have been
 placed; and the render mode and the device must be among those above, with a graphics card present if one is asked for.
-What a script letters through ``overlay`` is held to the same rules as a label.
+What a script letters through ``overlay`` is held to the same rules as a label. Nothing drawn over the picture, a
+leader, the dot at its end, or a rule, hook, arrow or frame that an overlay draws, may cross any words
+(``common.require_clear_words`` with no margin, which looks at what is drawn over the photograph and not at the
+photograph itself).
 
 How it is used: a script opens ``Stage(__file__, ...)``, builds its models with the stage's methods, places the
 camera, adds its labels and ends with ``stage.finish(names, kind)``. It needs the package ``bpy`` of
@@ -720,6 +723,11 @@ class Stage:
         for label, spot, box in zip(self.labels, placed, boxes):
             if label["leader"]:
                 self._leader(ax, picture, box, (spot["x"] * width, spot["y"] * height), label["colour"], dpi / 72)
+        try:
+            common.require_clear_words(fig, margin=0.0)              # no line drawn over the picture crosses words
+        except common.FigureError:
+            plt.close(fig)
+            raise
         out.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, format="jpg", dpi=dpi, pil_kwargs=JPEG)
         plt.close(fig)

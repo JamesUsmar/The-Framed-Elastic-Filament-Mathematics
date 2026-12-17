@@ -74,7 +74,7 @@ def test_a_draft_writes_only_a_draft(stage):
     stage.arrows(ring[::8], 0.3 * geometry.normal_field(ring, 1.0, geometry.angles(64))[::8], stage.enamel(common.ORANGE),
                  0.02)
     stage.camera(azimuth=-20, elevation=30, fit=ring)
-    stage.label("a ring", ring.mean(0), leader=True)
+    stage.label("a ring", ring.mean(0), offset=(0, 18), leader=True)
     picture = stage.finish([], "schematic")
     assert picture == studio.BUILD / "drafts" / "fig00_test_scene.jpg" and picture.stat().st_size > 1000
     assert not any(SCRIPT.with_suffix(suffix).exists() for suffix in (".jpg", ".blend", ".json"))
@@ -90,7 +90,7 @@ def test_a_final_picture_keeps_its_scene_and_its_record(final_stage):
     ring = geometry.circle(1.0, 64) + np.array([0.0, 0.0, 0.4])
     final_stage.tube(ring, 0.05, final_stage.enamel(common.BLUE))
     final_stage.camera(azimuth=-20, elevation=30, fit=ring)
-    final_stage.label("a ring", ring.mean(0), leader=True)
+    final_stage.label("a ring", ring.mean(0), offset=(0, 18), leader=True)
     picture = final_stage.finish([], "schematic")
     assert picture == SCRIPT.with_suffix(".jpg") and picture.stat().st_size > 1000
     record = json.loads(SCRIPT.with_suffix(".json").read_text(encoding="utf-8"))
@@ -151,6 +151,27 @@ def test_words_may_not_lie_over_a_model(stage):
     stage.labels.clear()
     with pytest.raises(common.FigureError, match="'drawn on' lie over a model"):
         stage.finish([], "schematic")
+
+
+def test_no_line_drawn_over_the_picture_may_cross_words(stage):
+    """A leader that crosses the words of another label stops the script, and so does a line that an overlay draws
+    through words; the same words moved clear of the line pass. The picture is made wide enough for a leader of 0.6
+    points to show."""
+    stage.scene.render.resolution_x, stage.scene.render.resolution_y = 480, 240
+    stage.sphere((0, 0, 0.6), 0.6, stage.metal(), name="Ball")
+    stage.camera(azimuth=0, elevation=20, target=(0, 0, 0.6), distance=8.0)
+    stage.label("a ball", (0, 0, 0.6), offset=(-200, 0), leader=True)
+    stage.label("crossed", (0.22, 0.5))
+    with pytest.raises(common.FigureError, match="'crossed' lie on the drawing"):
+        stage.finish([], "schematic")
+    stage.labels[1]["at"] = [0.22, 0.8]
+    assert stage.finish([], "schematic").exists()
+    stage.overlay(lambda ax, project: ax.plot([0.12, 0.32], [0.8, 0.8], color=common.INK, lw=0.6))
+    with pytest.raises(common.FigureError, match="'crossed' lie on the drawing"):
+        stage.finish([], "schematic")
+    stage.overlays.clear()
+    stage.overlay(lambda ax, project: ax.plot([0.12, 0.32], [0.65, 0.65], color=common.INK, lw=0.6))
+    assert stage.finish([], "schematic").exists()
 
 
 def test_a_failed_mask_puts_the_settings_back(stage, monkeypatch, tmp_path):
