@@ -1,4 +1,4 @@
-\section{Multi-Branch Confinement and the $N = 3$ Question}
+\section{Multi-Branch Confinement and the \texorpdfstring{$N = 3$}{N = 3} Question}
 \label{sec:triadic}
 
 A central speculative question in one-substrate filament programmes is whether a confined multi-branch configuration naturally selects $N = 3$ coherent strands (yielding exposure fractions $m/3 \in \{0, 1/3, 2/3, 1\}$) without fitting to known electric charges. Two elementary geometric results bound what topology alone can do.
@@ -8,10 +8,34 @@ A central speculative question in one-substrate filament programmes is whether a
 In a braid-readable confinement chamber, let $N \ge 2$ strands meet every transverse slice at the vertices of a regular $N$-gon, and let the end slices differ by a rigid rotation through $2\pi k/N$ ($k \in \mathbb{Z}$). The resulting braid in $B_N$ is periodic: its $N$-th power is $\Delta^{\pm 2k}$, where $\Delta^2$ generates the centre of $B_N$, and it is conjugate to $\delta_N^{\pm k}$ where $\delta_N = \sigma_{N-1}\cdots\sigma_1$ \cite{Artin1947, Birman2007}. Rigid twists of one cage commute.
 \end{proposition}
 
+Figure~\ref{fig:twisted_cages} shows such cages with $k = 1$ for $N = 2$, $3$ and $4$ strands.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig17_twisted_cages.jpg}
+\caption{Schematic: the rigid twist of Proposition~\ref{prop:cage} with $k = 1$ for $N = 2$, $3$ and $4$ strands. At every height the strands stand at the corners of a regular $N$-gon (grey lines on the top plate), which turns through $2\pi/N$ from bottom to top (grey arrow): each strand ends, under the cap of its colour, over the next one's starting corner, and $N$ such twists make one full turn. The turns are to scale; sizes and the steady rate of turning are illustrative.}
+\label{fig:twisted_cages}
+\end{figure}
+
 \begin{remark}[Why periodic twisting cannot select $N = 3$]
-In $B_3$, $\eta_3 = \sigma_1\sigma_2\sigma_1 = \Delta$ satisfies $\delta_3^3 = \Delta^2 = \eta_3^2$: the full twist admits both a cube root and a square root. Rigid twisting of a 3-strand cage therefore supplies halves as readily as thirds and cannot defeat a dyadic ($N = 2$) comparator. Conversely, if caging is stipulated to force a common normal cross-section meeting all $N$ strands in pairwise tangent discs of equal radius, then $N \le 3$ follows with no free parameters (at most three points in a plane are pairwise equidistant), but that condition is an external geometric stipulation rather than a consequence of $F_C$. Selecting $N = 3$ non-circularly therefore requires a genuine multi-component variational comparison of $F_C$ across $N = 2, 3, 4$ under one fixed parameter set and confinement rule, which remains open in general; item~4 of Section~\ref{sec:obstructions} states what holds for one such extension.
+\label{rem:periodic}
+In $B_3$, $\eta_3 = \sigma_1\sigma_2\sigma_1 = \Delta$ satisfies $\delta_3^3 = \Delta^2 = \eta_3^2$: the full twist admits both a cube root and a square root. Rigid twisting of a 3-strand cage therefore supplies halves as readily as thirds and cannot defeat a dyadic ($N = 2$) comparator.
+
+Conversely, if caging is stipulated to force a common normal cross-section meeting all $N$ strands in pairwise tangent discs of equal radius, then $N \le 3$ follows with no free parameters (at most three points in a plane are pairwise equidistant), but that condition is an external geometric stipulation rather than a consequence of $F_C$.
+
+Selecting $N = 3$ non-circularly therefore requires a genuine multi-component variational comparison of $F_C$ across $N = 2, 3, 4$ under one fixed parameter set and confinement rule, which remains open in general; Section~\ref{sec:obs_selection} states what holds for one such extension.
 \end{remark}
 
+Figure~\ref{fig:tangent_discs} shows the plane geometry behind the bound $N \le 3$ of Remark~\ref{rem:periodic}: two or three equal discs in one cross-section can all touch one another, but four cannot.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig18_tangent_discs.jpg}
+\caption{Schematic: equal rods standing for strands, cut level so that their tops are discs of radius $a$ in one cross-section normal to all. Two can touch, and three can each touch the other two, centres $2a$ apart; four cannot all touch, since at most three points in a plane are pairwise equidistant (across the square's diagonal, centres are $2\sqrt{2}\,a$ apart). Caging that forces such touching is an external stipulation, not a consequence of $F_C$. Only distances between centres are to scale.}
+\label{fig:tangent_discs}
+\end{figure}
+
 \begin{plainwords}
-One hope in programmes of this kind is that bundles of exactly three strands would be singled out by the mathematics itself. This section gives two simple facts that limit that hope. Twisting a regular bundle of strands round as a rigid whole always makes a very regular braid, and for three strands such twisting produces halves just as easily as thirds, so on its own it cannot prefer three strands to two. Demanding that every strand touch every other strand equally does allow at most three, but that demand is added from outside and is not produced by the energy rule. Whether the energy rule itself prefers three strands is left open in general; Section~\ref{sec:obstructions} says what is known for one way of putting several strands together.
+One hope in programmes of this kind is that bundles of exactly three strands would be singled out by the mathematics itself. This section gives two simple facts that limit that hope. Twisting a regular bundle of strands round as a rigid whole always makes a very regular braid (Figure~\ref{fig:twisted_cages}), and for three strands such twisting produces halves just as easily as thirds, so on its own it cannot prefer three strands to two. Demanding that every strand touch every other strand equally does allow at most three (Figure~\ref{fig:tangent_discs}), but that demand is added from outside and is not produced by the energy rule. Whether the energy rule itself prefers three strands is left open in general; Section~\ref{sec:obstructions} says what is known for one way of putting several strands together.
 \end{plainwords}
+\FloatBarrier

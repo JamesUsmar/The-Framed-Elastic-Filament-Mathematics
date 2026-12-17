@@ -4,7 +4,7 @@
 
 1. `params/model.json` declares the author's parameter record: α_T = α_K = α_θ = 0.5, λ = 20, the grids, the cutoff L_c and ρ_c. Each entry has units and a source beginning `authored:`. `params/quoted.json` holds the numbers the paper quotes from the author's own audit script (its residuals and the constants C_R); each source begins `quoted:`.
 2. `python -m filament results` computes `results/circle.json` (equilibria, Table 1, the stability windows, equation (17), Proposition 4.3) and `results/barrier.json` (the lower bound and the saddle of Theorem 4.4), and records their hashes, and those of `params/`, in `results/MANIFEST.json`. Nothing is sampled, so no seed is needed.
-3. Each figure's script, `figures/figNN_topic.py`, reads `results/` through the manifest and writes its PNG, SVG and a record of the hashes of its inputs.
+3. Each figure's script, `figures/figNN_topic.py`, reads `results/` through the manifest and writes its picture and a record of the hashes of its inputs: a drawn figure writes PNG and SVG, and a figure rendered with Blender writes a JPEG and the Blender file of its scene. `python -m filament figures` runs the drawn ones; the rendered ones take minutes each and need `requirements-render.txt`, so they run only with `--rendered` or `--only NAME`.
 4. `python -m filament build` runs the twelve checks, assembles `build/abelian-higgs-framed-filament.tex` from the parts that `paper/manifest.json` lists, places every `\pv{key}` from `paper/values.json`, writes `build/value_ledger.csv`, compiles the PDF and writes `build/build_manifest.json`.
 
 ## Placing a number
@@ -34,6 +34,8 @@ A passage whose wording waits on a decision is written as alternatives:
 ## Adding a figure
 
 Copy one of the scripts in `figures/`, keep its account at the head (which figure, which section, what it reads and writes, its guards), call `common.style()` first and end with `common.save(...)`. Include it in a `figure` environment placed `[!htbp]`, with a caption that begins “Schematic” or “Plot of computed numbers”, a label after the caption, a sentence that refers to it, and `\FloatBarrier` before the next heading. The check “figures” holds all of this and reports a figure whose inputs have changed since it was drawn.
+
+A figure that shows a three-dimensional model is rendered instead. Its script has `import studio` on a line of its own (that is how the build tells it is rendered), opens `studio.Stage(__file__, ...)`, builds its models from the curves and frames of `figures/geometry.py` with the stage's methods, places the camera, adds its labels and ends with `stage.finish(names, kind)`. A number it letters is read from `results/` or computed from the geometry it draws, and its guards stop it, with a message and without output, when what it shows is not true of what it draws. Run it with `FILAMENT_RENDER=draft` while working on it: a small picture goes to `build/drafts/` and nothing else is written. Run without it, the script writes `figNN_topic.jpg`, `figNN_topic.blend` and `figNN_topic.json` beside itself. It is included as `figures/figNN_topic.jpg`, and the check “figures” requires the Blender file beside it. The studio stops a figure whose lettering runs off the picture or whose labels overlap, and the Blender file holds no path of the machine that made it.
 
 ## The checks
 

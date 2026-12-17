@@ -1,4 +1,4 @@
-"""The Fourier blocks of the second variation at the circles in closed form, for Proposition 4.5 and Figure 4.
+"""The Fourier blocks of the second variation at the circles in closed form, for Proposition 4.5 and Figure 16.
 
 What it is for: Proposition 4.5 says that the circles X*(0), X*(+1), X*(-1) at the declared parameters are strict local
 minimisers of F_C. Its proof has two parts. The exact, rigorous part is carried out by
@@ -9,11 +9,13 @@ the closed form with the finite-difference Hessian of ``hessian.py``.
 
 The closed form: in the polar-angle chart gamma = R((1 + u) cos phi, (1 + u) sin phi, w),
 v = (r0 + rho)(cos(Lk phi + theta) e1 + sin(Lk phi + theta) e2), where e2 is the vertical projected onto the normal
-plane and e1 = T x e2, the second variation of G = F_C at alpha_ex = 0 is
+plane and e1 = e2 x T, the second variation of G = F_C at alpha_ex = 0 is
 D^2G[h, h] = 2 pi h0^T H_0 h0 + pi sum_{n >= 1} h_n^* H_n h_n for h = h0 + sum Re(h_n exp(i n phi)). Here H_n is the
 Hermitian 4 x 4 matrix in the amplitudes (u, w, rho, theta) of ``block``. Its entries were obtained by symbolic
 differentiation of the integrand of equation (4) in the proof script, and are transcribed here; ``fd_agreement``
-checks them against the independent finite differences of ``hessian.mode_hessian``. Nothing is drawn from a cited
+checks their eigenvalues against the independent finite differences of ``hessian.mode_hessian``, and ``real_form``
+gives the block in the real coordinates of that Hessian, so that the two can be compared entry by entry, signs
+included (``tests/test_numerics.py``). Nothing is drawn from a cited
 work.
 
 What it reads: nothing; the coefficients are passed in. What it writes: nothing.
@@ -44,17 +46,35 @@ def block(c: circle.Coefficients, lk: int, lam: float, n: int) -> np.ndarray:
     h = np.zeros((4, 4), dtype=complex)
     h[0, 0] = (8 * lk ** 2 * a_th * r0 ** 2 - 4 * lk ** 2 * a_th * n ** 2 * r0 ** 2 + big_r2 * n ** 2 * (4 * a_t + pot)
                + 8 * a_k * n ** 4 - 20 * a_k * n ** 2 + 8 * a_k) / (4 * radius)
-    h[0, 1] = -2j * lk * a_th * n * r0 ** 2 * (n ** 2 - 2) / radius
+    h[0, 1] = 2j * lk * a_th * n * r0 ** 2 * (n ** 2 - 2) / radius
     h[0, 2] = r0 * (-2 * lk ** 2 * a_th + big_r2 * lam * (r0 ** 2 - 1)) / radius
     h[0, 3] = -2j * lk * a_th * n * r0 ** 2 / radius
     h[1, 1] = n ** 2 * (-4 * lk ** 2 * a_th * r0 ** 2 + big_r2 * (4 * a_t + pot) + 8 * a_k * n ** 2 - 12 * a_k
                         + 8 * a_th * r0 ** 2) / (4 * radius)
-    h[1, 2] = 4j * lk * a_th * n * r0 / radius
-    h[1, 3] = -2 * a_th * n ** 2 * r0 ** 2 / radius
+    h[1, 2] = -4j * lk * a_th * n * r0 / radius
+    h[1, 3] = 2 * a_th * n ** 2 * r0 ** 2 / radius
     h[2, 2] = (2 * lk ** 2 * a_th + big_r2 * lam * (3 * r0 ** 2 - 1) + 2 * a_th * n ** 2) / radius
     h[2, 3] = 4j * lk * a_th * n * r0 / radius
     h[3, 3] = 2 * a_th * n ** 2 * r0 ** 2 / radius
     return h + np.conj(np.triu(h, 1)).T
+
+
+def real_form(h: np.ndarray) -> np.ndarray:
+    """The block H_n, n >= 1, as the 8 x 8 matrix of second derivatives in the real coordinates of ``hessian.mode_hessian``.
+
+    The coordinates are the cosine and sine coefficients (a1, a2, b1, b2, c1, c2, d1, d2) of (u, w, rho, theta). For
+    h = Re(h_n exp(i n phi)) the cosine coefficients are Re h_n and the sine coefficients -Im h_n, so with
+    H_n = A + i B the form pi h_n^* H_n h_n is pi (p^T A p + q^T A q + 2 p^T B q): the entry between two cosines or
+    two sines is pi A, and between the cosine of one amplitude and the sine of another pi B.
+    """
+    a, b = np.real(h), np.imag(h)
+    out = np.zeros((8, 8))
+    for i in range(4):
+        for j in range(4):
+            out[2 * i, 2 * j] = out[2 * i + 1, 2 * j + 1] = np.pi * a[i, j]
+            out[2 * i, 2 * j + 1] = np.pi * b[i, j]
+            out[2 * i + 1, 2 * j] = -np.pi * b[i, j]
+    return out
 
 
 def slice_ratio(c: circle.Coefficients, lk: int, lam: float, n: int) -> float:

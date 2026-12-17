@@ -1,0 +1,10 @@
+{
+  "figure": "fig10_stability_window",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig10_stability_window.py": "6f26a5c86fa441d161311846a415f0334e8768e19c50c7c3eb28f4f28ced71e4",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
+    "results/circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447"
+  },
+  "kind": "plot of computed numbers"
+}

@@ -10,7 +10,7 @@ What each part rests on is marked: **[proved]** for an argument written out here
 
 Write $G$ for $F_C$ with $\alpha_{\mathrm{ex}} = 0$ (length, bending, the phase–modulus term and the potential), so that $F_C = G + \alpha_{\mathrm{ex}} E_M$.
 
-**Chart.** Near the circle of radius $R_*$ in the plane $z = 0$, parametrise the curve by its polar angle $\varphi$ about the $z$-axis and write the normal field in the frame of Theorem 4.1 ($e_2$ the vertical projected onto the normal plane, $e_1 = T \times e_2$):
+**Chart.** Near the circle of radius $R_*$ in the plane $z = 0$, parametrise the curve by its polar angle $\varphi$ about the $z$-axis and write the normal field in the frame of Theorem 4.1 ($e_2$ the vertical projected onto the normal plane, $e_1 = e_2 \times T$, which points to the centre of the circle):
 $$\gamma(\varphi) = R_*\big((1+u)\cos\varphi,\ (1+u)\sin\varphi,\ w\big), \qquad v = (r_0 + \rho)\big(\cos(Lk\,\varphi + \theta)\,e_1 + \sin(Lk\,\varphi + \theta)\,e_2\big).$$
 The coordinates are $x = (u, w, \rho, \theta)$ in $X := H^2 \times H^2 \times H^1 \times H^1$ of $S^1$, with $\|f\|_{H^k}^2 = \int_0^{2\pi} (f^2 + (f^{(k)})^2)\,d\varphi$; the circle is $x_* = 0$. $X$ is the energy space: $F_C < \infty$ asks exactly for $\gamma \in W^{2,2}$ and $v \in W^{1,2}$.
 

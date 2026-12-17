@@ -1,0 +1,88 @@
+{
+  "computed": {
+    "figure-eight knot": {
+      "crossing number of the class": 4,
+      "crossings in the photograph": 4,
+      "crossings seen from the second side": 13,
+      "determinant from the photograph": 5,
+      "determinant from the second side": 5,
+      "least angle of a crossing in the photograph, in degrees": 32.917,
+      "least distance between crossings in the photograph, as a share of the knot's width": 0.2219,
+      "least distance between points far apart along the curve": 0.379115,
+      "radius of the tightest bend": 0.273978,
+      "slabs of the plinth": 4,
+      "that distance in tube diameters": 3.7911
+    },
+    "height of a slab": 0.18,
+    "height of the base, which is arbitrary": 0.26,
+    "trefoil": {
+      "crossing number of the class": 3,
+      "crossings in the photograph": 3,
+      "crossings seen from the second side": 6,
+      "determinant from the photograph": 3,
+      "determinant from the second side": 3,
+      "least angle of a crossing in the photograph, in degrees": 72.613,
+      "least distance between crossings in the photograph, as a share of the knot's width": 0.3914,
+      "least distance between points far apart along the curve": 0.437212,
+      "radius of the tightest bend": 0.463433,
+      "slabs of the plinth": 3,
+      "that distance in tube diameters": 4.3721
+    },
+    "unknot": {
+      "crossing number of the class": 0,
+      "crossings in the photograph": 0,
+      "crossings seen from the second side": 0,
+      "determinant from the photograph": 1,
+      "determinant from the second side": 1,
+      "least angle of a crossing in the photograph, in degrees": null,
+      "least distance between crossings in the photograph, as a share of the knot's width": null,
+      "least distance between points far apart along the curve": 1.84,
+      "radius of the tightest bend": 0.92,
+      "slabs of the plinth": 0,
+      "that distance in tube diameters": 18.4
+    }
+  },
+  "figure": "fig07_knot_classes",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig07_knot_classes.py": "991c6ce8b543352449a1341d02a45e461b416bd4573dbf4b8e0eebd8b6062c80",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "unknot  $c = 0$",
+      "x": 0.1825,
+      "y": 0.055
+    },
+    {
+      "text": "trefoil  $c = 3$",
+      "x": 0.4959,
+      "y": 0.055
+    },
+    {
+      "text": "figure-eight knot  $c = 4$",
+      "x": 0.8243,
+      "y": 0.055
+    },
+    {
+      "text": "each crossing adds\n$2\\pi\\alpha_{\\mathrm{ex}}$ to the\nenergy floor",
+      "x": 0.5457,
+      "y": 0.4284
+    },
+    {
+      "text": "the same for\nevery knot",
+      "x": 0.3374,
+      "y": 0.353
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "engine": "Cycles",
+    "height": 834,
+    "samples": 256,
+    "width": 2000
+  }
+}

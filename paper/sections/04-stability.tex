@@ -1,7 +1,9 @@
 \section{Circular Equilibria, Eckhaus--Michell Stability, and Finite-Barrier Multiplicity}
 \label{sec:stability}
 
-We now analyse the unknotted circular equilibria carrying integer linking number $Lk \in \mathbb{Z}$. Because the round circle is the scale-invariant global minimiser of $E_M$ ($E_M \ge 4$), adding $\alpha_{\mathrm{ex}} E_M$ leaves all circular equilibria intact ($DE_M = 0$) and contributes a non-negative term $D^2 E_M \ge 0$ to the second variation. We therefore compute the exact spectrum at $\alpha_{\mathrm{ex}} = 0$, which serves as a rigorous lower bound for all $\alpha_{\mathrm{ex}} \ge 0$. The criteria of Theorem~\ref{thm:eckhaus_michell} are therefore necessary and sufficient at $\alpha_{\mathrm{ex}} = 0$, and sufficient for every $\alpha_{\mathrm{ex}} > 0$.
+We now analyse the unknotted circular equilibria carrying integer linking number $Lk \in \mathbb{Z}$. Because the round circle is the scale-invariant global minimiser of $E_M$ ($E_M \ge 4$), adding $\alpha_{\mathrm{ex}} E_M$ leaves all circular equilibria intact ($DE_M = 0$) and contributes a non-negative term $D^2 E_M \ge 0$ to the second variation.
+
+We therefore compute the exact spectrum at $\alpha_{\mathrm{ex}} = 0$, which serves as a rigorous lower bound for all $\alpha_{\mathrm{ex}} \ge 0$. The criteria of Theorem~\ref{thm:eckhaus_michell} are therefore necessary and sufficient at $\alpha_{\mathrm{ex}} = 0$, and sufficient for every $\alpha_{\mathrm{ex}} > 0$.
 
 \subsection{Circular equilibria and exact spectral decoupling}
 
@@ -53,27 +55,60 @@ For Fourier mode $n \ge 1$, let $\tilde{u} = a_1\cos n\phi + a_2\sin n\phi$, $\t
 v_c &= (-Lk,\, 0,\, 0,\, n,\, 2Lk/r_0,\, 0,\, 0,\, n), \\
 v_s &= (0,\, -Lk,\, -n,\, 0,\, 0,\, 2Lk/r_0,\, -n,\, 0),
 \end{align}
-added to the diagonal radial block $2\pi[\lambda R_* + (\alpha_\theta/R_*)(n^2 - 6Lk^2)]I_2$ and the $4\times 4$ geometric Michell block of order $n$ with effective twist stiffness $\alpha_\theta r_0^2$. Because the $(d_1, d_2)$ submatrix is invertible for all $n \ge 1$, taking the Schur complement with respect to $(d_1, d_2)$ annihilates $v_c v_c^\top + v_s v_s^\top$ identically. Thus the radial and geometric blocks decouple with zero cross-terms. The radial eigenvalue is smallest at $n = 1$, giving~\eqref{eq:eckhaus}. The $2\times 2$ geometric block at order $n$ has determinant proportional to $\alpha_K^2(n^2 - 1) - \alpha_\theta^2 r_0^4 Lk^2$; at $n = 1$ all four geometric modes are exact rigid-motion zero modes, while for $n \ge 2$ positivity is controlled by $n = 2$, giving~\eqref{eq:michell}.
+added to the diagonal radial block $2\pi[\lambda R_* + (\alpha_\theta/R_*)(n^2 - 6Lk^2)]I_2$ and the $4\times 4$ geometric Michell block of order $n$ with effective twist stiffness $\alpha_\theta r_0^2$.
+
+Because the $(d_1, d_2)$ submatrix is invertible for all $n \ge 1$, taking the Schur complement with respect to $(d_1, d_2)$ annihilates $v_c v_c^\top + v_s v_s^\top$ identically. Thus the radial and geometric blocks decouple with zero cross-terms.
+
+The radial eigenvalue is smallest at $n = 1$, giving~\eqref{eq:eckhaus}. The $2\times 2$ geometric block at order $n$ has determinant proportional to $\alpha_K^2(n^2 - 1) - \alpha_\theta^2 r_0^4 Lk^2$; at $n = 1$ all four geometric modes are exact rigid-motion zero modes, while for $n \ge 2$ positivity is controlled by $n = 2$, giving~\eqref{eq:michell}.
 \end{proof}
+
+Figure~\ref{fig:circular_equilibria} shows the four circles of Table~\ref{tab:test1} to one scale, with the outcome of the two criteria at $\alpha_{\mathrm{ex}} = 0$. Figure~\ref{fig:fourier_modes} shows, on the circle with $Lk = 0$, the moves that cost no energy and an example from each of the three blocks.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig08_circular_equilibria.jpg}
+\caption{Plot of computed numbers: the circular equilibria of Theorem~\ref{thm:eckhaus_michell} with $Lk = 0, 1, 2, 3$ at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\lambda = \pv{lambda}$ (Table~\ref{tab:test1}), each field $v$ turned through a quarter turn, which changes no term of~\eqref{eq:FC}. Radii $R_*$ are to scale and arrow lengths proportional to $r_0$, both from~\eqref{eq:circ_eq}; tube thickness and arrow count are for illustration. The words give the outcome at $\alpha_{\mathrm{ex}} = 0$ of the arrow-size test, the Eckhaus criterion~\eqref{eq:eckhaus}, and of the bending test, the Michell criterion~\eqref{eq:michell}; the circles with $Lk = 2$ and $3$ pass the arrow-size test.}
+\label{fig:circular_equilibria}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_fourier_modes.jpg}
+\caption{Schematic: the circle with $Lk = 0$ of Theorem~\ref{thm:eckhaus_michell}, moved or deformed, with its arrows turned upright, which changes no term of~\eqref{eq:FC}; a frosted circle marks where it was. Upper row, in grey: the moves that cost no energy, the six directions that the slice~\eqref{eq:slice} removes. Lower row: examples from the theorem's three blocks, the homogeneous mode $n = 0$, an internal amplitude mode ($n = 1$) and two geometric bending--writhe modes ($n = 2$), the last with $\delta\theta = -\tilde{w}$. Amounts are exaggerated to be seen.}
+\label{fig:fourier_modes}
+\end{figure}
 
 \begin{remark}[Re-entrant $Lk = 2$ stability window]
 \label{rem:window}
 In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$), $Lk = 2$ is Michell-unstable whenever $\alpha_\theta = \alpha_K$ since $2 > \sqrt{3}$. At finite $\lambda$, however, the coupling~\eqref{eq:circ_eq} depresses $r_0^2$ and softens the effective twist stiffness $\alpha_\theta r_0^2$. For $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, this creates a genuine re-entrant stability window $\pv{lk2_low_4} < \lambda < \pv{lk2_high_4}$ in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations before hardening into $n = 2$ buckling at larger $\lambda$.
 \end{remark}
 
+Figure~\ref{fig:window} plots the margins of the criteria~\eqref{eq:eckhaus} and~\eqref{eq:michell} against $\lambda$ for the circle with $Lk = 2$, with the window of Remark~\ref{rem:window} shaded.
+
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig01_stability_window.png}
+\includegraphics[width=\textwidth]{figures/fig10_stability_window.png}
 \caption{Plot of computed numbers: the margins of the Eckhaus criterion~\eqref{eq:eckhaus}, $\lambda R_*^2 - \alpha_\theta(6Lk^2 - 1)$, and of the Michell criterion~\eqref{eq:michell}, $\sqrt{3}\,\alpha_K - \alpha_\theta r_0^2 |Lk|$, for the circle with $Lk = 2$ at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\alpha_{\mathrm{ex}} = 0$, computed from the closed form~\eqref{eq:circ_eq}. The circle is linearly stable where both margins are positive, the shaded window of Remark~\ref{rem:window}.}
 \label{fig:window}
 \end{figure}
 
+Figure~\ref{fig:two_instabilities} shows the circle with $Lk = 2$ below, inside and above the window of Remark~\ref{rem:window}, and on either side of it the direction in which its energy first falls.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_two_instabilities.jpg}
+\caption{Schematic: the circle with $Lk = 2$ at $\alpha_{\mathrm{ex}} = 0$, below, inside and above the window of Remark~\ref{rem:window}; the value of $\lambda$ below the window lies half way between the window's lower end and $\pv{exists_lk2}$, above which the circle exists. Radii $R_*$ are to scale, arrow lengths proportional to $|v|$, and arrows turned a half turn, which changes no term of~\eqref{eq:FC}. Exaggerated displacements show only the direction in which the energy first falls: left, mode $n = 1$ less a rigid motion, as the Eckhaus criterion~\eqref{eq:eckhaus} fails; right, mode $n = 2$, as the Michell criterion~\eqref{eq:michell} fails.}
+\label{fig:two_instabilities}
+\end{figure}
+
 \begin{plainwords}
-A flat round loop whose arrow winds round it a whole number of times is a balanced shape, and Theorem~\ref{thm:eckhaus_michell} gives its radius and the arrow's size by a formula. To find out whether such a ring is stable, the paper nudges it in every possible way and checks whether the energy always goes up. The nudges fall into separate groups that do not affect one another: changes in the arrow's size, and bendings of the loop. Each group gives one simple test. At the settings used in this paper, rings whose arrow winds once or not at all pass both tests, while rings whose arrow winds two or three times fail the bending test and would buckle. A ring whose arrow winds twice is stable only for a middle range of the setting $\lambda$, the stiffness of the arrow's size, as Figure~\ref{fig:window} shows. The tests are exact when the cost that keeps the loop from passing through itself is switched off; with it switched on they still guarantee stability, but they might miss some rings that are stable.
+A flat round loop whose arrow winds round it a whole number of times is a balanced shape (Figure~\ref{fig:circular_equilibria}), and Theorem~\ref{thm:eckhaus_michell} gives its radius and the arrow's size by a formula. To find out whether such a ring is stable, the paper nudges it in every possible way and checks whether the energy always goes up. The nudges fall into separate groups that do not affect one another: changes in the arrow's size, and bendings of the loop (Figure~\ref{fig:fourier_modes}). Each group gives one simple test.
+
+At the settings used in this paper, rings whose arrow winds once or not at all pass both tests, while rings whose arrow winds two or three times fail the bending test and would buckle. A ring whose arrow winds twice is stable only for a middle range of the setting $\lambda$, the stiffness of the arrow's size, as Figure~\ref{fig:window} shows; Figure~\ref{fig:two_instabilities} shows how it would give way on either side of that range. The tests are exact when the cost that keeps the loop from passing through itself is switched off; with it switched on they still guarantee stability, but they might miss some rings that are stable.
 \end{plainwords}
 
 \FloatBarrier
-\subsection{Certified $W^{2,2}$ local stability in the fixed-modulus limit}
+\subsection{Certified \texorpdfstring{$W^{2,2}$}{W\textasciicircum\{2,2\}} local stability in the fixed-modulus limit}
 
 To pass from positive second variation at a single point to a certified $W^{2,2}$ local minimiser on an explicit Hilbert ball, consider the fixed-modulus limit $F_{\mathrm{ring}}[\gamma, \theta]$ ($\lambda \to \infty$, $r_0 = 1$) with $\alpha_\theta |Lk| < \sqrt{3}\alpha_K$. Define the rigid-motion-fixed perturbation space
 \begin{equation}
@@ -137,7 +172,9 @@ while a numerically computed finite-energy circular phase-slip path has peak ene
 \begin{proof}
 At $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\lambda = \pv{lambda}$, $E_0 = 2\pi + 4\alpha_{\mathrm{ex}} \approx \pv{E0_4} + 4\alpha_{\mathrm{ex}}$, while~\eqref{eq:circ_eq} gives $R_* \approx \pv{R1_4}$, $r_0 \approx \pv{r01_4}$, and $E_{\pm 1} \approx \pv{E1_4} + 4\alpha_{\mathrm{ex}}$; both~\eqref{eq:eckhaus} and~\eqref{eq:michell} hold strictly.
 
-Let $(\gamma_t, v_t)$ be any continuous path in $\mathcal{D}_F$ from $X_*^{(\pm 1)}$ to $X_*^{(0)}$. Since $E_M[\gamma_t] < \infty$, $\gamma_t$ remains embedded for all $t$, so $Lk$ cannot change unless $v_{t_*}(s_0) = 0$ at some instant $t_*$ and point $s_0$. Let $L = L[\gamma_{t_*}]$ and $r_* = \max_{S^1} |v_{t_*}|$. Using $E_M[\gamma_{t_*}] \ge 4$ and Fenchel's inequality, the geometric excess above $E_0$ is at least
+Let $(\gamma_t, v_t)$ be any continuous path in $\mathcal{D}_F$ from $X_*^{(\pm 1)}$ to $X_*^{(0)}$. Since $E_M[\gamma_t] < \infty$, $\gamma_t$ remains embedded for all $t$, so $Lk$ cannot change unless $v_{t_*}(s_0) = 0$ at some instant $t_*$ and point $s_0$.
+
+Let $L = L[\gamma_{t_*}]$ and $r_* = \max_{S^1} |v_{t_*}|$. Using $E_M[\gamma_{t_*}] \ge 4$ and Fenchel's inequality, the geometric excess above $E_0$ is at least
 \begin{equation}
 \Delta_{\mathrm{geom}}(L) := \frac{1}{2}L + \frac{2\pi^2}{L} - 2\pi = \frac{(L - 2\pi)^2}{2L} \ge 0.
 \end{equation}
@@ -152,27 +189,49 @@ Splitting by $L$ and $r_*$ at the fixed cutoff $L_c = \pv{L_cutoff}$:
 \item If $L > 2$ and $r_* \ge 1$, the two-arc Bogomol'nyi bound gives excess $\ge \frac{4}{3}\sqrt{10} \approx \pv{case2_3}$.
 \item If $L > 2$ and $r_* \in [0, 1]$, the phase-modulus energy exceeds both the Bogomol'nyi bound $2\sqrt{10}(r_* - r_*^3/3)$ and the uniform potential bound $\frac{\lambda L}{4}(1 - r_*^2)^2 \ge 10(1 - r_*^2)^2$. Their maximum attains its minimum at $r_* \approx \pv{case3_r_4}$, yielding excess $\ge \pv{case3_4}$.
 \end{enumerate}
-Hence every path reaches at least $E_0 + \pv{case3_4}$, giving $\Delta F \ge \pv{case3_4} - (\pv{E1_4} - \pv{E0_4}) \approx \pv{barrier_cutoff_4} > 0$. Minimising $\Delta_{\mathrm{geom}}(L) + \min_{r_* \in [0,1]} \max\{2\sqrt{10}(r_* - r_*^3/3), 5L(1-r_*^2)^2\}$ numerically over $L > 0$ sharpens the global 3D lower bound to $E_0 + \pv{optimum_4}$ ($\Delta F \ge \pv{barrier_optimum_4}$). Finally, the circular minimum-energy path computed in Section~\ref{sec:audit} connects $X_*^{(+1)}$ to $X_*^{(0)}$ across a saddle at $E_{\mathrm{sad}} = E_0 + \pv{saddle_excess_4}$ ($\Delta F = \pv{saddle_barrier_4}$), of index~1 within the family of planar circular states, which bounds the barrier above.
+Hence every path reaches at least $E_0 + \pv{case3_4}$, giving $\Delta F \ge \pv{case3_4} - (\pv{E1_4} - \pv{E0_4}) \approx \pv{barrier_cutoff_4} > 0$.
+
+Minimising $\Delta_{\mathrm{geom}}(L) + \min_{r_* \in [0,1]} \max\{2\sqrt{10}(r_* - r_*^3/3), 5L(1-r_*^2)^2\}$ numerically over $L > 0$ sharpens the global 3D lower bound to $E_0 + \pv{optimum_4}$ ($\Delta F \ge \pv{barrier_optimum_4}$).
+
+Finally, the circular minimum-energy path computed in Section~\ref{sec:audit} connects $X_*^{(+1)}$ to $X_*^{(0)}$ across a saddle at $E_{\mathrm{sad}} = E_0 + \pv{saddle_excess_4}$ ($\Delta F = \pv{saddle_barrier_4}$), of index~1 within the family of planar circular states, which bounds the barrier above.
 \end{proof}
+
+Figure~\ref{fig:phase_slip_states} shows six planar circular states on one path of steepest descent from the circular saddle of Theorem~\ref{thm:barrier}: $Lk = 1$ from $X_*^{(+1)}$ over the saddle, where $\min|v|$ is small but positive, until $v$ vanishes at one point just beyond it, and $Lk = 0$ from there down to $X_*^{(0)}$. Figure~\ref{fig:barrier} plots the energy of computed circular states that lead up to the circular saddle, with the energy of $X_*^{(\pm 1)}$, the saddle and the two lower bounds of Theorem~\ref{thm:barrier}. Figure~\ref{fig:barrier_landscape} sets the energies of Theorem~\ref{thm:barrier} as heights in a schematic landscape: no path from a side basin to the middle one stays below the glass, and one computed circular path crosses a pass above it, so the least barrier lies between those two levels.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig02_phase_slip_barrier.png}
-\caption{Plot of computed numbers: the energy above $E_0$ of the circular states on the phase-slip path of Theorem~\ref{thm:barrier}, each the least energy among planar circular states with the normal field held at $\psi(0) = m$, as $m$ falls from $\pv{path_m_first}$ to $\pv{path_top_m}$, where the energy is highest, at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$ and $\alpha_{\mathrm{ex}} = 0$, with the energy $E_{\pm 1}$ of the start, the saddle, and the two lower bounds of the theorem. The path is one path within the circular family; the lower bounds hold for every path.}
+\includegraphics[width=\textwidth]{figures/fig12_phase_slip_states.jpg}
+\caption{Plot of computed numbers: six planar circular states at $\alpha_{\mathrm{ex}} = 0$ on one path of steepest descent, not a motion in time (Section~\ref{sec:obs_dynamics}), from the saddle of Theorem~\ref{thm:barrier} to the circles with $Lk = 1$ and $Lk = 0$. Radii, post heights (energy above $E_0$) and arrow lengths ($|v|$) are to separate scales; the rest is illustrative. The dark arrow is short but non-zero at the saddle, vanishes just beyond it (the ball), then points outwards. The theorem's lower bounds hold for every path.}
+\label{fig:phase_slip_states}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig13_phase_slip_barrier.png}
+\caption{Plot of computed numbers: the energy above $E_0$ of planar circular states on one path towards the circular saddle of Theorem~\ref{thm:barrier}, not the path of Figure~\ref{fig:phase_slip_states}: with the normal field held at $\psi(0) = m$, each state is found by lowering the energy from the state before, starting at the circle with $Lk = +1$, as $m$ falls from $\pv{path_m_first}$ to $\pv{path_top_m}$, where the energy is highest, at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$ and $\alpha_{\mathrm{ex}} = 0$; with the energy $E_{\pm 1}$ of the circles with $Lk = \pm 1$, the saddle, and the two lower bounds of the theorem, printed rounded down. The path is one path within the circular family; the lower bounds hold for every path.}
 \label{fig:barrier}
 \end{figure}
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig14_barrier_landscape.jpg}
+\caption{Schematic: the energies of Theorem~\ref{thm:barrier} as heights in a landscape that only illustrates the infinite-dimensional space of states; balls mark the circles with $Lk = -1$, $0$ and $+1$. Only heights are to scale, as energy above $E_0$: the floors; the glass, at the proved level that every path from a side basin to the middle must reach; collars there and at the sharper, numerically optimised level; the passes, at the saddle of one computed circular path, which bounds the barrier above.}
+\label{fig:barrier_landscape}
+\end{figure}
+
 \begin{plainwords}
-In a simpler limit, where the arrow's size is held fixed at one, Proposition~\ref{prop:cauchy} estimates how far a stable ring can be pushed and still be the lowest point near it. That estimate rests on a bound that the paper assumes and does not prove. The last result of the section asks how much extra energy it takes to turn a ring whose arrow winds once into a ring whose arrow does not wind at all. Any way of doing it must make the arrow vanish somewhere, and the paper proves that every way costs at least about $\pv{barrier_cutoff_3}$ units of energy above the starting ring, or about $\pv{barrier_optimum_3}$ once a computer search over the length of the loop is added. A computer also finds one particular way through that keeps the loop round and costs about $\pv{saddle_barrier_3}$, so the least cost lies between those two figures, as Figure~\ref{fig:barrier} shows. Such a barrier is what lets the linking number stay the same for a long time without being fixed for ever.
+In a simpler limit, where the arrow's size is held fixed at one, Proposition~\ref{prop:cauchy} estimates how far a stable ring can be pushed and still be the lowest point near it. That estimate rests on a bound that the paper assumes and does not prove.
+
+The last result of the section asks how much extra energy it takes to turn a ring whose arrow winds once into a ring whose arrow does not wind at all. Any way of doing it must make the arrow vanish somewhere, and the paper proves that every way costs at least about $\pv{barrier_cutoff_3}$ units of energy above the starting ring, or about $\pv{barrier_optimum_3}$ once a computer search over the length of the loop is added. A computer also finds one particular way through that keeps the loop round and costs about $\pv{saddle_barrier_3}$, so the least cost lies between those two figures, as Figure~\ref{fig:barrier} shows. Figure~\ref{fig:phase_slip_states} shows the rings along that way through, and Figure~\ref{fig:barrier_landscape} pictures the result as a landscape. Such a barrier is what lets the linking number stay the same for a long time without being fixed for ever.
 \end{plainwords}
 \FloatBarrier
 
-\subsection{Strict local minimality of the circles at $\lambda = \pv{lambda}$}
+\subsection{Strict local minimality of the circles at \texorpdfstring{$\lambda = \pv{lambda}$}{λ = \pv{lambda}}}
 \label{sec:localmin}
 
 Theorem~\ref{thm:eckhaus_michell} shows that every Fourier block of the second variation is positive at the circles of Theorem~\ref{thm:barrier}, and Proposition~\ref{prop:cauchy} passes from there to a local minimum only in the fixed-modulus limit and only on the bound $M(\rho_c)$. This subsection proves local minimality at $\lambda = \pv{lambda}$ itself, for the full functional, with neither.
 
-Write $G$ for $F_C$ at $\alpha_{\mathrm{ex}} = 0$, so that $F_C = G + \alpha_{\mathrm{ex}} E_M$. Near the circle $X_*^{(Lk)}$ of radius $R_*$ in the plane $z = 0$, parametrise a curve by its polar angle $\varphi$ about the $z$-axis and write the normal field in the frame of Theorem~\ref{thm:eckhaus_michell}, $e_2$ being the vertical projected onto the normal plane and $e_1 = T \times e_2$:
+Write $G$ for $F_C$ at $\alpha_{\mathrm{ex}} = 0$, so that $F_C = G + \alpha_{\mathrm{ex}} E_M$. Near the circle $X_*^{(Lk)}$ of radius $R_*$ in the plane $z = 0$, parametrise a curve by its polar angle $\varphi$ about the $z$-axis and write the normal field in the frame of Theorem~\ref{thm:eckhaus_michell}, $e_2$ being the vertical projected onto the normal plane and $e_1 = e_2 \times T$, so that $(e_1, e_2, T)$ is right-handed and, on the circle itself, $e_1$ points to its centre:
 \begin{equation}
 \gamma(\varphi) = R_*\big((1+u)\cos\varphi,\ (1+u)\sin\varphi,\ w\big), \qquad
 v = (r_0 + \rho)\big(\cos(Lk\,\varphi + \theta)\,e_1 + \sin(Lk\,\varphi + \theta)\,e_2\big).
@@ -184,6 +243,13 @@ The coordinates $x = (u, w, \rho, \theta)$ lie in $X := H^2 \times H^2 \times H^
 \label{eq:slice}
 \end{equation}
 the conditions of $\mathcal{H}_\perp$ together with $\int\theta = 0$ for the constant rotation of $v$. Figure~\ref{fig:localmin_schematic} shows the coordinates~\eqref{eq:polar_chart} and what the slice~\eqref{eq:slice} does.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig15_minimality_schematic.png}
+\caption{Schematic: (a) the coordinates~\eqref{eq:polar_chart} about the circle, with the change of radius $R_*u$, the height $R_*w$ and the angle $Lk\,\varphi + \theta$ of $v$ in the frame $(e_1, e_2)$; (b) a landscape of energy near the circle, whose floor, the orbit of rigid motions and turns of $v$, is flat and is crossed by the slice $\Sigma$; (c) along $\Sigma$ the energy rises at least as $c\,\|\hat{x}\|^2$, the inequality~\eqref{eq:quadratic_growth}. Panels (b) and (c) illustrate the meaning of Proposition~\ref{prop:localmin} and are not plots of $F_C$.}
+\label{fig:localmin_schematic}
+\end{figure}
 
 \begin{proposition}[Strict local minimality at $\lambda = \pv{lambda}$, computer-assisted]
 \label{prop:localmin}
@@ -214,23 +280,24 @@ where $H_n$ is Hermitian $4 \times 4$ and polynomial in $n$. The blocks $H_n$ ar
 The symbolic and interval steps of (i)--(iii) are carried out by the script \texttt{proofs/\allowbreak local-minimality/\allowbreak local\_minimality.py} in the code that builds this paper, which stops without output if any of them fails.
 \end{proof}
 
-The proof uses no smoothness of $E_M$, no holomorphic extension and no bound like $M(\rho_c)$. It gives no explicit value of $\varepsilon$, which would need a bound on the third derivative of $G$, and it says nothing about weaker topologies or other parameter values. The circles with $Lk = +1$ and $Lk = -1$ are mirror images, so they have the same blocks. Figure~\ref{fig:coercivity} shows, as floating-point numbers, how far each Fourier mode is from losing positivity on $\Sigma$. The least ratio of $D^2G(0)$ to the norm of $X$ is $\pv{minratio_0}$ for $Lk = 0$ and $\pv{minratio_1}$ for $Lk = \pm 1$, both at $n = \pv{minmode_1}$, and the ratios tend to $\pv{limratio_0}$ and $\pv{limratio_1}$ as $n \to \infty$.
+The proof uses no smoothness of $E_M$, no holomorphic extension and no bound like $M(\rho_c)$. It gives no explicit value of $\varepsilon$, which would need a bound on the third derivative of $G$, and it says nothing about weaker topologies or other parameter values.
+
+The circles with $Lk = +1$ and $Lk = -1$ are mirror images, so they have the same blocks.
+
+Figure~\ref{fig:coercivity} shows, as floating-point numbers, how far each Fourier mode is from losing positivity on $\Sigma$. The least ratio of $D^2G(0)$ to the norm of $X$ is $\pv{minratio_0}$ for $Lk = 0$ and $\pv{minratio_1}$ for $Lk = \pm 1$, both at $n = \pv{minmode_1}$, and the ratios tend to $\pv{limratio_0}$ and $\pv{limratio_1}$ as $n \to \infty$.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig03_minimality_schematic.png}
-\caption{Schematic: (a) the coordinates~\eqref{eq:polar_chart} about the circle, with the change of radius $R_*u$, the height $R_*w$ and the angle $Lk\,\varphi + \theta$ of $v$ in the frame $(e_1, e_2)$; (b) a landscape of energy near the circle, whose floor, the orbit of rigid motions and turns of $v$, is flat and is crossed by the slice $\Sigma$; (c) along $\Sigma$ the energy rises at least as $c\,\|\hat{x}\|^2$, the inequality~\eqref{eq:quadratic_growth}. Panels (b) and (c) illustrate the meaning of Proposition~\ref{prop:localmin} and are not plots of $F_C$.}
-\label{fig:localmin_schematic}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/fig04_coercivity_by_mode.png}
+\includegraphics[width=\textwidth]{figures/fig16_coercivity_by_mode.png}
 \caption{Plot of computed numbers: the least eigenvalue of the block $H_n$ of~\eqref{eq:fourier_blocks}, measured against the norm of $X$ and restricted to the coordinates that $\Sigma$ leaves free, for $n = 0$ to $60$, at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\lambda = \pv{lambda}$, with its limit as $n \to \infty$ (dashed). Every value is positive; the proof of Proposition~\ref{prop:localmin} establishes this in interval arithmetic for every $n$.}
 \label{fig:coercivity}
 \end{figure}
 
 \begin{plainwords}
-A shape is a \emph{local minimum} if every shape close to it has more energy. Earlier in this section the paper showed that each small wobble of the three rings, taken on its own, raises the energy. That is not quite enough, because wobbles can combine, and a ring can also be slid, tilted or have its arrow turned without any change of energy at all. Proposition~\ref{prop:localmin} deals with both. It first puts any nearby shape back in place, by sliding and tilting it and turning its arrow, as panel (b) of Figure~\ref{fig:localmin_schematic} shows. It then shows that the energy rises at least as fast as the square of the distance that is left, as in panel (c). Part of the proof is done by computer, using arithmetic that keeps track of its own rounding errors, so the result is a proof and not an estimate. Figure~\ref{fig:coercivity} shows that every kind of wobble has a safety margin above zero. So the three rings at these settings really are the lowest points near themselves. The proof does not say how far away the nearest shape with less energy might be.
+A shape is a \emph{local minimum} if every shape close to it has more energy. Earlier in this section the paper showed that each small wobble of the three rings, taken on its own, raises the energy. That is not quite enough, because wobbles can combine, and a ring can also be slid, tilted or have its arrow turned without any change of energy at all.
+
+Proposition~\ref{prop:localmin} deals with both. It first puts any nearby shape back in place, by sliding and tilting it and turning its arrow, as panel (b) of Figure~\ref{fig:localmin_schematic} shows. It then shows that the energy rises at least as fast as the square of the distance that is left, as in panel (c).
+
+Part of the proof is done by computer, using arithmetic that keeps track of its own rounding errors, so the result is a proof and not an estimate. Figure~\ref{fig:coercivity} shows that every kind of wobble has a safety margin above zero. So the three rings at these settings really are the lowest points near themselves. The proof does not say how far away the nearest shape with less energy might be.
 \end{plainwords}
 \FloatBarrier

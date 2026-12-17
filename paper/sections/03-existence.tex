@@ -41,7 +41,17 @@ F_C[\gamma_*, v_*] \le \liminf_{n\to\infty} F_C[\gamma_n, v_n] = \inf_{\mathcal{
 so $(\gamma_*, v_*) \in \mathcal{D}_F$ is a global minimiser in $\mathcal{K}$.
 \end{proof}
 
+Figure~\ref{fig:escapes} shows four ways in which a sequence of loops with $F_C \le M$ could fail to settle towards an embedded limit, and how the proof deals with each.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_escapes.jpg}
+\caption{Schematic: four ways a sequence of loops with $F_C \le M$ could fail to settle towards an embedded limit, and how the proof of Theorem~\ref{thm:existence} deals with each. Blue: a loop; grey: later loops, a list of shapes, not a motion, ending in the second and third scenes with the limit that the bounds rule out, a point and a loop that touches itself. The tension term bounds the length above and the bending term, with Fenchel's theorem, below; the M\"obius term, with $\alpha_{\mathrm{ex}} > 0$, keeps the limit embedded~\cite{Freedman1994, vonderMosel1999}; moving a loop leaves $F_C$ unchanged, so each loop is moved back. Shapes are for illustration, not to scale.}
+\label{fig:escapes}
+\end{figure}
+
 \begin{corollary}[Topological energy floors and knot-class multiplicity]
+\label{cor:floors}
 Every knot class $\mathcal{K}$ of crossing number $c(\mathcal{K})$ satisfies the lower bound
 \begin{equation}
 \inf_{\mathcal{K}} F_C \ge 4\pi\sqrt{\alpha_T \alpha_K} + \alpha_{\mathrm{ex}}\big(2\pi c(\mathcal{K}) + 4\big),
@@ -49,6 +59,16 @@ Every knot class $\mathcal{K}$ of crossing number $c(\mathcal{K})$ satisfies the
 and only finitely many knot classes lie below any finite energy threshold \cite{Freedman1994}. In particular, $F_C$ admits infinitely many quotient-distinct global knot-class minimisers in $\mathcal{S}_{\mathrm{phys}}$.
 \end{corollary}
 
+Figure~\ref{fig:knot_classes} pictures this lower bound for three knot classes: on a base that is the same for every class, each crossing adds a slab that stands for $2\pi\alpha_{\mathrm{ex}}$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig07_knot_classes.jpg}
+\caption{Schematic: the lower bound of Corollary~\ref{cor:floors}, $4\pi\sqrt{\alpha_T\alpha_K} + \alpha_{\mathrm{ex}}\big(2\pi c(\mathcal{K}) + 4\big)$, for the unknot, a trefoil and the figure-eight knot, whose crossing numbers $c(\mathcal{K})$ are $0$, $3$ and $4$. The base stands for $4\pi\sqrt{\alpha_T\alpha_K} + 4\alpha_{\mathrm{ex}}$, the same for every class, and each slab for $2\pi\alpha_{\mathrm{ex}}$. Only the stacks of equal slabs are to scale with one another; the height of the base, the knots' shapes and their heights above the plinths are for illustration and say nothing of the minimisers of Theorem~\ref{thm:existence}.}
+\label{fig:knot_classes}
+\end{figure}
+
 \begin{plainwords}
-This section proves that for every kind of knot there is a shape of lowest energy. The proof shows that shapes whose energy stays below a fixed amount cannot become endlessly long, shrink to a point or crumple without limit, and that the energy cannot drop suddenly as such shapes settle towards a limiting shape, so the lowest value is actually reached. A knot that needs more crossings has a higher energy floor, and only finitely many kinds of knot lie below any given energy. Since there are infinitely many kinds of knot, there are infinitely many different lowest-energy shapes, one for each kind.
+This section proves that for every kind of knot there is a shape of lowest energy. The proof shows that shapes whose energy stays below a fixed amount cannot become endlessly long, shrink to a point or crumple without limit, and that the energy cannot drop suddenly as such shapes settle towards a limiting shape, so the lowest value is actually reached. Figure~\ref{fig:escapes} pictures four ways such shapes could fail to settle, by growing without limit, shrinking to a point, touching themselves or sliding away, and how the proof deals with each. A knot that needs more crossings has a higher energy floor (Figure~\ref{fig:knot_classes}), and only finitely many kinds of knot lie below any given energy. Since there are infinitely many kinds of knot, there are infinitely many different lowest-energy shapes, one for each kind.
 \end{plainwords}
+\FloatBarrier

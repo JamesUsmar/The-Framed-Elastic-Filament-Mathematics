@@ -1,0 +1,188 @@
+{
+  "computed": {
+    "growing without limit": {
+      "Moebius energies, the solid loop first": [
+        8.802633,
+        8.802633,
+        8.802633
+      ],
+      "bending integrals, the solid loop first": [
+        20.055981,
+        13.551339,
+        10.027991
+      ],
+      "changes of the Moebius energies when the points are halved, the solid loop first": [
+        1.5e-05,
+        1.5e-05,
+        1.5e-05
+      ],
+      "least distance between points far apart along the solid loop": 0.70714,
+      "lengths, the solid loop first": [
+        4.916546,
+        7.276487,
+        9.833091
+      ],
+      "radius of the tightest bend of the solid loop": 0.316345,
+      "width and depth of the rectangle of the floor covered": [
+        1.993884,
+        3.8
+      ]
+    },
+    "shrinking to a point": {
+      "Moebius energies, the solid loop first": [
+        8.802633,
+        8.802633,
+        8.802633
+      ],
+      "bending integrals, the solid loop first": [
+        10.027991,
+        16.174179,
+        33.426636
+      ],
+      "changes of the Moebius energies when the points are halved, the solid loop first": [
+        1.5e-05,
+        1.5e-05,
+        1.5e-05
+      ],
+      "least distance between points far apart along the solid loop": 1.41428,
+      "lengths, the solid loop first": [
+        9.833091,
+        6.096516,
+        2.949927
+      ],
+      "radius of the tightest bend of the solid loop": 0.63269,
+      "width and depth of the rectangle of the floor covered": [
+        1.993884,
+        3.8
+      ]
+    },
+    "sliding away": {
+      "Moebius energies, the solid loop first": [
+        8.802633,
+        8.802633,
+        8.802633
+      ],
+      "bending integrals, the solid loop first": [
+        19.111622,
+        19.111622,
+        19.111622
+      ],
+      "changes of the Moebius energies when the points are halved, the solid loop first": [
+        1.5e-05,
+        1.5e-05,
+        1.5e-05
+      ],
+      "distances by which the copies are moved": [
+        1.376898,
+        2.753796
+      ],
+      "least distance between points far apart along the solid loop": 0.742082,
+      "lengths, the solid loop first": [
+        5.159486,
+        5.159486,
+        5.159486
+      ],
+      "radius of the tightest bend of the solid loop": 0.331977,
+      "width and depth of the rectangle of the floor covered": [
+        1.993884,
+        3.8
+      ]
+    },
+    "touching itself": {
+      "Moebius energies, the solid loop first": [
+        8.802633,
+        16.710939,
+        null
+      ],
+      "bending integrals, the solid loop first": [
+        10.027991,
+        16.865527,
+        23.268626
+      ],
+      "changes of the Moebius energies when the points are halved, the solid loop first": [
+        1.5e-05,
+        1.5e-05,
+        null
+      ],
+      "least distance between points far apart along the solid loop": 1.41428,
+      "least widths of the waist, the solid loop first": [
+        1.41428,
+        0.7076,
+        0.0
+      ],
+      "lengths, the solid loop first": [
+        9.833091,
+        10.293899,
+        11.034208
+      ],
+      "radius of the tightest bend of the solid loop": 0.63269,
+      "width and depth of the rectangle of the floor covered": [
+        1.993884,
+        3.8
+      ]
+    }
+  },
+  "figure": "fig06_escapes",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig06_escapes.py": "f4b418ab4e348f66b449985f08a63f96f4f2a4e15a05ae28e4d1a092bb7e49ba",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "growing without limit",
+      "x": 0.1302,
+      "y": 0.112
+    },
+    {
+      "text": "$L \\leq M/\\alpha_T$",
+      "x": 0.1302,
+      "y": 0.036
+    },
+    {
+      "text": "shrinking to a point",
+      "x": 0.376,
+      "y": 0.112
+    },
+    {
+      "text": "$L \\geq 4\\pi^2\\alpha_K/M$",
+      "x": 0.376,
+      "y": 0.036
+    },
+    {
+      "text": "touching itself",
+      "x": 0.6219,
+      "y": 0.112
+    },
+    {
+      "text": "$E_M \\leq M/\\alpha_{\\mathrm{ex}}$",
+      "x": 0.6219,
+      "y": 0.036
+    },
+    {
+      "text": "sliding away",
+      "x": 0.8677,
+      "y": 0.112
+    },
+    {
+      "text": "moved back: $\\gamma(0) = 0$",
+      "x": 0.8677,
+      "y": 0.036
+    },
+    {
+      "text": "for loops with energy $F_C \\leq M$",
+      "x": 0.0193,
+      "y": 0.935
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "engine": "Cycles",
+    "height": 910,
+    "samples": 256,
+    "width": 2000
+  }
+}

@@ -6,7 +6,7 @@ The paper is a companion to *Principles of Archematrix Mechanics* ([JamesUsmar/P
 
 ## Status
 
-The text is a **working text**: no version is named and nothing has been released. Three wordings still wait on the author (see [Decisions](#decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
+The text is a **working text**: no version is named and nothing has been released. Two wordings still wait on the author (see [Decisions](#decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. Four questions raised by a review he supplied on 16 December 2026 also wait on his choice of wording; [`docs/decisions-for-james.md`](docs/decisions-for-james.md) sets them out. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
 
 ## Building
 
@@ -17,11 +17,20 @@ sudo apt-get install latexmk lmodern texlive-latex-base texlive-latex-recommende
   texlive-fonts-recommended texlive-lang-english poppler-utils fonts-urw-base35
 
 python -m filament results          # write results/ from params/   (--check recomputes and compares)
-python -m filament figures          # run each figure's script
+python -m filament figures          # run the script of each drawn figure
 python -m filament check            # the twelve checks, no LaTeX needed
 python -m filament build            # the checks, then build/abelian-higgs-framed-filament.tex and .pdf
 python -m filament decisions        # the open decisions and the option the build uses for each
-python -m pytest                    # the tests, about ten seconds; the PDF test is skipped without LaTeX
+python -m pytest                    # the tests; the PDF test is skipped without LaTeX, the studio's without Blender
+```
+
+Most figures are photographs of three-dimensional models, rendered with Blender's Python module. The build of the paper does not need it: their pictures are kept in `figures/`, and the check “figures” says when one is out of date. To make them again:
+
+```
+pip install -r requirements-render.txt          # Blender as a Python module (bpy), which needs Python 3.13
+python -m filament figures --rendered           # every figure, the rendered ones too: minutes each, on the processor
+python -m filament figures --only fig08         # the scripts whose names contain fig08
+FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick small draft, in build/drafts/
 ```
 
 ## Layout
@@ -31,8 +40,8 @@ python -m pytest                    # the tests, about ten seconds; the PDF test
 | `paper/` | The LaTeX sources, one file per section; `manifest.json` (order, version, date, DOI); `values.json`, the registry of every printed number |
 | `params/` | `model.json`, the author's parameter record; `quoted.json`, numbers quoted from the author's own audit script, which is not in this repository |
 | `results/` | The computed numbers, with `MANIFEST.json` recording the hash of each file and of the parameters they came from |
-| `filament/` | The build: `circle.py` (closed forms of Theorem 4.1), `hessian.py` (Table 1), `barrier.py` (Theorem 4.4), `results.py`, `values.py`, `assemble.py`, `checks.py`, `latex.py` |
-| `figures/` | One script per figure, `figNN_topic.py`, writing PNG for the PDF, SVG for web pages and a JSON record of its inputs |
+| `filament/` | The build: `circle.py` (closed forms of Theorem 4.1), `hessian.py` (Table 1), `barrier.py` (Theorem 4.4, and the path of steepest descent from its saddle), `minimality.py` (Proposition 4.5), `results.py`, `values.py`, `assemble.py`, `checks.py`, `latex.py`, `params.py`, `paths.py` |
+| `figures/` | One script per figure, `figNN_topic.py`, numbered as the PDF prints it. A drawn figure writes PNG for the PDF, SVG for web pages and a JSON record of the hashes of its inputs; a figure rendered with Blender writes a JPEG for the PDF, the Blender file `.blend` that holds its scene, and the record. `common.py` holds the lettering and the guards, `geometry.py` the curves and frames of the models, `studio.py` the shared studio of the rendered figures |
 | `registers/` | `references.csv` (every cited work, its DOI and the record of its resolution); `decisions.csv` (the open choices) |
 | `source/2026-12-10/` | The text of 10 December 2026 with the 47 edits proposed after review (`changes.md`, `edits.json`), frozen and checked by hash |
 | `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, and the wiki's pages in `docs/wiki/` |

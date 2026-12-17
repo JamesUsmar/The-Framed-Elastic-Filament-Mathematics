@@ -1,0 +1,191 @@
+{
+  "computed": {
+    "drawn length of a vector of modulus one": 0.8,
+    "least clear distance between two rings in the ground plan": 0.118811,
+    "least height of an arrow's tip above the floor": 0.11344,
+    "least space between the lettering of two rings, in points": 12.47,
+    "most by which a ring is seen to reach to the right of its point phi = 0, in widths of the picture": 0.000113,
+    "radius of the tube": 0.07,
+    "rings": {
+      "0": {
+        "arrows": 25,
+        "centre": [
+          -9.390085,
+          -2.057824,
+          0.9
+        ],
+        "difference of the radius and of the modulus from the closed form (16)": [
+          0.0,
+          0.0
+        ],
+        "eckhaus": true,
+        "linking number measured on the drawn field": 0.0,
+        "margin of the Eckhaus criterion (18)": 20.5,
+        "margin of the Michell criterion (19)": 0.866025404,
+        "michell": true,
+        "modulus r_0": 1.0,
+        "radius R_*": 1.0,
+        "radius lettered": "1.00",
+        "scale in the picture": 0.043226,
+        "spacing of the arrows along the ring": 0.251327,
+        "stable": true,
+        "turn of the drawn field from that written in Theorem 4.1, in degrees": 90.0,
+        "words lettered": "passes both tests"
+      },
+      "1": {
+        "arrows": 35,
+        "centre": [
+          -5.133314,
+          -1.657192,
+          0.9
+        ],
+        "difference of the radius and of the modulus from the closed form (16)": [
+          0.0,
+          0.0
+        ],
+        "eckhaus": true,
+        "linking number measured on the drawn field": 1.000003,
+        "margin of the Eckhaus criterion (18)": 36.735384062,
+        "margin of the Michell criterion (19)": 0.378769003,
+        "michell": true,
+        "modulus r_0": 0.9871741498113246,
+        "radius R_*": 1.4006317157210053,
+        "radius lettered": "1.40",
+        "scale in the picture": 0.043157,
+        "spacing of the arrows along the ring": 0.251441,
+        "stable": true,
+        "turn of the drawn field from that written in Theorem 4.1, in degrees": 90.0,
+        "words lettered": "passes both tests"
+      },
+      "2": {
+        "arrows": 54,
+        "centre": [
+          0.285235,
+          -0.879012,
+          0.9
+        ],
+        "difference of the radius and of the modulus from the closed form (16)": [
+          0.0,
+          0.0
+        ],
+        "eckhaus": true,
+        "linking number measured on the drawn field": 2.000007,
+        "margin of the Eckhaus criterion (18)": 83.444410108,
+        "margin of the Michell criterion (19)": -0.09184468,
+        "michell": false,
+        "modulus r_0": 0.978708375481381,
+        "radius R_*": 2.1788117186724563,
+        "radius lettered": "2.18",
+        "scale in the picture": 0.043024,
+        "spacing of the arrows along the ring": 0.253516,
+        "stable": false,
+        "turn of the drawn field from that written in Theorem 4.1, in degrees": 90.0,
+        "words lettered": "fails the bending test"
+      },
+      "3": {
+        "arrows": 76,
+        "centre": [
+          7.351749,
+          0.0,
+          0.9
+        ],
+        "difference of the radius and of the modulus from the closed form (16)": [
+          0.0,
+          0.0
+        ],
+        "eckhaus": true,
+        "linking number measured on the drawn field": 3.00001,
+        "margin of the Eckhaus criterion (18)": 160.505746937,
+        "margin of the Michell criterion (19)": -0.561784301,
+        "michell": false,
+        "modulus r_0": 0.9756398601955099,
+        "radius R_*": 3.0578239561543175,
+        "radius lettered": "3.06",
+        "scale in the picture": 0.042875,
+        "spacing of the arrows along the ring": 0.252801,
+        "stable": false,
+        "turn of the drawn field from that written in Theorem 4.1, in degrees": 90.0,
+        "words lettered": "fails the bending test"
+      }
+    }
+  },
+  "figure": "fig08_circular_equilibria",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig08_circular_equilibria.py": "96969fa3aff47e24a57e8572c3178ccaef44047973db63698538d167ba642452",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
+    "results/circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447"
+  },
+  "kind": "plot of computed numbers",
+  "labels": [
+    {
+      "text": "$Lk = 0$",
+      "x": 0.0997,
+      "y": 0.235
+    },
+    {
+      "text": "$R_{*} = 1.00$",
+      "x": 0.0997,
+      "y": 0.145
+    },
+    {
+      "text": "passes both tests",
+      "x": 0.0997,
+      "y": 0.06
+    },
+    {
+      "text": "$Lk = 1$",
+      "x": 0.284,
+      "y": 0.235
+    },
+    {
+      "text": "$R_{*} = 1.40$",
+      "x": 0.284,
+      "y": 0.145
+    },
+    {
+      "text": "passes both tests",
+      "x": 0.284,
+      "y": 0.06
+    },
+    {
+      "text": "$Lk = 2$",
+      "x": 0.5178,
+      "y": 0.235
+    },
+    {
+      "text": "$R_{*} = 2.18$",
+      "x": 0.5178,
+      "y": 0.145
+    },
+    {
+      "text": "fails the bending test",
+      "x": 0.5178,
+      "y": 0.06
+    },
+    {
+      "text": "$Lk = 3$",
+      "x": 0.8207,
+      "y": 0.235
+    },
+    {
+      "text": "$R_{*} = 3.06$",
+      "x": 0.8207,
+      "y": 0.145
+    },
+    {
+      "text": "fails the bending test",
+      "x": 0.8207,
+      "y": 0.06
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "engine": "Cycles",
+    "height": 666,
+    "samples": 256,
+    "width": 2000
+  }
+}

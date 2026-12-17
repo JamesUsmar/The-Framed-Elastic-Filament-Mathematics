@@ -25,7 +25,7 @@ On F24, his card wrote “Theorems 1–3”. The paper numbers its theorems by s
 | Original | … are linearly stable local minimisers of F_C … |
 | Proposed | … are linearly stable critical points of F_C … |
 
-His first answer of 14 December 2026 was to try to prove strict local minimality at λ = 20. A computer-assisted proof was found (`proofs/local-minimality/`), and his second answer that evening chose to put it into the paper: “A, but add a plain English cut-out section and appropriate diagrams to illustrate the mathematics”. Theorem 4.4 now says “strict local minimisers of F_C in D_F, modulo rigid motions, reparametrisations and constant rotations of the normal field, in the W^{2,2} × W^{1,2} topology”, and the new Section 4.4 states and proves Proposition 4.5, with a paragraph in plain words and Figures 3 and 4.
+His first answer of 14 December 2026 was to try to prove strict local minimality at λ = 20. A computer-assisted proof was found (`proofs/local-minimality/`), and his second answer that evening chose to put it into the paper: “A, but add a plain English cut-out section and appropriate diagrams to illustrate the mathematics”. Theorem 4.4 now says “strict local minimisers of F_C in D_F, modulo rigid motions, reparametrisations and constant rotations of the normal field, in the W^{2,2} × W^{1,2} topology”, and the new Section 4.4 states and proves Proposition 4.5, with a paragraph in plain words and Figures 3 and 4 (Figures 15 and 16 since the figures were renumbered on 17 December 2026).
 
 ## Still open
 
@@ -41,7 +41,19 @@ These follow from computation and change no claim; say if you object.
 
 - **Three numbers of Table 2.** Solved exactly instead of on a grid, the lower bound at L_c = 2 is 3.49322 (printed 3.49323) and ΔF ≥ 0.91880 (printed 0.91882), and the optimal length is L = 6.0433 (printed 6.0405). The four-figure values in the proof and the abstract are unchanged.
 - **One sentence in Section 7** says which numbers of the tables are quoted from your audit script (the residuals and C_R) and which are recomputed by this repository's code.
-- **Paragraphs in plain words** end every section, as the project's instructions ask, and **two figures** are added: Figure 1, the Lk = 2 stability window, and Figure 2, the energy along the phase-slip path with the bounds of Theorem 4.4. Both are plots of computed numbers. Their words are Claude's and wait on your reading.
+- **Paragraphs in plain words** end every section, as the project's instructions ask, and **two figures** are added: Figure 1, the Lk = 2 stability window, and Figure 2, the energy along the phase-slip path with the bounds of Theorem 4.4 (Figures 10 and 13 since 17 December 2026). Both are plots of computed numbers. Their words are Claude's and wait on your reading.
+- **Pagination and paragraphs** (17 December 2026, on your request of 16 December). Long paragraphs are split where a sentence ends, with no word changed, in the abstract and Sections 1, 4, 5 and 7, and so are the longer paragraphs in plain words, whose box can now hold several. Section 6's four numbered items are Sections 6.1 to 6.4, every sentence kept; the three cross-references that said “item” name the subsection instead. The page layout keeps a heading, the start of a statement or the first lines of a paragraph from standing alone at the foot of a page, and lets more figures share a page.
+- **Eighteen rendered figures** (17 December 2026, on your request of 16 December): Figures 1 to 9, 11, 12, 14 and 17 to 22, photographs of three-dimensional models rendered with Blender, each from its own script, with its Blender file. With the four drawn figures the paper has 22, numbered by their place. Each was written by one Claude sub-session and checked by another, which recomputed what its picture, lettering and caption say; Claude looked at every picture and every page. Their captions, the lettering on them, the sentence that points to each in the text and the pointers added to the paragraphs in plain words are Claude's and wait on your reading. Figures 19, 21 and 22 picture statements of Section 6 that rest on the record in `proofs/obstructions/`, which no person has checked, and Figure 12 plots a path of steepest descent that the build computes and the paper's Section 7 does not describe.
+- **A final check of the whole branch** (17 December 2026). Two more Claude sub-sessions read it, one every caption and pointer against the text, the other every page of the PDF. Their findings were applied where the words are Claude's: the caption of Figure 21 keeps the statuses of Section 6.3 (proved for X*(0), computer-assisted for X*(±1)); the captions of Figures 6, 8 and 22 say what their pictures show; sentences of the main text now point to Figures 10 and 13; Figure 15 stands next to its first mention; and the pointer in Section 3's plain words names the four failures that Figure 6 draws. Figure 3 is relettered (∫_γ, as in equation (4)), Figure 13's legend moved under its axes and four labels of Figure 15 moved off their lines; the PDF's bookmarks print the mathematics of four headings, the References have a line in the contents, the PDF names its title and author, and a count in Table 2 keeps its word. Two sentences of Section 6's plain words, written with the rewriting of Section 6 that you agreed to on 15 December, said more than the section, and were narrowed to it:
+
+| | Wording |
+| --- | --- |
+| Before | With the cost that stops the loop passing through itself switched off, small wobbles of the round loops do not blow up under the rules tried; … |
+| Now | With the cost that stops the loop passing through itself switched off, a computer check shows that small wobbles of the round loops whose arrow winds once or not at all do not blow up under the rules tried; … |
+| Before | A version that respects Einstein's special relativity can be written down by hand only if the cost that stops the loop passing through itself is left out; under the one such version examined, small wobbles of the round loops grow, and nothing here produces gravity. |
+| Now | A version that respects Einstein's special relativity can be written down by hand once the cost that stops the loop passing through itself is left out; no version that keeps that cost has been built. Under the one such version examined, small wobbles grow on the round loop whose arrow does not wind, a computer check finds the same at one setting for the loops whose arrow winds once, and nothing here produces gravity. |
+
+Section 6.1 states the first only for the circles with Lk = 0 and ±1, computer-assisted (those with Lk = 2 and 3 fail the bending test at λ = 20); Section 6.3 says that no invariant replacement for the Möbius term is constructed, not that none exists, and proves the growth for X*(0) only, with X*(±1) computer-assisted at one setting. Say if you want the old words back.
 - **House style.** The paper is set in the house style of PAM: Helvetica at 10 pt, A4 with 2.2 cm margins, a title page with the abstract, the contents on their own page, “Page N of M”.
 
 ## Answered on 15 December 2026
@@ -52,11 +64,67 @@ On 16 December 2026 he agreed to both of the following (“Yes agreed to 1,2,3 a
 
 Asked on the same day whether Einstein's route to the field equations should enter the paper, he chose “Keep it as a note only” (`proofs/obstructions/3-lorentz/einstein-route.md`).
 
+## Answered on 17 December 2026
+
+On 16 December 2026 James asked for the paper to be easier to read, with better pagination and paragraphs, and for many figures, made as photographs of three-dimensional models rendered with Blender, with the Blender files kept in the repository. Two choices came up on the way, and he answered both on decision cards.
+
+- **The frame of Theorem 4.1.** The code and one sentence of Section 4.4 used the mirror image of the frame whose vectors Theorem 4.1 prints. He chose “Use e1 = e2 × T”: Theorem 4.1 stays as printed, Lk is the usual linking number, and the sentence of Section 4.4, the code's frame and panel (a) of the minimality schematic follow it. With that frame the Hessian of the code matches the printed block to 1e-9; the spectrum and every conclusion on stability are unchanged.
+- **Figures for Section 6.** He chose “Make all four”, as schematics, one for each of Sections 6.1 to 6.4.
+
+He also chose to render the final pictures on his own computer. Until the Claude app there offers the paper's folder, they are rendered in the cloud at the size of the paper, 2000 pixels wide.
+
+## Open: four questions from the review of 16 December 2026
+
+On 16 December 2026 James supplied a referee-style review of the paper (six pages, “major revision”) with a pasted summary whose links carry a ChatGPT tag. It is not peer review, and no person has checked it. Claude treated each finding as a claim to test against the code and the text. Four of them call for a change of wording, which is yours to make. For each, the current text, the proposal and what the finding rests on:
+
+**1. The caption of Figure 13 (corrected on 17 December 2026; one choice left).** It said each state on the plotted path is “the least energy among planar circular states with the normal field held at ψ(0) = m”. That is not so: the code lowers the energy from the state before, starting at the circle with Lk = +1, so it follows the winding states. At m = 0.6 a state that does not wind has energy 0.882 above E₀, against 3.346 for the state on the path (run on 17 December 2026). The final check of 17 December found two more faults in the same caption: it called the curve “the phase-slip path of Theorem 4.4”, which the proof describes as the minimum-energy path of Section 7, while the curve is the path that the code uses to find the saddle and differs from the path of steepest descent of Figure 12; and it called E±1 “the energy of the start”, though the plotted path starts at m = 0.6, 3.346 above E₀. The caption and the legend are Claude's words, so they were corrected:
+
+| | Wording |
+| --- | --- |
+| Before | … the circular states on the phase-slip path of Theorem 4.4, each the least energy among planar circular states with the normal field held at ψ(0) = m, as m falls from 0.6 to 0.15, where the energy is highest, …, with the energy E±1 of the start, the saddle, and the two lower bounds of the theorem. |
+| Now | … planar circular states on one path towards the circular saddle of Theorem 4.4, not the path of Figure 12: with the normal field held at ψ(0) = m, each state is found by lowering the energy from the state before, starting at the circle with Lk = +1, as m falls from 0.6 to 0.15, where the energy is highest, …; with the energy E±1 of the circles with Lk = ±1, the saddle, and the two lower bounds of the theorem, printed rounded down. |
+
+The choice left is yours if you want it: Figure 13 could plot the energy along the path of steepest descent that Figure 12 draws, from Lk = +1 over the saddle to Lk = 0, so that both figures show one path. Whether that path is the one that your audit script computed for Section 7 is not checked.
+
+**2. Lower bounds printed rounded up.** A number printed after “≥” should be rounded down, or the inequality says slightly more than was proved; an upper bound should be rounded up. Seven printed lower bounds, of four computed quantities, are rounded to the nearest digit, which here is up (`results/barrier.json`, checked on 17 December 2026):
+
+| Where | Computed | Printed | Proposed |
+| --- | --- | --- | --- |
+| Abstract, ΔF ≥ | 0.918805 | 0.919 | 0.918 |
+| Abstract, ΔF ≥ (length optimised) | 1.406659 | 1.407 | 1.406 |
+| Theorem 4.4 and its proof, ΔF ≥ (length optimised) | 1.406659 | 1.4067 | 1.4066 |
+| Proof of Theorem 4.4, at least E₀ + (length optimised) | 3.981069 | 3.9811 | 3.9810 |
+| Table 2, F_C − E₀ ≥ (L_c = 2) | 3.493215 | 3.49322 | 3.49321 |
+| Table 2, F_C − E₀ ≥ (length optimised) | 3.981069 | 3.98107 | 3.98106 |
+| Table 2, ΔF ≥ (length optimised) | 1.406659 | 1.40666 | 1.40665 |
+
+The proposal prints every lower bound rounded down and every upper bound rounded up, as the build already does for the constants of Proposition 4.3; the paragraph in plain words would follow the abstract. Nothing else changes. Figure 13's legend, whose words are Claude's, already prints the two bounds rounded down, ΔF ≥ 0.918 and ΔF ≥ 1.406.
+
+**3. Remark 5.2 on halves and thirds.** It says that σ₁σ₂σ₁ = Δ is a square root of the full twist in B₃, which is true, and concludes that “rigid twisting of a 3-strand cage therefore supplies halves as readily as thirds”. But Δ exchanges the strands at two corners and leaves the third in place, so it is not a rigid turn of a triangular cage; a rigid turn through 2π/3 gives δ₃, a third of the full twist (checked by working out the permutations). Rigid twisting of an N-strand cage gives N-ths of the full twist for every N, so it still does not single out N = 3, but for that reason and not the one printed. Proposition 5.1 also says that Δ² generates the centre of B_N; that holds for N ≥ 3, while B₂ is abelian and its centre, all of it, is generated by σ₁.
+
+| | Wording |
+| --- | --- |
+| Current | In B₃, η₃ = σ₁σ₂σ₁ = Δ satisfies δ₃³ = Δ² = η₃²: the full twist admits both a cube root and a square root. Rigid twisting of a 3-strand cage therefore supplies halves as readily as thirds and cannot defeat a dyadic (N = 2) comparator. |
+| Proposed | In B₃ the full twist has both a cube root and a square root, δ₃³ = Δ² = (σ₁σ₂σ₁)². Only the cube root comes from a rigid twist: σ₁σ₂σ₁ exchanges two corners of the triangle and fixes the third, so it is not a rigid turn of the cage. A rigid twist of an N-strand cage gives N-ths of the full twist for every N, so rigid twisting alone does not single out N = 3 against a dyadic (N = 2) comparator. |
+
+Proposition 5.1 would say “… a power of Δ², which generates the centre of B_N for N ≥ 3 …”, and the paragraph in plain words would say that twisting N strands as a rigid whole gives N-ths of a full turn for every N. Figure 18 illustrates only the other sentence of the remark, on discs that all touch.
+
+**4. Coercivity in Theorem 3.1.** F_C does not change when a curve is moved bodily, while the size of the curve in W^{2,2} grows without limit as it is moved away, so F_C cannot be coercive on the whole slice. The proof first moves each curve so that γ(0) = 0 (inferred; the proof's first lines do exactly this).
+
+| | Wording |
+| --- | --- |
+| Current | … F_C is coercive on the constant-speed slice of W^{2,2}(S¹; ℝ³) × W^{1,2}(S¹; ℝ³), weakly lower semicontinuous, and attains a global minimiser … |
+| Proposed | … F_C is coercive on the constant-speed slice of W^{2,2}(S¹; ℝ³) × W^{1,2}(S¹; ℝ³) with γ(0) = 0, weakly lower semicontinuous, and attains a global minimiser … |
+
+The recommendation for questions 2 to 4 is the proposed wording, and for question 1 to keep the corrected caption.
+
+Not proposed, and not in the paper: the review's suggestion that the Möbius energy adds (2π²/3) α_ex (n³ − n) to the bending blocks (checked by quadrature for n = 2, 3, 4; the argument in function spaces and the preprint it cites were not checked); its stronger lower bound 1.6413 (not checked); and four works of earlier research it says the paper should cite (not opened; the bibliography is yours).
+
 ## Later, and yours
 
 - **A DOI** for the paper. `paper/manifest.json` has `"doi": null`; the title page prints it once it is set.
 - **A licence.** None has been chosen. PAM's manuscript is under CC BY 4.0.
 - **A version and a release.** Naming the first version and releasing it are yours.
 - **The bound M(ρ_c).** Proposition 4.3 rests on it and says so. Deriving it needs mathematics that has not been supplied.
-- **Sources for named results** used without citation: Michell and Zajac, Eckhaus, Kato, Bogomol'nyi, Fenchel, Rellich–Kondrachov, Langer–Ambegaokar, the string method, and the CHSH inequality with its quantum value. Each would need resolving and reading before it is cited.
+- **Sources for named results** used without citation: Michell and Zajac, Eckhaus, Kato, Bogomol'nyi, Fenchel, Rellich–Kondrachov, Langer–Ambegaokar, the string method, and the quantum value 2√2 of the CHSH combination (the combination itself is cited since 16 December 2026; Cirel'son 1980 is held until a copy can be read). Each would need resolving and reading before it is cited.
 - **A page of key points** after the title page, as PAM has, would need your words signed off.

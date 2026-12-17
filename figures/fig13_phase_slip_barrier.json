@@ -1,0 +1,10 @@
+{
+  "figure": "fig13_phase_slip_barrier",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig13_phase_slip_barrier.py": "d2a32128d1b030f5f2267a45739d92977ad0ac0daa2a5eb5c590b34c3fcfbd06",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
+    "results/barrier.json": "7c3b0e37fed31723001a8fa674ecc1c87536331d4a17a4612484841fb9553b70"
+  },
+  "kind": "plot of computed numbers"
+}

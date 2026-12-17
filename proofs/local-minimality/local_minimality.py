@@ -3,7 +3,7 @@
 What it is for: the note ``proof.md`` beside this script. It computes, in exact arithmetic, the second variation of the
 local part G of the functional F_C (equation (4) with alpha_ex = 0) at the circular equilibria of Theorem 4.1, in the
 polar-angle chart gamma = R((1 + u) cos phi, (1 + u) sin phi, w), v = (r0 + rho)(cos(Lk phi + theta) e1 + sin(...) e2)
-with e2 the vertical projected onto the normal plane and e1 = T x e2 (the chart of Theorem 4.1 and of
+with e2 the vertical projected onto the normal plane and e1 = e2 x T (the chart of Theorem 4.1 and of
 ``filament/hessian.py``). It then proves with ball (interval) arithmetic that the Fourier blocks are positive definite
 where the proof needs them, and compares the exact blocks with the independent finite-difference Hessian of
 ``filament/hessian.py``.
@@ -74,7 +74,7 @@ def integrand() -> sp.Expr:
     tanp = tan.diff(PHI)
     z = sp.Matrix([0, 0, 1])
     e2 = (z - tan[2] * tan) / sp.sqrt(1 - tan[2] ** 2)
-    e1 = tan.cross(e2)
+    e1 = e2.cross(tan)
     omega = e1.diff(PHI).dot(e2)
     lag = (AT * sig + AK * tanp.dot(tanp) / sig
            + ATH * (r.diff(PHI) ** 2 + r ** 2 * (th.diff(PHI) + omega) ** 2) / sig

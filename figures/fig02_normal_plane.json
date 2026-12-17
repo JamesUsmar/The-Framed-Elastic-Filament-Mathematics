@@ -1,0 +1,64 @@
+{
+  "computed": {
+    "modulus_at_P": 1.36,
+    "theta_at_P_degrees": 55.0
+  },
+  "figure": "fig02_normal_plane",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig02_normal_plane.py": "2c0ee46c141bd6b48deaea3cb65d983aa0e7bd1189ef77a52aa943c52d212761",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "$T$",
+      "x": 0.6289,
+      "y": 0.4978
+    },
+    {
+      "text": "$e_1$",
+      "x": 0.6172,
+      "y": 0.6254
+    },
+    {
+      "text": "$e_2$",
+      "x": 0.5319,
+      "y": 0.7808
+    },
+    {
+      "text": "$v$",
+      "x": 0.5951,
+      "y": 0.8579
+    },
+    {
+      "text": "$\\theta$",
+      "x": 0.5928,
+      "y": 0.6758
+    },
+    {
+      "text": "$r = |v|$",
+      "x": 0.5735,
+      "y": 0.7426
+    },
+    {
+      "text": "the normal plane",
+      "x": 0.4779,
+      "y": 0.3388
+    },
+    {
+      "text": "$\\gamma$",
+      "x": 0.2542,
+      "y": 0.5376
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "engine": "Cycles",
+    "height": 1000,
+    "samples": 256,
+    "width": 2000
+  }
+}

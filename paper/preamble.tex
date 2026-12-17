@@ -12,6 +12,7 @@
 \usepackage{caption}
 \usepackage{graphicx}
 \usepackage{placeins}
+\usepackage{needspace}
 \usepackage{xcolor}
 \usepackage{framed}
 \usepackage{environ}
@@ -26,10 +27,10 @@
 \definecolor{plainwordsbg}{rgb}{0.93,0.95,0.98}
 \newsavebox{\plainwordsmeasure}
 \newlength{\plainwordsroom}
-\NewEnviron{plainwords}{\sbox{\plainwordsmeasure}{\parbox{\linewidth}{\noindent\textbf{In plain words.}\ {} \BODY}}%
+\NewEnviron{plainwords}{\sbox{\plainwordsmeasure}{\parbox{\linewidth}{\setlength{\parskip}{0.45em}\noindent\textbf{In plain words.}\ {} \BODY}}%
   \par\setlength{\plainwordsroom}{\pagegoal}\addtolength{\plainwordsroom}{-\pagetotal}%
   \ifdim\dimexpr\ht\plainwordsmeasure+\dp\plainwordsmeasure+2\FrameSep\relax>\plainwordsroom\ifdim\plainwordsroom>0pt\newpage\fi\fi
-  \colorlet{shadecolor}{plainwordsbg}\begin{shaded}\noindent\textbf{In plain words.}\ {} \BODY\end{shaded}}
+  \colorlet{shadecolor}{plainwordsbg}\begin{shaded}\setlength{\parskip}{0.45em}\noindent\textbf{In plain words.}\ {} \BODY\end{shaded}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
 \setlist[itemize]{leftmargin=*,topsep=0.25em,itemsep=0.15em}
@@ -40,11 +41,22 @@
 \setlength{\extrarowheight}{1.2pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 \makeatletter
 \setlength{\@fptop}{0pt plus 1fil}
 \setlength{\@fpsep}{8pt plus 2fil}
 \setlength{\@fpbot}{0pt plus 1fil}
 \makeatother
+\patchcmd{\thebibliography}{\section*{\refname}}{\section*{\refname}\phantomsection\addcontentsline{toc}{section}{\refname}}{}{\PackageError{paper}{cannot list the references in the contents}{The heading of the bibliography is not the one expected.}}
 \AtBeginEnvironment{thebibliography}{\interlinepenalty=10000}
 \makeatletter
 \newcommand{\printtitle}{\@title}
@@ -66,9 +78,20 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
+\AtBeginEnvironment{theorem}{\Needspace{7\baselineskip}}
+\AtBeginEnvironment{proposition}{\Needspace{7\baselineskip}}
+\AtBeginEnvironment{corollary}{\Needspace{6\baselineskip}}
+\AtBeginEnvironment{definition}{\Needspace{7\baselineskip}}
+\AtBeginEnvironment{remark}{\Needspace{6\baselineskip}}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{8\baselineskip}}{}{}
+\pretocmd{\paragraph}{\Needspace{5\baselineskip}}{}{}
 
-\title{\textbf{Topological Metastability and Variational Existence for an Abelian--Higgs Framed Filament}\\[0.5em]
-\large A Reduced One-Field Model Related to Archematrix Mechanics}
+\newcommand{\papertitle}{Topological Metastability and Variational Existence for an Abelian\texorpdfstring{--}{\textendash}Higgs Framed Filament}
+\newcommand{\papersubtitle}{A Reduced One-Field Model Related to Archematrix Mechanics}
+\title{\textbf{\papertitle}\\[0.5em]
+\large \papersubtitle}
+\hypersetup{pdftitle={\papertitle: \papersubtitle},pdfauthor={James Alexander Usmar}}
 \author{{\large James Alexander Usmar}\\
 ORCID ID: 0009-0001-2491-1066\\
 Independent researcher, United Kingdom\\

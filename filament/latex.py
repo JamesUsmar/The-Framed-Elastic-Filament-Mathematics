@@ -1,8 +1,9 @@
 """Compile the assembled LaTeX to PDF, read its log, and record what was built from what.
 
-What it reads: ``build/<basename>.tex`` and the figures' PNG files. What it writes: ``build/<basename>.pdf``, a copy
-of each figure's PNG in ``build/figures/`` (the LaTeX names them by ``figures/figNN_topic.png``, so the delivered
-LaTeX compiles with that folder beside it) and ``build/build_manifest.json``.
+What it reads: ``build/<basename>.tex`` and the figures' pictures (PNG for a drawn figure, JPEG for a rendered
+one). What it writes: ``build/<basename>.pdf``, a copy of each figure's picture in ``build/figures/`` (the LaTeX
+names them by ``figures/figNN_topic.png`` or ``.jpg``, so the delivered LaTeX compiles with that folder beside it)
+and ``build/build_manifest.json``.
 
 Needs ``latexmk`` and ``pdflatex`` with the Helvetica fonts and the British hyphenation patterns (on Ubuntu,
 ``texlive-fonts-recommended`` and ``texlive-lang-english``); ``pdffonts`` (poppler) is used when present.
@@ -58,8 +59,10 @@ def compile_pdf() -> dict[str, Any]:
         raise GuardError(f"cannot compile without {', '.join(missing)}")
     tex = assemble.tex_path()
     base = tex.stem
-    pictures = sorted(FIGURES.glob("fig[0-9][0-9]_*.png"))
-    (BUILD / "figures").mkdir(parents=True, exist_ok=True)
+    pictures = sorted(FIGURES.glob("fig[0-9][0-9]_*.png")) + sorted(FIGURES.glob("fig[0-9][0-9]_*.jpg"))
+    if (BUILD / "figures").exists():
+        shutil.rmtree(BUILD / "figures")
+    (BUILD / "figures").mkdir(parents=True)
     for picture in pictures:
         shutil.copy2(picture, BUILD / "figures" / picture.name)
     with tempfile.TemporaryDirectory() as work:
@@ -88,6 +91,6 @@ def compile_pdf() -> dict[str, Any]:
               "version": assemble.manifest()["version"], "pages": int(pages.group(1)) if pages else None,
               "fonts_checked": unembedded is not None,
               "files": {rel(p): sha256_file(p) for p in [tex, pdf, BUILD / "value_ledger.csv"]
-                        + sorted((BUILD / "figures").glob("*.png"))}}
+                        + sorted((BUILD / "figures").iterdir())}}
     write_json(BUILD / "build_manifest.json", record)
     return record

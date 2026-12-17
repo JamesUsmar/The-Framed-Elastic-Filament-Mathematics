@@ -1,7 +1,11 @@
 \section{Numerical Verification Audit}
 \label{sec:audit}
 
-The analytical claims of Section~\ref{sec:stability} were checked by a self-contained Python verification script (SHA-256 prefix \texttt{\pv{audit_script_sha256_prefix}}) at the declared parameter record $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda_1dp}$. The package uses exact spectral differentiation on $S^1$ ($N = \pv{grid_hessian}$ for 3D Hessian checks, $N = \pv{grid_saddle}$ for the phase-slip saddle), 4th-order Richardson-extrapolated finite differences ($h = \pv{fd_step}$) on the full nonlinear 3D intrinsic functional~\eqref{eq:FC}, the Simplified String Method (\pv{string_images} images) followed by Newton--Raphson refinement for the circular phase-slip saddle, and evaluation of the holomorphic Cauchy bounds for the value of $M(\rho_c)$ it uses. All four fail-closed gates passed. Apart from the residuals and the constants $C_R$, which are quoted from that script's run, the entries of Tables~\ref{tab:test1} and~\ref{tab:summary} are recomputed from the same parameter record by the Python code that builds this paper, which was written independently of that script.
+The analytical claims of Section~\ref{sec:stability} were checked by a self-contained Python verification script (SHA-256 prefix \texttt{\pv{audit_script_sha256_prefix}}) at the declared parameter record $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda_1dp}$.
+
+The package uses exact spectral differentiation on $S^1$ ($N = \pv{grid_hessian}$ for 3D Hessian checks, $N = \pv{grid_saddle}$ for the phase-slip saddle), 4th-order Richardson-extrapolated finite differences ($h = \pv{fd_step}$) on the full nonlinear 3D intrinsic functional~\eqref{eq:FC}, the Simplified String Method (\pv{string_images} images) followed by Newton--Raphson refinement for the circular phase-slip saddle, and evaluation of the holomorphic Cauchy bounds for the value of $M(\rho_c)$ it uses.
+
+All four fail-closed gates passed. Apart from the residuals and the constants $C_R$, which are quoted from that script's run, the entries of Tables~\ref{tab:test1} and~\ref{tab:summary} are recomputed from the same parameter record by the Python code that builds this paper, which was written independently of that script.
 
 \begin{table}[!htbp]
 \centering
@@ -33,13 +37,14 @@ $Lk = 3$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk3}$; no stab
 3D lower bound, $L_c = \pv{L_cutoff}$ (Test 3) & $F_C - E_0 \ge \pv{case3_5}$ ($\Delta F \ge \pv{barrier_cutoff_5}$ above $E_1$) \\
 3D lower bound, numerically optimised (Test 3) & $F_C - E_0 \ge \pv{optimum_5}$ ($\Delta F \ge \pv{barrier_optimum_5}$ above $E_1$, at $L = \pv{optimum_L_4}$) \\
 Circular saddle (Test 3) & $F_C - E_0 = \pv{saddle_excess_5}$ ($\Delta F = \pv{saddle_barrier_5}$); $R_{\mathrm{sad}} = \pv{saddle_R_5}$, $\min|v| = \pv{saddle_min_modulus_5}$ \\
-Saddle Morse index among circular states (Test 3) & $\|\nabla F\|_\infty = \pv{saddle_grad_residual}$; $\pv{saddle_count_negative}$ neg.\ ($\pv{saddle_negative_4}$), $\pv{saddle_count_zero}$ zero ($\pv{saddle_zero_eigenvalue}$), $\pv{saddle_count_positive}$ pos. \\
+Saddle Morse index among circular states (Test 3) & $\|\nabla F\|_\infty = \pv{saddle_grad_residual}$; $\pv{saddle_count_negative}$~neg.\ ($\pv{saddle_negative_4}$), $\pv{saddle_count_zero}$~zero ($\pv{saddle_zero_eigenvalue}$), $\pv{saddle_count_positive}$~pos. \\
 Cauchy cert., $Lk = 0$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_0}$, $C_R = \pv{C_R_0}$, $\epsilon = \pv{eps_0}$, $\lambda_{\mathrm{loc}} = \pv{loc_0}$ \\
 Cauchy cert., $Lk = \pm 1$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_1}$, $C_R = \pv{C_R_1}$, $\epsilon = \pv{eps_1}$, $\lambda_{\mathrm{loc}} = \pv{loc_1}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \begin{plainwords}
 The formulas of Section~\ref{sec:stability} were checked by computer at the paper's settings, and every number in the two tables can be worked out again by running the same calculations. The checks support the formulas at those settings; they are not a proof for every setting, and the two constants written $C_R$ depend on the bound that Proposition~\ref{prop:cauchy} assumes.
 \end{plainwords}

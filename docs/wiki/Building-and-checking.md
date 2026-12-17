@@ -3,13 +3,15 @@
 ```
 pip install -r requirements.txt
 python -m filament results --check   # recompute every result and compare with results/
-python -m filament figures           # run each figure's script
+python -m filament figures           # run the script of each drawn figure
 python -m filament check             # the twelve checks
 python -m filament build             # the checks, the LaTeX and the PDF, into build/
 python -m pytest                     # the tests
 ```
 
 The PDF needs LaTeX with Helvetica and the British hyphenation patterns, and the figures need Nimbus Sans; on Ubuntu, `latexmk texlive-latex-extra texlive-fonts-recommended texlive-lang-english poppler-utils fonts-urw-base35`.
+
+Most figures are photographs of three-dimensional models rendered with Blender's Python module. The build uses the pictures kept in `figures/`, beside the Blender file of each scene, and does not need Blender. To make them again, install `requirements-render.txt` (Python 3.13) and run `python -m filament figures --rendered`, which takes minutes for each figure; `FILAMENT_RENDER=draft python figures/<script>.py` makes a quick small draft in `build/drafts/`.
 
 No number is typed into the LaTeX. Each is written `\pv{key}`, declared in `paper/values.json`, and read from `params/` or `results/` when the paper is assembled. `build/value_ledger.csv` lists every number with its source and printed form.
 

@@ -1,0 +1,295 @@
+{
+  "computed": {
+    "angle theta0 added to that of Theorem 4.1, in degrees": 180.0,
+    "drawn length of a vector of modulus one": 0.8,
+    "least clear distance between two rings in the ground plan": 0.303203,
+    "least distance from a model to the lettering under it, in points": 21.19,
+    "least height of an arrow's tip above the floor": 0.156646,
+    "part of its length that the camera sees of the arrow at phi = 0, 90, 180 and 270 degrees, below the window": [
+      1.0,
+      0.9436,
+      1.0,
+      0.9561
+    ],
+    "radius of the tube": 0.07,
+    "rings": {
+      "above the window": {
+        "amplitude drawn": 0.25,
+        "arrows": 56,
+        "centre": [
+          5.507347283,
+          0.0,
+          0.95
+        ],
+        "closed-form Hessian against finite differences, relative": 3.217629280629316e-11,
+        "eigenvector x (a1, a2, b1, b2, c1, c2, d1, d2)": [
+          0.0,
+          0.465872258,
+          0.407359379,
+          0.0,
+          0.0,
+          0.003687577,
+          -0.785498426,
+          0.0
+        ],
+        "energy of the ring as drawn less that of its circle": -0.0024996764308635733,
+        "energy of the undisturbed ring less E_2 of Theorem 4.1": -3.552713678800501e-15,
+        "greatest change of the distance from the axis, in radii": 0.11646806442968805,
+        "greatest height above or below the plane, in radii": 0.10183984466862865,
+        "how lambda was chosen": {
+          "rule": "lambda of params/model.json, the paper's value",
+          "stable_lk2_high read": 7.115186354763736
+        },
+        "lambda": 20.0,
+        "lambda as lettered": "$\\lambda = 20$",
+        "least and greatest modulus of the arrow drawn": [
+          0.9777864812918784,
+          0.9796302696708837
+        ],
+        "least distance between two far parts of the ring": 3.115962,
+        "least eigenvalue of that mode's Hessian": -0.5640438719357695,
+        "least eigenvalue of the Hessian of each mode, n = 0 to 12": [
+          0.0,
+          0.0,
+          -0.564043872,
+          6.944010925,
+          17.519094995,
+          29.562891421,
+          43.788483414,
+          60.425257074,
+          79.558544155,
+          101.230412059,
+          125.467204802,
+          152.28858079,
+          181.710927604
+        ],
+        "linking number measured on the drawn field": 2.00001,
+        "margin of the Eckhaus criterion (18)": 83.44441010848846,
+        "margin of the Michell criterion (19)": -0.09184468045296523,
+        "misfit of what is taken out from a rigid motion, over the small amplitude squared": 0.0,
+        "mode n drawn": 2,
+        "modulus r_0": 0.978708375481381,
+        "radius R_*": 2.1788117186724563,
+        "scale in the picture": 0.056952,
+        "second difference of the energy along the vector drawn": -0.5640360356551355,
+        "second variation x^T H x along the eigenvector": -0.5640438719357428,
+        "slide and tilt taken out of it": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vector drawn": [
+          0.0,
+          0.465872258,
+          0.407359379,
+          0.0,
+          0.0,
+          0.003687577,
+          -0.785498426,
+          0.0
+        ]
+      },
+      "below the window": {
+        "amplitude drawn": 0.5,
+        "angle phi at which the modulus is greatest, in degrees": 0.0,
+        "angle phi at which the modulus is least, in degrees": 180.0,
+        "arrows": 40,
+        "centre": [
+          -6.231628988,
+          -0.507261661,
+          0.95
+        ],
+        "closed-form Hessian against finite differences, relative": 5.282108160220353e-11,
+        "eigenvector x (a1, a2, b1, b2, c1, c2, d1, d2)": [
+          0.724681748,
+          0.0,
+          0.0,
+          -0.362340874,
+          0.460710914,
+          0.0,
+          0.0,
+          -0.362340874
+        ],
+        "energy of the ring as drawn less that of its circle": -0.003809531246787401,
+        "energy of the undisturbed ring less E_2 of Theorem 4.1": 0.0,
+        "fall of the arrow's modulus, as a part of r_0": 0.2896816003207579,
+        "greatest change of the distance from the axis, in radii": 2.220446049250313e-16,
+        "greatest height above or below the plane, in radii": 3.5664003736932263e-17,
+        "how lambda was chosen": {
+          "above exists_lk2 by": 0.053880597014925424,
+          "below the edge by": 0.053880597014925424,
+          "exists_lk2 read": 3.84,
+          "rule": "half way between exists_lk2, the value of lambda above which the circle exists, and stable_lk2_low, the lower edge of the window, both read from results/circle.json",
+          "stable_lk2_low read": 3.9477611940298507
+        },
+        "lambda": 3.8938805970149253,
+        "lambda as lettered": "$\\lambda = 3.89$",
+        "least and greatest modulus of the arrow drawn": [
+          0.5648467811313618,
+          1.0255576949076348
+        ],
+        "least distance between two far parts of the ring": 2.37935,
+        "least eigenvalue of that mode's Hessian": -0.47037083667600715,
+        "least eigenvalue of the Hessian of each mode, n = 0 to 12": [
+          0.0,
+          -0.470370837,
+          0.361282287,
+          2.557599417,
+          7.095323898,
+          14.202650898,
+          23.960453384,
+          36.388984457,
+          51.482434152,
+          69.223666524,
+          89.590997966,
+          112.561503704,
+          138.112682117
+        ],
+        "linking number measured on the drawn field": 2.000011,
+        "margin of the Eckhaus criterion (18)": -0.6201876742024339,
+        "margin of the Michell criterion (19)": 0.23367880443321976,
+        "misfit of what is taken out from a rigid motion, over the small amplitude squared": 0.328227,
+        "mode n drawn": 1,
+        "modulus r_0": 0.7952022380194983,
+        "radius R_*": 1.6715500579125093,
+        "scale in the picture": 0.057089,
+        "second difference of the energy along the vector drawn": -0.47036907702135977,
+        "second variation x^T H x along the eigenvector": -0.4703708366760039,
+        "slide and tilt taken out of it": [
+          0.724681748,
+          0.0,
+          0.0,
+          -0.362340874,
+          0.0,
+          0.0,
+          0.0,
+          1.81170437
+        ],
+        "vector drawn": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.460710914,
+          0.0,
+          0.0,
+          -2.174045244
+        ]
+      },
+      "inside the window": {
+        "arrows": 48,
+        "centre": [
+          -0.724281704,
+          -0.319395921,
+          0.95
+        ],
+        "energy of the undisturbed ring less E_2 of Theorem 4.1": -1.7763568394002505e-15,
+        "greatest change of the distance from the axis, in radii": 2.220446049250313e-16,
+        "greatest height above or below the plane, in radii": 0.0,
+        "how lambda was chosen": {
+          "edges of the window read": [
+            3.9477611940298507,
+            7.115186354763736
+          ],
+          "rule": "lambda_quoted_r0 of params/model.json, the value at which Table 2 quotes r_0"
+        },
+        "lambda": 4.5,
+        "lambda as lettered": "$\\lambda = 4.5$",
+        "least and greatest modulus of the arrow drawn": [
+          0.861919090146743,
+          0.8619190901467433
+        ],
+        "least eigenvalue of the Hessian of each mode, n = 0 to 12": [
+          0.0,
+          0.0,
+          0.633080477,
+          4.51263698,
+          9.903707404,
+          17.568659195,
+          27.740826914,
+          40.522702883,
+          55.964148128,
+          74.088638235,
+          94.905264581,
+          118.414937167,
+          144.613820625
+        ],
+        "linking number measured on the drawn field": 2.000004,
+        "margin of the Eckhaus criterion (18)": 4.058421984903523,
+        "margin of the Michell criterion (19)": 0.12312088582504899,
+        "modulus r_0": 0.8619190901467432,
+        "radius R_*": 1.8594157974364793,
+        "scale in the picture": 0.057038
+      }
+    }
+  },
+  "figure": "fig11_two_instabilities",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig11_two_instabilities.py": "2a89a45679e24b4396bbd69514c8051ff98ebdb4bee5e50377f8350d6eff7860",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
+    "results/circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "$\\lambda = 3.89$",
+      "x": 0.1405,
+      "y": 0.2
+    },
+    {
+      "text": "below the window:",
+      "x": 0.1405,
+      "y": 0.125
+    },
+    {
+      "text": "the arrow's size would give way",
+      "x": 0.1405,
+      "y": 0.05
+    },
+    {
+      "text": "$\\lambda = 4.5$",
+      "x": 0.4549,
+      "y": 0.2
+    },
+    {
+      "text": "inside the window:",
+      "x": 0.4549,
+      "y": 0.125
+    },
+    {
+      "text": "stable",
+      "x": 0.4549,
+      "y": 0.05
+    },
+    {
+      "text": "$\\lambda = 20$",
+      "x": 0.8099,
+      "y": 0.2
+    },
+    {
+      "text": "above the window:",
+      "x": 0.8099,
+      "y": 0.125
+    },
+    {
+      "text": "the ring would buckle",
+      "x": 0.8099,
+      "y": 0.05
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "engine": "Cycles",
+    "height": 770,
+    "samples": 256,
+    "width": 2000
+  }
+}

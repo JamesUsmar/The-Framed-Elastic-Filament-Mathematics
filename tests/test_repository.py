@@ -38,10 +38,31 @@ def test_markdown_tables_are_square():
 
 
 def test_every_figure_has_its_three_files():
-    """Each figure script has its PNG, SVG and record beside it."""
-    for script in (ROOT / "figures").glob("fig[0-9][0-9]_*.py"):
-        for suffix in (".png", ".svg", ".json"):
+    """Each figure script has its files beside it: PNG, SVG and record, or JPEG, Blender file and record if rendered."""
+    from filament import checks
+    scripts = sorted((ROOT / "figures").glob("fig[0-9][0-9]_*.py"))
+    assert scripts
+    for script in scripts:
+        suffixes = (".jpg", ".blend", ".json") if checks.is_rendered(script) else (".png", ".svg", ".json")
+        for suffix in suffixes:
             assert script.with_suffix(suffix).exists(), f"{script.name} {suffix}"
+
+
+def test_figure_numbers_are_used_once():
+    """No two figure scripts carry the same number."""
+    numbers = [script.name[3:5] for script in (ROOT / "figures").glob("fig[0-9][0-9]_*.py")]
+    assert len(numbers) == len(set(numbers))
+
+
+def test_no_stray_blender_backup_is_kept():
+    """Blender's backup copies (.blend1) are not kept beside the figures."""
+    assert list((ROOT / "figures").glob("*.blend1")) == []
+
+
+def test_render_requirements_stay_out_of_the_build():
+    """Blender's module is asked for by requirements-render.txt alone, so that the build does not need it."""
+    assert "bpy" not in (ROOT / "requirements.txt").read_text()
+    assert "bpy==" in (ROOT / "requirements-render.txt").read_text()
 
 
 def test_no_workflow_runs_on_push_to_a_branch():
