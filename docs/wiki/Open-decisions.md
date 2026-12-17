@@ -15,4 +15,6 @@ Three questions raised by a review the author supplied on 16 December 2026, whic
 
 The words of the eighteen rendered figures added on 17 December 2026, their captions, the lettering on them and the sentences that point to them, are Claude's and also wait on his reading, and so do two sentences of Section 6's paragraph in plain words that were narrowed that day to what the section states.
 
+On 17 December 2026 the author renamed the repository and gave the paper a Claude Project of its own. What that leaves for him: pasting the proposed instructions (`docs/project-instructions.md`) into the project; whether the paper's title, which he chose on 14 December, should follow the repository's new name (it does not change unless he says); the page of key points and the précis, and the declarations, that the house style asks for and the paper does not have (`docs/product-description.md`, section 6); three readings of the house style for rendered figures; and the layout of his PC's folder (`docs/local-pc.md`).
+
 Also the author's: the paper's DOI, its licence, naming a version and releasing it.

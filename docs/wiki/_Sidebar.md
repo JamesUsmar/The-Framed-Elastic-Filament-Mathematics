@@ -1,4 +1,5 @@
 - [Home](Home)
 - [The paper](The-paper)
 - [Building and checking](Building-and-checking)
+- [Working on the PC](Working-on-the-PC)
 - [Open decisions](Open-decisions)

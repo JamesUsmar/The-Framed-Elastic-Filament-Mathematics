@@ -4,7 +4,18 @@ Working rules for AI-assisted sessions in this repository. They follow the rules
 
 ## What this is
 
-The paper *Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament* by James Alexander Usmar, a companion to PAM, and the Python build of its LaTeX, PDF and figures. James chose on 10 December 2026 that it is a separate companion paper: PAM's manuscript is not changed by it. On 14 December 2026 he asked for this repository to be built out with Python, a README and a wiki.
+The paper *Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament* by James Alexander Usmar, a companion to PAM, and the Python build of its LaTeX, PDF and figures. James chose on 10 December 2026 that it is a separate companion paper: PAM's manuscript is not changed by it. On 14 December 2026 he asked for this repository to be built out with Python, a README and a wiki. On 17 December 2026 he renamed it JamesUsmar/The-Framed-Elastic-Filament-Mathematics and gave the paper a Claude Project of its own; `docs/project-instructions.md` is the proposed text of that project's instructions.
+
+## Where the work is done
+
+- This repository holds everything that can be built and goes into GitHub, and is the source of truth.
+- James's PC holds the temporary working files, the intermediate products and the releases, in `C:\Users\james\OneDrive\CloudDocuments\AI Projects\The Framed Elastic Filament Mathematics`, laid out as `docs/local-pc.md` says. Nothing the repository should have is kept only there.
+- Every Blender render of a figure, draft or final, is made on his PC (his rule of 17 December 2026), in a Remote Control session started in the folder the Claude desktop app serves, working only inside this project's folder. Never start one in another project's folder; if the folder is not offered, ask him to add it in the desktop app (Settings > Claude Code > Remote Control > Add folder). A cloud session writes and checks the scripts and the paper and renders no figure; the tests of the studio, which render tiny test scenes and no picture of the paper, run wherever the tests run.
+- James watches his usage: say what a costly step will take before starting it.
+
+## House style
+
+The Product follows the house style that `docs/product-description.md` sets out clause by clause: PAM's, carried over with its values, and two clauses for rendered figures (F10, F11). A change that meets a clause, or stops meeting one, changes its status there in the same pull request.
 
 ## Decisions that are James's
 
