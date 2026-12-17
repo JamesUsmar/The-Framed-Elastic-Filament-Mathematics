@@ -2,22 +2,26 @@
 
 What it is for: a rendered model of six states on a path, within the family of planar circular states, from the
 circle with Lk = 1 over the saddle of Theorem 4.4 to the circle with Lk = 0, at the paper's parameter record and
-alpha_ex = 0. Figure 13 plots energies of circular states on the way up to that saddle; this figure shows the rings
-themselves. Each state is a planar circle gamma, a blue tube, with its normal field v, orange arrows, and the six
-stand in the order of the path, from the ring with Lk = 1 on the left to the ring with Lk = 0 on the right: the
-circle with Lk = 1, a state half way up in energy, the saddle, the state at which v vanishes at one point, a state
-half way down, and the circle with Lk = 0. Each ring is held level above a round post whose height is its energy
-above E_0, the energy of the circle with Lk = 0, so that the row of posts rises to the saddle and falls again; the
-last ring has no post and is held over the base plate. The reader sees what the proof of Theorem 4.4 says of every
-path between the two circles, on this one: the linking number cannot change unless v vanishes at some point. On the
-first ring the arrow winds once; at one point of the ring it shrinks as the energy rises; at the saddle it is short
-and not zero; a little beyond the saddle, on the way down, it vanishes at that point, which a dark ball marks; and
-from there on the arrow does not wind. That point is the right-hand end of every ring in the photograph.
+alpha_ex = 0. Figure 13 plots the energies of circular states on a path up to that saddle, each held at psi(0) = m;
+this figure shows, as rings, six states of the path of steepest descent from the saddle. Each state is a planar
+circle gamma, a blue tube, with its normal field v, orange arrows, and the six stand in the order of the path, from
+the ring with Lk = 1 on the left to the ring with Lk = 0 on the right: the circle with Lk = 1, a state half way up in
+energy, the saddle, the state at which v vanishes at one point, a state half way down, and the circle with Lk = 0.
+Each ring is held level just above the top of a round post whose height is its energy above E_0, the energy of the
+circle with Lk = 0, so that the row of posts rises to the saddle and falls again; the last ring has no post and lies
+just above the base plate, whose top stands for E_0. The reader sees what the proof of Theorem 4.4 says of every path
+between the two circles, on this one: the linking number cannot change unless v vanishes at some point. On the first
+ring the arrow winds once; at one point of the ring it shrinks as the energy rises; at the saddle it is short and not
+zero; a little beyond the saddle, on the way down, it vanishes at that point, which a dark ball marks; and from there
+on the arrow does not wind. That point is the right-hand end of every ring in the photograph, and the arrow there is
+dark on every ring, so that it can be followed from ring to ring: it points to the centre and shortens up to the
+saddle, where it is short and not zero, is gone where the ball is, and then points away from the centre.
 
 The states are those of ``filament.barrier.descent``: the two curves of steepest descent that leave the saddle of
 the family of planar circular states along its one unstable direction, in the measure dR^2 + int |d psi|^2 dphi.
-They are states on a path in the space of shapes, not a motion in time: the paper has no dynamics. The path is one
-path within that family; the lower bounds of Theorem 4.4 hold for every path, and the least barrier is not known.
+They are states on a path through the space of states, not a motion in time: F_C does not itself select a law of
+motion (Section 6.1). The path is one path within that family; the lower bounds of Theorem 4.4 hold for every path,
+and the least barrier is not known.
 
 Each state is drawn as it is stored: the circle of the stored radius in a level plane, ``geometry.circle``, and
 v = Re(psi) e1 + Im(psi) e2 in the frame of Theorem 4.1, ``geometry.paper_frame``, in which e1 points to the centre
@@ -33,14 +37,16 @@ each SCALE times the energy above E_0, the top of the base plate being E_0. The 
 as high as the highest post. The photograph is taken with a long lens, and it shows the rings, and the heights of
 the posts, at scales that differ by less than two parts in a hundred. What is for illustration only: the scale of
 energy against that of length, the thickness of the tube, of the arrows and of the posts, the height at which every
-ring is held above its post (the same for all six), the ball, the base plate and the distances between the rings.
+ring is held above its post (the same for all six), the ball, the base plate, the distances between the rings and the
+colours, the dark arrow being one arrow of the same field.
 An arrow shorter than SLENDER times LENGTH is the same arrow made smaller, so that its thickness falls with its
 length.
 
-Sources: the states, their energies and the saddle are the paper's own computation (Theorem 4.4, Section 7). The
-linking number that is lettered, and that a guard measures, is that of a curve with the same curve pushed along its
-normal field, for which Section 2 cites Calugareanu (doi:10.21136/CMJ.1961.100486), White (doi:10.2307/2373348) and
-Fuller (doi:10.1073/pnas.68.4.815), the entries Calugareanu1961, White1969 and Fuller1971 of the paper.
+Sources: the states and their energies are computed by the paper's own package, ``filament.barrier`` (``saddle`` and
+``descent``); the saddle and its energy are those of Theorem 4.4 and of Section 7. The linking number that is
+lettered, and that a guard measures, is that of a curve with the same curve pushed along its normal field, for which
+Section 2 cites Calugareanu (doi:10.21136/CMJ.1961.100486), White (doi:10.2307/2373348) and Fuller
+(doi:10.1073/pnas.68.4.815), the entries Calugareanu1961, White1969 and Fuller1971 of the paper.
 
 What it reads: ``results/barrier.json``: ``descent.states`` (for each of the six states its name, its energy above
 E_0 ``excess``, its ``radius``, the parts ``re`` and ``im`` of psi at the stored points and ``min_modulus``),
@@ -82,7 +88,8 @@ on the result read, and
 * what is handed to the studio is to scale: the centre line of every tube is the level circle of the radius read
   about the axis of its post; every arrow stands on the surface of the tube at one of the chosen points, along v,
   and its length is LENGTH times |psi| there; no arrow is drawn where the field vanishes and one is drawn at every
-  other chosen point; the ball is at the point where the field vanishes; and every post stands on the base plate
+  other chosen point; the dark arrow is the one at the point where the field vanishes, one on every ring but the
+  fourth and none there; the ball is at the point where the field vanishes; and every post stands on the base plate
   and its height is SCALE times the energy read, the ring being held HELD above its top (``require_to_scale``);
 * no arrow and no tube touches a post or the base plate, neighbouring rings stand apart, the base plate lies under
   everything and stands on the floor (``require_clear``);
@@ -90,8 +97,9 @@ on the result read, and
   and the rings from left to right in the order of the path (``require_one_scale``);
 * the point where the arrow shrinks is the right-hand end of every ring in the photograph, and the arrow drawn
   there is seen at its full length, to within ONE_SCALE (``require_right_end``);
-* nothing hides the arrow at that point, or the ball there, from the camera: a ray cast from the camera to the
-  arrow's shaft and to its head, or to the rim of the ball about the tube, meets it first (``require_seen``);
+* nothing hides the dark arrow at that point, or the ball there, from the camera: a ray cast from the camera to the
+  arrow's shaft and to its head, or to the rim of the ball about the tube, meets that arrow, which is a model of its
+  own, or the ball first (``require_seen``);
 * the lettering has room: every ring has its lines and each line a baseline, the model is seen above the lines
   under the rings, lines under neighbouring rings are WORD_SPACE apart, and the mark of the energy is the picture
   of an upright line as high as the highest post, with its word inside the picture and the whole of it to the left
@@ -138,13 +146,14 @@ BALL = 0.120                 # the radius of the ball that marks the point where
 SCALE = 1.05                 # the height of a post for one unit of energy above E_0
 POST = 0.34                  # the radius of a post
 CHAMFER = 0.025              # the bevel of the top edge of a post
-HELD = 0.30                  # the height of every ring's plane above the top of its post
+HELD = 0.12                  # the height of every ring's plane above the top of its post
 GAP = 0.16                   # the clear distance between neighbouring rings across the photograph
 PLATE = (2.30, 0.14)         # the base plate: half its depth and its height
 ENDS = (0.90, 0.28)          # how far the plate reaches beyond the rings at its left and right ends
 EDGE = 0.03                  # the rounding of the plate's edges
 MARK = 0.50                  # how far to the left of the rings the mark of the energy stands
-PLASTER, DARK = "#d9d6d0", "#262624"     # the colours of the posts and the plate, and of the ball
+PLASTER, DARK = "#d9d6d0", "#262624"     # the colours of the posts and the plate, and of the ball and the arrow
+                                         # at the point where the field vanishes
 ASPECT = 2.4                 # the picture's width over its height
 AZIMUTH, ELEVATION, LENS = 0.0, 36.0, 300.0      # the camera: degrees round the model and above it, and its long lens
 ROOM = (0.022, 0.0, 0.215, 0.015)        # the parts of the picture kept free at its left, right, bottom and top
@@ -442,11 +451,15 @@ def place(rings: list[dict]) -> tuple[float, float]:
 
 
 def drawn(ring: dict) -> dict:
-    """What is handed to the studio for a ring: the centre line of its tube, its arrows, its post and its ball."""
+    """What is handed to the studio for a ring: the centre line of its tube, its arrows, its post and its ball.
+
+    ``followed`` marks, among the arrows, the one drawn dark: the arrow at the point where the field vanishes on the
+    fourth ring, so that the reader can follow that point from ring to ring.
+    """
     carried, starts, vectors = arrows(ring)
     out = {"tube": ring["fine"] + ring["centre"], "carried": carried, "starts": starts + ring["centre"],
-           "vectors": vectors, "post": (ring["foot"], ring["top"]) if ring["height"] > CHAMFER else None,
-           "ball": None}
+           "vectors": vectors, "followed": carried == ring["vanishing"],
+           "post": (ring["foot"], ring["top"]) if ring["height"] > CHAMFER else None, "ball": None}
     if ring["place"] == VANISHING:
         out["ball"] = ring["curve"][ring["vanishing"]] + ring["centre"]
     return out
@@ -458,11 +471,16 @@ def require_to_scale(ring: dict, shape: dict) -> None:
     The centre line of the tube must be the level circle of the radius read about the axis of the post, HELD above
     its top, and must pass through the stored points. Every arrow must stand on the surface of the tube at one of
     the chosen points, along v, with the length LENGTH times |psi| there; a chosen point must carry an arrow unless
-    the field vanishes there, and then it must carry none. The ball, on the fourth ring alone, must be at the
-    point where the field vanishes. The post must stand on the base plate under the ring's centre, and its height
+    the field vanishes there, and then it must carry none. The arrow drawn dark must be the one at the point where
+    the field vanishes, on every ring but the fourth, which has none. The ball, on the fourth ring alone, must be at
+    the point where the field vanishes. The post must stand on the base plate under the ring's centre, and its height
     must be SCALE times the energy read; a ring whose energy is zero has no post and is held over the plate.
     """
     name, centre = ring["name"], ring["centre"]
+    dark = [int(point) for point in shape["carried"][shape["followed"]]]
+    if dark != ([] if ring["place"] == VANISHING else [ring["vanishing"]]):
+        raise common.FigureError(f"{name}: the arrows drawn dark are those at the points {dark}, and the figure says "
+                                 f"the arrow at the point {ring['vanishing']}, on every ring but the fourth")
     from_axis = shape["tube"] - centre
     off = max(float(np.abs(np.linalg.norm(from_axis[:, :2], axis=1) - ring["radius"]).max()),
               float(np.abs(from_axis[:, 2]).max()),
@@ -543,10 +561,13 @@ def build(stage: studio.Stage, rings: list[dict], shapes: list[dict],
           ends: tuple[float, float]) -> tuple[np.ndarray, list[dict]]:
     """Put the base plate, the posts, the rings, their arrows and the ball on the stage.
 
-    Returns the points that the camera must show and, for each ring, the models made of its arrows and of its ball.
+    The arrow at the point where the field vanishes is a model of its own, in the dark enamel of the ball, and the
+    other arrows of a ring are one model in orange. Returns the points that the camera must show and, for each
+    ring, the models made of its orange arrows, of its dark arrow and of its ball.
     """
     across, away = level()
     plaster, blue, orange = stage.material("matte", PLASTER), stage.enamel(common.BLUE), stage.enamel(common.ORANGE)
+    dark = stage.enamel(DARK)
     long = (ends[1] + ENDS[1]) - (ends[0] - ENDS[0])
     middle = 0.5 * ((ends[1] + ENDS[1]) + (ends[0] - ENDS[0]))
     plate = stage.box(middle * across + np.array([0.0, 0.0, 0.5 * PLATE[1]]), (long, 2 * PLATE[0], PLATE[1]),
@@ -563,11 +584,16 @@ def build(stage: studio.Stage, rings: list[dict], shapes: list[dict],
             stage.turned([(0.0, 0.0), (POST, 0.0), (POST, high - CHAMFER), (POST - CHAMFER, high), (0.0, high)],
                          foot, (0.0, 0.0, 1.0), plaster, name=f"Post of {name}", sides=96)
         stage.tube(shape["tube"], TUBE, blue, name=f"Ring gamma: {name}")
-        made.append({"arrows": stage.arrows(shape["starts"], shape["vectors"], orange, shaft=SHAFT, head=HEAD,
-                                            head_length=HEAD_LONG, full=SLENDER * LENGTH,
-                                            name=f"Normal field v: {name}"), "ball": None})
+        rest, followed = ~shape["followed"], shape["followed"]
+        made.append({"arrows": stage.arrows(shape["starts"][rest], shape["vectors"][rest], orange, shaft=SHAFT,
+                                            head=HEAD, head_length=HEAD_LONG, full=SLENDER * LENGTH,
+                                            name=f"Normal field v: {name}"), "followed": None, "ball": None})
+        if followed.any():
+            made[-1]["followed"] = stage.arrows(shape["starts"][followed], shape["vectors"][followed], dark,
+                                                shaft=SHAFT, head=HEAD, head_length=HEAD_LONG, full=SLENDER * LENGTH,
+                                                name=f"Normal field v where it vanishes on the fourth ring: {name}")
         if shape["ball"] is not None:
-            made[-1]["ball"] = stage.sphere(shape["ball"], BALL, stage.enamel(DARK), name="Where the field vanishes")
+            made[-1]["ball"] = stage.sphere(shape["ball"], BALL, dark, name="Where the field vanishes")
         seen += [shape["tube"], shape["starts"] + shape["vectors"]]
     return np.concatenate([np.atleast_2d(points) for points in seen]), made
 
@@ -640,14 +666,14 @@ def require_right_end(stage: studio.Stage, rings: list[dict], shapes: list[dict]
 
 
 def require_seen(stage: studio.Stage, rings: list[dict], shapes: list[dict], made: list[dict]) -> list[float]:
-    """Stop unless the camera sees, on every ring, the arrow at the point where the field shrinks, or the ball there.
+    """Stop unless the camera sees, on every ring, the dark arrow where the field shrinks, or the ball there.
 
     A ray is cast from the camera to the middle of the shaft and to the middle of the head of that arrow, on its
     axis, and to the ball. The ball sits on the tube as a bead does, and the tube runs through its nearest side, so
     the ray to the ball is aimed at its rim about the tube, where that rim faces the camera. The first thing each
-    ray meets must be that ring's arrows, no further from the place aimed at than SEEN times the arrow's radius
-    there, or the ball; not a tube, a post or another arrow. Returns, for each ring, the greatest distance found
-    from the place aimed at, in radii of what is aimed at.
+    ray meets must be that arrow, which is a model of its own, no further from the place aimed at than SEEN times
+    the arrow's radius there, or the ball; not a tube, a post or another arrow. Returns, for each ring, the greatest
+    distance found from the place aimed at, in radii of what is aimed at.
     """
     scene = stage.scene
     eye = np.array(scene.camera.matrix_world.translation)
@@ -665,8 +691,8 @@ def require_seen(stage: studio.Stage, rings: list[dict], shapes: list[dict], mad
             length = float(np.linalg.norm(vector))
             shaft = float(thickness(vector[None, :])[0])
             tip = min(HEAD_LONG * shaft, 0.5 * length)
-            aims = [(start + 0.5 * (length - tip) * vector / length, shaft, models["arrows"]),
-                    (start + (length - 0.5 * tip) * vector / length, 0.5 * HEAD * shaft, models["arrows"])]
+            aims = [(start + 0.5 * (length - tip) * vector / length, shaft, models["followed"]),
+                    (start + (length - 0.5 * tip) * vector / length, 0.5 * HEAD * shaft, models["followed"])]
         furthest = 0.0
         for aim, radius, wanted in aims:
             way = aim - eye
@@ -810,6 +836,7 @@ def main() -> None:
             else round(ring["linking"], 6) + 0.0,
             "modulus at the point where the arrow shrinks": round(float(ring["modulus"][ring["vanishing"]]), 9),
             "arrows drawn": int(len(shape["carried"])),
+            "arrows drawn dark": int(shape["followed"].sum()),
             "lettered": " ".join(words)} for ring, shape, words in zip(rings, shapes, WORDS)},
         "difference of the two circles from the closed form (16)": [rings[0]["off"], rings[-1]["off"]],
         "the saddle less the state where the field vanishes, in energy": round(
