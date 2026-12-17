@@ -49,7 +49,7 @@ def main() -> None:
         ax.set_xlabel(r"$\lambda$")
         ax.set_title(label, loc="left")
         ax.set_xlim(lam[0], lam[-1])
-    axes[0].annotate(rf"stable for ${low:.3f} < \lambda < {high:.3f}$", xy=((low + high) / 2, 0), xytext=(0.42, 0.12),
+    axes[0].annotate(rf"stable for ${low:.3f} < \lambda < {high:.3f}$", xy=((low + high) / 2, 0), xytext=(0.42, 0.15),
                      textcoords="axes fraction", fontsize=common.SMALL_PT, color=common.INK)
     common.save(fig, __file__, ["circle.json"], "plot of computed numbers")
 

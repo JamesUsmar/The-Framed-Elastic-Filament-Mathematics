@@ -1,8 +1,8 @@
 {
   "figure": "fig15_minimality_schematic",
   "inputs": {
-    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
-    "figures/fig15_minimality_schematic.py": "839f0390ae940456a572bbde44e6d8661aa3348dddda49c2239a0cd431c30040",
+    "figures/common.py": "fe7a81e604be8bc8cb49f4852c7d838eaad138161a77f0dc39243dd31c4efbb5",
+    "figures/fig15_minimality_schematic.py": "1f13df7acb9b6e32233aec50ae3951ec64f431a895ce7b63c692c326b569d481",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
   },
   "kind": "schematic"
