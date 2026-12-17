@@ -2,10 +2,10 @@
   "computed": {},
   "figure": "fig01_framed_filament",
   "inputs": {
-    "figures/common.py": "e9a522c951a7bffb6d4bdf9aec5bbaf221779de4079ff6f402acc56190f8e068",
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
     "figures/fig01_framed_filament.py": "7aabba4a897577af473f6f8417adbd4b2ad209adc3a097b008be981dcf6dfddd",
-    "figures/geometry.py": "0e3bdd2abc8720e6d041ac85e19ea6250690b4840473cb0d19d530165a9894f2",
-    "figures/studio.py": "43465242a307743b4f9cd94cbaab066ad9007ab00f0e546337906a76ec6b46d5",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
   },
   "kind": "schematic",
@@ -25,7 +25,7 @@
     "blender": "5.3.1",
     "engine": "Cycles",
     "height": 1000,
-    "samples": 320,
+    "samples": 256,
     "width": 2000
   }
 }

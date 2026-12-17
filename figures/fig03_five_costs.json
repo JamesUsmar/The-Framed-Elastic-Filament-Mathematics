@@ -1,0 +1,125 @@
+{
+  "computed": {
+    "change of the self-repulsion integral when the points are halved": 3.5e-05,
+    "densities": {
+      "bending": {
+        "greatest": 12.184677,
+        "least": 0.009353
+      },
+      "length": {
+        "greatest": 1.0,
+        "least": 1.0
+      },
+      "self-repulsion": {
+        "greatest": 3.303695,
+        "least": 0.935096
+      },
+      "size": {
+        "greatest": 0.705486,
+        "least": 0.0
+      },
+      "turning and stretching": {
+        "greatest": 5.458223,
+        "least": 6.6e-05
+      }
+    },
+    "integrals": {
+      "bending": 15.161675,
+      "length": 7.970099,
+      "self-repulsion": 14.092815,
+      "size": 0.380398,
+      "turning and stretching": 6.808334
+    },
+    "least distance between points far apart along the curve": 0.650066,
+    "least modulus of the field": 0.400085,
+    "radius of the tightest bend": 0.286479
+  },
+  "figure": "fig03_five_costs",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig03_five_costs.py": "776718900eb979647697dc3fb245ad02513ee1caf321083ecf34da63807e6713",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "length",
+      "x": 0.1303,
+      "y": 0.176
+    },
+    {
+      "text": "$L$",
+      "x": 0.1303,
+      "y": 0.068
+    },
+    {
+      "text": "bending",
+      "x": 0.3152,
+      "y": 0.176
+    },
+    {
+      "text": "$\\int\\,|K|^2\\,ds$",
+      "x": 0.3152,
+      "y": 0.068
+    },
+    {
+      "text": "the arrow's turning",
+      "x": 0.5002,
+      "y": 0.238
+    },
+    {
+      "text": "and stretching",
+      "x": 0.5002,
+      "y": 0.176
+    },
+    {
+      "text": "$\\int\\,|\\nabla_s^\\perp v|^2\\,ds$",
+      "x": 0.5002,
+      "y": 0.068
+    },
+    {
+      "text": "how far the arrow's",
+      "x": 0.6852,
+      "y": 0.238
+    },
+    {
+      "text": "size is from one",
+      "x": 0.6852,
+      "y": 0.176
+    },
+    {
+      "text": "$\\int\\,(|v|^2-1)^2\\,ds$",
+      "x": 0.6852,
+      "y": 0.068
+    },
+    {
+      "text": "self-repulsion",
+      "x": 0.8702,
+      "y": 0.176
+    },
+    {
+      "text": "$E_M$",
+      "x": 0.8702,
+      "y": 0.068
+    },
+    {
+      "text": "less",
+      "x": 0.1888,
+      "y": 0.925
+    },
+    {
+      "text": "more",
+      "x": 0.2788,
+      "y": 0.925
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "engine": "Cycles",
+    "height": 666,
+    "samples": 256,
+    "width": 2000
+  }
+}

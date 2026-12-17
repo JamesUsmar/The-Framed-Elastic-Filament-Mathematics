@@ -1,0 +1,202 @@
+{
+  "computed": {
+    "amounts drawn": {
+      "bend in the plane: amplitude of u": 0.22,
+      "bend out of the plane: amplitude of w and of theta": 0.3,
+      "grow or shrink: u and rho": [
+        0.22,
+        0.4
+      ],
+      "lift, in radii": 0.45,
+      "slide, in radii": 0.45,
+      "the arrow's size varies: amplitude of rho": 0.5,
+      "tilt, in degrees": 22.0,
+      "turn of the arrow, in degrees": -90.0
+    },
+    "camera, in degrees round the model and above it": [
+      -25.0,
+      38.0
+    ],
+    "drawn length of a vector of modulus one, in radii": 0.55,
+    "energy less E_0": {
+      "bend in the plane": 0.743766798,
+      "bend out of the plane": 1.5098241,
+      "grow or shrink": 35.447193508,
+      "lift": 0.0,
+      "slide": 0.0,
+      "the arrow's size varies": 16.836973128,
+      "tilt": 0.0,
+      "turn the arrow": 0.0
+    },
+    "energy less E_0 of the bend out of the plane with the arrow's angle left as it was (theta = 0)": 1.902421408,
+    "integrals of equation (32), in the order u cos, u sin, w cos, w sin, w, theta": {
+      "bend in the plane": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bend out of the plane": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grow or shrink": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lift": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.827433388,
+        0.0
+      ],
+      "slide": [
+        0.706858347,
+        -1.224314571,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "the arrow's size varies": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tilt": [
+        0.0,
+        0.0,
+        -0.770495524,
+        0.918240809,
+        0.0,
+        0.0
+      ],
+      "turn the arrow": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -9.869604401
+      ]
+    },
+    "least distance between two pictures in the photograph, in points": 19.4,
+    "least distance from a model to the ink of the lettering, in points": 6.18,
+    "least height of a centre line above the floor": 0.225397,
+    "ring": {
+      "E_0 read": 6.283185307179586,
+      "G of the undisturbed ring less E_0": 0.0,
+      "Lk": 0,
+      "modulus r_0": 1.0,
+      "radius R_*": 1.0
+    },
+    "row headings, set on their sides at the left": [
+      "cost no energy",
+      "change the shape"
+    ],
+    "scale of each picture, in points to a radius": {
+      "bend in the plane": 40.393,
+      "bend out of the plane": 40.421,
+      "grow or shrink": 40.41,
+      "lift": 38.759,
+      "slide": 38.735,
+      "the arrow's size varies": 40.395,
+      "tilt": 38.757,
+      "turn the arrow": 38.781
+    }
+  },
+  "figure": "fig09_fourier_modes",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig09_fourier_modes.py": "7961986d513e52adf7515e65b6b43714c6d8216884db6cc44f60af4de45ef55a",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
+    "results/circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "slide (two directions)",
+      "x": 0.1928,
+      "y": 0.5802
+    },
+    {
+      "text": "lift",
+      "x": 0.4152,
+      "y": 0.5802
+    },
+    {
+      "text": "tilt (two directions)",
+      "x": 0.6376,
+      "y": 0.5802
+    },
+    {
+      "text": "turn the arrow",
+      "x": 0.86,
+      "y": 0.5802
+    },
+    {
+      "text": "grow or shrink",
+      "x": 0.1799,
+      "y": 0.1093
+    },
+    {
+      "text": "$n = 0$",
+      "x": 0.1799,
+      "y": 0.0641
+    },
+    {
+      "text": "the arrow's size varies",
+      "x": 0.4117,
+      "y": 0.1093
+    },
+    {
+      "text": "$n \\geq 1$",
+      "x": 0.4117,
+      "y": 0.0641
+    },
+    {
+      "text": "bend in the plane",
+      "x": 0.6434,
+      "y": 0.1093
+    },
+    {
+      "text": "$n \\geq 2$",
+      "x": 0.6434,
+      "y": 0.0641
+    },
+    {
+      "text": "bend out of the plane",
+      "x": 0.8752,
+      "y": 0.1093
+    },
+    {
+      "text": "$n \\geq 2$",
+      "x": 0.8752,
+      "y": 0.0641
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "engine": "Cycles",
+    "height": 1176,
+    "samples": 256,
+    "width": 2000
+  }
+}

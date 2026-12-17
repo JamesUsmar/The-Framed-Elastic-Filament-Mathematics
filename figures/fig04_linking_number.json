@@ -1,0 +1,75 @@
+{
+  "computed": {
+    "Lk = 0": {
+      "Gauss linking integral of the two tubes as drawn": 0.0,
+      "changes of the face of the band that the camera sees": 0,
+      "crossings of the two tubes in the picture": 0,
+      "lettered": "Lk = 0",
+      "linking number of the framed ring": 0.0,
+      "linking number read off those crossings": 0.0,
+      "theta0 in degrees": 0.0
+    },
+    "Lk = 1": {
+      "Gauss linking integral of the two tubes as drawn": 1.0,
+      "changes of the face of the band that the camera sees": 2,
+      "crossings of the two tubes in the picture": 2,
+      "lettered": "Lk = 1",
+      "linking number of the framed ring": 1.0,
+      "linking number read off those crossings": 1.0,
+      "theta0 in degrees": 0.0
+    },
+    "Lk = 2": {
+      "Gauss linking integral of the two tubes as drawn": 2.0,
+      "changes of the face of the band that the camera sees": 4,
+      "crossings of the two tubes in the picture": 4,
+      "lettered": "Lk = 2",
+      "linking number of the framed ring": 2.0,
+      "linking number read off those crossings": 2.0,
+      "theta0 in degrees": 200.0
+    },
+    "width of the band over the radius of the ring": 0.3
+  },
+  "figure": "fig04_linking_number",
+  "inputs": {
+    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/fig04_linking_number.py": "1e71867acd8278605c1842ccf5a269d061e1ffee08a561bc60301bc00b6f735c",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "$Lk = 0$",
+      "x": 0.1487,
+      "y": 0.072
+    },
+    {
+      "text": "$Lk = 1$",
+      "x": 0.4826,
+      "y": 0.072
+    },
+    {
+      "text": "$Lk = 2$",
+      "x": 0.8165,
+      "y": 0.072
+    },
+    {
+      "text": "the curve pushed along $v$",
+      "x": 0.3932,
+      "y": 0.8145
+    },
+    {
+      "text": "the curve $\\gamma$",
+      "x": 0.5942,
+      "y": 0.6382
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "engine": "Cycles",
+    "height": 770,
+    "samples": 256,
+    "width": 2000
+  }
+}
