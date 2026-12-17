@@ -11,9 +11,10 @@ potential bound falls, so the least of their maximum is where they cross, found 
 
 Part 2 looks for the circular phase-slip saddle: on a planar circle of free radius R the normal field is a complex
 function psi in the parallel frame, the energy is 2 pi (alpha_T R + alpha_K / R) + int [alpha_theta |psi'|^2 / R +
-lambda R (|psi|^2 - 1)^2 / 4] dphi on N points; states of least energy found with psi(0) held at m, for m falling
-from 0.6 to 0, are followed from the Lk = 1 state, and Newton's method from the highest of them finds the saddle,
-whose Hessian is then counted. The saddle and its index belong to that circular family only (Theorem 4.4 says so).
+lambda R (|psi|^2 - 1)^2 / 4] dphi on N points; with psi(0) held at m, for m falling from 0.6 to 0, the energy is
+lowered from the state before, starting at the Lk = 1 state, so the path follows the states that wind once until the
+phase slips (they are not in general the states of least energy with psi(0) = m: at m = 0.6 a state that does not
+wind has less); Newton's method from the highest of them finds the saddle, whose Hessian is then counted. The saddle and its index belong to that circular family only (Theorem 4.4 says so).
 This part was first written by Claude for the review of 10 December 2026 kept in the repository of Principles of
 Archematrix Mechanics (review/2026-12-10-abelian-higgs-filament-paper/scripts/barrier_and_saddle.py), without the
 author's own audit script.

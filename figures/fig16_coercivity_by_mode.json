@@ -1,8 +1,8 @@
 {
-  "figure": "fig04_coercivity_by_mode",
+  "figure": "fig16_coercivity_by_mode",
   "inputs": {
-    "figures/common.py": "5548be89edffa98b381b02a49b2ae177dde71a0b0061052cba154a8c1a0820df",
-    "figures/fig04_coercivity_by_mode.py": "631396a1149c39b226f2289f21056783d71d82fe2899671384adcf7c43883556",
+    "figures/common.py": "e9a522c951a7bffb6d4bdf9aec5bbaf221779de4079ff6f402acc56190f8e068",
+    "figures/fig16_coercivity_by_mode.py": "e3bbc2204835367c4c122698e0ba9ff7c2f390c8ac91f13a05eb375552c5afaf",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
     "results/minimality.json": "1743f6894fbc8be0bd2e78ba8307156a97e9eafd99b7beef0e0e577ef5a2fa51"
   },
