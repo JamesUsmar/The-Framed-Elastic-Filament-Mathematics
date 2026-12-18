@@ -36,89 +36,95 @@
   },
   "figure": "fig03_five_costs",
   "inputs": {
-    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
-    "figures/fig03_five_costs.py": "eb68a60ba14768f47f4bb8af418d1e5cd32875cf418135c2bbb842b9562e43db",
+    "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
+    "figures/fig03_five_costs.py": "37a7a4f69767db9ce89d2e0fe4e27a04e8579d886b50b0e8c2b2f7c2771b7ec2",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
-    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "figures/studio.py": "b282f06059beabc5f7e5ec2d36a3e35316a5592db7ba861e1a7b5450183ab0a0",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
   },
   "kind": "schematic",
   "labels": [
     {
       "text": "length",
-      "x": 0.1303,
-      "y": 0.176
+      "x": 0.1308,
+      "y": 0.291
     },
     {
       "text": "$L$",
-      "x": 0.1303,
-      "y": 0.068
+      "x": 0.1308,
+      "y": 0.196
     },
     {
       "text": "bending",
-      "x": 0.3152,
-      "y": 0.176
+      "x": 0.3155,
+      "y": 0.291
     },
     {
       "text": "$\\int_\\gamma\\,|K|^2\\,ds$",
-      "x": 0.3152,
-      "y": 0.068
+      "x": 0.3155,
+      "y": 0.196
     },
     {
       "text": "the arrow's turning",
       "x": 0.5002,
-      "y": 0.238
+      "y": 0.345
     },
     {
       "text": "and stretching",
       "x": 0.5002,
-      "y": 0.176
+      "y": 0.291
     },
     {
       "text": "$\\int_\\gamma\\,|\\nabla_s^\\perp v|^2\\,ds$",
       "x": 0.5002,
-      "y": 0.068
+      "y": 0.196
     },
     {
       "text": "how far the arrow's",
-      "x": 0.6852,
-      "y": 0.238
+      "x": 0.6849,
+      "y": 0.345
     },
     {
       "text": "size is from one",
-      "x": 0.6852,
-      "y": 0.176
+      "x": 0.6849,
+      "y": 0.291
     },
     {
       "text": "$\\int_\\gamma\\,(|v|^2-1)^2\\,ds$",
-      "x": 0.6852,
-      "y": 0.068
+      "x": 0.6849,
+      "y": 0.196
     },
     {
       "text": "self-repulsion",
-      "x": 0.8702,
-      "y": 0.176
+      "x": 0.8697,
+      "y": 0.291
     },
     {
       "text": "$E_M$",
-      "x": 0.8702,
-      "y": 0.068
+      "x": 0.8697,
+      "y": 0.196
     },
     {
-      "text": "less",
-      "x": 0.1888,
-      "y": 0.925
+      "text": "cost at each point:  least",
+      "x": 0.365,
+      "y": 0.062
     },
     {
-      "text": "more",
-      "x": 0.2788,
-      "y": 0.925
+      "text": "most",
+      "x": 0.485,
+      "y": 0.062
+    },
+    {
+      "text": "each loop has its own scale",
+      "x": 0.58,
+      "y": 0.062
     }
   ],
   "render": {
     "blender": "5.3.1",
+    "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
     "engine": "Cycles",
-    "height": 666,
+    "height": 770,
     "samples": 256,
     "width": 2000
   }

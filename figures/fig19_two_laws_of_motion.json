@@ -30,10 +30,10 @@
   },
   "figure": "fig19_two_laws_of_motion",
   "inputs": {
-    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
+    "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
     "figures/fig19_two_laws_of_motion.py": "e888b652bd6326b8419c2dd248de96d83c7e4ba679454ca436c077f76d446ae1",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
-    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "figures/studio.py": "b282f06059beabc5f7e5ec2d36a3e35316a5592db7ba861e1a7b5450183ab0a0",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
   },
   "kind": "schematic",
@@ -56,6 +56,7 @@
   ],
   "render": {
     "blender": "5.3.1",
+    "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
     "engine": "Cycles",
     "height": 910,
     "samples": 256,

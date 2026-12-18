@@ -3,7 +3,7 @@
 What it is for: a schematic in three panels. (a) The coordinates of the proof: a curve near the circle is written by its
 polar angle phi, with u the relative change of radius and w the height, and the normal field v is written as
 (r0 + rho)(cos(Lk phi + theta) e1 + sin(Lk phi + theta) e2) in the frame e2 (the vertical projected onto the normal
-plane) and e1 = e2 x T, which points to the centre of the circle. (b) A made-up energy landscape drawn as contours of a trough: along its floor the configurations are the circle
+plane) and e1 = e2 x T, which points to the centre of the circle. (b) A made-up energy landscape drawn in shaded levels of a trough: along its floor the configurations are the circle
 moved rigidly or with v turned by a constant angle, and the energy is the same; the slice Sigma crosses the floor at
 the circle. (c) Along the slice the energy rises at least as c times the square of the distance, which is the
 inequality of Proposition 4.5. Panels (b) and (c) picture the meaning of the proposition; they are not plots of F_C,
@@ -45,17 +45,17 @@ def chart(ax) -> None:
     ax.annotate("", xy=(x1, 0.0), xytext=(1.0, 0.0), arrowprops=dict(arrowstyle="->", color=common.ORANGE, lw=1.2,
                                                                       shrinkA=0, shrinkB=0))
     ax.plot([1.0, 1.0], [-0.04, 0.04], color=common.ORANGE, lw=1.0)
-    ax.text(1.12, -0.05, r"$R_* u$", color=common.ORANGE, fontsize=common.SMALL_PT, va="center")
+    ax.text(1.17, -0.12, r"$R_* u$", color=common.ORANGE, fontsize=common.SMALL_PT, va="center")
     p = -2.6                                         # where w is shown, at the front left of the loop
     radius, x2, y2, h2 = _curve(p)
     ax.annotate("", xy=(x2, y2), xytext=(x2, y2 - h2), arrowprops=dict(arrowstyle="->", color=common.ORANGE,
                                                                       lw=1.2, shrinkA=0, shrinkB=0))
-    ax.text(x2 - 0.1, y2 - h2 - 0.2, r"$R_* w$", color=common.ORANGE, fontsize=common.SMALL_PT)
+    ax.text(x2 - 0.12, y2 - h2 - 0.26, r"$R_* w$", color=common.ORANGE, fontsize=common.SMALL_PT)
     q = 2.3                                          # where the frame and the normal field are shown, at the back left
     _, xq, yq, _ = _curve(q)
     e1 = -np.array([np.cos(q), TILT * np.sin(q)]) / np.hypot(np.cos(q), TILT * np.sin(q)) * 0.38   # to the centre
     e2 = np.array([0.0, 0.38])
-    for vec, name, off in ((e1, r"$e_1$", (0.03, -0.09)), (e2, r"$e_2$", (-0.13, 0.0))):
+    for vec, name, off in ((e1, r"$e_1$", (0.03, -0.09)), (e2, r"$e_2$", (-0.22, -0.02))):
         ax.annotate("", xy=(xq + vec[0], yq + vec[1]), xytext=(xq, yq),
                     arrowprops=dict(arrowstyle="->", color=common.GREY, lw=1.0, shrinkA=0, shrinkB=0))
         ax.text(xq + vec[0] + off[0], yq + vec[1] + off[1], name, color=common.GREY, fontsize=common.SMALL_PT)
@@ -63,12 +63,16 @@ def chart(ax) -> None:
     v = (np.cos(angle) * e1 + np.sin(angle) * e2) * 1.5
     ax.annotate("", xy=(xq + v[0], yq + v[1]), xytext=(xq, yq),
                 arrowprops=dict(arrowstyle="-|>", color=common.INK, lw=1.4, shrinkA=0, shrinkB=0))
-    ax.text(xq + v[0] + 0.04, yq + v[1] - 0.02, r"$v$", color=common.INK)
+    ax.text(xq + v[0] + 0.06, yq + v[1] + 0.02, r"$v$", color=common.INK)
     arc = np.linspace(0, angle, 30)
     ax.plot(xq + 0.5 * (np.cos(arc) * e1[0] + np.sin(arc) * e2[0]),
             yq + 0.5 * (np.cos(arc) * e1[1] + np.sin(arc) * e2[1]), color=common.INK, lw=0.8)
-    ax.text(xq + 0.55, yq - 0.02, r"$Lk\,\varphi+\theta$", fontsize=common.SMALL_PT, va="center")
-    ax.text(0.0, -0.66, "the circle (dashed) and a nearby curve", ha="center", fontsize=common.SMALL_PT,
+    middle = 0.5 * angle                             # the thin leader from the words to the middle of the arc
+    ax.annotate(r"$Lk\,\varphi+\theta$", xy=(xq + 0.5 * (np.cos(middle) * e1[0] + np.sin(middle) * e2[0]),
+                                         yq + 0.5 * (np.cos(middle) * e1[1] + np.sin(middle) * e2[1])),
+                xytext=(xq + 0.55, yq - 0.09), fontsize=common.SMALL_PT, va="center",
+                arrowprops=dict(arrowstyle="-", color=common.INK, lw=0.6, shrinkA=2, shrinkB=0))
+    ax.text(0.0, -0.72, "the circle (dashed) and a nearby curve", ha="center", fontsize=common.SMALL_PT,
             color=common.GREY)
     ax.set_xlim(-1.35, 1.45)
     ax.set_ylim(-0.75, 0.95)
@@ -83,10 +87,9 @@ def _energy(s, d):
 
 
 def landscape(ax) -> None:
-    """Panel (b): contours of a trough whose floor, the orbit of the symmetries, is flat, with the slice across it."""
+    """Panel (b): shaded levels of a trough whose floor, the orbit of the symmetries, is flat, with the slice across it."""
     s, d = np.meshgrid(np.linspace(-1, 1, 200), np.linspace(-1, 1, 200))
     ax.contourf(s, d, _energy(s, d), levels=12, cmap="Blues", alpha=0.55)
-    ax.contour(s, d, _energy(s, d), levels=12, colors=common.GREY, linewidths=0.4)
     ax.plot([-1, 1], [0, 0], color=common.INK, lw=2.0)
     ax.text(0.98, 0.06, "orbit:\nsame energy", ha="right", va="bottom", fontsize=common.SMALL_PT, color=common.INK)
     ax.plot([0, 0], [-1, 1], color=common.ORANGE, lw=2.0)

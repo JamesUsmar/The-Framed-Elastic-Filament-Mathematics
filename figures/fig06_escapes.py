@@ -102,7 +102,7 @@ FROSTED = dict(alpha=0.45, roughness=0.35, coat_weight=1.0, coat_roughness=0.08,
                              # tube of it catches the light, and with a lighter shadow on the floor
 ELEVATION, LENS = 54.0, 200.0        # the camera: degrees above the floor, and a long lens, so that the four scenes
                                      # are seen from nearly the same direction
-ROOM = (0.0, 0.0, 0.17, 0.075)       # the parts of the picture kept free at its left, right, bottom and top
+ROOM = (0.0, 0.0, 0.17, 0.100)       # the parts of the picture kept free at its left, right, bottom and top
 TOLERANCE = 1e-9             # for what is said to be equal, or zero
 RESOLVED = 1e-9              # a loop is resolved by its points when the upper third of its harmonics is below this
                              # share of its largest harmonic

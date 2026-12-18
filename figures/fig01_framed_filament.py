@@ -51,7 +51,7 @@ def main() -> None:
     tips = curve[chosen] + LENGTH * field[chosen]
     stage.camera(azimuth=-24, elevation=27, fit=np.concatenate([curve, tips]), lens=80, margin=1.12)
     at = chosen[14]
-    stage.label(r"the curve $\gamma$", curve[chosen[24]], offset=(-30, -26), ha="right", leader=True)
+    stage.label(r"the curve $\gamma$", curve[chosen[24]], offset=(34, 28), ha="left", leader=True)
     stage.label(r"the normal field $v$", curve[at] + 0.55 * LENGTH * field[at], offset=(-34, 30), ha="right", leader=True)
     stage.finish([], "schematic")
 

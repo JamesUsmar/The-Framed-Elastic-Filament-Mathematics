@@ -124,62 +124,63 @@
   },
   "figure": "fig06_escapes",
   "inputs": {
-    "figures/common.py": "f893c0f5966a250a5210ebdefd3235836f96fbdfdf3191eeae5ab957a6408aa4",
-    "figures/fig06_escapes.py": "f4b418ab4e348f66b449985f08a63f96f4f2a4e15a05ae28e4d1a092bb7e49ba",
+    "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
+    "figures/fig06_escapes.py": "14a62f58741fb0f77df7b0ba01066889e91c2f464d8da5ff8761d746b7a006f0",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
-    "figures/studio.py": "01feddbcf7f2496500d2ff096c25bf304c18e5ecde43dcf4736c43f082b08c69",
+    "figures/studio.py": "b282f06059beabc5f7e5ec2d36a3e35316a5592db7ba861e1a7b5450183ab0a0",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
   },
   "kind": "schematic",
   "labels": [
     {
       "text": "growing without limit",
-      "x": 0.1302,
+      "x": 0.1367,
       "y": 0.112
     },
     {
       "text": "$L \\leq M/\\alpha_T$",
-      "x": 0.1302,
+      "x": 0.1367,
       "y": 0.036
     },
     {
       "text": "shrinking to a point",
-      "x": 0.376,
+      "x": 0.3782,
       "y": 0.112
     },
     {
       "text": "$L \\geq 4\\pi^2\\alpha_K/M$",
-      "x": 0.376,
+      "x": 0.3782,
       "y": 0.036
     },
     {
       "text": "touching itself",
-      "x": 0.6219,
+      "x": 0.6197,
       "y": 0.112
     },
     {
       "text": "$E_M \\leq M/\\alpha_{\\mathrm{ex}}$",
-      "x": 0.6219,
+      "x": 0.6197,
       "y": 0.036
     },
     {
       "text": "sliding away",
-      "x": 0.8677,
+      "x": 0.8613,
       "y": 0.112
     },
     {
       "text": "moved back: $\\gamma(0) = 0$",
-      "x": 0.8677,
+      "x": 0.8613,
       "y": 0.036
     },
     {
       "text": "for loops with energy $F_C \\leq M$",
-      "x": 0.0193,
+      "x": 0.0278,
       "y": 0.935
     }
   ],
   "render": {
     "blender": "5.3.1",
+    "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
     "engine": "Cycles",
     "height": 910,
     "samples": 256,

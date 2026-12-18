@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Changed (17 December 2026, night): the lettering of the figures
+
+- On the author's requests of 17 December 2026 about the drafts made on his PC, no words on a figure have an outline or glow behind them, words stand in clear space with thin leaders, and Figure 3's key says what it measures (“cost at each point: least … most”, “each loop has its own scale”) and stands under all five loops. `docs/product-description.md` records the rule as clause F12, with two readings, A4 and A5.
+- `figures/studio.py` stops a rendered figure whose words lie over a model or within 1.5 points of one, seen in a mask of the models rendered with the same camera, unless the label names that model as their place (the clear plate of Figure 2, the dials of Figure 20); holds what an overlay letters to the same rules as a label; stops a figure whose words a leader or a line drawn by an overlay crosses; and draws a leader white where it crosses something dark. With `FILAMENT_DEVICE=GPU` it renders on a graphics card; the processor stays the default, and the record names the device. Its tests make each guard fail.
+- `figures/common.py`: `save` stops a drawn figure whose words lie on, or within 1.5 points of, a line, curve, marker, arrow or line of a contour, or overlap other words (`require_clear_words`), with tests that make it fail.
+- Words moved in Figures 1, 3, 6, 7, 10, 12, 15 and 18; Figures 2 and 20 name the models their words stand on; Figure 15's panel (b) keeps its shaded levels without their contour lines. Figures 10 and 15 drawn again.
+- `.gitattributes` has every file checked out byte for byte, so that the recorded hashes hold on Windows.
+- `docs/local-pc.md`, `docs/build-pipeline.md`, the README and the wiki's page “Working on the PC”: the graphics card, the new guards, and what the set-up of the PC found.
+
 ### Changed (17 December 2026, night): three wordings from the review of 16 December, on the author's answer
 
 - On the author's answer of 17 December 2026 (“Apply all three”; rows R2 to R4 of `registers/decisions.csv`):

@@ -35,9 +35,11 @@ def read_json(path: Path) -> Any:
 
 
 def write_json(path: Path, data: Any) -> None:
-    """Write a JSON file with sorted keys and a final newline, so that the same data gives the same bytes."""
+    """Write a JSON file with sorted keys, a final newline and a line feed alone at the end of each line, on every
+    system, so that the same data gives the same bytes wherever it is written."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    text = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    Path(path).write_bytes(text.encode("utf-8"))                     # bytes, so that Windows adds no carriage return
 
 
 def rel(path: Path) -> str:
