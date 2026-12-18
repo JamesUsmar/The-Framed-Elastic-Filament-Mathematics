@@ -10,7 +10,11 @@ equation (16) by ``filament.circle``, the same code that wrote the results. What
 ``figures/fig10_stability_window.png``, ``.svg`` and ``.json``.
 
 Guards: those of ``figures/common.py``; and the script stops if the margins it draws do not change sign at the edges
-that ``results/circle.json`` records.
+that ``results/circle.json`` records, or if the window it letters, rounded to three decimals, is not inside the window
+computed.
+
+Colours: the Eckhaus margin, the test of the arrow's size, is orange, the colour of the arrows in the rendered figures;
+the Michell margin, the test of bending, is blue, the colour of the loop.
 
 How it is run: ``python figures/fig10_stability_window.py`` from the repository's root.
 """
@@ -38,18 +42,23 @@ def main() -> None:
     for f, edge in ((lambda x: circle.eckhaus_margin(c, LK, x), low), (lambda x: circle.michell_margin(c, LK, x), high)):
         if not f(edge - 1e-6) * f(edge + 1e-6) < 0:
             raise common.FigureError(f"a margin does not change sign at the recorded edge {edge}")
+    shown = (float(f"{low:.3f}"), float(f"{high:.3f}"))
+    if not low <= shown[0] < shown[1] <= high:
+        raise common.FigureError(f"the window lettered, {shown[0]:.3f} to {shown[1]:.3f}, is not inside the window "
+                                 f"computed, {low} to {high}")
     fig, axes = plt.subplots(1, 2, figsize=(common.TEXT_WIDTH_IN, 2.7), constrained_layout=True)
     for ax, margin, label, colour in ((axes[0], eck, r"Eckhaus margin $\lambda R_*^2 - \alpha_\theta(6Lk^2 - 1)$",
-                                       common.BLUE),
+                                       common.ORANGE),
                                       (axes[1], mic, r"Michell margin $\sqrt{3}\,\alpha_K - \alpha_\theta r_0^2|Lk|$",
-                                       common.ORANGE)):
+                                       common.BLUE)):
         ax.axvspan(low, high, color=common.PALE, lw=0)
         ax.axhline(0, color=common.GREY, lw=0.8)
         ax.plot(lam, margin, color=colour)
         ax.set_xlabel(r"$\lambda$")
         ax.set_title(label, loc="left")
         ax.set_xlim(lam[0], lam[-1])
-    axes[0].annotate(rf"stable for ${low:.3f} < \lambda < {high:.3f}$", xy=((low + high) / 2, 0), xytext=(0.42, 0.15),
+    axes[0].annotate(rf"linearly stable for ${shown[0]:.3f} < \lambda < {shown[1]:.3f}$", xy=((low + high) / 2, 0),
+                     xytext=(0.27, 0.15),
                      textcoords="axes fraction", fontsize=common.SMALL_PT, color=common.INK)
     common.save(fig, __file__, ["circle.json"], "plot of computed numbers")
 

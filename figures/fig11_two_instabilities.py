@@ -138,8 +138,9 @@ MODE = {"below": 1, "inside": None, "above": 2}      # the Fourier mode along wh
 RULE = {1: 4, 2: 2}          # the coefficient made greatest to fix a mode's eigenvector: c1 for n = 1, b1 for n = 2
 ZERO_MODES = {1: 4, 2: 0}    # the zero eigenvalues of a mode's Hessian: two slides and two tilts for n = 1, none for 2
 AMPLITUDE = {"below": 0.50, "inside": 0.0, "above": 0.25}    # the size at which each unit eigenvector is drawn
-WORDS = {"below": ("below the window:", "the arrow's size would give way"), "inside": ("inside the window:", "stable"),
-         "above": ("above the window:", "the ring would buckle")}           # the two lines of words under each ring
+WORDS = {"below": ("below the window:", "the arrow’s size would give way"),     # the two lines of words under each ring
+         "inside": ("inside the window:", "linearly stable"),
+         "above": ("above the window:", "the ring would buckle")}
 # Lengths of the model, in the paper's units, in which the three radii lie between about 1.7 and 2.2.
 TUBE = 0.070                 # the radius of the tube, the same for the three rings
 REFERENCE = 0.040            # the radius of the frosted circle that marks a ring as it was

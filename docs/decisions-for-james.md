@@ -132,6 +132,37 @@ The recommendation for questions 2 to 4 was the proposed wording, which he chose
 
 Not proposed, and not in the paper: the review's suggestion that the Möbius energy adds (2π²/3) α_ex (n³ − n) to the bending blocks (checked by quadrature for n = 2, 3, 4; the argument in function spaces and the preprint it cites were not checked); its stronger lower bound 1.6413 (not checked); and four works of earlier research it says the paper should cite (not opened; the bibliography is yours).
 
+## The final check of the figures (18 December 2026): five wordings, and what is left for later
+
+On the night of 17 to 18 December 2026 the eighteen rendered figures were made at their final size on James's PC. A final check of those pictures and of every page of the PDF, by four AI sub-sessions that looked and four that tried to refute what the first four found, found faults in the lettering and in the drawn figures, which are corrected (`CHANGELOG.md`). It also found five places where the words could be clearer. Each changes what the paper says, so each is his. For each, the words now and the words proposed; the recommendation is the proposal, except where it says otherwise.
+
+**1. The caption of Figure 11.** On the two rings that move, a thin frosted circle shows where the ring was. The caption does not say so.
+
+| | Wording |
+| --- | --- |
+| Now | Exaggerated displacements show only the direction in which the energy first falls: … |
+| Proposed | Exaggerated displacements, with a thin frosted circle where the ring was, show only the direction in which the energy first falls: … |
+
+**2. The caption of Figure 16.** The plot has two lines, one for the circle with Lk = 0 (blue) and one for the circles with Lk = +1 and −1, whose values are the same (orange); the legend names them, but the caption reads as if there were one.
+
+| | Wording |
+| --- | --- |
+| Now | … for n = 0 to 60, at α_T = α_K = α_θ = … |
+| Proposed | … for n = 0 to 60, for the circle with Lk = 0 and the circles with Lk = ±1, at α_T = α_K = α_θ = … |
+
+**3. The caption of Figure 19.** A thin orange line on each bowl shows the ball's path, and the caption does not mention it.
+
+| | Wording |
+| --- | --- |
+| Now | balls mark a nearby shape (steel) and its earlier places (frosted), the dashed ring the starting height. |
+| Proposed | balls mark a nearby shape (steel) and its earlier places (frosted), an orange line its path, and the dashed ring the starting height. |
+
+**4. Figure 22: “loop” or “strand”.** The lettering on the figure says “loop” (“one loop”, “extra energy per loop from the other loops”), as the paragraphs in plain words do, while its caption and Section 6.4 say “strand”. Either word is right; the figure would match the caption beside it if its lettering said “strand” (recommended), or it can keep “loop”, which matches the plain words that also point to it.
+
+**5. The title of Section 6.** “Open Obstructions Toward Fundamental Physics”, from the text of 10 December 2026. “Toward” is the more American form; the paper writes “towards” elsewhere, and the house style is British spelling. Proposed: “Open Obstructions Towards Fundamental Physics”. The bookmark and the contents follow the heading.
+
+Left for the next change to the figures, since none is a question of wording and each was there before the final pictures: Figure 14's clear plate shows a dark broken line along its edge; in Figure 17 the grey arrow of the turn hides the front side of the square of four strands, because the arrow is drawn at the radius of the strands; Figure 14 prints two pages after the page that first mentions it; and pages 8 and 25 end about a sixth and a quarter empty, because the paragraph in plain words that follows does not fit and is not split. The paper's own Claude Project takes these over with the figures.
+
 ## Later, and yours
 
 - **A DOI** for the paper. `paper/manifest.json` has `"doi": null`; the title page prints it once it is set.

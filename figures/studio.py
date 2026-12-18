@@ -140,6 +140,12 @@ def require_no_paths(blend: Path) -> None:
         raise common.FigureError(f"the Blender file {blend.name} keeps a path of this machine: {found[0]!r}")
 
 
+def _runs(mask: np.ndarray) -> list[tuple[int, int]]:
+    """The stretches of equal values of a sequence of booleans, as pairs of the first index and the one after the last."""
+    turns = [0, *(np.flatnonzero(np.diff(mask.astype(np.int8))) + 1), len(mask)]
+    return list(zip(turns[:-1], turns[1:]))
+
+
 def linear(colour: str | Sequence[float]) -> tuple[float, float, float, float]:
     """A colour as the linear RGBA that Blender's shaders take, from an sRGB hex string or an sRGB triple in [0, 1]."""
     if isinstance(colour, str):
@@ -816,7 +822,11 @@ class Stage:
         """Draw the thin line from the words to what they name: in their colour, or white where what is under it is dark.
 
         ``box`` and ``end`` are in pixels from the lower left of the picture, and ``point`` is the pixels of a
-        printer's point. The line runs towards the middle of the words and stops just short of them.
+        printer's point. The line runs towards the middle of the words and stops just short of them. It is read every
+        half point: where the picture under it is darker than ``DARK`` it is white, so that the white begins and ends
+        within half a point of the edges of what is dark. A light gap of under two points inside a dark stretch is a
+        highlight, and keeps the white; a dark stretch of under six points is a fleck, or a thin line crossed, and
+        keeps the colour of the words.
         """
         height, width = picture.shape[:2]
         end, middle = np.asarray(end, dtype=float), np.array([0.5 * (box.x0 + box.x1), 0.5 * (box.y0 + box.y1)])
@@ -833,15 +843,15 @@ class Stage:
         down = np.clip(height - 1 - mids[:, 1].astype(int), 0, height - 1)
         srgb = picture[down, across, :3].astype(float)
         light = np.where(srgb <= 0.04045, srgb / 12.92, ((srgb + 0.055) / 1.055) ** 2.4) @ [0.2126, 0.7152, 0.0722]
-        window = min(9, count)                                        # about four points, so that a fleck is passed over
-        padded = np.pad(light, (window // 2, window - 1 - window // 2), mode="edge")
-        dark = np.convolve(padded, np.ones(window) / window, mode="valid") < DARK
-        line = line / [width, height]
-        turns = [0, *(np.flatnonzero(np.diff(dark)) + 1), count]
-        for a, b in zip(turns[:-1], turns[1:]):                       # a white stretch under six points is only a fleck
-            if b - a < 12:
+        dark = light < DARK                                           # read at each half point, so the edges are kept
+        for a, b in _runs(dark):                                      # a light gap under two points is a highlight
+            if not dark[a] and 0 < a and b < count and b - a < 4:
+                dark[a:b] = True
+        for a, b in _runs(dark):                                      # a dark stretch under six points is a fleck
+            if dark[a] and b - a < 12:
                 dark[a:b] = False
-        turns = [0, *(np.flatnonzero(np.diff(dark)) + 1), count]
+        line = line / [width, height]
+        turns = [a for a, _ in _runs(dark)] + [count]
         runs = [line[a:b + 1] for a, b in zip(turns[:-1], turns[1:])]
         ax.add_collection(LineCollection(runs, colors=["white" if dark[a] else colour for a in turns[:-1]],
                                          linewidths=0.6, capstyle="butt", zorder=2.5), autolim=False)

@@ -202,16 +202,20 @@ def test_a_failed_mask_puts_the_settings_back(stage, monkeypatch, tmp_path):
 
 
 def test_a_leader_is_white_only_over_something_dark(stage):
-    """A leader is in its label's colour on a light ground, white across a dark one, and never white for a fleck."""
+    """A leader is in its label's colour on a light ground and white across a dark one, from edge to edge to half a
+    point, through a highlight, and never white for a fleck."""
     fig, ax = studio.plt.subplots()
     box = Bbox.from_extents(0, 45, 10, 55)
     picture = np.ones((100, 400, 3))
-    picture[:, 200:300] = 0.0
-    picture[:, 100:102] = 0.0
+    picture[:, 200:300] = 0.0                                  # something dark, a hundred points across
+    picture[:, 250] = 1.0                                      # a highlight in it, half a point wide
+    picture[:, 100:102] = 0.0                                  # a fleck
     studio.Stage._leader(ax, picture, box, (399.0, 50.0), "#1a1a19", 1.0)
     colours = [tuple(np.round(c[:3], 2)) for c in ax.collections[0].get_colors()]
+    white = ax.collections[0].get_segments()[1][:, 0] * 400   # the white stretch, in pixels across the picture
     studio.plt.close(fig)
     assert colours == [(0.1, 0.1, 0.1), (1.0, 1.0, 1.0), (0.1, 0.1, 0.1)]
+    assert abs(white.min() - 200) <= 0.5 and abs(white.max() - 300) <= 0.5
 
 
 def test_the_device_is_the_processor_unless_a_card_is_asked_for(stage, monkeypatch):
