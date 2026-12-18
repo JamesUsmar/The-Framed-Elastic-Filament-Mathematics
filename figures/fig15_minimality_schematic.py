@@ -9,7 +9,7 @@ the circle. (c) Along the slice the energy rises at least as c times the square 
 inequality of Proposition 4.5. Panels (b) and (c) picture the meaning of the proposition; they are not plots of F_C,
 and the figure claims no more than the proposition.
 
-Colours: v is orange, as in every figure of the paper, and nothing else is; the nearby curve and the circle X_* as a
+Colours: v is orange, as in Figure 2, and nothing else in this figure is; the nearby curve and the circle X_* as a
 point are blue; the frame and the circle drawn dashed are grey; the displacements R_* u and R_* w, the mark of the
 angle, the orbit, the slice and the energy along it are black; and the bound c times the squared distance is grey and
 dashed.

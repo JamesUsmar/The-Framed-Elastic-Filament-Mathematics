@@ -15,7 +15,7 @@ The paper *Topological Metastability and Variational Existence for an Abelian–
 
 ## House style
 
-The Product follows the house style that `docs/product-description.md` sets out clause by clause: PAM's, carried over with its values, and two clauses for rendered figures (F10, F11). A change that meets a clause, or stops meeting one, changes its status there in the same pull request.
+The Product follows the house style that `docs/product-description.md` sets out clause by clause: PAM's, carried over with its values, and three new clauses for figures: F10 and F11 for rendered figures, and F12, clear lettering, for all of them. A change that meets a clause, or stops meeting one, changes its status there in the same pull request.
 
 ## Decisions that are James's
 

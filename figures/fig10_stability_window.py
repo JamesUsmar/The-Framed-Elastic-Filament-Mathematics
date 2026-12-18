@@ -13,8 +13,8 @@ Guards: those of ``figures/common.py``; and the script stops if the margins it d
 that ``results/circle.json`` records, or if the window it letters, rounded to three decimals, is not inside the window
 computed.
 
-Colours: the Eckhaus margin, the test of the arrow's size, is orange, the colour of the arrows in the rendered figures;
-the Michell margin, the test of bending, is blue, the colour of the loop.
+Colours: the Eckhaus margin, the test of the arrow's size, is orange, the colour of the arrows of v in Figure 11; the
+Michell margin, the test of bending, is blue, the colour of the ring there.
 
 How it is run: ``python figures/fig10_stability_window.py`` from the repository's root.
 """
