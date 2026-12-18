@@ -31,10 +31,10 @@
   },
   "figure": "fig04_linking_number",
   "inputs": {
-    "figures/common.py": "fe7a81e604be8bc8cb49f4852c7d838eaad138161a77f0dc39243dd31c4efbb5",
+    "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
     "figures/fig04_linking_number.py": "1e71867acd8278605c1842ccf5a269d061e1ffee08a561bc60301bc00b6f735c",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
-    "figures/studio.py": "67839337506fd59e021102bee4f06afb7c8f63408f0c4a6239f44c0b849ab83e",
+    "figures/studio.py": "b282f06059beabc5f7e5ec2d36a3e35316a5592db7ba861e1a7b5450183ab0a0",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
   },
   "kind": "schematic",
