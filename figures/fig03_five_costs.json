@@ -37,9 +37,9 @@
   "figure": "fig03_five_costs",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig03_five_costs.py": "37a7a4f69767db9ce89d2e0fe4e27a04e8579d886b50b0e8c2b2f7c2771b7ec2",
+    "figures/fig03_five_costs.py": "9cfe05f6e1c574e9217497d7f134ed1e55882f4ab6b787cf5a1ac75564a35a1b",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
-    "figures/studio.py": "b282f06059beabc5f7e5ec2d36a3e35316a5592db7ba861e1a7b5450183ab0a0",
+    "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
   },
   "kind": "schematic",
@@ -65,7 +65,7 @@
       "y": 0.196
     },
     {
-      "text": "the arrow's turning",
+      "text": "the arrow’s turning",
       "x": 0.5002,
       "y": 0.345
     },
@@ -80,7 +80,7 @@
       "y": 0.196
     },
     {
-      "text": "how far the arrow's",
+      "text": "how far the arrow’s",
       "x": 0.6849,
       "y": 0.345
     },
