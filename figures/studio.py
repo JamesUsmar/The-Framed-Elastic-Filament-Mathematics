@@ -24,14 +24,20 @@ What it writes: through ``Stage.finish``, beside the figure's script, ``figNN_to
 what the figure was made from. The Blender file is self-contained (every material is procedural and no picture or
 other file is linked), holds an empty at each labelled point and a text block that says which script made it, and
 opens in the version of Blender named in ``requirements-render.txt`` or a later one. It holds no path of the machine
-that made it: its output path is set beside the file itself before it is saved.
+that made it: Blender keeps a path in a text field of fixed length and writes the whole field, so a shorter path set
+over a longer one would keep the end of the longer one; before the file is saved, its output path and the folder of
+every file browser of the start-up interface are therefore filled to the end and then set, the output path to beside
+the file itself and the folder to nothing (``_forget_paths``).
 
 Guards (each stops the script with a ``FigureError`` and writes nothing): those of ``figures/common.py`` on the
 lettering and on the results read; a figure is a schematic or a plot of computed numbers and nothing else; a mesh
 must be made of finite numbers; a label must point inside the picture, its words must not run off the picture, the
 words of two labels must not overlap, and no words may lie over a model, unless the label names that model as their
 place (``_words_clear``, which looks at a mask of the models rendered with the same camera); a camera must have been
-placed; and the render mode and the device must be among those above, with a graphics card present if one is asked for.
+placed; the render mode and the device must be among those above, with a graphics card present if one is asked for;
+and the saved Blender file must hold no path of this machine, neither its home folder, nor the folder of the
+repository, nor the folder where the pictures are rendered (``require_no_paths``; the Blender file is then deleted
+and no record is written).
 What a script letters through ``overlay`` is held to the same rules as a label. Nothing drawn over the picture, a
 leader, the dot at its end, or a rule, hook, arrow or frame that an overlay draws, may cross any words
 (``common.require_clear_words`` with no margin, which looks at what is drawn over the photograph and not at the
@@ -43,6 +49,7 @@ camera, adds its labels and ends with ``stage.finish(names, kind)``. It needs th
 """
 from __future__ import annotations
 
+import io
 import math
 import os
 import sys
@@ -72,6 +79,8 @@ CARDS = ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL")   # the kinds of graphics ca
 BACKDROP, STEEL, GLASS = "#eceae6", "#c5c8cd", "#dfe9f5"
 GREEN, PURPLE, YELLOW = "#1f9d6e", "#8760c4", "#e2aa1f"
 JPEG = dict(quality=93, subsampling=0, optimize=True)
+FIELD = 4096                 # longer than any text field of a path in Blender, which cuts what is set to its own length
+ZSTD = b"\x28\xb5\x2f\xfd"   # how a Blender file compressed with Zstandard begins
 CLEAR_PT = 1.5               # the bare backdrop kept round all words, in printer's points
 DARK = 0.10                  # the relative luminance below which a leader is drawn in white and not in ink
 
@@ -110,6 +119,25 @@ def use_card() -> str:
                 one.use = one.type == kind
             return f"{kind}: {', '.join(one.name for one in found)}"
     raise common.FigureError("FILAMENT_DEVICE is 'GPU', but Blender finds no graphics card it can use")
+
+
+def require_no_paths(blend: Path) -> None:
+    """Stop unless a saved Blender file holds no path of this machine.
+
+    The file is read back, unpacked if it is compressed, and searched for the home folder of whoever runs the script,
+    the folder of the repository, its name, and the folder where the pictures are rendered, each in the way of
+    writing paths of this machine and with forward slashes.
+    """
+    data = blend.read_bytes()
+    if data.startswith(ZSTD):
+        import zstandard                                              # installed with Blender's module
+        data = zstandard.ZstdDecompressor().stream_reader(io.BytesIO(data), read_across_frames=True).read()
+    home, render = Path.home(), BUILD / "render"
+    marks = {str(home), home.as_posix(), str(common.ROOT), common.ROOT.as_posix(), common.ROOT.name, str(render),
+             render.as_posix(), "build/render", "build\\render"}
+    found = sorted(mark for mark in marks if mark and mark.encode("utf-8") in data)
+    if found:
+        raise common.FigureError(f"the Blender file {blend.name} keeps a path of this machine: {found[0]!r}")
 
 
 def linear(colour: str | Sequence[float]) -> tuple[float, float, float, float]:
@@ -841,6 +869,22 @@ class Stage:
                     raise common.FigureError(f"the words {one!r} and {other!r} overlap")
         return whole
 
+    def _forget_paths(self, name: str) -> None:
+        """Leave no path of this machine in the scene or in the interface that the Blender file keeps.
+
+        Each field is filled to its end before it is set, so that no part of an earlier, longer path stays behind the
+        new one: the output path becomes ``//`` and ``name``, beside the Blender file wherever it is opened, and the
+        folder of every file browser of the interface becomes empty.
+        """
+        self.scene.render.filepath = "_" * FIELD
+        self.scene.render.filepath = f"//{name}"
+        for screen in bpy.data.screens:
+            for area in screen.areas:
+                for space in area.spaces:
+                    if space.type == "FILE_BROWSER" and space.params is not None:
+                        space.params.directory = b"_" * FIELD
+                        space.params.directory = b""
+
     def finish(self, names: list[str], kind: str) -> Path:
         """Photograph the scene, letter the picture, and in the final mode save the Blender file and the record.
 
@@ -870,9 +914,15 @@ class Stage:
                        f"It was built by the script {common.rel(self.script)} with figures/studio.py, and running\n"
                        "that script builds it again. The lettering of the figure is not in the scene: it is laid\n"
                        "over the rendered picture by the script, at the empties named 'Label: ...'.\n")
-            self.scene.render.filepath = f"//{stem.name}"          # beside the Blender file, wherever it is opened
+            self._forget_paths(stem.name)
             bpy.context.preferences.filepaths.save_version = 0
-            bpy.ops.wm.save_as_mainfile(filepath=str(stem.with_suffix(".blend")), compress=True, check_existing=False)
+            blend = stem.with_suffix(".blend")
+            bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True, check_existing=False)
+            try:
+                require_no_paths(blend)
+            except common.FigureError:
+                blend.unlink(missing_ok=True)
+                raise
             render = {"blender": bpy.app.version_string, "engine": "Cycles", "samples": self.scene.cycles.samples,
                       "device": self.device, "width": self.scene.render.resolution_x, "height": self.scene.render.resolution_y}
             common.write_record(self.script, names, kind, extra=[common.FIGURES / "studio.py",

@@ -1,9 +1,13 @@
 """Tests of the repository's own rules: documented code, tables in Markdown, figures and their scripts."""
 import ast
+import io
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
+TEXT = {".py", ".json", ".svg", ".tex", ".md", ".txt", ".cff", ".yml", ".yaml", ".toml", ".cfg", ".bib", ".sty", ".cls"}
 
 
 def test_every_module_function_and_class_is_documented():
@@ -57,6 +61,39 @@ def test_figure_numbers_are_used_once():
 def test_no_stray_blender_backup_is_kept():
     """Blender's backup copies (.blend1) are not kept beside the figures."""
     assert list((ROOT / "figures").glob("*.blend1")) == []
+
+
+def test_no_blender_file_keeps_a_path_of_a_machine():
+    """No Blender file of a figure keeps a folder of the machine that made it: no home folder, no user's folder on
+    Windows or macOS, no synchronised or application folder, and no folder where pictures were rendered."""
+    zstandard = pytest.importorskip("zstandard")
+    marks = re.compile(rb"[A-Za-z]:[\\/](?:Users|Documents and Settings)[\\/]|/home/|/root\b|/Users/|OneDrive|AppData"
+                       rb"|build[\\/]render")
+    kept = []
+    for blend in sorted((ROOT / "figures").glob("*.blend")):
+        data = blend.read_bytes()
+        if data.startswith(b"\x28\xb5\x2f\xfd"):
+            data = zstandard.ZstdDecompressor().stream_reader(io.BytesIO(data), read_across_frames=True).read()
+        found = marks.search(data)
+        if found:
+            kept.append(f"{blend.name}: {found.group(0)!r}")
+    assert kept == []
+
+
+def test_text_files_end_their_lines_with_a_line_feed_alone():
+    """Every text file of the repository ends its lines with a line feed alone, as the hashes of the records assume and
+    as every system now writes them; tables (CSV) are left out, because their standard ends a row with a carriage
+    return and a line feed. The frozen source, the build and git's own folder are not looked at."""
+    skip = {ROOT / ".git", ROOT / "build", ROOT / "source"}
+    found = []
+    for path in sorted(ROOT.rglob("*")):
+        if any(part in skip for part in path.parents) or path.suffix not in TEXT or not path.is_file():
+            continue
+        if "__pycache__" in path.parts or ".pytest_cache" in path.parts:
+            continue
+        if b"\r" in path.read_bytes():
+            found.append(str(path.relative_to(ROOT)))
+    assert found == []
 
 
 def test_render_requirements_stay_out_of_the_build():

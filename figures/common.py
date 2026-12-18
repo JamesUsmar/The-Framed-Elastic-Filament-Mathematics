@@ -259,7 +259,8 @@ def save(fig, script: str, names: list[str], kind: str) -> None:
 def _steady_names(svg: Path) -> None:
     """Rename the hashed names of an SVG (its clip paths, shared shapes and hatches, named by matplotlib with a letter
     and ten hexadecimal digits) ``clip1``, ``shape1``, ... in the order in which they are defined, and every reference
-    to them, so that the file does not change from run to run while the picture does not."""
+    to them, and end its lines with a line feed alone on every system, so that the file does not change from run to
+    run, or from one system to another, while the picture does not."""
     text = svg.read_text(encoding="utf-8")
     kinds = {"p": "clip", "m": "shape", "h": "hatch"}
     names: dict[str, str] = {}
@@ -271,7 +272,7 @@ def _steady_names(svg: Path) -> None:
         pattern = re.compile(r'(?<=\bid=")[a-z][0-9a-f]{10}(?=")|(?<=url\(#)[a-z][0-9a-f]{10}(?=\))'
                              r'|(?<=href="#)[a-z][0-9a-f]{10}(?=")')
         text = pattern.sub(lambda m: names.get(m.group(0), m.group(0)), text)
-        svg.write_text(text, encoding="utf-8")
+    svg.write_bytes(text.encode("utf-8"))                               # read_text has made every line end a line feed
 
 
 def picture(script: Path) -> Path | None:

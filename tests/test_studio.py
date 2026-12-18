@@ -104,6 +104,18 @@ def test_a_final_picture_keeps_its_scene_and_its_record(final_stage):
     assert str(ROOT).encode() not in scene and str(ROOT.parent).encode() not in scene
 
 
+def test_a_blender_file_that_keeps_a_path_stops_the_figure(final_stage, monkeypatch):
+    """Without the paths forgotten, the Blender file keeps the folder where the picture was rendered: the figure stops,
+    the Blender file is deleted and no record is written."""
+    monkeypatch.setattr(studio.Stage, "_forget_paths", lambda self, name: None)
+    ring = geometry.circle(1.0, 64) + np.array([0.0, 0.0, 0.4])
+    final_stage.tube(ring, 0.05, final_stage.enamel(common.BLUE))
+    final_stage.camera(azimuth=-20, elevation=30, fit=ring)
+    with pytest.raises(common.FigureError, match="keeps a path of this machine"):
+        final_stage.finish([], "schematic")
+    assert not SCRIPT.with_suffix(".blend").exists() and not SCRIPT.with_suffix(".json").exists()
+
+
 def test_the_words_of_labels_must_fit(stage):
     """A label whose words run off the picture stops the script, and so do two labels whose words overlap; labels set
     apart inside the picture pass."""

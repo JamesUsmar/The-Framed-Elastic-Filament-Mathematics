@@ -114,7 +114,7 @@ def write(overrides: dict[str, str] | None = None) -> dict[str, Any]:
     text, keys, chosen = assemble(overrides)
     BUILD.mkdir(exist_ok=True)
     tex = BUILD / f"{manifest()['output_basename']}.tex"
-    tex.write_text(text, encoding="utf-8")
+    tex.write_bytes(text.encode("utf-8"))                               # line feeds alone, on every system
     ledger = BUILD / "value_ledger.csv"
     with open(ledger, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["key", "from", "format", "raw", "printed"])
