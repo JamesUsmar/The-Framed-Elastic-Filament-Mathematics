@@ -467,8 +467,8 @@ L 226.021054 161.39976
 " style="fill: none; stroke: #1a1a19; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_13">
-    <!-- linearly stable for $3.948 &lt; \lambda &lt; 7.115$ -->
-    <g style="fill: #1a1a19" transform="translate(75.630878 140.099832) scale(0.09 -0.09)">
+    <!-- linearly stable for -->
+    <g style="fill: #1a1a19" transform="translate(42.665088 37.495303) scale(0.09 -0.09)">
      <defs>
       <path id="NimbusSans-Regular-4d" d="M 973 4666 
 L 435 4666 
@@ -670,6 +670,30 @@ C 1152 346 787 838 787 1651
 C 787 2464 1152 2957 1747 2957 
 z
 " transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NimbusSans-Regular-4d"/>
+     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(22.203125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4f" transform="translate(44.40625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(100 0)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(154.890625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(210.484375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(243.78125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-5a" transform="translate(265.484375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(315.484375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-54" transform="translate(343.28125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-55" transform="translate(392.984375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-42" transform="translate(420.578125 0)"/>
+     <use xlink:href="#NimbusSans-Regular-43" transform="translate(476.171875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(531.765625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-46" transform="translate(553.96875 0)"/>
+     <use xlink:href="#NimbusSans-Regular-1" transform="translate(609.5625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-47" transform="translate(637.359375 0)"/>
+     <use xlink:href="#NimbusSans-Regular-50" transform="translate(664.15625 0)"/>
+     <use xlink:href="#NimbusSans-Regular-53" transform="translate(719.75 0)"/>
+    </g>
+    <!-- $3.948 &lt; \lambda &lt; 7.115$ -->
+    <g style="fill: #1a1a19" transform="translate(42.802197 48.295303) scale(0.09 -0.09)">
+     <defs>
       <path id="Cmr10-6e" d="M 609 494 
 Q 759 275 1012 169 
 Q 1266 63 1556 63 
@@ -982,39 +1006,19 @@ Q 569 725 556 728
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(0 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-4a" transform="translate(22.199982 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-4f" transform="translate(44.399963 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-46" transform="translate(99.999908 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-42" transform="translate(155.599854 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-53" transform="translate(211.199799 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(244.499771 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-5a" transform="translate(266.699753 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-1" transform="translate(316.699707 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-54" transform="translate(344.49968 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-55" transform="translate(394.499634 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-42" transform="translate(422.299606 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-43" transform="translate(477.899551 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-4d" transform="translate(533.499496 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-46" transform="translate(555.699478 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-1" transform="translate(611.299423 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-47" transform="translate(639.099396 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-50" transform="translate(666.899368 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-53" transform="translate(722.499313 0.796875)"/>
-     <use xlink:href="#NimbusSans-Regular-1" transform="translate(755.799286 0.796875)"/>
-     <use xlink:href="#Cmr10-6e" transform="translate(783.599258 0.796875)"/>
-     <use xlink:href="#Cmmi10-33" transform="translate(833.599258 0.796875)"/>
-     <use xlink:href="#Cmr10-16" transform="translate(861.284805 0.796875)"/>
-     <use xlink:href="#Cmr10-3b" transform="translate(911.284805 0.796875)"/>
-     <use xlink:href="#Cmr10-4d" transform="translate(961.284805 0.796875)"/>
-     <use xlink:href="#Cmmi10-63" transform="translate(1031.284863 0.796875)"/>
-     <use xlink:href="#Cmmi10-9" transform="translate(1128.970467 0.796875)"/>
-     <use xlink:href="#Cmmi10-63" transform="translate(1207.271305 0.796875)"/>
-     <use xlink:href="#Cmr10-7f" transform="translate(1304.956909 0.796875)"/>
-     <use xlink:href="#Cmmi10-33" transform="translate(1354.956909 0.796875)"/>
-     <use xlink:href="#Cmr10-64" transform="translate(1382.642456 0.796875)"/>
-     <use xlink:href="#Cmr10-64" transform="translate(1432.642456 0.796875)"/>
-     <use xlink:href="#Cmr10-78" transform="translate(1482.642456 0.796875)"/>
+     <use xlink:href="#Cmr10-6e" transform="translate(0 0.609375)"/>
+     <use xlink:href="#Cmmi10-33" transform="translate(50 0.609375)"/>
+     <use xlink:href="#Cmr10-16" transform="translate(77.685547 0.609375)"/>
+     <use xlink:href="#Cmr10-3b" transform="translate(127.685547 0.609375)"/>
+     <use xlink:href="#Cmr10-4d" transform="translate(177.685547 0.609375)"/>
+     <use xlink:href="#Cmmi10-63" transform="translate(247.685604 0.609375)"/>
+     <use xlink:href="#Cmmi10-9" transform="translate(345.371208 0.609375)"/>
+     <use xlink:href="#Cmmi10-63" transform="translate(423.672047 0.609375)"/>
+     <use xlink:href="#Cmr10-7f" transform="translate(521.357651 0.609375)"/>
+     <use xlink:href="#Cmmi10-33" transform="translate(571.357651 0.609375)"/>
+     <use xlink:href="#Cmr10-64" transform="translate(599.043198 0.609375)"/>
+     <use xlink:href="#Cmr10-64" transform="translate(649.043198 0.609375)"/>
+     <use xlink:href="#Cmr10-78" transform="translate(699.043198 0.609375)"/>
     </g>
    </g>
    <g id="text_14">

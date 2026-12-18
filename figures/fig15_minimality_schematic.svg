@@ -9213,7 +9213,7 @@ L 316.085622 81.640313
    <g id="line2d_6">
     <path d="M 256.459922 146.98976 
 L 256.459922 16.290865 
-" clip-path="url(#clip2)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#clip2)" style="fill: none; stroke: #1a1a19; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="line2d_7">
     <defs>
@@ -9285,7 +9285,7 @@ z
    </g>
    <g id="text_12">
     <!-- slice $\Sigma$ -->
-    <g style="fill: #eb6834" transform="translate(260.037464 52.233061) scale(0.09 -0.09)">
+    <g style="fill: #1a1a19" transform="translate(260.037464 52.233061) scale(0.09 -0.09)">
      <defs>
       <path id="Cmr10-a" d="M 422 0 
 Q 359 0 359 72 
@@ -9793,7 +9793,7 @@ L 458.861769 38.583801
 L 461.585647 25.073759 
 L 462.130423 22.231724 
 L 462.130423 22.231724 
-" clip-path="url(#clip3)" style="fill: none; stroke: #eb6834; stroke-width: 1.8; stroke-linecap: square"/>
+" clip-path="url(#clip3)" style="fill: none; stroke: #1a1a19; stroke-width: 1.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_11">
     <path d="M 353.720058 74.511282 
@@ -9838,7 +9838,7 @@ L 456.13789 88.4099
 L 459.406544 81.03046 
 L 462.130423 74.511282 
 L 462.130423 74.511282 
-" clip-path="url(#clip3)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1a1a19"/>
+" clip-path="url(#clip3)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #6b6b6b; stroke-width: 1.2"/>
    </g>
    <g id="line2d_12">
     <g clip-path="url(#clip3)">
@@ -9885,7 +9885,7 @@ L 467.550941 146.98976
      <path d="M 364.77024 27.810865 
 L 373.77024 27.810865 
 L 382.77024 27.810865 
-" style="fill: none; stroke: #eb6834; stroke-width: 1.8; stroke-linecap: square"/>
+" style="fill: none; stroke: #1a1a19; stroke-width: 1.8; stroke-linecap: square"/>
     </g>
     <g id="text_21">
      <!-- energy along $\Sigma$ -->
@@ -9910,7 +9910,7 @@ L 382.77024 27.810865
      <path d="M 364.77024 42.669865 
 L 373.77024 42.669865 
 L 382.77024 42.669865 
-" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1a1a19"/>
+" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #6b6b6b; stroke-width: 1.2"/>
     </g>
     <g id="text_22">
      <!-- $c\,\|\hat x\|^2$ -->

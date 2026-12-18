@@ -9,6 +9,11 @@ the circle. (c) Along the slice the energy rises at least as c times the square 
 inequality of Proposition 4.5. Panels (b) and (c) picture the meaning of the proposition; they are not plots of F_C,
 and the figure claims no more than the proposition.
 
+Colours: v is orange, as in every figure of the paper, and nothing else is; the nearby curve and the circle X_* as a
+point are blue; the frame and the circle drawn dashed are grey; the displacements R_* u and R_* w, the mark of the
+angle, the orbit, the slice and the energy along it are black; and the bound c times the squared distance is grey and
+dashed.
+
 What it reads: ``params/model.json`` (through ``common``, for the record of inputs only); no result is drawn.
 What it writes: ``figures/fig15_minimality_schematic.png``, ``.svg`` and ``.json``.
 
@@ -94,8 +99,8 @@ def landscape(ax) -> None:
     ax.contourf(s, d, _energy(s, d), levels=12, cmap="Blues", alpha=0.55)
     ax.plot([-1, 1], [0, 0], color=common.INK, lw=2.0)
     ax.text(0.98, 0.06, "orbit:\nsame energy", ha="right", va="bottom", fontsize=common.SMALL_PT, color=common.INK)
-    ax.plot([0, 0], [-1, 1], color=common.ORANGE, lw=2.0)
-    ax.text(0.06, 0.45, r"slice $\Sigma$", fontsize=common.SMALL_PT, color=common.ORANGE)
+    ax.plot([0, 0], [-1, 1], color=common.INK, lw=1.2)
+    ax.text(0.06, 0.45, r"slice $\Sigma$", fontsize=common.SMALL_PT, color=common.INK)
     ax.plot([0], [0], "o", color=common.BLUE, ms=5)
     ax.text(-0.06, -0.08, r"$X_*$", color=common.BLUE, ha="right", va="top")
     ax.text(-0.95, -0.45, "darker:\nmore energy", ha="left", va="center", fontsize=common.SMALL_PT, color=common.INK)
@@ -109,8 +114,8 @@ def landscape(ax) -> None:
 def section(ax) -> None:
     """Panel (c): the energy along the slice, above the parabola c times the squared distance."""
     d = np.linspace(-1, 1, 200)
-    ax.plot(d, _energy(0.0, d), color=common.ORANGE, lw=1.8, label="energy along $\\Sigma$")
-    ax.plot(d, 0.7 * d ** 2, color=common.INK, lw=1.0, ls="--", label=r"$c\,\|\hat x\|^2$")
+    ax.plot(d, _energy(0.0, d), color=common.INK, lw=1.8, label="energy along $\\Sigma$")
+    ax.plot(d, 0.7 * d ** 2, color=common.GREY, lw=1.2, ls="--", label=r"$c\,\|\hat x\|^2$")
     ax.plot([0], [0], "o", color=common.BLUE, ms=5)
     ax.set_xlabel(r"position along $\Sigma$")
     ax.set_ylabel(r"$F_C - F_C[X_*]$")
