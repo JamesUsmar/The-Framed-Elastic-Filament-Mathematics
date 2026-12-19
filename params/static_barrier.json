@@ -1,0 +1,58 @@
+{
+  "_about": "Constants of the exact comparison path of the proposed Appendix B (row A2). Each is the decimal written in proofs/review-2026-12-19/checks/certificate.py, which tests/test_static_barrier.py searches for.",
+  "pi_lo": {
+    "value": "3.14159265",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, lower rational enclosure of pi"
+  },
+  "pi_hi": {
+    "value": "3.14159266",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, upper rational enclosure of pi"
+  },
+  "sqrt10_lo": {
+    "value": "3.16227766",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, rational below sqrt(10)"
+  },
+  "a_lo": {
+    "value": "1.40063171",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, lower enclosure of R_1"
+  },
+  "b_hi": {
+    "value": "1.40063172",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, upper enclosure of R_1"
+  },
+  "join_R_lo": {
+    "value": "1.4",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, radius of the joining vertex"
+  },
+  "join_R_hi": {
+    "value": "1.401",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, bound on the radius along the join"
+  },
+  "join_a": {
+    "value": "0.987",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, lower bound on the amplitude along the join"
+  },
+  "join_cap": {
+    "value": "2.84",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, bound on U along the join"
+  },
+  "zero_fraction": {
+    "value": "0.15249521",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, interpolation ratio at the exact field zero"
+  },
+  "cap": {
+    "value": "3.59855965",
+    "units": "dimensionless",
+    "source": "authored: certificate.py, U_* = 359855965 / 10^8"
+  }
+}

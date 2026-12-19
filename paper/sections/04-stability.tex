@@ -161,6 +161,7 @@ Exact $L^2$-orthogonality of $D_s\theta$ lifts strict minimality from $E[\gamma]
 
 \subsection{Finite-barrier topological metastability}
 
+%choice A2 original
 \begin{theorem}[Global 3D finite-barrier metastability]
 \label{thm:barrier}
 Fix $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$, and any $\alpha_{\mathrm{ex}} > 0$. The three quotient-distinct circular equilibria $X_*^{(0)}$, $X_*^{(+1)}$, and $X_*^{(-1)}$ are strict local minimisers of $F_C$ in $\mathcal{D}_F$, modulo rigid motions, reparametrisations and constant rotations of the normal field, in the $W^{2,2} \times W^{1,2}$ topology (Proposition~\ref{prop:localmin}), separated by a strictly positive, finite global energy barrier: every continuous path $(\gamma_t, v_t)$ in $\mathcal{D}_F$ connecting $X_*^{(\pm 1)}$ to $X_*^{(0)}$ satisfies
@@ -197,34 +198,111 @@ Minimising $\Delta_{\mathrm{geom}}(L) + \min_{r_* \in [0,1]} \max\{2\sqrt{10}(r_
 
 Finally, the circular minimum-energy path computed in Section~\ref{sec:audit} connects $X_*^{(+1)}$ to $X_*^{(0)}$ across a saddle at $E_{\mathrm{sad}} = E_0 + \pv{saddle_excess_4}$ ($\Delta F = \pv{saddle_barrier_4}$), of index~1 within the family of planar circular states, which bounds the barrier above.
 \end{proof}
+%choice A2 proposed
+\begin{theorem}[Static barrier for unwinding in three dimensions]
+\label{thm:barrier}
+Let $\alpha_T=\alpha_K=\alpha_\theta=1/2$, $\lambda=\pv{lambda}$ and $\alpha_{\mathrm{ex}}>0$. For $\sigma\in\{-1,1\}$ let $\mathcal P_\sigma$ consist of paths of admissible representatives in $\mathcal D_F$, continuous in the strong $H^2\times H^1$ topology on the fixed parameter circle, from $X_*^{(\sigma)}$ to $X_*^{(0)}$. Use the circles of~\eqref{eq:circ_eq} in the frame of~\eqref{eq:polar_chart}, with zero phase offset. Write $E_1=E_{-1}$ for the starting energy and $E_0=2\pi+4\alpha_{\mathrm{ex}}$. Then
+\begin{equation}
+ \Delta F_\sigma:=\inf_{P\in\mathcal P_\sigma}\ \sup_{0\le t\le1}
+ \big(F_C[P(t)]-E_1\big),\qquad
+ \pv{sb_lower}<\Delta F_\sigma<\pv{sb_upper}.
+ \label{eq:staticbarrier}
+\end{equation}
+All three circles are strict local minima modulo the symmetries of Proposition~\ref{prop:localmin}. Metastability here means a positive static energy barrier. Attainment of the infimum, the identity of a minimax saddle and transition times remain open.
+\end{theorem}
 
+\begin{proof}
+Local minimality is proved separately in Proposition~\ref{prop:localmin}. The bounds below do not use it.
+
+\emph{A field zero is necessary.} Suppose $v$ never vanishes on the path. The maps $(t,y)\mapsto \gamma_t(y),\gamma_t'(y),v_t(y)$ are continuous by Sobolev embedding, so the speeds have a positive common lower bound and $\hat v=v/|v|$ is continuous. For sufficiently small angular $d\ne0$, the secant $(\gamma_t(y+d)-\gamma_t(y))/d$ has strictly positive projection on $T_t(y)$, uniformly in $(t,y)$ by uniform continuity of $\gamma_t'$. It cannot be parallel to a normal. For pairs farther apart, compactness and embeddedness give a strictly positive minimum separation. Thus a single sufficiently small $\eta>0$ makes $\gamma_t$ disjoint from $\gamma_t+\eta\hat v_t$ for every $t$.
+
+The direction of $\gamma_t(y)+\eta\hat v_t(y)-\gamma_t(z)$ defines a continuous map from the parameter torus to the unit sphere. Its degree is constant under this homotopy \cite{White1969}. Only disjointness of the two images is needed. At the wound end the displaced curve is
+$(R_*-\eta\cos y)e_r(y)+\sigma\eta\sin y\,e_z$. For $\eta<R_*$ the north pole requires $z=y$, $\cos y=0$ and $\sigma\sin y>0$, giving one preimage. The two horizontal derivatives are independent there, since the radial derivative of the displaced radius is $\eta\sin y\ne0$ and the base derivative is tangential. The degree has absolute value one. At the unwound end both curves are planar and the north pole has no preimage. This is impossible.
+
+\emph{The cost at a zero.} At such a state let $L$ be the length. The arclength tangent has zero mean on a closed loop, so by the periodic Wirtinger inequality (the first non-zero angular frequency is $2\pi/L$), $\int |K|^2ds\ge (2\pi/L)^2\int |T|^2ds=4\pi^2/L$. Using $E_M\ge4$ \cite{Freedman1994}, the geometric excess above $E_0$ is at least
+\begin{equation}
+ G_0(L):=\frac L2+\frac{2\pi^2}{L}-2\pi=\frac{(L-2\pi)^2}{2L}.
+ \label{eq:geomfloor}
+\end{equation}
+Starting at the zero, traverse the two half-loops in opposite directions. On each interval $0\le s\le b=L/2$, let $r=|v|$. This is absolutely continuous with $r(0)=0$ and $|r'|\le|\nabla_s^\perp v|$ almost everywhere. Indeed $r'=\hat v\cdot\nabla_s^\perp v$ where $r>0$, and $r'=0$ almost everywhere on the zero set. Put
+\begin{equation}
+ q=\frac{3\sqrt{10}}4(b-s),\qquad
+ W(s,r)=\sqrt{10}\tanh q\left(r-\frac{r^3}3-\frac23\right).
+ \label{eq:Wfunction}
+\end{equation}
+Since $W_r=\sqrt{10}\tanh q(1-r^2)$ and $W_s=-(15/2)\operatorname{sech}^2q\,(r-r^3/3-2/3)$,
+\begin{equation}
+ 5(1-r^2)^2-W_s-\tfrac12W_r^2
+   =\tfrac52\operatorname{sech}^2q\,r(2r+3)(r-1)^2\ge0 .
+ \label{eq:Widentity}
+\end{equation}
+Adding $\tfrac12(r'-W_r)^2$ to both sides shows that
+$\tfrac12(r')^2+5(1-r^2)^2\ge dW(s,r(s))/ds$. This covers overshoot above one and multiple zeros. Integrating on both halves, with $W(b,r)=0$, gives
+\begin{equation}
+ F_C-E_0\ge G_0(L)+H(L),\qquad
+ H(L)=-2W(0,0)=\frac{4\sqrt{10}}3\tanh\left(\frac{3\sqrt{10}L}{8}\right).
+ \label{eq:fieldfloor}
+\end{equation}
+Both terms are non-negative. $G_0$ decreases up to $2\pi$ and $H$ increases. The following strict estimates are verified in Appendix~\ref{app:path}.
+\begin{equation}
+\begin{array}{rll}
+ 0<L\le2 &G_0(2)&>\pv{sb_floor_1}\\
+ 2\le L\le21/4 &G_0(21/4)+H(2)&>\pv{sb_floor_2}\\
+ L\ge21/4 &H(21/4)&>\pv{sb_floor_3}
+\end{array}
+ \label{eq:floors}
+\end{equation}
+Consequently $\Delta F_\sigma\ge\pv{sb_floor_3}-(E_1-E_0)>\pv{sb_floor_3}-\pv{sb_gap}>\pv{sb_lower}$. This uses all admissible spatial shapes at the zero. Appendix~\ref{app:path} constructs a continuous circular trial path for each sign with peak excess strictly below $\pv{sb_upper}$, proving the upper bound.
+\end{proof}
+%endchoice A2
+
+%choice A2 original
 Figure~\ref{fig:phase_slip_states} shows six planar circular states on one path of steepest descent from the circular saddle of Theorem~\ref{thm:barrier}: $Lk = 1$ from $X_*^{(+1)}$ over the saddle, where $\min|v|$ is small but positive, until $v$ vanishes at one point just beyond it, and $Lk = 0$ from there down to $X_*^{(0)}$. Figure~\ref{fig:barrier} plots the energy along the same path, with the energy of $X_*^{(\pm 1)}$, the saddle and the two lower bounds of Theorem~\ref{thm:barrier}. Figure~\ref{fig:barrier_landscape} sets the energies of Theorem~\ref{thm:barrier} as heights in a schematic landscape: no path from a side basin to the middle one stays below the glass, and one computed circular path crosses a pass above it, so the least barrier lies between those two levels.
+%choice A2 proposed
+Figures~\ref{fig:phase_slip_states}, \ref{fig:barrier} and~\ref{fig:barrier_landscape} illustrate a numerical circular descent. Along the unwinding direction the field first vanishes just after the computed saddle. Appendix~\ref{app:path} uses a separate path with an exact energy bound.
+%endchoice A2
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig12_phase_slip_states.jpg}
+%choice A2 original
 \caption{Plot of computed numbers: six planar circular states at $\alpha_{\mathrm{ex}} = 0$ on one path of steepest descent, not a motion in time (Section~\ref{sec:obs_dynamics}), from the saddle of Theorem~\ref{thm:barrier} to the circles with $Lk = 1$ and $Lk = 0$. Radii, post heights (energy above $E_0$) and arrow lengths ($|v|$) are to separate scales; the rest is illustrative. The dark arrow is short but non-zero at the saddle, vanishes just beyond it (the ball), then points outwards. The theorem's lower bounds hold for every path.}
+%choice A2 proposed
+\caption{Plot of computed numbers: a numerical benchmark. Six states along the two circular descents from the computed saddle at $\alpha_{\mathrm{ex}}=0$. The post heights give energy above $E_0$. Radii and arrow lengths have separate scales. Going from winding one to zero, the shortest arrow is still non-zero at the saddle and vanishes just beyond it. The horizontal ordering carries no time scale.}
+%endchoice A2
 \label{fig:phase_slip_states}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig13_phase_slip_barrier.png}
+%choice A2 original
 \caption{Plot of computed numbers: the energy above $E_0$ of the planar circular states on the path of Figure~\ref{fig:phase_slip_states}, the two curves of steepest descent from the circular saddle of Theorem~\ref{thm:barrier}, from the circle with $Lk = 1$ over the saddle to the circle with $Lk = 0$, at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$ and $\alpha_{\mathrm{ex}} = 0$. The field $\psi$ winds once up to the dot, where $v$ vanishes at one point, and not at all beyond it. Level lines give the energy $E_{\pm 1}$ of the circles with $Lk = \pm 1$, the saddle, and the two lower bounds of the theorem, printed rounded down. The path is one path within the circular family; the lower bounds hold for every path.}
+%choice A2 proposed
+\caption{Plot of computed numbers: a numerical benchmark at $\lambda=\pv{lambda}$ and $\alpha_T=\alpha_K=\alpha_\theta=1/2$. The circular path in Figure~\ref{fig:phase_slip_states} is plotted above $E_0$. The dot marks the zero of the field, after the peak when unwinding. The two lower guides show weaker comparison estimates from Table~\ref{tab:summary}. The plotted peak measures the circular saddle excess. The rigorous interval for the static barrier is~\eqref{eq:staticbarrier}.}
+%endchoice A2
 \label{fig:barrier}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig14_barrier_landscape.jpg}
+%choice A2 original
 \caption{Schematic: the energies of Theorem~\ref{thm:barrier} as heights in a landscape that only illustrates the infinite-dimensional space of states; balls mark the circles with $Lk = -1$, $0$ and $+1$. Only heights are to scale, as energy above $E_0$: the floors; the glass, at the proved level that every path from a side basin to the middle must reach; collars there and at the sharper, numerically optimised level; the passes, at the saddle of one computed circular path, which bounds the barrier above.}
+%choice A2 proposed
+\caption{Schematic landscape. The three balls denote the circular equilibria. Heights are relative to $E_0$. The glass and collars illustrate the two weaker comparison estimates in Table~\ref{tab:summary}. The passes illustrate a numerical circular saddle. Equation~\eqref{eq:fieldfloor} gives a higher compulsory level at a field zero. No optimal saddle is assumed.}
+%endchoice A2
 \label{fig:barrier_landscape}
 \end{figure}
 
 \begin{plainwords}
 In a simpler limit, where the arrow's size is held fixed at one, Proposition~\ref{prop:cauchy} estimates how far a stable ring can be pushed and still be the lowest point near it. That estimate rests on a bound that the paper assumes and does not prove.
 
+%choice A2 original
 The last result of the section asks how much extra energy it takes to turn a ring whose arrow winds once into a ring whose arrow does not wind at all. Any way of doing it must make the arrow vanish somewhere, and the paper proves that every way costs at least about $\pv{barrier_cutoff_3}$ units of energy above the starting ring, or about $\pv{barrier_optimum_3}$ once a computer search over the length of the loop is added. A computer also finds one particular way through that keeps the loop round and costs about $\pv{saddle_barrier_3}$, so the least cost lies between those two figures, as Figure~\ref{fig:barrier} shows. Figure~\ref{fig:phase_slip_states} shows the rings along that way through, and Figure~\ref{fig:barrier_landscape} pictures the result as a landscape. Such a barrier keeps the two kinds of ring apart by a positive energy gap, so that the linking number is not fixed for ever but changing it costs energy. The paper does not say how long a ring would take to cross it, because $F_C$ fixes no law of motion.
+%choice A2 proposed
+To unwind the ring, an arrow must shrink to zero somewhere. Even allowing the loop to bend in three dimensions, this requires more than \pv{sb_lower} units of energy above the starting ring. One explicit route uses less than \pv{sb_upper}. A cheaper route might exist. These energy costs say nothing about how long a ring lasts.
+%endchoice A2
 \end{plainwords}
 \FloatBarrier
 

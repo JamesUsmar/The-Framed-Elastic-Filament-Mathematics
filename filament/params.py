@@ -14,7 +14,7 @@ from typing import Any
 
 from .paths import PARAMS, GuardError, read_json
 
-FILES = ("model.json", "quoted.json")
+FILES = ("model.json", "quoted.json", "static_barrier.json")
 SOURCES = ("authored:", "quoted:")
 
 
