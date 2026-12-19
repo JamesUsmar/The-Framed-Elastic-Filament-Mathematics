@@ -26,12 +26,11 @@ def test_build_default_is_the_proposed_wording():
     """F15 and F16 are open and the build uses their proposed wording; F1, F10, F19 and F24 carry the author's answers.
 
     C2 and C3, the wordings of 19 December 2026, carry the author's sign-off of that day, and C4 his decision to cite
-    Michell 1890, which has no DOI, by a link to its scan. C5, the abstract in the third person, waits on his sign-off,
-    and the build keeps the abstract as it stands until he gives it.
+    Michell 1890, which has no DOI, by a link to its scan, and C5 his sign-off of the abstract in the third person.
     """
     rows = assemble.decisions()
-    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F15", "F16", "C5"}
-    assert {k: rows[k]["answer"] for k in ("C2", "C3", "C4")} == {"C2": "proposed", "C3": "proposed", "C4": "proposed"}
+    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F15", "F16"}
+    assert {k: rows[k]["answer"] for k in ("C2", "C3", "C4", "C5")} == dict.fromkeys(("C2", "C3", "C4", "C5"), "proposed")
     text, _, _ = assemble.assemble()
     assert "hardening into" not in text
     assert "not which shape replaces it" in text and "what shape they would buckle into" in text
@@ -45,9 +44,7 @@ def test_build_default_is_the_proposed_wording():
     assert ("settle existence, the stability of circular states and a lower bound on the energy barrier between them for $F_C$"
             in text)
     assert "Variational Closure" not in text and "close the static variational core" not in text
-    assert "We formulate and analyse a self-contained variational model" in text
-    proposed, _, _ = assemble.assemble({"C5": "proposed"})
-    abstract = proposed.split("\\begin{minipage}{\\textwidth}", 1)[1].split("\\end{minipage}", 1)[0]
+    abstract = text.split("\\begin{minipage}{\\textwidth}", 1)[1].split("\\end{minipage}", 1)[0]
     assert "This paper formulates and analyses" in abstract and "The paper establishes three" in abstract
     assert re.search(r"\b[Ww]e\b", abstract) is None
 

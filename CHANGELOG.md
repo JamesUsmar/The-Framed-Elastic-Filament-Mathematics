@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): the abstract in the third person
+
+- The author signed off the abstract in the third person (“The redrafted abstract looks great - thanks”), row C5 of `registers/decisions.csv`: it opens “This paper formulates and analyses …” and says “The paper establishes …” and “it proves …” where it said “we”. The original wording is removed from the sources.
+
 ### Changed (19 December 2026): the title page's date and ORCID link, and the abstract in the third person for the author's sign-off
 
 - The title page printed 10 December 2026, the date of the text the author supplied, which `paper/manifest.json` had kept through every change since, and the PDF recorded the same day as its own. On his question of 19 December 2026 (“why is the date wrong?”) it prints 19 December 2026, and the dates the PDF records are taken from the date the title page prints. A new check, “date”, stops the build when that date is older than the newest change recorded here or answer recorded in `registers/decisions.csv`; a test makes it fail, and another holds the PDF's dates to the title page.
