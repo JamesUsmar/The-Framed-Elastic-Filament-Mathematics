@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added (19 December 2026): the review's static barrier, as an open choice (row A2)
+
+- Row A2 of `registers/decisions.csv` holds, beside the original, the proposed Theorem 4.4 of the review: for unwinding in three dimensions, 1.6419 < ΔF < 2.447613, with a proof by a Bogomol'nyi-type identity and an exact circular trial path in a new Appendix A. The build default is the original, so the paper does not change until the author decides. `filament/static_barrier.py` runs the review's exact certificate and writes `results/static_barrier.json`; every number the proposal prints is a `\pv` value. The analytic steps (that a field zero cannot be avoided, the Wirtinger step) are not covered by the checks. `check_figures` now also checks the all-proposed wording of open choices.
+
 ### Changed (19 December 2026): what the C of F_C stands for
 
 - On his answer “Constrained.” (19 December 2026), row C6 of `registers/decisions.csv`, Definition 2.2 says that the subscript C stands for constrained: the loop may not cross itself and its arrow must lie flat across it, though the arrow may shrink to nothing. Nothing in the paper, its registers or the cited sources had expanded the letter; the abstract and Section 1 use “coupled” only as an adjective.

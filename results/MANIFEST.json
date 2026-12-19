@@ -1,12 +1,14 @@
 {
-  "commit": "caabb5e+dirty",
+  "commit": "85965a1+dirty",
   "files": {
     "barrier.json": "7c3b0e37fed31723001a8fa674ecc1c87536331d4a17a4612484841fb9553b70",
     "circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447",
-    "minimality.json": "1743f6894fbc8be0bd2e78ba8307156a97e9eafd99b7beef0e0e577ef5a2fa51"
+    "minimality.json": "1743f6894fbc8be0bd2e78ba8307156a97e9eafd99b7beef0e0e577ef5a2fa51",
+    "static_barrier.json": "e95943c8c9464ade56639190387471d6291669022f8b1e2756186010d3c0e1bc"
   },
   "params": {
     "model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
-    "quoted.json": "feb829fb18498195ce6242a89dbee54e28866d0b1c2c50d0dec65f319469964c"
+    "quoted.json": "feb829fb18498195ce6242a89dbee54e28866d0b1c2c50d0dec65f319469964c",
+    "static_barrier.json": "50b7fd553373f51ceae62eac1d4050a26c5037c08a233b173a75b7bea719deed"
   }
 }

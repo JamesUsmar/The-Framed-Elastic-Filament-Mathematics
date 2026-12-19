@@ -210,7 +210,33 @@ def check_figures() -> list[str]:
     spec.loader.exec_module(common)
     problems = []
     included: set[str] = set()
-    text = "".join(_parts().values())
+    for variant in _variants():
+        problems += _check_figure_text(common, variant, included)
+    problems = list(dict.fromkeys(problems))
+    problems += [f"figures/{script.name} is not a figure of the paper" for script in sorted(FIGURES.glob("fig[0-9][0-9]_*.py"))
+                 if script.stem not in included]
+    for name, part in _parts().items():
+        chunks = re.split(r"\\(?:sub)?section\{", part)
+        for chunk in chunks[:-1]:
+            if "\\begin{figure}" in chunk and not chunk.rstrip().endswith("\\FloatBarrier"):
+                problems.append(f"paper/{name}: a figure without \\FloatBarrier before the next heading")
+    return problems
+
+
+def _variants() -> list[str]:
+    """The assembled text with every open choice at its build default, and with every open choice that has a
+    ``proposed`` option set to it, so that a figure inside a choice is checked in either wording."""
+    texts = [assemble.assemble()[0]]
+    proposed = {row["id"]: "proposed" for row in assemble.decisions().values()
+                if row["status"] == "open" and "proposed" in row["options"].split("|")}
+    if proposed:
+        texts.append(assemble.assemble(proposed)[0])
+    return texts
+
+
+def _check_figure_text(common, text: str, included: set[str]) -> list[str]:
+    """The figure rules applied to one assembled text."""
+    problems: list[str] = []
     figures = re.findall(r"\\begin\{figure\}(\[[^\]]*\])(.*?)\\end\{figure\}", text, re.S)
     for number, (placement, body) in enumerate(figures, start=1):
         path = re.search(r"\\includegraphics(?:\[[^\]]*\])?\{figures/(fig(\d\d)_[a-z0-9_]+)\.(png|jpg)\}", body)
@@ -241,13 +267,6 @@ def check_figures() -> list[str]:
             problems.append(f"figure {number}: the caption does not say whether it is a schematic or a plot")
         if text.count(f"\\ref{{{caption.group(2)}}}") < 1:
             problems.append(f"figure {number}: no sentence refers to it")
-    problems += [f"figures/{script.name} is not a figure of the paper" for script in sorted(FIGURES.glob("fig[0-9][0-9]_*.py"))
-                 if script.stem not in included]
-    for name, part in _parts().items():
-        chunks = re.split(r"\\(?:sub)?section\{", part)
-        for chunk in chunks[:-1]:
-            if "\\begin{figure}" in chunk and not chunk.rstrip().endswith("\\FloatBarrier"):
-                problems.append(f"paper/{name}: a figure without \\FloatBarrier before the next heading")
     return problems
 
 

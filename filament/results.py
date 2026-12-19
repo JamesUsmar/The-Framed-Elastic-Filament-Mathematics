@@ -20,11 +20,11 @@ from typing import Any
 
 import numpy as np
 
-from . import barrier, circle, hessian, minimality
+from . import barrier, circle, hessian, minimality, static_barrier
 from .params import model, quoted
 from .paths import PARAMS, RESULTS, GuardError, git_commit, read_json, sha256_file, write_json
 
-FILES = ("circle.json", "barrier.json", "minimality.json")
+FILES = ("circle.json", "barrier.json", "minimality.json", "static_barrier.json")
 TOLERANCE = 1e-7
 
 
@@ -113,16 +113,22 @@ def compute_minimality() -> dict[str, Any]:
     return out
 
 
+def compute_static_barrier() -> dict[str, Any]:
+    """The window, the repulsion threshold and the barrier interval of the proposed Remark 4.2 and Theorem 4.4."""
+    return static_barrier.compute(coefficients())
+
+
 def compute() -> dict[str, dict[str, Any]]:
     """Every result file, by name."""
-    return {"circle.json": compute_circle(), "barrier.json": compute_barrier(), "minimality.json": compute_minimality()}
+    return {"circle.json": compute_circle(), "barrier.json": compute_barrier(), "minimality.json": compute_minimality(),
+            "static_barrier.json": compute_static_barrier()}
 
 
 def write() -> dict[str, str]:
     """Compute and write ``results/`` and its manifest. Returns the SHA-256 of each file written."""
     for name, data in compute().items():
         write_json(RESULTS / name, data)
-    manifest = {"commit": git_commit(), "params": {n: sha256_file(PARAMS / n) for n in ("model.json", "quoted.json")},
+    manifest = {"commit": git_commit(), "params": {n: sha256_file(PARAMS / n) for n in ("model.json", "quoted.json", "static_barrier.json")},
                 "files": {n: sha256_file(RESULTS / n) for n in FILES}}
     write_json(RESULTS / "MANIFEST.json", manifest)
     return manifest["files"]

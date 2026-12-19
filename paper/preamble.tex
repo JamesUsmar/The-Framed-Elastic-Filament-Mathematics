@@ -98,3 +98,6 @@ ORCID iD: \href{https://orcid.org/0009-0001-2491-1066}{0009-0001-2491-1066}\\
 Independent researcher, United Kingdom\\
 Correspondence: \href{mailto:James@Usmars.com}{James@Usmars.com}\pvdoiline}
 \date{\pv{paper_date}}
+\makeatletter
+\newcommand{\startappendix}{\ifdefined\pam@appendixstarted\else\appendix\gdef\pam@appendixstarted{}\fi}
+\makeatother

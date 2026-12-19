@@ -259,6 +259,106 @@
     "format": "raw",
     "from": "params:quoted.json:saddle_zero_eigenvalue"
   },
+  "sb_a_lo": {
+    "format": "raw",
+    "from": "params:static_barrier.json:a_lo"
+  },
+  "sb_b_hi": {
+    "format": "raw",
+    "from": "params:static_barrier.json:b_hi"
+  },
+  "sb_cap": {
+    "format": "raw",
+    "from": "params:static_barrier.json:cap"
+  },
+  "sb_enc_1": {
+    "format": "floor5",
+    "from": "results:static_barrier.json:barrier.length_floors.0"
+  },
+  "sb_enc_2": {
+    "format": "floor5",
+    "from": "results:static_barrier.json:barrier.length_floors.1"
+  },
+  "sb_enc_3": {
+    "format": "floor6",
+    "from": "results:static_barrier.json:barrier.length_floors.2"
+  },
+  "sb_floor_1": {
+    "format": "floor2",
+    "from": "results:static_barrier.json:barrier.length_floors.0"
+  },
+  "sb_floor_2": {
+    "format": "floor2",
+    "from": "results:static_barrier.json:barrier.length_floors.1"
+  },
+  "sb_floor_3": {
+    "format": "floor5",
+    "from": "results:static_barrier.json:barrier.length_floors.2"
+  },
+  "sb_gap": {
+    "format": "ceil6",
+    "from": "results:static_barrier.json:barrier.gap_ceiling"
+  },
+  "sb_join_R_hi": {
+    "format": "raw",
+    "from": "params:static_barrier.json:join_R_hi"
+  },
+  "sb_join_R_lo": {
+    "format": "raw",
+    "from": "params:static_barrier.json:join_R_lo"
+  },
+  "sb_join_a": {
+    "format": "raw",
+    "from": "params:static_barrier.json:join_a"
+  },
+  "sb_join_cap": {
+    "format": "raw",
+    "from": "params:static_barrier.json:join_cap"
+  },
+  "sb_lower": {
+    "format": "floor4",
+    "from": "results:static_barrier.json:barrier.lower"
+  },
+  "sb_min_0": {
+    "format": "raw",
+    "from": "results:static_barrier.json:barrier.edge_minima.0"
+  },
+  "sb_min_1": {
+    "format": "raw",
+    "from": "results:static_barrier.json:barrier.edge_minima.1"
+  },
+  "sb_min_2": {
+    "format": "raw",
+    "from": "results:static_barrier.json:barrier.edge_minima.2"
+  },
+  "sb_min_3": {
+    "format": "raw",
+    "from": "results:static_barrier.json:barrier.edge_minima.3"
+  },
+  "sb_pi_hi": {
+    "format": "raw",
+    "from": "params:static_barrier.json:pi_hi"
+  },
+  "sb_pi_lo": {
+    "format": "raw",
+    "from": "params:static_barrier.json:pi_lo"
+  },
+  "sb_sqrt10_lo": {
+    "format": "raw",
+    "from": "params:static_barrier.json:sqrt10_lo"
+  },
+  "sb_upper": {
+    "format": "ceil6",
+    "from": "results:static_barrier.json:barrier.upper"
+  },
+  "sb_vertex_table": {
+    "format": "raw",
+    "from": "results:static_barrier.json:barrier.vertex_table"
+  },
+  "sb_zero_fraction": {
+    "format": "raw",
+    "from": "params:static_barrier.json:zero_fraction"
+  },
   "scan_high": {
     "format": "g",
     "from": "params:model.json:lambda_scan.1"

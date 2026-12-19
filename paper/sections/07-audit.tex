@@ -49,3 +49,99 @@ Cauchy est., $Lk = \pm 1$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_1}$, $C_R
 The formulas of Section~\ref{sec:stability} were checked by computer at the paper's settings, and every number in the two tables can be worked out again by running the same calculations. The checks support the formulas at those settings; they are not a proof for every setting, and the two constants written $C_R$ depend on the bound that Proposition~\ref{prop:cauchy} assumes.
 \end{plainwords}
 \FloatBarrier
+%choice A2 original
+%choice A2 proposed
+\clearpage
+\startappendix
+\section{Exact comparison path and arithmetic for the barrier}
+\label{app:path}
+
+\subsection{A family of circles}
+Use the frame $e_1=-e_r$, $e_2=e_z$ on a radius-$R$ circle. It is parallel in the normal bundle. Represent $v$ by the complex field $\psi=v_1+i v_2$. For the polygonal part of the path take $\psi=\sum_n c_n e^{in\varphi}$ with finitely many real coefficients. There is no conjugate-symmetry constraint because $\psi$ is complex. By $ds=R\,d\varphi$ and Parseval applied to $\psi'$ and $|\psi|^2-1$,
+\begin{equation}
+ U:=\frac{F_C-4\alpha_{\mathrm{ex}}}{\pi}
+  =R+\frac{1+\sum_n n^2c_n^2}{R}
+  +10R\sum_{k=-60}^{60}\left(\sum_j c_j c_{j+k}-\mathbf1_{\{k=0\}}\right)^2 .
+ \label{eq:Ucircle}
+\end{equation}
+The support used here is $[-30,30]$. The factors $10$ and $1/R$ use the full angular integral in~\eqref{eq:FC} at the parameters of Theorem~\ref{thm:barrier}.
+
+For winding $+1$, equation~\eqref{eq:circ_eq} gives $R_1=\sqrt{1+\sqrt{37/40}}$ and $a_1=\sqrt{1-1/(20R_1^2)}$. First interpolate linearly in radius and amplitude from $(R_1,a_1 e^{i\varphi})$ to $(\pv{sb_join_R_lo},e^{i\varphi})$. Throughout, $\pv{sb_join_R_lo}\le R<\pv{sb_join_R_hi}$ and $\pv{sb_join_a}<a\le1$, so
+\begin{equation}
+ U\le \pv{sb_join_R_hi}+2/\pv{sb_join_R_lo}+10(\pv{sb_join_R_hi})(1-\pv{sb_join_a}^2)^2<\pv{sb_join_cap}.
+ \label{eq:joinbound}
+\end{equation}
+Then interpolate between consecutive vertices $0,1,2,3,4$ below. The last vertex $(1,-1)$ can be rotated to $(1,1)$ at $U=2$ by a spatially constant phase. Conjugating the field along the whole path connects winding $-1$ to winding zero with the same energy at each parameter. All radii stay positive, and the resulting paths are strongly continuous in $H^2\times H^1$, including at zeros of the field.
+
+\subsection{Integer data for all five vertices}
+\label{app:vertices}
+Let $D=10^8$. Each row starts with the vertex index, $D R$ and the lowest frequency. The following integers list $D c_n$ in increasing order, continuing across lines. Unlisted coefficients vanish. These are exact data, including the digits of vertex 2.
+\begingroup
+\small\setstretch{1.05}
+\begin{verbatim}
+\pv{sb_vertex_table}
+\end{verbatim}
+\endgroup
+On edge $2\to3$, at angle zero, the field has value $(\pv{sb_zero_fraction}-z)/(1+z)$ for interpolation fraction $z/(1+z)$. In particular this path contains an exact field zero.
+
+\subsection{A strict inequality on every closed edge}
+Take non-negative weights $s,t$, not both zero, and use the fraction $t/(s+t)$ towards the next vertex. Write $A_*=359855965$, $U_*=A_*/D=\pv{sb_cap}$, $S=D(s+t)$, $N=SR$, $C_n=S c_n$. The latter two are homogeneous linear forms with integer coefficients given by the endpoint rows. Form
+\begin{equation}
+\begin{aligned}
+ K_1&=\sum_n n^2 C_n^2,\qquad
+ V_1=\sum_{k=-60}^{60}\left(\sum_j C_j C_{j+k}-\mathbf1_{\{k=0\}}S^2\right)^2,\\
+ P(s,t)&=S^4\left[A_*(s+t)N-N^2-S^2-K_1\right]-10N^2V_1\\
+       &=S^6R\,(U_*-U)=\sum_{\ell=0}^6 p_\ell s^{6-\ell}t^\ell .
+\end{aligned}
+ \label{eq:Ppoly}
+\end{equation}
+The second line follows by multiplying the expression for $U$ through by $S^6R$. The following integer minima include both endpoint coefficients.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cr@{}}
+\toprule
+Edge & $\min_{0\le\ell\le6}p_\ell$\\
+\midrule
+$0\to1$ & \texttt{\pv{sb_min_0}}\\
+$1\to2$ & \texttt{\pv{sb_min_1}}\\
+$2\to3$ & \texttt{\pv{sb_min_2}}\\
+$3\to4$ & \texttt{\pv{sb_min_3}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a finite arithmetic verification, represent $as+bt$ by $[a,b]$, align equal degrees for addition, and replace every product of arrays $x,y$ in the displayed formulas by the array with entries $\sum_i x_i y_{\ell-i}$, reading out-of-range entries as zero. Start with $S=[D,D]$, $A_*(s+t)=[A_*,A_*]$ and the pairs of endpoint integers for $N,C_j$. The resulting seven integers on each edge are recorded in the file \texttt{certificate.json} of the repository's \texttt{proofs/review-2026-12-19/checks/records}. All are positive. At least one monomial is positive even at an endpoint. It follows that $P>0$ everywhere on each edge. In fact the bound is uniform by compactness after setting $s+t=1$.
+
+\subsection{Rational enclosures}
+All decimal endpoints in this calculation are rationals. To enclose $\pi$, sum the first 24 and 25 terms of
+$4\sum_{j\ge0}(-1)^j(2^{-2j-1}+3^{-2j-1})/(2j+1)$.
+The tangent addition rule gives $\arctan(1/2)+\arctan(1/3)=\pi/4$, so the alternating series bounds give $\pi_- =\pv{sb_pi_lo}<\pi<\pv{sb_pi_hi}=\pi_+$. Put $d=\pv{sb_sqrt10_lo}<\sqrt{10}$ by squaring. For $L=2,21/4$ use
+\begin{equation}
+ G_0(L)>\frac{(2\pi_--L)^2}{2L},\qquad
+ H(L)>\frac{4d}3\frac{Q-1}{Q+1},\quad
+ Q=\sum_{j=0}^{40}\frac{(3dL/4)^j}{j!}.
+ \label{eq:enclosure}
+\end{equation}
+Indeed $L<2\pi_-$ and $Q<\exp(3\sqrt{10}L/4)$ with all omitted terms positive. Substitution gives lower estimates exceeding $\pv{sb_enc_1}$, $\pv{sb_enc_2}$, $\pv{sb_enc_3}$ in the three respective length ranges of the proof.
+
+For $a=\pv{sb_a_lo}$, $b=\pv{sb_b_hi}$, squaring gives $(a^2-1)^2<37/40<(b^2-1)^2$, hence $a<R_1<b$ and $a_1^2>1-1/(20a^2)>\pv{sb_join_a}^2$. Substituting the initial field gives
+\begin{equation}
+ U_-:=a+\frac2b-\frac1{40a^3}
+ < U_1=R_1+\frac2{R_1}-\frac1{40R_1^3}
+ < b+\frac2a-\frac1{40b^3}=:U_+ .
+ \label{eq:Uenclosure}
+\end{equation}
+It follows by rational arithmetic that
+\begin{equation}
+ E_1-E_0<\pi_+(U_+-2)<\pv{sb_gap},\qquad
+ \Delta F_\sigma\le\pi_+(U_*-U_-)<\pv{sb_upper}.
+ \label{eq:gapupper}
+\end{equation}
+These estimates require neither a stationary trial vertex nor a discretisation of the connecting paths.
+
+\subsection{Reproducibility protocol and scope}
+Run \texttt{python proofs/review-2026-12-19/checks/run\_all.py} using the pinned dependencies. The program \texttt{certificate.py} checks the inequalities using integer and rational arithmetic. A second calculation, \texttt{alias\_check.py}, uses $|\psi^2|^2$ for the quartic term. The largest absolute frequency is 120, so reduction modulo $X^{127}-1$ recovers the constant term exactly. Seven distinct evaluations determine the polynomial $P(1,z)$ of degree at most six. Four further evaluations use modulus $X^{121}-1$. Any difference in the 28 coefficients rejects the check. A modulus of degree 120 can alias the highest term and is a negative control.
+
+The sign of the lower estimate depends on the field-zero obstruction and the specified costs. The upper estimate needs one explicit admissible path. Allowing general three-dimensional deformations could lower the actual peak relative to this circular construction.
+%endchoice A2
