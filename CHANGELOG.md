@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): what the C of F_C stands for
+
+- On his answer “Constrained.” (19 December 2026), row C6 of `registers/decisions.csv`, Definition 2.2 says that the subscript C stands for constrained: the loop may not cross itself and its arrow must lie flat across it, though the arrow may shrink to nothing. Nothing in the paper, its registers or the cited sources had expanded the letter; the abstract and Section 1 use “coupled” only as an adjective.
+
 ### Added (19 December 2026): the checks supplied with the technical review
 
 - `proofs/review-2026-12-19/` keeps, as supplied, the four checks (two exact-integer verifications of the barrier's trial path, 12 symbolic identities and a Cartesian finite-difference Hessian comparison on 136 cases), the proposed amendments as a patch and as an amended paper, and the verification note. All four checks pass when run (Python 3.13, numpy 2.3.5, sympy 1.14.0). `tests/test_review_checks.py` runs them and shows that an altered path stops them. The paper is unchanged by this.

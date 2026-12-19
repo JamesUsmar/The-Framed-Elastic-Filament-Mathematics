@@ -54,6 +54,7 @@ def test_build_default_is_the_proposed_wording():
     assert "Two whole numbers" not in text and "cannot drop suddenly" not in text and "for a long time" not in text
     assert "the energy of the limiting shape cannot be higher" in text and "block reduction that keeps signs" in text
     assert "total angle $2\\pi k/N$" in text and "``metastable'' means only" in text
+    assert rows["C6"]["answer"] == "proposed" and "stands for \\emph{constrained}" in text
     abstract = text.split("\\begin{minipage}{\\textwidth}", 1)[1].split("\\end{minipage}", 1)[0]
     assert "This paper formulates and analyses" in abstract and "The paper establishes three" in abstract
     assert re.search(r"\b[Ww]e\b", abstract) is None
