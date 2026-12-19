@@ -23,10 +23,17 @@ def test_every_choice_assembles_both_ways(option):
 
 
 def test_build_default_is_the_proposed_wording():
-    """F15 and F16 are open and the build uses their proposed wording; F1, F10, F19 and F24 carry the author's answers."""
+    """F15 and F16 are open and the build uses their proposed wording; F1, F10, F19 and F24 carry the author's answers.
+
+    C2 and C3, the wordings of 19 December 2026 that wait on the author's sign-off, are built with their original
+    wording, so the paper says nothing new until the author signs them off.
+    """
     rows = assemble.decisions()
-    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F15", "F16"}
+    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F15", "F16", "C2", "C3"}
+    assert {k: rows[k]["build_default"] for k in ("C2", "C3")} == {"C2": "original", "C3": "original"}
     text, _, _ = assemble.assemble()
+    assert "before hardening into $n = 2$ buckling at larger $\\lambda$" in text
+    assert "Wolgemuth2000" not in text and "keep their shape while turning steadily" not in text
     assert "Variational Existence" in text
     assert "are strict local minimisers of $F_C$ in $\\mathcal{D}_F$, modulo rigid motions" in text
     assert "linearly stable local minimisers" not in text and "linearly stable critical points" not in text
@@ -43,6 +50,24 @@ def test_decided_choice_left_in_the_source_is_caught(monkeypatch):
     parts["front.tex"] += "\n%choice F1 original\nold\n%choice F1 proposed\nnew\n%endchoice F1\n"
     monkeypatch.setattr(checks, "_parts", lambda: parts)
     assert any("F1 is decided" in p for p in checks.check_decisions())
+
+
+def test_an_entry_inside_a_choice_is_checked(monkeypatch):
+    """An entry that stands inside a choice is checked like any other, and the marker after it is not read as its text.
+
+    The entry below is cited nowhere and is not in the register. Had the closing marker been read as part of the
+    entry, the check would say only that the entry does not end with its DOI.
+    """
+    parts = checks._parts()
+    parts["bibliography.tex"] = parts["bibliography.tex"].replace(
+        "\\end{thebibliography}",
+        "%choice C3 proposed\n\\bibitem{Nobody2000}\nA.~Nobody, \\emph{Nothing}. \\doi{10.0000/none}\n"
+        "%endchoice C3\n\n\\end{thebibliography}")
+    monkeypatch.setattr(checks, "_parts", lambda: parts)
+    problems = checks.check_references()
+    assert "the entry Nobody2000 is never cited" in problems
+    assert "the entry Nobody2000 is not in registers/references.csv" in problems
+    assert not any("Nobody2000 does not end" in p for p in problems)
 
 
 def test_original_wording_matches_the_supplied_before_text():

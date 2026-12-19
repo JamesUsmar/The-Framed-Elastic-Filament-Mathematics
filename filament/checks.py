@@ -146,8 +146,12 @@ def check_decisions() -> list[str]:
 
 
 def check_references() -> list[str]:
-    """Citations, entries and DOIs agree with the reference register."""
-    text = "".join(_parts().values())
+    """Citations, entries and DOIs agree with the reference register.
+
+    Every alternative of every choice counts, so an entry cited only in a wording still to be decided is checked
+    too; the lines that mark the choices are dropped first, so that a marker after an entry is not read as its text.
+    """
+    text = re.sub(r"^%(choice|endchoice) .*\n?", "", "".join(_parts().values()), flags=re.M)
     with open(REGISTERS / "references.csv", newline="", encoding="utf-8") as handle:
         register = {row["bibitem"]: row for row in csv.DictReader(handle)}
     cited = set()
