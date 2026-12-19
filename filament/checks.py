@@ -28,6 +28,9 @@ The checks:
   next heading; and every figure's script in ``figures/`` is used by the paper.
 * ``plain words`` — every section ends with a paragraph in plain words.
 * ``product`` — the assembled LaTeX carries no drafting or history of its development, and no comment lines.
+* ``date`` — the date the title page prints, ``date_printed`` of ``paper/manifest.json``, is a day, and no earlier
+  than the newest change to the paper that ``CHANGELOG.md`` records under a heading “Changed (day)”, or than
+  the newest answer of the author recorded in ``registers/decisions.csv``.
 """
 from __future__ import annotations
 
@@ -269,11 +272,36 @@ def check_product() -> list[str]:
     return problems
 
 
+def check_date() -> list[str]:
+    """The title page's date is no earlier than the newest recorded change to the paper or answer of the author."""
+    from datetime import datetime
+    from .paths import ROOT
+
+    def day(text: str):
+        """The day a date such as '19 December 2026' names."""
+        return datetime.strptime(text, "%d %B %Y").date()
+
+    printed = assemble.manifest().get("date_printed", "")
+    try:
+        when = day(printed)
+    except ValueError:
+        return [f"paper/manifest.json: date_printed {printed!r} is not a day such as '19 December 2026'"]
+    log = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    changes = [day(d) for d in re.findall(r"^### Changed \((\d{1,2} [A-Z][a-z]+ \d{4})", log, re.M)]
+    answers = [datetime.strptime(r["decided_on"], "%Y-%m-%d").date()
+               for r in assemble.decisions().values() if r["decided_on"]]
+    newest = max(changes + answers, default=when)
+    if newest > when:
+        return [f"the title page prints {printed}, but the paper changed on {newest:%d %B %Y} "
+                f"(CHANGELOG.md, registers/decisions.csv): set date_printed in paper/manifest.json"]
+    return []
+
+
 CHECKS: dict[str, Callable[[], list[str]]] = {
     "source": check_source, "params": check_params, "results": check_results,
     "typed numbers": check_typed_numbers, "symbolic constants": check_symbolic_constants, "values": check_values,
     "decisions": check_decisions, "references": check_references, "equations": check_equations,
-    "figures": check_figures, "plain words": check_plain_words, "product": check_product,
+    "figures": check_figures, "plain words": check_plain_words, "product": check_product, "date": check_date,
 }
 
 

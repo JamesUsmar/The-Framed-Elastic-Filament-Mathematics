@@ -5,7 +5,7 @@
 1. `params/model.json` declares the author's parameter record: α_T = α_K = α_θ = 0.5, λ = 20, the grids, the cutoff L_c and ρ_c. Each entry has units and a source beginning `authored:`. `params/quoted.json` holds the numbers the paper quotes from the author's own audit script (its residuals and the constants C_R); each source begins `quoted:`.
 2. `python -m filament results` computes `results/circle.json` (equilibria, Table 1, the stability windows, equation (17), Proposition 4.3) and `results/barrier.json` (the lower bound and the saddle of Theorem 4.4), and records their hashes, and those of `params/`, in `results/MANIFEST.json`. Nothing is sampled, so no seed is needed.
 3. Each figure's script, `figures/figNN_topic.py`, reads `results/` through the manifest and writes its picture and a record of the hashes of its inputs: a drawn figure writes PNG and SVG, and a figure rendered with Blender writes a JPEG and the Blender file of its scene. `python -m filament figures` runs the drawn ones; the rendered ones take minutes each and need `requirements-render.txt`, so they run only with `--rendered` or `--only NAME`.
-4. `python -m filament build` runs the twelve checks, assembles `build/abelian-higgs-framed-filament.tex` from the parts that `paper/manifest.json` lists, places every `\pv{key}` from `paper/values.json`, writes `build/value_ledger.csv`, compiles the PDF and writes `build/build_manifest.json`.
+4. `python -m filament build` runs the thirteen checks, assembles `build/abelian-higgs-framed-filament.tex` from the parts that `paper/manifest.json` lists, places every `\pv{key}` from `paper/values.json`, writes `build/value_ledger.csv`, compiles the PDF and writes `build/build_manifest.json`.
 
 ## Placing a number
 

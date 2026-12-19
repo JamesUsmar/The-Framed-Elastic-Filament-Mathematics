@@ -10,7 +10,7 @@ This repository, JamesUsmar/The-Framed-Elastic-Filament-Mathematics, holds every
 
 ## Status
 
-The text is a **working text**: no version is named and nothing has been released. Two wordings recorded in the register still wait on the author (see [Decisions](#decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. Of the four questions raised by a review he supplied on 16 December 2026, three were answered on 17 December and the fourth on 18 December, when Figure 13 was replotted on the path of Figure 12; the captions of the figures were approved on 19 December; six more wordings, set out by a final check of the figures on 18 December 2026, wait on him, while the paper keeps its present words; a review of pictures he supplied on 19 December 2026 ([`docs/reviews/2026-12-19-uploaded-pictures.md`](docs/reviews/2026-12-19-uploaded-pictures.md)) led to one new sentence for Section 6.1, which he signed off; and sources for results the paper named without one were read and cited that day ([`docs/reviews/2026-12-19-citation-gaps.md`](docs/reviews/2026-12-19-citation-gaps.md)). [`docs/decisions-for-james.md`](docs/decisions-for-james.md) sets them all out. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
+The text is a **working text**: no version is named and nothing has been released. Three wordings recorded in the register still wait on the author (see [Decisions](#decisions)): for the readings F15 and F16 the build uses the proposed wording until he decides, and for the abstract in the third person, C5, it keeps the abstract as it stands; the build manifest lists all three as open. Of the four questions raised by a review he supplied on 16 December 2026, three were answered on 17 December and the fourth on 18 December, when Figure 13 was replotted on the path of Figure 12; the captions of the figures were approved on 19 December; six more wordings, set out by a final check of the figures on 18 December 2026, wait on him, while the paper keeps its present words; a review of pictures he supplied on 19 December 2026 ([`docs/reviews/2026-12-19-uploaded-pictures.md`](docs/reviews/2026-12-19-uploaded-pictures.md)) led to one new sentence for Section 6.1, which he signed off; and sources for results the paper named without one were read and cited that day ([`docs/reviews/2026-12-19-citation-gaps.md`](docs/reviews/2026-12-19-citation-gaps.md)). [`docs/decisions-for-james.md`](docs/decisions-for-james.md) sets them all out. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
 
 ## Building
 
@@ -22,7 +22,7 @@ sudo apt-get install latexmk lmodern texlive-latex-base texlive-latex-recommende
 
 python -m filament results          # write results/ from params/   (--check recomputes and compares)
 python -m filament figures          # run the script of each drawn figure
-python -m filament check            # the twelve checks, no LaTeX needed
+python -m filament check            # the thirteen checks, no LaTeX needed
 python -m filament build            # the checks, then build/abelian-higgs-framed-filament.tex and .pdf
 python -m filament decisions        # the open decisions and the option the build uses for each
 python -m pytest                    # the tests; the PDF test is skipped without LaTeX, the studio's without Blender
@@ -56,7 +56,7 @@ FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick sm
 
 ## Decisions
 
-Six wordings were set out for the author at first. He answered four on 14 December 2026 (F1, F10, F24 and F19), and two are open: F15 and F16, which are to be read from his audit script. He answered three more, from the review of 16 December 2026, on 17 December (R2 to R4). On 19 December he asked for the paper's citation gaps to be filled (C1), signed off the two wordings that followed (C2 and C3), and chose to cite Michell 1890, which has no DOI, by a link to its scan (C4). They are set out, with the text before and after, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv). The six wordings that a final check of the figures set out on 18 December 2026 are set out in the same file, and wait on him.
+Six wordings were set out for the author at first. He answered four on 14 December 2026 (F1, F10, F24 and F19), and two are open: F15 and F16, which are to be read from his audit script. He answered three more, from the review of 16 December 2026, on 17 December (R2 to R4). On 19 December he asked for the paper's citation gaps to be filled (C1), signed off the two wordings that followed (C2 and C3), and chose to cite Michell 1890, which has no DOI, by a link to its scan (C4); that day he also suggested that the abstract speak of the paper in the third person (C5), which waits on his sign-off. They are set out, with the text before and after, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv). The six wordings that a final check of the figures set out on 18 December 2026 are set out in the same file, and wait on him.
 
 | Item | What it decides | Status |
 | --- | --- | --- |
@@ -73,6 +73,7 @@ Six wordings were set out for the author at first. He answered four on 14 Decemb
 | C2 | Remark 4.2 and Section 4's plain words: the criteria do not say which shape replaces an unstable circle | decided |
 | C3 | One sentence in Section 6.1 naming steadily turning shapes as open | decided |
 | C4 | Theorem 4.1 cites Michell 1890, which has no DOI, by a link to its scan | decided |
+| C5 | The abstract speaks of the paper in the third person (“This paper formulates and analyses …”) in place of “we” | open; build keeps the abstract as it stands |
 
 ## Evidence and claim discipline
 

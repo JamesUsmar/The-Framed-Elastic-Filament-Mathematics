@@ -11,7 +11,8 @@ Needs ``latexmk`` and ``pdflatex`` with the Helvetica fonts and the British hyph
 Guards: the build stops with a ``GuardError`` when LaTeX fails, when the log reports an undefined reference or
 citation, an overfull or underfull box, or that babel fell back to other hyphenation patterns, and when
 ``pdffonts`` reports a font that is not embedded. The compile runs in an empty folder and fixes the PDF's dates
-from ``SOURCE_DATE_EPOCH``, so that two builds of the same sources give the same file.
+from ``SOURCE_DATE_EPOCH``, set to the date the title page prints, so that two builds of the same sources give the
+same file.
 """
 from __future__ import annotations
 
@@ -27,7 +28,16 @@ from . import assemble
 from .paths import BUILD, FIGURES, GuardError, git_commit, rel, sha256_file, write_json
 
 REQUIRED = ("latexmk", "pdflatex")
-EPOCH = "1797033600"  # 10 December 2026, 00:00 UTC: the date the paper prints
+
+
+def epoch() -> str:
+    """The date the paper prints, ``date_printed`` of ``paper/manifest.json``, as seconds since 1970 at 00:00 UTC.
+
+    The PDF's own dates are fixed from it, so that they agree with the title page.
+    """
+    from datetime import datetime, timezone
+    day = datetime.strptime(assemble.manifest()["date_printed"], "%d %B %Y").replace(tzinfo=timezone.utc)
+    return str(int(day.timestamp()))
 
 
 def missing_tools() -> list[str]:
@@ -80,7 +90,7 @@ def compile_pdf() -> dict[str, Any]:
         workdir = Path(work)
         shutil.copy2(tex, workdir / tex.name)
         shutil.copytree(BUILD / "figures", workdir / "figures")
-        env = dict(os.environ, SOURCE_DATE_EPOCH=EPOCH, FORCE_SOURCE_DATE="1")
+        env = dict(os.environ, SOURCE_DATE_EPOCH=epoch(), FORCE_SOURCE_DATE="1")
         done = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", tex.name],
                               cwd=workdir, capture_output=True, text=True, errors="replace", env=env, timeout=600, check=False)
         log = (workdir / f"{base}.log").read_text(encoding="latin-1") if (workdir / f"{base}.log").exists() else ""
