@@ -69,9 +69,9 @@
   "figure": "fig18_tangent_discs",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig18_tangent_discs.py": "3d5d2a2dc0bba4a189f6da2340a1df3eef3dd37f4e8ff96d808a59ce3de0a2a9",
+    "figures/fig18_tangent_discs.py": "e9856c415e7e28091c4e088702ea430691553f04525d019aba00238c4bd5a751",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
-    "figures/studio.py": "b282f06059beabc5f7e5ec2d36a3e35316a5592db7ba861e1a7b5450183ab0a0",
+    "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
   },
   "kind": "schematic",

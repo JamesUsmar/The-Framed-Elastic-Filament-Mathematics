@@ -250,7 +250,7 @@ def pictures(base: dict) -> list[dict]:
          "state": turned(*rest, np.radians(TURN))},
         {"name": "grow or shrink", "words": "grow or shrink", "row": 1, "column": 0, "removed": (),
          "mode": 0, "least": 0, "parts": ("u", "rho"), "state": deformed(base, u=GROW[0], rho=GROW[1])},
-        {"name": "the arrow's size varies", "words": "the arrow's size varies", "row": 1, "column": 1, "removed": (),
+        {"name": "the arrow's size varies", "words": "the arrow’s size varies", "row": 1, "column": 1, "removed": (),
          "mode": 1, "least": 1, "parts": ("rho",), "state": deformed(base, rho=VARY * np.cos(phi))},
         {"name": "bend in the plane", "words": "bend in the plane", "row": 1, "column": 2, "removed": (),
          "mode": 2, "least": 2, "parts": ("u",), "state": deformed(base, u=OVAL * np.cos(2 * phi))},

@@ -88,8 +88,8 @@ KEY_WORDS = ("cost at each point:  least", "most", "each loop has its own scale"
 KEY_NOTE_X = 0.580           # where the key's last words start
 COSTS = (("length", ("length",), "$L$", False),
          ("bending", ("bending",), r"$\int_\gamma\,|K|^2\,ds$", False),
-         ("turning and stretching", ("the arrow's turning", "and stretching"), r"$\int_\gamma\,|\nabla_s^\perp v|^2\,ds$", True),
-         ("size", ("how far the arrow's", "size is from one"), r"$\int_\gamma\,(|v|^2-1)^2\,ds$", True),
+         ("turning and stretching", ("the arrow’s turning", "and stretching"), r"$\int_\gamma\,|\nabla_s^\perp v|^2\,ds$", True),
+         ("size", ("how far the arrow’s", "size is from one"), r"$\int_\gamma\,(|v|^2-1)^2\,ds$", True),
          ("self-repulsion", ("self-repulsion",), "$E_M$", False))   # the term, its words, its symbol, whether v is drawn
 
 

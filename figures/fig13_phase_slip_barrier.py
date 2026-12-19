@@ -79,15 +79,17 @@ def main() -> None:
     vanish = descent["vanishing"]
 
     fig, ax = plt.subplots(figsize=(common.TEXT_WIDTH_IN, 3.6), constrained_layout=True)
-    ax.plot(x_once, e_once, color=common.BLUE, lw=1.6, label=r"states on which $\psi$ winds once ($Lk = 1$)")
-    ax.plot(x_none, e_none, color=common.ORANGE, lw=1.6, label=r"states on which $\psi$ does not wind ($Lk = 0$)")
-    ax.plot([first + vanish["arc"]], [vanish["excess"]], "o", color=common.INK, ms=4,
+    ax.plot(x_once, e_once, color=common.BLUE, lw=1.6, zorder=3,
+            label=r"states on which $\psi$ winds once ($Lk = 1$)")    # over the levels, so that no level hides the path
+    ax.plot(x_none, e_none, color=common.ORANGE, lw=1.6, zorder=3,
+            label=r"states on which $\psi$ does not wind ($Lk = 0$)")
+    ax.plot([first + vanish["arc"]], [vanish["excess"]], "o", color=common.INK, ms=4, zorder=4,
             label=r"$v$ vanishes at one point")
     levels = ((bound["gap"], common.GREY, "solid", r"$E_{\pm1} - E_0$, the circles with $Lk = \pm 1$"),
               (bound["at_cutoff"], common.GREY, "dashed", f"lower bound at $L_c = {cutoff:g}$, "
                rf"$\Delta F \geq {down(bound['barrier_cutoff']):.3f}$"),
               (bound["optimum"], common.INK, "dashdot",
-               rf"lower bound minimised over $L$, $\Delta F \geq {down(bound['barrier_optimum']):.3f}$"),
+               rf"lower bound numerically minimised over $L$, $\Delta F \geq {down(bound['barrier_optimum']):.3f}$"),
               (saddle["excess"], common.INK, "dotted", rf"circular saddle, $\Delta F = {saddle['barrier']:.3f}$"))
     for level, colour, style, label in levels:
         ax.axhline(level, color=colour, ls=style, lw=0.9, label=label)
