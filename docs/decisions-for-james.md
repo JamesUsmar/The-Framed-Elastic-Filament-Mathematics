@@ -187,11 +187,15 @@ Left for the next change to the figures, since none is a question of wording: Fi
 
 **The generative-AI statement, three facts.** For the draft of the Declarations he said: name the latest Claude model where model names are commonly cited, otherwise “Anthropic Claude”; Grammarly (Superhuman) and OpenAI's ChatGPT were also used, at no particular date; and the AI-generated review of 16 December 2026 is not to be mentioned, being part of the iterative development, with the use of ChatGPT covered by the statement. The draft in `docs/drafts/2026-12-18/` follows; the statement is still his to sign off.
 
+## Raised on 19 December 2026: the pictures supplied that day
+
+[`docs/reviews/2026-12-19-uploaded-pictures.md`](reviews/2026-12-19-uploaded-pictures.md) reviews the sixteen pictures he supplied (AI-made infographics and photographs of a spinning ribbon toy) and his question whether spinning, twisted and caged strings might bear on unusual results at CERN. It finds no new result the paper should prove, several statements in the infographics that are wrong or that the paper shows it cannot claim, and no link to collider data that the paper could claim (Section 6). One question is his: whether the paper says anything new because of them. The recommendation is to change nothing, since Section 6.1 already says that $F_C$ scores shapes that stand still; the alternatives are one sentence in Section 6.1 naming steadily spinning shapes as an open problem, or a separate study of them. The paper keeps its present words until he answers.
+
 ## Later, and yours
 
 - **A DOI** for the paper. `paper/manifest.json` has `"doi": null`; the title page prints it once it is set.
 - **A licence.** None has been chosen. PAM's manuscript is under CC BY 4.0.
 - **A version and a release.** Naming the first version and releasing it are yours.
 - **The bound M(ρ_c).** Proposition 4.3 rests on it and says so. Deriving it needs mathematics that has not been supplied.
-- **Sources for named results** used without citation: Michell and Zajac, Eckhaus, Kato, Bogomol'nyi, Fenchel, Rellich–Kondrachov, Langer–Ambegaokar, the string method, and the quantum value 2√2 of the CHSH combination (the combination itself is cited since 16 December 2026; Cirel'son 1980 is held until a copy can be read). Each would need resolving and reading before it is cited.
+- **Sources for named results** used without citation: Michell and Zajac, Eckhaus, Kato, Bogomol'nyi, Fenchel, Rellich–Kondrachov, Langer–Ambegaokar, the string method, and the quantum value 2√2 of the CHSH combination (the combination itself is cited since 16 December 2026; Cirel'son 1980 is held until a copy can be read). Each would need resolving and reading before it is cited. Candidate sources for Michell, Zajac and Eckhaus, found on 19 December 2026 and not yet read, are listed in [`docs/reviews/2026-12-19-uploaded-pictures.md`](reviews/2026-12-19-uploaded-pictures.md).
 - **A page of key points** after the title page, as PAM has, would need your words signed off.
