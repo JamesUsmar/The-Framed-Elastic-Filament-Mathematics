@@ -62,6 +62,17 @@ def unembedded_fonts(pdf: Path) -> list[str] | None:
     return [row.split()[0] for row in rows if len(row.split()) > 4 and row.split()[-5] != "yes"]
 
 
+def stranded_headings(text: str) -> list[str]:
+    """The numbered headings that are the last line of their page, in the text ``pdftotext -layout`` gives."""
+    found = []
+    for number, page in enumerate(text.split("\f"), start=1):
+        lines = [line.strip() for line in page.splitlines() if line.strip()]
+        lines = [line for line in lines if not re.fullmatch(r"Page \d+ of \d+", line)]
+        if lines and re.fullmatch(r"\d+(\.\d+)*\s+[A-Z].*[^.\d)]", lines[-1]):
+            found.append(f"page {number}: {lines[-1]}")
+    return found
+
+
 def compile_pdf() -> dict[str, Any]:
     """Compile ``build/<basename>.tex`` and check the log. Returns the build manifest it writes."""
     missing = missing_tools()
@@ -95,6 +106,11 @@ def compile_pdf() -> dict[str, Any]:
     unembedded = unembedded_fonts(pdf)
     if unembedded:
         raise GuardError(f"fonts not embedded in the PDF: {', '.join(unembedded)}")
+    if shutil.which("pdftotext") is not None:
+        text = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, check=True).stdout
+        stranded = stranded_headings(text.decode("utf-8"))
+        if stranded:
+            raise GuardError(f"headings parted from their text at the foot of a page: {'; '.join(stranded)}")
     pages = re.search(r"Output written on .*?\((\d+) pages?", log, re.S)
     record = {"commit": git_commit(), "choices": assemble.selection(),
               "open_choices": sorted(k for k, r in assemble.decisions().items() if r["status"] == "open"),

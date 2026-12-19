@@ -43,9 +43,19 @@ A Remote Control session started in the folder that the Claude desktop app serve
 - Git for Windows converts line endings when it checks files out, unless told not to. That changed the bytes of the data files in the first clone, so that the hashes their records hold no longer matched. The repository's `.gitattributes` (`* -text`) now has every file checked out byte for byte, whatever git is set to.
 - A folder that a session of the Claude desktop app creates under `%LOCALAPPDATA%` can be kept in a private copy that James's own terminal does not see. The environment was therefore made again from a terminal, so that it is in the real `%LOCALAPPDATA%`.
 - The four Nimbus Sans files installed on the PC are byte for byte those of the Ubuntu package `fonts-urw-base35`, version 20200910-8, that the cloud uses, so the lettering is the same wherever a figure is made.
-- The LaTeX on the PC could not run the build's compile step, which needs Perl, so the PDF is built by a cloud session. On 19 December 2026 James installed Strawberry Perl, in `C:\Tools\StrawberryPerl\`; whether the build now compiles on the PC has not yet been tried.
+- The LaTeX on the PC could not run the build's compile step, which needs Perl. On 19 December 2026 James installed Strawberry Perl, in `C:\Tools\StrawberryPerl\`, and the build then passed on the PC: MiKTeX had every package the paper uses and is set to install a missing one by itself, and its own Poppler checked that every font is embedded. “Building the PDF”, below, gives the command.
 - Blender keeps a path in a text field of fixed length and writes the whole field into the file, so a shorter path set over a longer one leaves the end of the longer one behind; and the file browser of Blender's start-up interface holds the user's folder, which on the PC is in OneDrive. The first final pictures made on the PC kept both in their Blender files. `figures/studio.py` now fills those fields to the end and clears them before it saves, reads the file back and stops the figure if any path of the machine is left, and a test looks for such a path in every Blender file of `figures/`.
 - On Windows, Python's text mode ends each line with a carriage return before the line feed, and `.gitattributes` keeps those bytes as they are, so the records of the first final pictures made on the PC had them. The build now writes its JSON, its LaTeX and the figures' SVGs with line feeds alone on every system, and a test holds every text file of the repository to that, outside the frozen source and the build, but its tables (CSV), whose standard ends a row with a carriage return and a line feed.
+
+## Building the PDF
+
+In PowerShell, from any folder:
+
+```
+cd "C:\Users\james\OneDrive\CloudDocuments\AI Projects\The Framed Elastic Filament Mathematics\01 Repository"; attrib -r build; attrib -r build\* /s /d; & "$env:LOCALAPPDATA\filament-render\venv\Scripts\python.exe" -m filament build
+```
+
+It writes the PDF into `build\`, from the version of the paper that the clone holds, so the clone is first brought up to date (“Pull” in GitHub Desktop). On 19 December 2026 it took about 12 seconds. The two `attrib` commands clear the read-only flag that OneDrive sets on folders, which can stop the build from replacing its old files. The command names the environment's Python because the PC's default Python, 3.14, lacks three packages of `requirements.txt`: pytest, sympy and python-flint.
 
 ## Rendering
 
@@ -60,7 +70,7 @@ Remove-Item Env:FILAMENT_RENDER; & $py -m filament figures --only fig08         
 & $py -m pytest                                                                   # the tests; the PDF's is skipped without LaTeX
 ```
 
-A final picture is 2000 pixels wide with 256 samples. On the processor each takes minutes; on the graphics card, asked for with `$env:FILAMENT_DEVICE = "GPU"` before the commands above, it is much quicker, and the figure's record names the card. Then the work is committed on a `claude/` branch and pushed, and a pull request is opened. The PDF is built from the pushed pictures by a session that has LaTeX, in the cloud or on the PC; the PC needs LaTeX only to build the PDF itself.
+A final picture is 2000 pixels wide with 256 samples. On the processor each takes minutes; on the graphics card, asked for with `$env:FILAMENT_DEVICE = "GPU"` before the commands above, it is much quicker, and the figure's record names the card. Then the work is committed on a `claude/` branch and pushed, and a pull request is opened. The PDF is built from the pictures in the clone, on the PC or by a cloud session.
 
 The processor is the default, so that a session that does not ask for the card renders as before. With `FILAMENT_DEVICE=GPU` the studio uses the graphics card alone, of the first kind that Blender finds among OptiX, CUDA, HIP, oneAPI and Metal, and stops if there is none. On 17 December 2026 Blender found the PC's NVIDIA card through OptiX and CUDA, and a draft rendered on it differed from the same draft rendered on the processor by 0.14 of a level in 255, on average. On 18 December 2026 the eighteen final pictures took 3.7 minutes in all on the card, 9 to 17 seconds each, and 3.6 minutes when they were made again that morning with the corrected lettering; rendered again on the same card from the same scenes, a picture differed from the one before by at most 11 levels in 255 in any pixel, and by about 0.001 of a level on average, so a final picture need not be the same to the byte from one render to the next.
 

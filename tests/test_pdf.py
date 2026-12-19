@@ -13,3 +13,11 @@ def test_pdf_builds_cleanly():
     record = latex.compile_pdf()
     assert record["pages"] and record["pages"] > 5
     assert record["open_choices"] == sorted(k for k, r in assemble.decisions().items() if r["status"] == "open")
+
+
+def test_a_heading_alone_at_the_foot_of_a_page_is_found():
+    """A numbered heading with nothing under it on its page is reported; one followed by its text is not."""
+    foot = "\n                 Page 14 of 28\n\f"
+    heading = "4.3    Finite-barrier topological metastability\n"
+    assert latex.stranded_headings("Some text.\n" + heading + foot) == ["page 1: " + heading.strip()]
+    assert latex.stranded_headings(heading + "Theorem 4.4. Some text.\n" + foot) == []
