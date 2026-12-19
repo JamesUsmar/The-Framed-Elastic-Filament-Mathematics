@@ -1,6 +1,6 @@
 # Decisions for James
 
-These are the choices about the paper that are yours. Each is recorded in `registers/decisions.csv`. While it is open the build uses the option in the column “Build default” and the build manifest lists it as open; once you answer, the row is marked decided with your answer and the day, and the other options are removed from the sources.
+These are the choices about the paper that are yours. Each choice whose options are written into the paper's sources is recorded in `registers/decisions.csv`: while it is open the build uses the option in the column “Build default” and the build manifest lists it as open; once you answer, the row is marked decided with your answer and the day, and the other options are removed from the sources. The six wordings that the final check of the figures set out on 18 December 2026 are set out in this file alone, and until you answer the paper keeps its present words.
 
 ## Answered on 14 December 2026
 
@@ -71,7 +71,7 @@ On 16 December 2026 James asked for the paper to be easier to read, with better 
 - **The frame of Theorem 4.1.** The code and one sentence of Section 4.4 used the mirror image of the frame whose vectors Theorem 4.1 prints. He chose “Use e1 = e2 × T”: Theorem 4.1 stays as printed, Lk is the usual linking number, and the sentence of Section 4.4, the code's frame and panel (a) of the minimality schematic follow it. With that frame the Hessian of the code matches the printed block to 1e-9; the spectrum and every conclusion on stability are unchanged.
 - **Figures for Section 6.** He chose “Make all four”, as schematics, one for each of Sections 6.1 to 6.4.
 
-He also chose to render the final pictures on his own computer. The app there did not yet offer the paper's folder, so the eighteen were rendered in the cloud at the size of the paper, 2000 pixels wide. On 17 December 2026 he made it a rule that every render is made on his PC (`docs/local-pc.md`); they are made again there at the next change to a rendered figure or to the studio.
+He also chose to render the final pictures on his own computer. The app there did not yet offer the paper's folder, so the eighteen were rendered in the cloud at the size of the paper, 2000 pixels wide. On 17 December 2026 he made it a rule that every render is made on his PC (`docs/local-pc.md`); they were made again there on the night of 17 to 18 December 2026, and again on 18 December after the final check of the figures.
 
 ## Open: the paper's project of its own (17 December 2026)
 
@@ -80,7 +80,7 @@ On 17 December 2026 James renamed this repository JamesUsmar/The-Framed-Elastic-
 1. **The project's instructions.** He put the proposed text of `docs/project-instructions.md` into the new project's instructions, word for word, on 17 December 2026, with the handover and the README of the project's pack.
 2. **The title and the new name.** The repository is now called *The Framed Elastic Filament Mathematics*. The paper's title, which he chose on 14 December 2026 (F1), and the running header, “Abelian–Higgs Framed Filament”, are unchanged. They change only if he says so.
 3. **What the house style asks for and the paper lacks** (`docs/product-description.md`, section 6): a page of key points and a précis for general readers after the title page, whose words he signs off, and a declarations section (the generative-AI statement, data and code, the licence). Claude can draft either from the paper's own statements, for his reading.
-4. **Three readings of the house style for rendered figures** (section 7 there): a rendered figure is a JPEG with its Blender file and no SVG; the studio and the geometry are shared modules that hold no figure; the tests of the studio may run where the tests run.
+4. **Six readings of the house style for figures** (section 7 there): a rendered figure is a JPEG with its Blender file and no SVG (A1); the studio and the geometry are shared modules that hold no figure (A2); the tests of the studio may run where the tests run (A3); under F12, words may stand on a model made to carry them when their label names it (A4); words keep 1.5 points from a model and from a drawn figure's lines, while a line drawn over a rendered picture may come up to words but not cross them (A5); and words may stand across the pale shaded levels of a drawn figure whose contour lines are not drawn, as in panel (b) of Figure 15 (A6).
 5. **The layout of his PC's folder** (`docs/local-pc.md`): seven folders, from the clone of the repository to the releases, with Blender's Python environment kept outside OneDrive.
 
 ## The review of 16 December 2026: three answered on 17 December, one choice left
@@ -131,6 +131,44 @@ Proposition 5.1 would say “… a power of Δ², which generates the centre of 
 The recommendation for questions 2 to 4 was the proposed wording, which he chose, and for question 1 to keep the corrected caption; the choice of question 1, to replot Figure 13 on the path of Figure 12, stays open.
 
 Not proposed, and not in the paper: the review's suggestion that the Möbius energy adds (2π²/3) α_ex (n³ − n) to the bending blocks (checked by quadrature for n = 2, 3, 4; the argument in function spaces and the preprint it cites were not checked); its stronger lower bound 1.6413 (not checked); and four works of earlier research it says the paper should cite (not opened; the bibliography is yours).
+
+## The final check of the figures (18 December 2026): six wordings, and what is left for later
+
+On the night of 17 to 18 December 2026 the eighteen rendered figures were made at their final size on James's PC. A final check of those pictures and of every page of the PDF, by four AI sub-sessions that looked and four that tried to refute what the first four found, found faults in the lettering and in the drawn figures, which are corrected (`CHANGELOG.md`); a second check, by four more sub-sessions, of the pictures made again and of the PDF built from them confirmed each correction. The two checks also found six places where the words could be clearer or say slightly more than was computed. Each changes what the paper says, so each is his. For each, the words now and the words proposed; the recommendation is the proposal, except where it says otherwise.
+
+**1. The caption of Figure 11.** On the right-hand ring, the one that buckles, a thin frosted circle shows where the ring was; the left-hand ring keeps its place, so no circle shows there. The caption does not mention the circle.
+
+| | Wording |
+| --- | --- |
+| Now | … right, mode n = 2, as the Michell criterion (19) fails. |
+| Proposed | … right, mode n = 2, as the Michell criterion (19) fails, with a thin frosted circle where the ring was. |
+
+**2. The caption of Figure 16.** The plot has two series, one for the circle with Lk = 0 (blue) and one for the circles with Lk = +1 and −1, whose values are the same (orange), each with its own dashed limit; the legend names them, but the caption reads as if there were one.
+
+| | Wording |
+| --- | --- |
+| Now | … for n = 0 to 60, at α_T = α_K = α_θ = … and λ = …, with its limit as n → ∞ (dashed). |
+| Proposed | … for n = 0 to 60, for the circle with Lk = 0 and the circles with Lk = ±1, at α_T = α_K = α_θ = … and λ = …, with the limit of each as n → ∞ (dashed). |
+
+**3. The caption of Figure 19.** A thin orange line on each bowl shows the ball's path, and the caption does not mention it.
+
+| | Wording |
+| --- | --- |
+| Now | balls mark a nearby shape (steel) and its earlier places (frosted), the dashed ring the starting height. |
+| Proposed | balls mark a nearby shape (steel) and its earlier places (frosted), an orange line its path, and the dashed ring the starting height. |
+
+**4. Figure 22: “loop” or “strand”.** The lettering on the figure says “loop” (“one loop”, “extra energy per loop from the other loops”), as the paragraphs in plain words do, while its caption and Section 6.4 say “strand”. Either word is right; the figure would match the caption beside it if its lettering said “strand” (recommended), or it can keep “loop”, which matches the plain words that also point to it.
+
+**5. The title of Section 6.** “Open Obstructions Toward Fundamental Physics”, from the text of 10 December 2026. “Toward” is the more American form; the paper writes “towards” elsewhere, and the house style is British spelling. Proposed: “Open Obstructions Towards Fundamental Physics”. The bookmark and the contents follow the heading.
+
+**6. The window of the circle with Lk = 2, and “stable” in Tables 1 and 2.** Remark 4.2 prints the window as 3.9478 < λ < 7.1152. The computed upper end is 7.115186…, so 7.1152, rounded to the nearest digit, lies just above it, and the printed window says slightly more than was computed; the lower end, 3.9478 against 3.947761…, errs on the safe side. A window says no more than was computed when its lower end is rounded up and its upper end down, as Figure 10's note and Table 2 already print it, 3.948 < λ < 7.115. Proposed: 7.1151, by the format `floor4` of `filament/values.py`, whose guard stops the build if a printed end would stand outside the window; the other printed ends keep their values. Tables 1 and 2 also say “stable” where Remark 4.2 and Figure 10 say “linearly stable”, which is what the two criteria test, and what the build computes for both tables: the last column of Table 1 is headed “Stable at λ = 20, α_ex = 0”, and three rows of Table 2 say “stable”, for Lk = 1, 2 and 3. Proposed: “linearly stable” in each. For Lk = 0 and ±1 at λ = 20 Proposition 4.5 shows more, strict local minimality, which the column does not claim and Theorem 4.4 already states. The paragraph in plain words, which says that such a ring is stable only for a middle range, keeps its plain word.
+
+| | Wording |
+| --- | --- |
+| Now | Remark 4.2: … a genuine re-entrant stability window 3.9478 < λ < 7.1152 in which X_*^(2) is linearly stable … Table 1, last column: “Stable at λ = 20, α_ex = 0”. Table 2: “stable λ > 1.786”; “stable 3.948 < λ < 7.115”; “no stable circular window on [0.1, 50]” |
+| Proposed | Remark 4.2: … a genuine re-entrant stability window 3.9478 < λ < 7.1151 in which X_*^(2) is linearly stable … Table 1, last column: “Linearly stable at λ = 20, α_ex = 0”. Table 2: “linearly stable λ > 1.786”; “linearly stable 3.948 < λ < 7.115”; “no linearly stable circular window on [0.1, 50]” |
+
+Left for the next change to the figures, since none is a question of wording: Figure 14's clear plate shows a dark broken line along its edge, and in Figure 17 the grey arrow of the turn hides the front side of the square of four strands, because the arrow is drawn at the radius of the strands, both there before the final pictures; Figure 3's key, taller in the final pictures, moved what follows it, so that Figure 14 prints two pages after the page that first mentions it and pages 8, 20 and 25 end about a sixth, a sixth and a quarter empty, because the paragraph in plain words that follows does not fit and is not split; in Figure 18 the white end of the leader runs beside the barb of the upper arrowhead; the name of the tangent T in Figure 2 stands about twice as far from its arrow as the other names stand from theirs, which a thin leader would mend; and `figures/studio.py` writes a figure's picture before it saves the Blender file and reads it back for paths of the machine, so a figure that this guard stops keeps its new picture and loses its Blender file, which `test_every_figure_has_its_three_files` then reports, though the studio's account says that a guard that stops writes nothing. The paper's own Claude Project takes these over with the figures.
 
 ## Later, and yours
 

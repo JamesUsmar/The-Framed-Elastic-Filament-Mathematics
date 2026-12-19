@@ -44,15 +44,17 @@ def main() -> None:
     if max(excess) > saddle["excess"] + 1e-9 or max(excess) < bound["optimum"]:
         raise common.FigureError("the path's highest point is not between the optimised lower bound and the saddle")
     fig, ax = plt.subplots(figsize=(common.TEXT_WIDTH_IN, 3.6), constrained_layout=True)
-    ax.plot(m, excess, color=common.BLUE, marker="o", ms=2.5, lw=1.2, label=r"circular states held at $\psi(0) = m$")
+    ax.plot(m, excess, color=common.BLUE, marker="o", ms=2.5, lw=1.2, label=r"circular states held at $\psi(0) = m$",
+            zorder=3)                                    # over the levels, so that no level hides a state
     levels = ((gap, common.GREY, "solid", r"$E_{\pm1} - E_0$, the state with $Lk = \pm 1$"),
               (bound["at_cutoff"], common.ORANGE, "dashed", f"lower bound at $L_c = {cutoff:g}$, "
                rf"$\Delta F \geq {down(bound['barrier_cutoff']):.3f}$"),
-              (bound["optimum"], common.ORANGE, "solid", rf"lower bound minimised over $L$, $\Delta F \geq {down(bound['barrier_optimum']):.3f}$"),
+              (bound["optimum"], common.ORANGE, "solid", rf"lower bound numerically minimised over $L$, "
+               rf"$\Delta F \geq {down(bound['barrier_optimum']):.3f}$"),
               (saddle["excess"], common.INK, "dotted", rf"circular saddle, $\Delta F = {saddle['barrier']:.3f}$"))
     for level, colour, style, label in levels:
         ax.axhline(level, color=colour, ls=style, lw=1.0, label=label)
-    ax.set_xlim(max(m), min(m) - 0.02)
+    ax.set_xlim(max(m) + 0.01, min(m) - 0.02)          # room at both ends, so that no state is cut by the frame
     ax.set_xlabel(r"$m = \psi(0)$, the normal field held at one point")
     ax.set_ylabel(r"$F_C - E_0$")
     fig.legend(loc="outside lower center", ncols=2, fontsize=common.SMALL_PT, frameon=False)

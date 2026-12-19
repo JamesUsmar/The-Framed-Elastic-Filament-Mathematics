@@ -7,7 +7,9 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXT = {".py", ".json", ".svg", ".tex", ".md", ".txt", ".cff", ".yml", ".yaml", ".toml", ".cfg", ".bib", ".sty", ".cls"}
+TEXT = {".py", ".json", ".svg", ".tex", ".md", ".txt", ".cff", ".yml", ".yaml", ".toml", ".cfg", ".ini", ".sh",
+        ".bib", ".sty", ".cls"}
+TEXT_NAMES = {".gitattributes", ".gitignore"}
 
 
 def test_every_module_function_and_class_is_documented():
@@ -82,12 +84,15 @@ def test_no_blender_file_keeps_a_path_of_a_machine():
 
 def test_text_files_end_their_lines_with_a_line_feed_alone():
     """Every text file of the repository ends its lines with a line feed alone, as the hashes of the records assume and
-    as every system now writes them; tables (CSV) are left out, because their standard ends a row with a carriage
-    return and a line feed. The frozen source, the build and git's own folder are not looked at."""
+    as every system now writes them: its code, records, LaTeX, pictures in SVG, Markdown, scripts of the shell and
+    settings, named by ``TEXT`` and ``TEXT_NAMES``. Tables (CSV) are left out, because their standard ends a row with a
+    carriage return and a line feed. The frozen source, the build and git's own folder are not looked at."""
     skip = {ROOT / ".git", ROOT / "build", ROOT / "source"}
     found = []
     for path in sorted(ROOT.rglob("*")):
-        if any(part in skip for part in path.parents) or path.suffix not in TEXT or not path.is_file():
+        if any(part in skip for part in path.parents) or not path.is_file():
+            continue
+        if path.suffix not in TEXT and path.name not in TEXT_NAMES:
             continue
         if "__pycache__" in path.parts or ".pytest_cache" in path.parts:
             continue

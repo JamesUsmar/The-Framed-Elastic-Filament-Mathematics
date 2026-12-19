@@ -98,8 +98,9 @@ AZIMUTH, ELEVATION, LENS = 0.0, 55.0, 170.0      # the camera: degrees round the
 ROOM = (0.0, 0.0, 0.12, 0.11)        # the parts of the picture kept free at its left, right, bottom and top
 MARGIN = 1.04                # the camera's margin about the model
 WORDS_Y = 0.045              # the baseline of the lettering under the bundles, as a fraction of the picture's height
-GAP_WORDS = (0.000, 0.935)   # the middle of the words at the gap: across from the gap, and up the picture, as
-                             # fractions of the picture's width and height
+GAP_WORDS = (-0.045, 0.935)  # the middle of the words at the gap: across from the gap, and up the picture, as
+                             # fractions of the picture's width and height; off to the left, so that the leader
+                             # comes down across one top to the double arrow and not along the seam where two touch
 TANGENT = 1e-12              # for distances between centres said to be equal
 TOLERANCE = 1e-9             # for what else is computed, relative to its size
 MESH = 1e-5                  # for what is measured on a mesh (single precision)

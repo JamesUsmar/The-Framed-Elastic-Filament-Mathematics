@@ -10,7 +10,7 @@ This repository, JamesUsmar/The-Framed-Elastic-Filament-Mathematics, holds every
 
 ## Status
 
-The text is a **working text**: no version is named and nothing has been released. Two wordings still wait on the author (see [Decisions](#decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. Four questions raised by a review he supplied on 16 December 2026 also wait on his choice of wording; [`docs/decisions-for-james.md`](docs/decisions-for-james.md) sets them out. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
+The text is a **working text**: no version is named and nothing has been released. Two wordings recorded in the register still wait on the author (see [Decisions](#decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. Of the four questions raised by a review he supplied on 16 December 2026, three were answered on 17 December and one choice is left, whether Figure 13 should plot the path of Figure 12; and six more wordings, set out by a final check of the figures on 18 December 2026, wait on him, while the paper keeps its present words. [`docs/decisions-for-james.md`](docs/decisions-for-james.md) sets them all out. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
 
 ## Building
 
@@ -56,7 +56,7 @@ FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick sm
 
 ## Decisions
 
-Six wordings were set out for the author. He answered four on 14 December 2026 (F1, F10, F24 and F19), and two are open: F15 and F16, which are to be read from his audit script. They are set out, with the text before and after, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv).
+Six wordings were set out for the author at first. He answered four on 14 December 2026 (F1, F10, F24 and F19), and two are open: F15 and F16, which are to be read from his audit script. He answered three more, from the review of 16 December 2026, on 17 December (R2 to R4). They are set out, with the text before and after, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv). The six wordings that a final check of the figures set out on 18 December 2026 are set out in the same file, and wait on him.
 
 | Item | What it decides | Status |
 | --- | --- | --- |
@@ -66,6 +66,9 @@ Six wordings were set out for the author. He answered four on 14 December 2026 (
 | F15 | Whether the norm of Proposition 4.3 uses halved Fourier coefficients | open; build uses proposed |
 | F16 | Whether E is F_ring with the phase minimised out | open; build uses proposed |
 | F19 | Theorem 4.4 calls the circles at λ = 20 strict local minimisers, by the computer-assisted Proposition 4.5 | decided |
+| R2 | Every printed lower bound is rounded down, so that each inequality says no more than was proved | decided |
+| R3 | Remark 5.2: only the cube root of the full twist in B₃ comes from a rigid twist; Proposition 5.1: Δ² generates the centre of B_N for N ≥ 3 | decided |
+| R4 | Theorem 3.1 states coercivity on the constant-speed slice with γ(0) = 0 | decided |
 
 ## Evidence and claim discipline
 

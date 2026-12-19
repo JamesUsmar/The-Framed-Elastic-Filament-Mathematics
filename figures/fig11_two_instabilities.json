@@ -231,9 +231,9 @@
   "figure": "fig11_two_instabilities",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig11_two_instabilities.py": "2a89a45679e24b4396bbd69514c8051ff98ebdb4bee5e50377f8350d6eff7860",
+    "figures/fig11_two_instabilities.py": "535ecade60313eff7656ee31b8ae0212eadda5cafa2a5dac37e8734732039b36",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
-    "figures/studio.py": "b282f06059beabc5f7e5ec2d36a3e35316a5592db7ba861e1a7b5450183ab0a0",
+    "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
     "results/circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447"
   },
@@ -250,7 +250,7 @@
       "y": 0.125
     },
     {
-      "text": "the arrow's size would give way",
+      "text": "the arrow’s size would give way",
       "x": 0.1405,
       "y": 0.05
     },
@@ -265,7 +265,7 @@
       "y": 0.125
     },
     {
-      "text": "stable",
+      "text": "linearly stable",
       "x": 0.4549,
       "y": 0.05
     },
