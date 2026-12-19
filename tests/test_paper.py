@@ -25,6 +25,9 @@ def test_every_choice_assembles_both_ways(option):
 def test_build_default_is_the_proposed_wording():
     """F15 and F16 are open and the build uses their proposed wording; F1, F10, F19 and F24 carry the author's answers.
 
+    T1, the title the author chose on 19 December 2026, replaces F1's title and has no subtitle; the title page
+    prints “ORCID iD”, linked to his record.
+
     C2 and C3, the wordings of 19 December 2026, carry the author's sign-off of that day, and C4 his decision to cite
     Michell 1890, which has no DOI, by a link to its scan, and C5 his sign-off of the abstract in the third person.
     """
@@ -39,7 +42,10 @@ def test_build_default_is_the_proposed_wording():
     assert "Variational Existence" in text
     assert "are strict local minimisers of $F_C$ in $\\mathcal{D}_F$, modulo rigid motions" in text
     assert "linearly stable local minimisers" not in text and "linearly stable critical points" not in text
-    assert "A Reduced One-Field Model Related to Archematrix Mechanics" in text
+    assert ("\\newcommand{\\papertitlehead}{Topological Metastability and Variational Existence}\n"
+            "\\newcommand{\\papertitletail}{for a Framed Filament}") in text
+    assert "Abelian--Higgs Framed Filament" not in text and "papersubtitle" not in text
+    assert "ORCID iD: \\href{https://orcid.org/0009-0001-2491-1066}" in text
     assert "this is a modelling choice" in text
     assert ("settle existence, the stability of circular states and a lower bound on the energy barrier between them for $F_C$"
             in text)

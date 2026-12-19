@@ -1,5 +1,5 @@
-"""The build system of the paper *Topological Metastability and Variational Existence for an Abelian–Higgs Framed
-Filament* by James Alexander Usmar.
+"""The build system of the paper *Topological Metastability and Variational Existence for a Framed Filament* by James
+Alexander Usmar.
 
 What it is for: every number of the paper is declared in ``params/`` or computed into ``results/`` by this package,
 placed in the LaTeX by the build, and checked before the PDF is made. Run ``python -m filament --help`` for the

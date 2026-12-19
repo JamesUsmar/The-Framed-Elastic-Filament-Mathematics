@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): the new title, and “ORCID iD”
+
+- The author chose a new title for the paper, “Topological Metastability and Variational Existence for a Framed Filament”, with no subtitle, in place of “Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament: A Reduced One-Field Model Related to Archematrix Mechanics” (row T1 of `registers/decisions.csv`). The title page, the running header and the PDF's title print it; the README, `CITATION.cff`, `CLAUDE.md`, the wiki and the draft of the key points name it.
+- On his answer of the same day the title page prints “ORCID iD”, ORCID's own spelling, linked to his record.
+
 ### Changed (19 December 2026): the abstract in the third person
 
 - The author signed off the abstract in the third person (“The redrafted abstract looks great - thanks”), row C5 of `registers/decisions.csv`: it opens “This paper formulates and analyses …” and says “The paper establishes …” and “it proves …” where it said “we”. The original wording is removed from the sources.
