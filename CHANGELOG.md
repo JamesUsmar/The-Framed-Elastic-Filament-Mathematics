@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed (19 December 2026): a heading parted from its text, and the PDF built on the PC
+
+- The heading of Section 4.3 stood alone at the foot of page 14. A subsection's heading now asks for eleven lines of room, up from eight, so that the heading and the opening lines of a theorem that follows it stay together.
+- The build stops if a numbered heading is the last line of its page (`stranded_headings` in `filament/latex.py`, with `pdftotext` when present); a test makes it fail.
+- `docs/local-pc.md` records that the PDF builds on the author's PC and gives the command.
+
 ### Changed (19 December 2026): the two wordings signed off, Michell 1890 and Cirel'son 1980 cited
 
 - The author signed off both wordings of 19 December 2026 as written (“Sign off all of them as written”): C2, in Remark 4.2 and the plain words of Section 4, says that the criteria of Theorem 4.1 do not say which shape replaces an unstable circle; C3 adds one sentence to Section 6.1 naming steadily turning shapes as open, with Wolgemuth 2000 in the references. Their original wordings are removed from the sources.

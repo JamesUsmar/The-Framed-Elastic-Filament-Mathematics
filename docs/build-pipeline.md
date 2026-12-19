@@ -39,4 +39,4 @@ A figure that shows a three-dimensional model is rendered instead. Its script ha
 
 ## The checks
 
-`source`, `params`, `results`, `typed numbers`, `symbolic constants`, `values`, `decisions`, `references`, `equations`, `figures`, `plain words`, `product`. `filament/checks.py` says what each one holds. The LaTeX log is checked too: an undefined reference, an overfull or underfull box, missing British hyphenation patterns or a font that is not embedded stops the build.
+`source`, `params`, `results`, `typed numbers`, `symbolic constants`, `values`, `decisions`, `references`, `equations`, `figures`, `plain words`, `product`. `filament/checks.py` says what each one holds. The LaTeX log is checked too: an undefined reference, an overfull or underfull box, missing British hyphenation patterns, a font that is not embedded or a numbered heading alone at the foot of its page stops the build.
