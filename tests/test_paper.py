@@ -50,6 +50,10 @@ def test_build_default_is_the_proposed_wording():
     assert ("settle existence, the stability of circular states and a lower bound on the energy barrier between them for $F_C$"
             in text)
     assert "Variational Closure" not in text and "close the static variational core" not in text
+    assert {k: rows[k]["answer"] for k in [f"W{i}" for i in range(1, 12)]} == dict.fromkeys([f"W{i}" for i in range(1, 12)], "proposed")
+    assert "Two whole numbers" not in text and "cannot drop suddenly" not in text and "for a long time" not in text
+    assert "the energy of the limiting shape cannot be higher" in text and "block reduction that keeps signs" in text
+    assert "total angle $2\\pi k/N$" in text and "``metastable'' means only" in text
     abstract = text.split("\\begin{minipage}{\\textwidth}", 1)[1].split("\\end{minipage}", 1)[0]
     assert "This paper formulates and analyses" in abstract and "The paper establishes three" in abstract
     assert re.search(r"\b[Ww]e\b", abstract) is None

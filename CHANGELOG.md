@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): eleven wording fixes from the review of that day
+
+- On his answer “The wording fixes, then the amended paper as well” (19 December 2026), after “agreed to assessment changes”, the paper carries the wordings of rows W1 to W11 of `registers/decisions.csv`, from the assessment in `docs/reviews/2026-12-19-review-assessment.md`: the plain words of Section 2 no longer call the linking number a number of every shape; those of Section 3 say that the limiting shape's energy cannot be higher than the energies settling towards it (they said it cannot drop); those of Section 4 no longer say “for a long time”, because F_C fixes no law of motion; the Schur complement is called a block reduction and Table 1's column the smallest eigenvalue of the reduced block; Remark 4.2 states α_ex = 0; Proposition 4.3 is a conditional estimate and unique modulo constant rotations; Theorem 4.4 defines the barrier as an infimum of suprema; Proposition 5.1 gives the total rotation as one continuous turn; the audit mentions the two descents; Section 1 defines “metastable”. No number or proof changes.
+
 ### Changed (19 December 2026): the new title, and “ORCID iD”
 
 - The author chose a new title for the paper, “Topological Metastability and Variational Existence for a Framed Filament”, with no subtitle, in place of “Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament: A Reduced One-Field Model Related to Archematrix Mechanics” (row T1 of `registers/decisions.csv`). The title page, the running header and the PDF's title print it; the README, `CITATION.cff`, `CLAUDE.md`, the wiki and the draft of the key points name it.

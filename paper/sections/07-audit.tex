@@ -3,7 +3,7 @@
 
 The analytical claims of Section~\ref{sec:stability} were checked by a self-contained Python verification script (SHA-256 prefix \texttt{\pv{audit_script_sha256_prefix}}) at the declared parameter record $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda_1dp}$.
 
-The package uses exact spectral differentiation on $S^1$ ($N = \pv{grid_hessian}$ for 3D Hessian checks, $N = \pv{grid_saddle}$ for the phase-slip saddle), 4th-order Richardson-extrapolated finite differences ($h = \pv{fd_step}$) on the full nonlinear 3D intrinsic functional~\eqref{eq:FC}, the Simplified String Method \cite{E2007} (\pv{string_images} images) followed by Newton--Raphson refinement for the circular phase-slip saddle, and evaluation of the holomorphic Cauchy bounds for the value of $M(\rho_c)$ it uses.
+The package uses exact spectral differentiation on $S^1$ ($N = \pv{grid_hessian}$ for 3D Hessian checks, $N = \pv{grid_saddle}$ for the phase-slip saddle), 4th-order Richardson-extrapolated finite differences ($h = \pv{fd_step}$) on the full nonlinear 3D intrinsic functional~\eqref{eq:FC}, the Simplified String Method \cite{E2007} (\pv{string_images} images) followed by Newton--Raphson refinement for the circular phase-slip saddle, the integration of the two curves of steepest descent from that saddle, one towards each of the circles with $Lk = 1$ and $Lk = 0$, started a small distance along its one unstable direction in each sense, and evaluation of the holomorphic Cauchy bounds for the value of $M(\rho_c)$ it uses.
 
 All four fail-closed gates passed. Apart from the residuals and the constants $C_R$, which are quoted from that script's run, the entries of Tables~\ref{tab:test1} and~\ref{tab:summary} are recomputed from the same parameter record by the Python code that builds this paper, which was written independently of that script.
 
@@ -13,7 +13,7 @@ All four fail-closed gates passed. Apart from the residuals and the constants $C
 \label{tab:test1}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
-$Lk$ & $R_*$ & $r_0$ & $E_{Lk}$ ($\alpha_{\mathrm{ex}}=0$) & Min $n=2$ Schur eig. & Stable at $\lambda=\pv{lambda}$, $\alpha_{\mathrm{ex}}=0$ \\
+$Lk$ & $R_*$ & $r_0$ & $E_{Lk}$ ($\alpha_{\mathrm{ex}}=0$) & Min $n=2$ eig.\ of reduced block & Stable at $\lambda=\pv{lambda}$, $\alpha_{\mathrm{ex}}=0$ \\
 \midrule
 $0$ & $\pv{t1_R_0}$ & $\pv{t1_r0_0}$ & $\pv{t1_E_0}$ & $\pv{t1_schur_0}$ & \pv{t1_stable_0} \\
 $1$ & $\pv{t1_R_1}$ & $\pv{t1_r0_1}$ & $\pv{t1_E_1}$ & $\pv{t1_schur_1}$ & \pv{t1_stable_1} \\
@@ -38,8 +38,8 @@ $Lk = 3$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk3}$; no stab
 3D lower bound, numerically optimised (Test 3) & $F_C - E_0 \ge \pv{optimum_5}$ ($\Delta F \ge \pv{barrier_optimum_5}$ above $E_1$, at $L = \pv{optimum_L_4}$) \\
 Circular saddle (Test 3) & $F_C - E_0 = \pv{saddle_excess_5}$ ($\Delta F = \pv{saddle_barrier_5}$); $R_{\mathrm{sad}} = \pv{saddle_R_5}$, $\min|v| = \pv{saddle_min_modulus_5}$ \\
 Saddle Morse index among circular states (Test 3) & $\|\nabla F\|_\infty = \pv{saddle_grad_residual}$; $\pv{saddle_count_negative}$~neg.\ ($\pv{saddle_negative_4}$), $\pv{saddle_count_zero}$~zero ($\pv{saddle_zero_eigenvalue}$), $\pv{saddle_count_positive}$~pos. \\
-Cauchy cert., $Lk = 0$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_0}$, $C_R = \pv{C_R_0}$, $\epsilon = \pv{eps_0}$, $\lambda_{\mathrm{loc}} = \pv{loc_0}$ \\
-Cauchy cert., $Lk = \pm 1$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_1}$, $C_R = \pv{C_R_1}$, $\epsilon = \pv{eps_1}$, $\lambda_{\mathrm{loc}} = \pv{loc_1}$ \\
+Cauchy est., $Lk = 0$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_0}$, $C_R = \pv{C_R_0}$, $\epsilon = \pv{eps_0}$, $\lambda_{\mathrm{loc}} = \pv{loc_0}$ \\
+Cauchy est., $Lk = \pm 1$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_1}$, $C_R = \pv{C_R_1}$, $\epsilon = \pv{eps_1}$, $\lambda_{\mathrm{loc}} = \pv{loc_1}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
