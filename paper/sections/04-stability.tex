@@ -28,12 +28,12 @@ with energy $E_{Lk} = 2\pi\big[\alpha_T R_* + (\alpha_K + \alpha_\theta Lk^2 r_0
 \det H_0 = 16\pi^2 \lambda r_0^2 \sqrt{\mathrm{disc}} > 0.
 \label{eq:detH0}
 \end{equation}
-\item \emph{Internal amplitude modes ($n \ge 1$, radial Eckhaus criterion):} positive definite for all $n \ge 1$ if and only if
+\item \emph{Internal amplitude modes ($n \ge 1$, radial Eckhaus criterion \cite{TuckermanBarkley1990}):} positive definite for all $n \ge 1$ if and only if
 \begin{equation}
 \lambda R_*^2 > \alpha_\theta(6 Lk^2 - 1).
 \label{eq:eckhaus}
 \end{equation}
-\item \emph{Geometric bending--writhe modes ($n \ge 2$, Michell criterion):} identical to the isotropic twisted-ring block with $\alpha_\theta$ replaced by $\alpha_\theta r_0^2$, positive definite for all $n \ge 2$ if and only if
+\item \emph{Geometric bending--writhe modes ($n \ge 2$, Michell criterion):} identical to the isotropic twisted-ring block \cite{Goriely2006} with $\alpha_\theta$ replaced by $\alpha_\theta r_0^2$, positive definite for all $n \ge 2$ if and only if
 \begin{equation}
 \alpha_\theta r_0^2 |Lk| < \sqrt{3}\,\alpha_K.
 \label{eq:michell}
@@ -80,7 +80,13 @@ Figure~\ref{fig:circular_equilibria} shows the four circles of Table~\ref{tab:te
 
 \begin{remark}[Re-entrant $Lk = 2$ stability window]
 \label{rem:window}
-In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$), $Lk = 2$ is Michell-unstable whenever $\alpha_\theta = \alpha_K$ since $2 > \sqrt{3}$. At finite $\lambda$, however, the coupling~\eqref{eq:circ_eq} depresses $r_0^2$ and softens the effective twist stiffness $\alpha_\theta r_0^2$. For $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, this creates a genuine re-entrant stability window $\pv{lk2_low_4} < \lambda < \pv{lk2_high_4}$ in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations before hardening into $n = 2$ buckling at larger $\lambda$.
+In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$), $Lk = 2$ is Michell-unstable whenever $\alpha_\theta = \alpha_K$ since $2 > \sqrt{3}$. At finite $\lambda$, however, the coupling~\eqref{eq:circ_eq} depresses $r_0^2$ and softens the effective twist stiffness $\alpha_\theta r_0^2$. For $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, this creates a genuine re-entrant stability window $\pv{lk2_low_4} < \lambda < \pv{lk2_high_4}$
+%choice C2 original
+in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations before hardening into $n = 2$ buckling at larger $\lambda$.
+%endchoice C2
+%choice C2 proposed
+in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations, and above which its $n = 2$ bending mode is unstable. The criteria concern the second variation alone: they say when a circle loses linear stability, not which shape replaces it. For the classical twisted elastic ring the loss of stability can be abrupt rather than gradual, and when several bending modes are unstable at once the shape that appears follows the mode that grows fastest, which need not be the first to lose stability \cite{Goriely2006}. Which mode grows fastest depends on a law of motion, which $F_C$ does not fix (Section~\ref{sec:obs_dynamics}).
+%endchoice C2
 \end{remark}
 
 Figure~\ref{fig:window} plots the margins of the criteria~\eqref{eq:eckhaus} and~\eqref{eq:michell} against $\lambda$ for the circle with $Lk = 2$, with the window of Remark~\ref{rem:window} shaded.
@@ -104,7 +110,13 @@ Figure~\ref{fig:two_instabilities} shows the circle with $Lk = 2$ below, inside 
 \begin{plainwords}
 A flat round loop whose arrow winds round it a whole number of times is a balanced shape (Figure~\ref{fig:circular_equilibria}), and Theorem~\ref{thm:eckhaus_michell} gives its radius and the arrow's size by a formula. To find out whether such a ring is stable, the paper nudges it in every possible way and checks whether the energy always goes up. The nudges fall into separate groups that do not affect one another: changes in the arrow's size, and bendings of the loop (Figure~\ref{fig:fourier_modes}). Each group gives one simple test.
 
-At the settings used in this paper, rings whose arrow winds once or not at all pass both tests, while rings whose arrow winds two or three times fail the bending test and would buckle. A ring whose arrow winds twice is stable only for a middle range of the setting $\lambda$, the stiffness of the arrow's size, as Figure~\ref{fig:window} shows; Figure~\ref{fig:two_instabilities} shows how it would give way on either side of that range. The tests are exact when the cost that keeps the loop from passing through itself is switched off; with it switched on they still guarantee stability, but they might miss some rings that are stable.
+%choice C2 original
+At the settings used in this paper, rings whose arrow winds once or not at all pass both tests, while rings whose arrow winds two or three times fail the bending test and would buckle.
+%endchoice C2
+%choice C2 proposed
+At the settings used in this paper, rings whose arrow winds once or not at all pass both tests, while rings whose arrow winds two or three times fail the bending test and would buckle, though the test does not say what shape they would buckle into.
+%endchoice C2
+A ring whose arrow winds twice is stable only for a middle range of the setting $\lambda$, the stiffness of the arrow's size, as Figure~\ref{fig:window} shows; Figure~\ref{fig:two_instabilities} shows how it would give way on either side of that range. The tests are exact when the cost that keeps the loop from passing through itself is switched off; with it switched on they still guarantee stability, but they might miss some rings that are stable.
 \end{plainwords}
 
 \FloatBarrier
@@ -271,7 +283,7 @@ D^2G(0)[h,h] = 2\pi\,\hat{h}_0^{\top} H_0\,\hat{h}_0 + \pi\sum_{n\ge1}\hat{h}_n^
 \end{equation}
 where $H_n$ is Hermitian $4 \times 4$ and polynomial in $n$. The blocks $H_n$ are computed in closed form; their $n = 0$ block reproduces~\eqref{eq:detH0}, and their eigenvalues agree with the finite-difference Hessians of Section~\ref{sec:audit} to within $\pv{fd_agreement_minimality}$.
 
-(iii) \emph{Positivity on the slice.} With $R_*$ and $r_0$ entered as exact algebraic numbers, the four leading principal minors of $S(t) = D(t)\,H_{1/t}\,D(t)$, $D(t) = \mathrm{diag}(t^2, t^2, t, t)$, are polynomials in $t$ that are positive on $[0, \tfrac12]$, which covers every $n \ge 2$ and the limit $n \to \infty$. On $\Sigma$ the modes $n = 0$ and $n = 1$ reduce to the $(u, \rho)$ block of $H_0$ and the $(\rho, \theta)$ block of $H_1$, which are positive definite. These statements are proved in interval (ball) arithmetic, by evaluating each polynomial on subintervals with outward rounding. By continuity on the compact interval $[0, \tfrac12]$ and by~\eqref{eq:fourier_blocks}, $D^2G(0)[h,h] \ge c_\Sigma \|h\|_X^2$ for every $h \in \Sigma$, with some $c_\Sigma > 0$.
+(iii) \emph{Positivity on the slice.} With $R_*$ and $r_0$ entered as exact algebraic numbers, the four leading principal minors of $S(t) = D(t)\,H_{1/t}\,D(t)$, $D(t) = \mathrm{diag}(t^2, t^2, t, t)$, are polynomials in $t$ that are positive on $[0, \tfrac12]$, which covers every $n \ge 2$ and the limit $n \to \infty$. On $\Sigma$ the modes $n = 0$ and $n = 1$ reduce to the $(u, \rho)$ block of $H_0$ and the $(\rho, \theta)$ block of $H_1$, which are positive definite. These statements are proved in interval (ball) arithmetic \cite{Johansson2017}, by evaluating each polynomial on subintervals with outward rounding. By continuity on the compact interval $[0, \tfrac12]$ and by~\eqref{eq:fourier_blocks}, $D^2G(0)[h,h] \ge c_\Sigma \|h\|_X^2$ for every $h \in \Sigma$, with some $c_\Sigma > 0$.
 
 (iv) \emph{Reaching the slice.} A vertical translation adds a constant to $w$, and a constant rotation of $v$ adds one to $\theta$. The four Fourier conditions of~\eqref{eq:slice} are met by translations along $x$ and $y$ and rotations about the $x$- and $y$-axes. Written by a change of variables as integrals over the original parameter, they are $C^1$ in the four group parameters, with a derivative that is invertible at the circle and continuous in the curve in $C^1$. The implicit function theorem then gives the group element, continuous in $x$. The continuity of composition with diffeomorphisms of $S^1$ in $H^1$ and $H^2$ gives $\hat{x} \to 0$.
 

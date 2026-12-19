@@ -23,7 +23,9 @@ Steps, each printed to the log:
    differences with a Richardson step), and the coercivity ratios in the norm of the note (floating point, reported
    only as numbers computed, not as part of the proof).
 
-Nothing here is drawn from a cited work; the formulas are the paper's own (equations (4) and (16)).
+The formulas are the paper's own (equations (4) and (16)). The ball arithmetic is that of Arb, through the arb type
+of python-flint: F. Johansson, "Arb: efficient arbitrary-precision midpoint-radius interval arithmetic", IEEE
+Transactions on Computers 66(8) (2017), doi:10.1109/TC.2017.2690633, the entry Johansson2017 of the paper.
 
 What it reads: the package ``filament`` of this repository (for the cross-check). What it writes: ``run.txt`` beside it.
 How it is run: ``python proofs/local-minimality/local_minimality.py`` from the root of the repository; it needs

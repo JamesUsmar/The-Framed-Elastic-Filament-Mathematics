@@ -3,7 +3,7 @@
 
 The analytical claims of Section~\ref{sec:stability} were checked by a self-contained Python verification script (SHA-256 prefix \texttt{\pv{audit_script_sha256_prefix}}) at the declared parameter record $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda_1dp}$.
 
-The package uses exact spectral differentiation on $S^1$ ($N = \pv{grid_hessian}$ for 3D Hessian checks, $N = \pv{grid_saddle}$ for the phase-slip saddle), 4th-order Richardson-extrapolated finite differences ($h = \pv{fd_step}$) on the full nonlinear 3D intrinsic functional~\eqref{eq:FC}, the Simplified String Method (\pv{string_images} images) followed by Newton--Raphson refinement for the circular phase-slip saddle, and evaluation of the holomorphic Cauchy bounds for the value of $M(\rho_c)$ it uses.
+The package uses exact spectral differentiation on $S^1$ ($N = \pv{grid_hessian}$ for 3D Hessian checks, $N = \pv{grid_saddle}$ for the phase-slip saddle), 4th-order Richardson-extrapolated finite differences ($h = \pv{fd_step}$) on the full nonlinear 3D intrinsic functional~\eqref{eq:FC}, the Simplified String Method \cite{E2007} (\pv{string_images} images) followed by Newton--Raphson refinement for the circular phase-slip saddle, and evaluation of the holomorphic Cauchy bounds for the value of $M(\rho_c)$ it uses.
 
 All four fail-closed gates passed. Apart from the residuals and the constants $C_R$, which are quoted from that script's run, the entries of Tables~\ref{tab:test1} and~\ref{tab:summary} are recomputed from the same parameter record by the Python code that builds this paper, which was written independently of that script.
 
