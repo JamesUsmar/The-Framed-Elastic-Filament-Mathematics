@@ -315,6 +315,14 @@
     "format": "raw",
     "from": "params:static_barrier.json:join_cap"
   },
+  "sb_lk2_high_5": {
+    "format": "f5",
+    "from": "results:static_barrier.json:window.lk2_high"
+  },
+  "sb_lk2_low_5": {
+    "format": "f5",
+    "from": "results:static_barrier.json:window.lk2_low"
+  },
   "sb_lower": {
     "format": "floor4",
     "from": "results:static_barrier.json:barrier.lower"
