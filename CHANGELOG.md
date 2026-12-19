@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): the title page's date and ORCID link, and the abstract in the third person for the author's sign-off
+
+- The title page printed 10 December 2026, the date of the text the author supplied, which `paper/manifest.json` had kept through every change since, and the PDF recorded the same day as its own. On his question of 19 December 2026 (“why is the date wrong?”) it prints 19 December 2026, and the dates the PDF records are taken from the date the title page prints. A new check, “date”, stops the build when that date is older than the newest change recorded here or answer recorded in `registers/decisions.csv`; a test makes it fail, and another holds the PDF's dates to the title page.
+- On his question “why is the ORCID ID not hyperlinked?”, the ORCID iD on the title page links to his record.
+- On his suggestion that the abstract start “This paper formulates and analyses …”, recorded as row C5 of `registers/decisions.csv`, the abstract has a proposed wording in the third person throughout. It waits on his sign-off, and the build keeps the abstract as it stands.
+
 ### Changed (19 December 2026): the two wordings signed off, Michell 1890 and Cirel'son 1980 cited
 
 - The author signed off both wordings of 19 December 2026 as written (“Sign off all of them as written”): C2, in Remark 4.2 and the plain words of Section 4, says that the criteria of Theorem 4.1 do not say which shape replaces an unstable circle; C3 adds one sentence to Section 6.1 naming steadily turning shapes as open, with Wolgemuth 2000 in the references. Their original wordings are removed from the sources.

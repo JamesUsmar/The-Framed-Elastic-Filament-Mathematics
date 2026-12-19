@@ -203,6 +203,16 @@ He answered on a decision card the same day: “Add one sentence to Section 6.1�
 
 **Michell 1890.** The original source of the Michell criterion, Messenger of Mathematics 19, 181–183, was read from the page images of a scan at RCIN and states the criterion of Theorem 4.1 at r_0 = 1. It has no DOI. On his decision Theorem 4.1 cites it beside Goriely 2006, and its entry links the scan in place of a DOI.
 
+## Raised on 19 December 2026: the title page and the abstract
+
+He asked four things that afternoon: why the title is not the repository's name, why the ORCID iD is not a link, why the date is wrong, and whether the abstract should open “This paper formulates and analyses …”. The title is being settled with him and does not change until he decides.
+
+**The ORCID iD** on the title page is now a link to his record, https://orcid.org/0009-0001-2491-1066.
+
+**The date.** The title page prints `date_printed` of `paper/manifest.json`, which still held 10 December 2026, the date of the text he supplied, through every change made since; the dates the PDF records were fixed to the same day. It now prints 19 December 2026, the PDF's dates follow it, and the check “date” stops the build when the printed date is older than the newest change recorded in `CHANGELOG.md` or answer recorded in `registers/decisions.csv`.
+
+**C5, the abstract in the third person.** Both voices are accepted in mathematics papers: “we” is the usual one, and the third person is equally correct. Changing only the first sentence would leave the abstract switching between the two, so the proposal changes all four places: “This paper formulates and analyses a self-contained variational model …”; “The paper establishes three infinite-dimensional results. First (Theorem 3.1), using Fenchel's theorem, …, it proves …”; “Second (Theorem 4.1), it derives … and proves …”; “Third (Theorem 4.4), it proves a finite-barrier lower bound: …”. Nothing else in the abstract changes. The body keeps “we” in the five sentences that use it, which is common. Open; the build keeps the abstract as it stands until he signs off.
+
 ## Later, and yours
 
 - **A DOI** for the paper. `paper/manifest.json` has `"doi": null`; the title page prints it once it is set.

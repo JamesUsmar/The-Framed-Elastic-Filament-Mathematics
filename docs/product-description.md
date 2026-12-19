@@ -46,7 +46,7 @@ The values are PAM's (H1). Nothing in this repository checks the preamble agains
 | **H14. Tables** | `booktabs` rules; rows at 1.18 with 1.2 pt of extra height; column padding 4 pt (PAM's reading R15) | Met, not held |
 | **H15. Captions** | Small type, the label in bold | Met, not held |
 | **H16. Links** | No colour and no box | Met, not held: every link is black and none is boxed |
-| **H17. Title page** | A page of its own with no header or footer, counted as page 1: title, author, affiliation, correspondence and ORCID, DOI and date, then the abstract | Met in part, not held: everything but the DOI, which the paper does not have yet; the title page prints it once `paper/manifest.json` carries it, and the DOI is James's |
+| **H17. Title page** | A page of its own with no header or footer, counted as page 1: title, author, affiliation, correspondence and ORCID, DOI and date, then the abstract | Met in part: everything but the DOI, which the paper does not have yet; the title page prints it once `paper/manifest.json` carries it, and the DOI is James's. The ORCID iD links to his record. The date is held by the check “date”, which stops the build when it is older than the newest change, and the PDF records the same date as its own |
 | **H18. Running header** | At the left over a rule of 0.4 pt, head height 14 pt; the words are the paper's own (PAM's reading R4) | Met, not held: “Abelian–Higgs Framed Filament” at the left and the author at the right |
 | **H19. Footer** | “Page N of M”, centred, under a rule of 1 pt, on every page after the title page | Met, not held |
 | **H20. Contents** | On pages of their own, at a stretch of 1.05 with no space between paragraphs | Met in part, not held: the contents stand on a page of their own, at the text's stretch of 1.2 |
@@ -97,7 +97,7 @@ The paper has twenty-two figures, in six of its seven sections: eighteen are pho
 
 **C1. Well documented.** Every module and script opens with what it is for, what it reads and writes and how it is run, and for a figure which figure and which part of the paper it serves; every function and class says what it does; a comment gives a reason the code cannot show. Met: `test_every_module_function_and_class_is_documented`.
 
-**C2. RegGuards.** A RegGuard is a check that stops a script, with a message and without output, when something it relies on is missing, stale, unsourced or changed, and a test shows that it can fail. Met: the twelve checks run before every compile, and the tests feed them faults (`tests/test_paper.py`); the figures' guards are made to fail in `tests/test_common.py` and `tests/test_studio.py`.
+**C2. RegGuards.** A RegGuard is a check that stops a script, with a message and without output, when something it relies on is missing, stale, unsourced or changed, and a test shows that it can fail. Met: the thirteen checks run before every compile, and the tests feed them faults (`tests/test_paper.py`); the figures' guards are made to fail in `tests/test_common.py` and `tests/test_studio.py`.
 
 **C3. Sources are cited.** Where anything shown is based on, or explains, something cited, the code cites it where it is used: the entry, its DOI and the part drawn on. Met, not held: the scripts of Figures 4 and 17, for example, cite the works of Section 2 and of Proposition 5.1 by entry and DOI. Nothing stops a script from citing a work the register does not list, as PAM's `figures/common.py` does.
 
