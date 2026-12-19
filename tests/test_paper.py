@@ -32,8 +32,8 @@ def test_build_default_is_the_proposed_wording():
     Michell 1890, which has no DOI, by a link to its scan, and C5 his sign-off of the abstract in the third person.
     """
     rows = assemble.decisions()
-    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"A2", "F15", "F16"}
-    assert rows["A2"]["build_default"] == "original"  # the review's barrier waits for the author's decision
+    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"A1", "A2", "F15", "F16"}
+    assert rows["A1"]["build_default"] == rows["A2"]["build_default"] == "original"  # the review's barrier waits for the author's decision
     assert {k: rows[k]["answer"] for k in ("C2", "C3", "C4", "C5")} == dict.fromkeys(("C2", "C3", "C4", "C5"), "proposed")
     text, _, _ = assemble.assemble()
     assert "hardening into" not in text
