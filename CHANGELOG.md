@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added (19 December 2026): the abstract and Section 1 for the review's results, as an open choice (row A3)
+
+- Row A3 of `registers/decisions.csv` holds, beside the signed-off abstract, a proposed second and third paragraph that state the proposed window, the repulsion threshold and the barrier interval, and the matching sentence of Section 1. Numbers come from `results/static_barrier.json`. It is true only if A1 and A2 are both adopted. The build default is the original. Not included: the review's rewrite of the audit paragraph and its Table 2 rows, which depend on the audit script (F15, F16).
+
 ### Added (19 December 2026): the review's bending test with self-repulsion, as an open choice (row A1)
 
 - Row A1 of `registers/decisions.csv` holds, beside the original, the proposed second-variation part of Theorem 4.1 (the Michell test with the Möbius term h = πR_*α_ex/3, valid for every α_ex ≥ 0), the added paragraph of Remark 4.2 (the twice-wound window's upper edge rises with α_ex and disappears at α_ex ≥ 0.05671, from `results/static_barrier.json`), the matching proof and plain words, and the new Appendix A proving the second-variation formula. The build default is the original, so the paper does not change until the author decides. Not checked: the Sobolev and Möbius smoothness argument and the high-frequency step of the appendix. Left out as unverified: the λ = 20 benchmark sentence and the reference to Ishizeki 2026.
