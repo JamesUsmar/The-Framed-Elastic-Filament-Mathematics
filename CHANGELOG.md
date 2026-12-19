@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added (19 December 2026): the review's bending test with self-repulsion, as an open choice (row A1)
+
+- Row A1 of `registers/decisions.csv` holds, beside the original, the proposed second-variation part of Theorem 4.1 (the Michell test with the Möbius term h = πR_*α_ex/3, valid for every α_ex ≥ 0), the added paragraph of Remark 4.2 (the twice-wound window's upper edge rises with α_ex and disappears at α_ex ≥ 0.05671, from `results/static_barrier.json`), the matching proof and plain words, and the new Appendix A proving the second-variation formula. The build default is the original, so the paper does not change until the author decides. Not checked: the Sobolev and Möbius smoothness argument and the high-frequency step of the appendix. Left out as unverified: the λ = 20 benchmark sentence and the reference to Ishizeki 2026.
+
 ### Added (19 December 2026): the review's static barrier, as an open choice (row A2)
 
 - Row A2 of `registers/decisions.csv` holds, beside the original, the proposed Theorem 4.4 of the review: for unwinding in three dimensions, 1.6419 < ΔF < 2.447613, with a proof by a Bogomol'nyi-type identity and an exact circular trial path in a new Appendix A. The build default is the original, so the paper does not change until the author decides. `filament/static_barrier.py` runs the review's exact certificate and writes `results/static_barrier.json`; every number the proposal prints is a `\pv` value. The analytic steps (that a field zero cannot be avoided, the Wirtinger step) are not covered by the checks. `check_figures` now also checks the all-proposed wording of open choices.

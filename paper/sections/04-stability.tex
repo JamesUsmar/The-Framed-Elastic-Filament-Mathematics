@@ -1,15 +1,23 @@
 \section{Circular Equilibria, Eckhaus--Michell Stability, and Finite-Barrier Multiplicity}
 \label{sec:stability}
 
+%choice A1 original
 We now analyse the unknotted circular equilibria carrying integer linking number $Lk \in \mathbb{Z}$. Because the round circle is the scale-invariant global minimiser of $E_M$ ($E_M \ge 4$), adding $\alpha_{\mathrm{ex}} E_M$ leaves all circular equilibria intact ($DE_M = 0$) and contributes a non-negative term $D^2 E_M \ge 0$ to the second variation.
 
 We therefore compute the exact spectrum at $\alpha_{\mathrm{ex}} = 0$, which serves as a rigorous lower bound for all $\alpha_{\mathrm{ex}} \ge 0$. The criteria of Theorem~\ref{thm:eckhaus_michell} are therefore necessary and sufficient at $\alpha_{\mathrm{ex}} = 0$, and sufficient for every $\alpha_{\mathrm{ex}} > 0$.
+%choice A1 proposed
+The round circle minimises $E_M$ at every radius. Appendix~\ref{app:variation} proves local $H^2$ differentiability and computes the Hessian of $E_M$ there. Both the integral and its coefficient matter: for example, $4+c(E_M-4)$ with $c>0$ has the same minimum but rescales the Hessian by $c$.
+%endchoice A1
 
 \subsection{Circular equilibria and exact spectral decoupling}
 
 \begin{theorem}[Circular equilibria and Eckhaus--Michell stability]
 \label{thm:eckhaus_michell}
+%choice A1 original
 Let $\alpha_T, \alpha_K, \alpha_\theta, \lambda > 0$ and $Lk \in \mathbb{Z}$. Set $B := \alpha_K + \alpha_\theta Lk^2$ and
+%choice A1 proposed
+Let $\alpha_T, \alpha_K, \alpha_\theta, \lambda > 0$, $\alpha_{\mathrm{ex}}\ge0$ and $Lk \in \mathbb{Z}$. Set $B := \alpha_K + \alpha_\theta Lk^2$ and
+%endchoice A1
 \begin{equation}
 \mathrm{disc} := B^2 - \frac{12 \alpha_T \alpha_\theta^2 Lk^4}{\lambda}.
 \end{equation}
@@ -21,7 +29,11 @@ r_0^2 = 1 - \frac{2\alpha_\theta Lk^2}{\lambda R_*^2},
 \label{eq:circ_eq}
 \end{equation}
 with energy $E_{Lk} = 2\pi\big[\alpha_T R_* + (\alpha_K + \alpha_\theta Lk^2 r_0^2)/R_* + \frac{\lambda R_*}{4}(r_0^2 - 1)^2\big] + 4\alpha_{\mathrm{ex}}$.
+%choice A1 original
 \item \textbf{Exact decoupling.} Perturbing $\gamma(\phi) = R_*((1+\tilde{u})\cos\phi, (1+\tilde{u})\sin\phi, \tilde{w})$ and $v = (r_0 + \delta r)(\cos(Lk\phi+\delta\theta)e_1 + \sin(Lk\phi+\delta\theta)e_2)$ in the vertical-projection normal frame, and eliminating $\delta\theta$ by Schur complement (equivalently completing the square in $\psi := \delta\theta + \tilde{w}$), the second variation modulo $SE(3)$ rigid motions decouples exactly into three independent blocks:
+%choice A1 proposed
+\item \textbf{Second variation.} Use the dimensionless polar variables~\eqref{eq:polar_chart} on the slice~\eqref{eq:slice}. Set $h=\pi R_*\alpha_{\mathrm{ex}}/3$. Completing the square in the oscillatory phase leaves a positive phase block and the following three tests. Their conjunction is necessary and sufficient for strict positivity on the slice.
+%endchoice A1
 \begin{itemize}
 \item \emph{Homogeneous mode ($n = 0$, coordinates $(\tilde{a}_0, \delta r_0)$):} automatically positive definite on the upper branch, with $\partial_{r_0}^2 F_C = 4\pi\lambda R_* r_0^2 > 0$ and
 \begin{equation}
@@ -33,11 +45,22 @@ with energy $E_{Lk} = 2\pi\big[\alpha_T R_* + (\alpha_K + \alpha_\theta Lk^2 r_0
 \lambda R_*^2 > \alpha_\theta(6 Lk^2 - 1).
 \label{eq:eckhaus}
 \end{equation}
+%choice A1 original
 \item \emph{Geometric bending--writhe modes ($n \ge 2$, Michell criterion \cite{Michell1890}):} identical to the isotropic twisted-ring block \cite{Goriely2006} with $\alpha_\theta$ replaced by $\alpha_\theta r_0^2$, positive definite for all $n \ge 2$ if and only if
+%choice A1 proposed
+\item \emph{Geometric bending--writhe modes ($n\ge2$).} The Michell test \cite{Michell1890,Goriely2006} with the effective coefficient $\alpha_\theta r_0^2$ and the ordered self-repulsion term is
+%endchoice A1
+%choice A1 original
 \begin{equation}
 \alpha_\theta r_0^2 |Lk| < \sqrt{3}\,\alpha_K.
 \label{eq:michell}
 \end{equation}
+%choice A1 proposed
+\begin{equation}
+(\alpha_\theta r_0^2 Lk)^2 < \left(\tfrac32\alpha_K+h\right)(2\alpha_K+h).
+\label{eq:michell}
+\end{equation}
+%endchoice A1
 \end{itemize}
 \end{enumerate}
 \end{theorem}
@@ -50,6 +73,7 @@ At $n = 0$, the Hessian entries in $(\tilde{a}_0, \delta r_0)$ are $H_{aa} = 4\p
 \det H_0 = 16\pi^2 \lambda r_0^2\left(B - \frac{6\alpha_\theta^2 Lk^4}{\lambda R_*^2}\right) = 16\pi^2 \lambda r_0^2 \sqrt{\mathrm{disc}} > 0.
 \end{equation}
 
+%choice A1 original
 For Fourier mode $n \ge 1$, let $\tilde{u} = a_1\cos n\phi + a_2\sin n\phi$, $\tilde{w} = b_1\cos n\phi + b_2\sin n\phi$, $\delta r = c_1\cos n\phi + c_2\sin n\phi$, and $\delta\theta = d_1\cos n\phi + d_2\sin n\phi$. Expanding the intrinsic covariant derivative $|\nabla_s^\perp v|^2\,ds$ to second order around $(R_*, r_0)$ using the vertical-projection connection $\omega_\perp\,ds = (\kappa_p - R_*^{-1})\,dz + O(\epsilon^3)$ yields a rank-2 completed-square phase block proportional to $(2\pi\alpha_\theta r_0^2/R_*)(v_c v_c^\top + v_s v_s^\top)$ with
 \begin{align}
 v_c &= (-Lk,\, 0,\, 0,\, n,\, 2Lk/r_0,\, 0,\, 0,\, n), \\
@@ -60,6 +84,26 @@ added to the diagonal radial block $2\pi[\lambda R_* + (\alpha_\theta/R_*)(n^2 -
 Because the $(d_1, d_2)$ submatrix is invertible for all $n \ge 1$, taking the Schur complement with respect to $(d_1, d_2)$, a block reduction that keeps signs and zero modes but not eigenvalues, annihilates $v_c v_c^\top + v_s v_s^\top$ identically. Thus the radial and geometric blocks decouple with zero cross-terms.
 
 The radial eigenvalue is smallest at $n = 1$, giving~\eqref{eq:eckhaus}. The $2\times 2$ geometric block at order $n$ has determinant proportional to $\alpha_K^2(n^2 - 1) - \alpha_\theta^2 r_0^4 Lk^2$; at $n = 1$ all four geometric modes are exact rigid-motion zero modes, while for $n \ge 2$ positivity is controlled by $n = 2$, giving~\eqref{eq:michell}.
+%choice A1 proposed
+Appendix~\ref{app:variation} proves stationarity for arbitrary perturbations and derives the full quadratic form. Write $m=Lk$, $A=\alpha_\theta$, $k=\alpha_K$, $a=r_0$ and $R=R_*$. For $n\ge1$ let $(a_1,a_2)$, $(b_1,b_2)$, $(c_1,c_2)$ and $(d_1,d_2)$ be the cosine and sine coefficients of $u,w,\rho,\theta$, respectively, in~\eqref{eq:polar_chart}. The linear connection is $w'\,d\varphi$. Only after shifting phase by $w$ does the connection start at quadratic order. The phase square adds $(2\pi A a^2/R)(v_c^\top v_c+v_s^\top v_s)$ with rows
+\begin{align}
+v_c &= (-Lk,\, 0,\, 0,\, n,\, 2Lk/r_0,\, 0,\, 0,\, n), \\
+v_s &= (0,\, -Lk,\, -n,\, 0,\, 0,\, 2Lk/r_0,\, -n,\, 0),
+\end{align}
+The phase pivot is $(2\pi A a^2/R)n^2I_2$. Its Schur complement removes the square exactly, preserving the counts of positive, negative and zero directions. The eigenvalues of the reduced matrix need not be eigenvalues of the full Hessian.
+
+The radial block is $(2\pi/R)[\lambda R^2+A(n^2-6m^2)]I_2$, smallest at $n=1$, giving~\eqref{eq:eckhaus}. The four reduced shape directions at $n=1$ are translations and tilts. For $n\ge2$ the pairs $(a_1,b_2)$ and $(a_2,b_1)$ have respective blocks
+\begin{equation}
+ \frac{2\pi(n^2-1)}R
+ \begin{pmatrix}
+ k(n^2-1)+nh & \pm n A m a^2\\
+ \pm n A m a^2 & kn^2+nh
+ \end{pmatrix}.
+ \label{eq:geomblocks}
+\end{equation}
+Both diagonals are positive. Dividing the inner determinant by $n^2$ gives the condition
+$(A m a^2)^2<[k(n-1/n)+h][kn+h]$. Each factor increases with $n$, so $n=2$ gives~\eqref{eq:michell}. At $h=0$ this reduces to $A|m|a^2<\sqrt3\,k$. The high-frequency estimate in Appendix~\ref{app:variation} completes the Sobolev argument.
+%endchoice A1
 \end{proof}
 
 Figure~\ref{fig:circular_equilibria} shows the four circles of Table~\ref{tab:test1} to one scale, with the outcome of the two criteria at $\alpha_{\mathrm{ex}} = 0$. Figure~\ref{fig:fourier_modes} shows, on the circle with $Lk = 0$, the moves that cost no energy and an example from each of the three blocks.
@@ -82,6 +126,10 @@ Figure~\ref{fig:circular_equilibria} shows the four circles of Table~\ref{tab:te
 \label{rem:window}
 In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$), $Lk = 2$ is Michell-unstable whenever $\alpha_\theta = \alpha_K$ since $2 > \sqrt{3}$. At finite $\lambda$, however, the coupling~\eqref{eq:circ_eq} depresses $r_0^2$ and softens the effective twist stiffness $\alpha_\theta r_0^2$. For $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\alpha_{\mathrm{ex}} = 0$, this creates a genuine re-entrant stability window $\pv{lk2_low_4} < \lambda < \pv{lk2_high_4}$
 in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations, and above which its $n = 2$ bending mode is unstable. The criteria concern the second variation alone: they say when a circle loses linear stability, not which shape replaces it. For the classical twisted elastic ring the loss of stability can be abrupt rather than gradual, and when several bending modes are unstable at once the shape that appears follows the mode that grows fastest, which need not be the first to lose stability \cite{Goriely2006}. Which mode grows fastest depends on a law of motion, which $F_C$ does not fix (Section~\ref{sec:obs_dynamics}).
+%choice A1 original
+%choice A1 proposed
+The first endpoint has a neutral amplitude mode and the second a neutral bending mode. Positive repulsion leaves the lower threshold fixed and raises the upper threshold. For $\alpha_{\mathrm{ex}}\ge\pv{sb_threshold_5}$ there is no upper loss of quadratic positivity at finite $\lambda$; Appendix~\ref{app:variation} proves both statements. This is a static criterion.
+%endchoice A1
 \end{remark}
 
 Figure~\ref{fig:window} plots the margins of the criteria~\eqref{eq:eckhaus} and~\eqref{eq:michell} against $\lambda$ for the circle with $Lk = 2$, with the window of Remark~\ref{rem:window} shaded.
@@ -105,8 +153,13 @@ Figure~\ref{fig:two_instabilities} shows the circle with $Lk = 2$ below, inside 
 \begin{plainwords}
 A flat round loop whose arrow winds round it a whole number of times is a balanced shape (Figure~\ref{fig:circular_equilibria}), and Theorem~\ref{thm:eckhaus_michell} gives its radius and the arrow's size by a formula. To find out whether such a ring is stable, the paper nudges it in every possible way and checks whether the energy always goes up. The nudges fall into separate groups that do not affect one another: changes in the arrow's size, and bendings of the loop (Figure~\ref{fig:fourier_modes}). Each group gives one simple test.
 
+%choice A1 original
 At the settings used in this paper, rings whose arrow winds once or not at all pass both tests, while rings whose arrow winds two or three times fail the bending test and would buckle, though the test does not say what shape they would buckle into.
 A ring whose arrow winds twice is stable only for a middle range of the setting $\lambda$, the stiffness of the arrow's size, as Figure~\ref{fig:window} shows; Figure~\ref{fig:two_instabilities} shows how it would give way on either side of that range. The tests are exact when the cost that keeps the loop from passing through itself is switched off; with it switched on they still guarantee stability, but they might miss some rings that are stable.
+%choice A1 proposed
+At the settings used in this paper, rings whose arrow winds once or not at all pass both tests, while rings whose arrow winds two or three times fail the bending test and would buckle, though the test does not say what shape they would buckle into.
+A ring whose arrow winds twice is stable only for a middle range of the setting $\lambda$, the stiffness of the arrow's size, as Figure~\ref{fig:window} shows; Figure~\ref{fig:two_instabilities} shows how it would give way on either side of that range. With the cost that keeps the loop from passing through itself switched off, the tests are exact. Switching it on raises the upper end of that range, and once it is strong enough the upper end disappears. These tests say how energy changes to second order. They do not say how the loop moves.
+%endchoice A1
 \end{plainwords}
 
 \FloatBarrier

@@ -347,6 +347,10 @@
     "format": "raw",
     "from": "params:static_barrier.json:sqrt10_lo"
   },
+  "sb_threshold_5": {
+    "format": "f5",
+    "from": "results:static_barrier.json:repulsion_threshold"
+  },
   "sb_upper": {
     "format": "ceil6",
     "from": "results:static_barrier.json:barrier.upper"
