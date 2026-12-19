@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Recorded (19 December 2026): a review of the pictures the author supplied
+
+- `docs/reviews/2026-12-19-uploaded-pictures.md` reviews the sixteen pictures the author supplied on 19 December 2026 (infographics made with an AI image tool and photographs of a spinning ribbon toy) and his question whether spinning, twisted and caged strings might bear on unusual results at CERN, with the literature on rotating and twisted elastic filaments and on helical and overlapping colour strings at colliders. It finds no new result for the paper and no link to collider data that the paper could claim, and lists candidate sources for the criteria of Michell, Zajac and Eckhaus, which the paper names without citing. `docs/decisions-for-james.md`, the README and the wiki's page “Open decisions” record the one question it leaves for him. Nothing in the paper changes.
+
 ### Recorded (19 December 2026): the captions approved, and the facts for the AI statement
 
 - The author approved the captions of all twenty-two figures, their pointers and the two narrowed sentences of Section 6 as they stand. With the captions settled, no figure or table needs a landscape page. He gave the facts for the generative-AI statement, and its draft follows them. `docs/decisions-for-james.md`, the README and the wiki's page “Open decisions” say so. Nothing in the paper changes.
