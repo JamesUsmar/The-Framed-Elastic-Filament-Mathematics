@@ -7,21 +7,9 @@
     "format": "sci2",
     "from": "params:quoted.json:C_R_Lk1"
   },
-  "E0_4": {
-    "format": "f4",
-    "from": "results:barrier.json:lower_bound.E0"
-  },
-  "E1_4": {
-    "format": "f4",
-    "from": "results:circle.json:table1.1.E"
-  },
   "L_cutoff": {
     "format": "g",
     "from": "params:model.json:L_cutoff"
-  },
-  "R1_4": {
-    "format": "f4",
-    "from": "results:circle.json:table1.1.R"
   },
   "alpha": {
     "format": "g",
@@ -31,25 +19,9 @@
     "format": "raw",
     "from": "params:quoted.json:audit_script_sha256_prefix"
   },
-  "barrier_cutoff_3": {
-    "format": "floor3",
-    "from": "results:barrier.json:lower_bound.barrier_cutoff"
-  },
-  "barrier_cutoff_4": {
-    "format": "floor4",
-    "from": "results:barrier.json:lower_bound.barrier_cutoff"
-  },
   "barrier_cutoff_5": {
     "format": "floor5",
     "from": "results:barrier.json:lower_bound.barrier_cutoff"
-  },
-  "barrier_optimum_3": {
-    "format": "floor3",
-    "from": "results:barrier.json:lower_bound.barrier_optimum"
-  },
-  "barrier_optimum_4": {
-    "format": "floor4",
-    "from": "results:barrier.json:lower_bound.barrier_optimum"
   },
   "barrier_optimum_5": {
     "format": "floor5",
@@ -63,25 +35,9 @@
     "format": "ceil2",
     "from": "results:circle.json:fixed_modulus_limit.c1"
   },
-  "case1_3": {
-    "format": "floor3",
-    "from": "results:barrier.json:lower_bound.case1"
-  },
-  "case2_3": {
-    "format": "floor3",
-    "from": "results:barrier.json:lower_bound.case2"
-  },
-  "case3_4": {
-    "format": "floor4",
-    "from": "results:barrier.json:lower_bound.case3"
-  },
   "case3_5": {
     "format": "floor5",
     "from": "results:barrier.json:lower_bound.case3"
-  },
-  "case3_r_4": {
-    "format": "f4",
-    "from": "results:barrier.json:lower_bound.case3_r"
   },
   "chord_arc_circle": {
     "format": "f4",
@@ -183,10 +139,6 @@
     "format": "f4",
     "from": "results:minimality.json:1.least_ratio"
   },
-  "optimum_4": {
-    "format": "floor4",
-    "from": "results:barrier.json:lower_bound.optimum"
-  },
   "optimum_5": {
     "format": "floor5",
     "from": "results:barrier.json:lower_bound.optimum"
@@ -199,10 +151,6 @@
     "format": "raw",
     "from": "paper:manifest.json:date_printed"
   },
-  "r01_4": {
-    "format": "f4",
-    "from": "results:circle.json:table1.1.r0"
-  },
   "rho_c": {
     "format": "g",
     "from": "params:model.json:rho_c"
@@ -210,14 +158,6 @@
   "saddle_R_5": {
     "format": "f5",
     "from": "results:barrier.json:saddle.radius"
-  },
-  "saddle_barrier_3": {
-    "format": "f3",
-    "from": "results:barrier.json:saddle.barrier"
-  },
-  "saddle_barrier_4": {
-    "format": "f4",
-    "from": "results:barrier.json:saddle.barrier"
   },
   "saddle_barrier_5": {
     "format": "f5",
@@ -234,10 +174,6 @@
   "saddle_count_zero": {
     "format": "int",
     "from": "results:barrier.json:saddle.count_zero"
-  },
-  "saddle_excess_4": {
-    "format": "f4",
-    "from": "results:barrier.json:saddle.excess"
   },
   "saddle_excess_5": {
     "format": "f5",
