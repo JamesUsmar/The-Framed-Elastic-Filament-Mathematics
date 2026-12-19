@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed (19 December 2026): a heading parted from its text, and the PDF built on the PC
+
+- The heading of Section 4.3 stood alone at the foot of page 14. A subsection's heading now asks for eleven lines of room, up from eight, so that the heading and the opening lines of a theorem that follows it stay together.
+- The build stops if a numbered heading is the last line of its page (`stranded_headings` in `filament/latex.py`, with `pdftotext` when present); a test makes it fail.
+- `docs/local-pc.md` records that the PDF builds on the author's PC and gives the command.
+
 ### Changed (19 December 2026): the title page's date and ORCID link, and the abstract in the third person for the author's sign-off
 
 - The title page printed 10 December 2026, the date of the text the author supplied, which `paper/manifest.json` had kept through every change since, and the PDF recorded the same day as its own. On his question of 19 December 2026 (“why is the date wrong?”) it prints 19 December 2026, and the dates the PDF records are taken from the date the title page prints. A new check, “date”, stops the build when that date is older than the newest change recorded here or answer recorded in `registers/decisions.csv`; a test makes it fail, and another holds the PDF's dates to the title page.

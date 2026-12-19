@@ -22,6 +22,10 @@ and every Blender render of a figure, draft or final, is made there. A session i
 
 Blender's Python environment, Python 3.13 with the packages of `requirements-render.txt`, is kept outside OneDrive, in `%LOCALAPPDATA%\filament-render\venv`.
 
+## Building the PDF
+
+The PDF builds on the PC since 19 December 2026, with MiKTeX and Strawberry Perl, in about 12 seconds. `docs/local-pc.md` gives the command, which uses the environment's Python.
+
 ## Rendering
 
 The figures' lettering is Nimbus Sans, which the PC needs installed for the current user. A draft is made with `FILAMENT_RENDER=draft` and goes to `build/drafts/`; a final picture, 2000 pixels wide with 256 samples, takes minutes on the processor, or much less on the graphics card with `FILAMENT_DEVICE=GPU`, and writes the picture, its Blender file, which keeps no path of the machine, and its record beside the script. A figure stops, and writes nothing, if its words touch a model or a line drawn over it: by the author's rule of 17 December 2026, words stand in clear space with no outline behind them. Then `python -m filament check` and `python -m pytest` run, and the work goes to GitHub by a pull request.
