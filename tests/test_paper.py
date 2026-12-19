@@ -32,28 +32,27 @@ def test_build_default_is_the_proposed_wording():
     Michell 1890, which has no DOI, by a link to its scan, and C5 his sign-off of the abstract in the third person.
     """
     rows = assemble.decisions()
-    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"A1", "A2", "A3", "F15", "F16"}
-    assert rows["A1"]["build_default"] == rows["A2"]["build_default"] == "original"  # the review's barrier waits for the author's decision
+    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"A4", "F15", "F16"}
     assert {k: rows[k]["answer"] for k in ("C2", "C3", "C4", "C5")} == dict.fromkeys(("C2", "C3", "C4", "C5"), "proposed")
     text, _, _ = assemble.assemble()
     assert "hardening into" not in text
     assert "not which shape replaces it" in text and "what shape they would buckle into" in text
     assert "keep their shape while turning steadily about an axis" in text and "\\cite{Wolgemuth2000}" in text
-    assert "Michell criterion \\cite{Michell1890}" in text and "\\scan{https://rcin.org.pl/" in text
+    assert "Michell test \\cite{Michell1890,Goriely2006}" in text and "\\scan{https://rcin.org.pl/" in text
     assert "Variational Existence" in text
-    assert "are strict local minimisers of $F_C$ in $\\mathcal{D}_F$, modulo rigid motions" in text
+    assert "is a strict local minimiser of $F_C$ in $\\mathcal{D}_F$ modulo $SE(3)" in text
     assert "linearly stable local minimisers" not in text and "linearly stable critical points" not in text
     assert ("\\newcommand{\\papertitlehead}{Topological Metastability and Variational Existence}\n"
             "\\newcommand{\\papertitletail}{for a Framed Filament}") in text
     assert "Abelian--Higgs Framed Filament" not in text and "papersubtitle" not in text
     assert "ORCID iD: \\href{https://orcid.org/0009-0001-2491-1066}" in text
     assert "this is a modelling choice" in text
-    assert ("settle existence, the stability of circular states and a lower bound on the energy barrier between them for $F_C$"
+    assert ("the circular quadratic tests and two bounds on the static cost of unwinding for $F_C$"
             in text)
     assert "Variational Closure" not in text and "close the static variational core" not in text
-    assert {k: rows[k]["answer"] for k in [f"W{i}" for i in range(1, 12)]} == dict.fromkeys([f"W{i}" for i in range(1, 12)], "proposed")
+    assert {k: rows[k]["answer"] for k in [f"W{i}" for i in range(1, 15)]} == dict.fromkeys([f"W{i}" for i in range(1, 15)], "proposed")
     assert "Two whole numbers" not in text and "cannot drop suddenly" not in text and "for a long time" not in text
-    assert "the energy of the limiting shape cannot be higher" in text and "block reduction that keeps signs" in text
+    assert "the energy of the limiting shape cannot be higher" in text and "preserving the counts of positive, negative and zero directions" in text
     assert "total angle $2\\pi k/N$" in text and "``metastable'' means only" in text
     assert rows["C6"]["answer"] == "proposed" and "stands for \\emph{constrained}" in text
     abstract = text.split("\\begin{minipage}{\\textwidth}", 1)[1].split("\\end{minipage}", 1)[0]

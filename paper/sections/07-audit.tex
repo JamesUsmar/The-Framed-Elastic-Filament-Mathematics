@@ -25,18 +25,19 @@ $3$ & $\pv{t1_R_3}$ & $\pv{t1_r0_3}$ & $\pv{t1_E_3}$ & $\pv{t1_schur_3}$ & \pv{t
 
 \begin{table}[!htbp]
 \centering
-\caption{Tests 2--4: Eckhaus--Michell stability windows, Theorem~\ref{thm:barrier} barrier sandwich at $\lambda = \pv{lambda}$, and Proposition~\ref{prop:cauchy} $W^{2,2}$ Cauchy certificates ($\rho_c = \pv{rho_c}$, fixed-modulus limit $\lambda \to \infty$, conditional on the value of $M(\rho_c)$ used by the script). Window edges are exact solutions of~\eqref{eq:eckhaus}, \eqref{eq:michell} and $\mathrm{disc} = 0$, rounded.}
+\caption{Tests 2--4: Eckhaus--Michell stability windows, Theorem~\ref{thm:barrier} at $\lambda = \pv{lambda}$ (its proved interval, with weaker numerical comparisons and the circular saddle shown only as illustrations), and Proposition~\ref{prop:cauchy} $W^{2,2}$ Cauchy certificates ($\rho_c = \pv{rho_c}$, fixed-modulus limit $\lambda \to \infty$, conditional on the value of $M(\rho_c)$ used by the script). Window edges are exact solutions of~\eqref{eq:eckhaus}, \eqref{eq:michell} and $\mathrm{disc} = 0$, rounded.}
 \label{tab:summary}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
 \toprule
 Audit Item & Verified Result \\
 \midrule
 $Lk = 1$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk1}$; stable $\lambda > \pv{stable_lk1_3}$ \\
-$Lk = 2$ re-entrant window (Test 2) & Exists $\lambda > \pv{exists_lk2}$; stable $\pv{lk2_low_3} < \lambda < \pv{lk2_high_3}$ ($r_0 = \pv{lk2_r0_quoted}$ at $\lambda = \pv{lambda_quoted_r0}$) \\
+$Lk = 2$ re-entrant window (Test 2) & Exists $\lambda > \pv{exists_lk2}$; stable $529/134 < \lambda < 4(11+7\sqrt3)/13$, that is $\pv{lk2_low_3} < \lambda < \pv{lk2_high_3}$ ($r_0 = \pv{lk2_r0_quoted}$ at $\lambda = \pv{lambda_quoted_r0}$) \\
 $Lk = 3$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk3}$; no stable circular window on $[\pv{scan_low}, \pv{scan_high}]$ \\
-3D lower bound, $L_c = \pv{L_cutoff}$ (Test 3) & $F_C - E_0 \ge \pv{case3_5}$ ($\Delta F \ge \pv{barrier_cutoff_5}$ above $E_1$) \\
-3D lower bound, numerically optimised (Test 3) & $F_C - E_0 \ge \pv{optimum_5}$ ($\Delta F \ge \pv{barrier_optimum_5}$ above $E_1$, at $L = \pv{optimum_L_4}$) \\
-Circular saddle (Test 3) & $F_C - E_0 = \pv{saddle_excess_5}$ ($\Delta F = \pv{saddle_barrier_5}$); $R_{\mathrm{sad}} = \pv{saddle_R_5}$, $\min|v| = \pv{saddle_min_modulus_5}$ \\
+Static barrier (Test 3) & $\pv{sb_lower} < \Delta F_\sigma < \pv{sb_upper}$ by~\eqref{eq:staticbarrier} \\
+Cutoff comparison, $L_c = \pv{L_cutoff}$ (Test 3) & $F_C - E_0 \ge \pv{case3_5}$ ($\Delta F \ge \pv{barrier_cutoff_5}$ above $E_1$) \\
+Length optimisation, weaker comparison (Test 3) & $F_C - E_0 \ge \pv{optimum_5}$ ($\Delta F \ge \pv{barrier_optimum_5}$ above $E_1$, at $L = \pv{optimum_L_4}$) \\
+Circular saddle, numerical (Test 3) & $F_C - E_0 = \pv{saddle_excess_5}$ and $F_C - E_1 = \pv{saddle_barrier_5}$ at the computed saddle; $R_{\mathrm{sad}} = \pv{saddle_R_5}$, $\min|v| = \pv{saddle_min_modulus_5}$ \\
 Saddle Morse index among circular states (Test 3) & $\|\nabla F\|_\infty = \pv{saddle_grad_residual}$; $\pv{saddle_count_negative}$~neg.\ ($\pv{saddle_negative_4}$), $\pv{saddle_count_zero}$~zero ($\pv{saddle_zero_eigenvalue}$), $\pv{saddle_count_positive}$~pos. \\
 Cauchy est., $Lk = 0$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_0}$, $C_R = \pv{C_R_0}$, $\epsilon = \pv{eps_0}$, $\lambda_{\mathrm{loc}} = \pv{loc_0}$ \\
 Cauchy est., $Lk = \pm 1$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_1}$, $C_R = \pv{C_R_1}$, $\epsilon = \pv{eps_1}$, $\lambda_{\mathrm{loc}} = \pv{loc_1}$ \\
@@ -46,11 +47,9 @@ Cauchy est., $Lk = \pm 1$ (Test 4) & $\lambda_{\mathrm{sur}} = \pv{sur_1}$, $C_R
 
 \FloatBarrier
 \begin{plainwords}
-The formulas of Section~\ref{sec:stability} were checked by computer at the paper's settings, and every number in the two tables can be worked out again by running the same calculations. The checks support the formulas at those settings; they are not a proof for every setting, and the two constants written $C_R$ depend on the bound that Proposition~\ref{prop:cauchy} assumes.
+The formulas of Section~\ref{sec:stability} were checked by computer at the paper's settings, and the numbers in the two tables can be worked out again by running the same calculations, except the quoted residuals and the two constants written $C_R$. The checks support the formulas at those settings; they are not a proof for every setting, and the constants $C_R$ depend on the extension and the bound that Proposition~\ref{prop:cauchy} assumes.
 \end{plainwords}
 \FloatBarrier
-%choice A1 original
-%choice A1 proposed
 \clearpage
 \startappendix
 \section{Proof of the second-variation formula}
@@ -190,9 +189,6 @@ Here $f(15/23)>0$ and $f(1)=5c^2+7\sqrt5\,c/4-1/4$. If $f(1)\ge0$, concavity giv
 \label{eq:var_17}
 \end{equation}
 This number uses real, unit-amplitude Fourier coordinates. A change of coordinates may alter the eigenvalue while preserving its sign.
-%endchoice A1
-%choice A2 original
-%choice A2 proposed
 \clearpage
 \startappendix
 \section{Exact comparison path and arithmetic for the barrier}
@@ -286,4 +282,3 @@ These estimates require neither a stationary trial vertex nor a discretisation o
 Run \texttt{python proofs/review-2026-12-19/checks/run\_all.py} using the pinned dependencies. The program \texttt{certificate.py} checks the inequalities using integer and rational arithmetic. A second calculation, \texttt{alias\_check.py}, uses $|\psi^2|^2$ for the quartic term. The largest absolute frequency is 120, so reduction modulo $X^{127}-1$ recovers the constant term exactly. Seven distinct evaluations determine the polynomial $P(1,z)$ of degree at most six. Four further evaluations use modulus $X^{121}-1$. Any difference in the 28 coefficients rejects the check. A modulus of degree 120 can alias the highest term and is a negative control.
 
 The sign of the lower estimate depends on the field-zero obstruction and the specified costs. The upper estimate needs one explicit admissible path. Allowing general three-dimensional deformations could lower the actual peak relative to this circular construction.
-%endchoice A2

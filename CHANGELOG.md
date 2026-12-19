@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): the review's amendments adopted, and four corrections
+
+- On his answer “All three” (19 December 2026), rows A1, A2 and A3 of `registers/decisions.csv` are decided: the paper carries the static barrier of Theorem 4.4 with its new Appendix A path section, the bending test with self-repulsion of Theorem 4.1 with the second-variation appendix, Remark 4.2's repulsion paragraph, and the abstract and Section 1 wording. The numbers of the old barrier that the paper no longer prints are removed from `paper/values.json`. Table 2 now lists the proved barrier interval first and presents the cutoff and length-optimised estimates as weaker comparisons and the circular saddle as a numerical illustration, not as ΔF.
+- From an independent comment he passed on: “spectral decoupling” becomes “block reduction of the second variation” (W12); Remark 4.2 says the fixed-modulus instability is at α_ex = 0 (W13); Proposition 4.3 states the holomorphic extension as an assumption and the audit's plain words exclude the quoted residuals and C_R from “can be worked out again” (W14). Row A4, open with the proposed wording as the default, writes out the Möbius integral in Definition 2.2.
+- Not changed, and held: the chord–arc and homogeneous-Hessian normalisation points, the audit script's reproducibility claim (F15, F16), the related-work section, the new references and any move of Sections 5 and 6 into annexes.
+
 ### Added (19 December 2026): the abstract and Section 1 for the review's results, as an open choice (row A3)
 
 - Row A3 of `registers/decisions.csv` holds, beside the signed-off abstract, a proposed second and third paragraph that state the proposed window, the repulsion threshold and the barrier interval, and the matching sentence of Section 1. Numbers come from `results/static_barrier.json`. It is true only if A1 and A2 are both adopted. The build default is the original. Not included: the review's rewrite of the audit paragraph and its Table 2 rows, which depend on the audit script (F15, F16).

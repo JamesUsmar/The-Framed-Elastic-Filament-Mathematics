@@ -35,10 +35,10 @@ def test_the_interval_and_window_the_proposal_prints():
     assert 0.0567 < data["repulsion_threshold"] < 0.0568
 
 
-def test_the_proposal_is_not_in_the_default_build_and_is_in_the_proposed_one():
-    default, _, _ = assemble.assemble()
-    proposed, _, _ = assemble.assemble({"A2": "proposed"})
-    assert "app:path" not in default and "app:path" in proposed
+def test_the_adopted_barrier_is_in_the_paper():
+    text, _, _ = assemble.assemble()
+    assert "app:path" in text and "app:variation" in text and "Static barrier for unwinding" in text
+    assert "1.6419" in text and "2.447613" in text
 
 
 def test_a_missing_or_failing_certificate_stops_the_computation(monkeypatch, tmp_path):
