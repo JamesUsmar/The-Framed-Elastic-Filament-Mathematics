@@ -199,14 +199,6 @@
     "format": "raw",
     "from": "paper:manifest.json:date_printed"
   },
-  "path_m_first": {
-    "format": "g",
-    "from": "results:barrier.json:saddle.path_m.0"
-  },
-  "path_top_m": {
-    "format": "f2",
-    "from": "results:barrier.json:saddle.path_top_m"
-  },
   "r01_4": {
     "format": "f4",
     "from": "results:circle.json:table1.1.r0"

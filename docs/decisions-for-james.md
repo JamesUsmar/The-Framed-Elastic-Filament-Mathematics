@@ -128,7 +128,16 @@ Proposition 5.1 would say “… a power of Δ², which generates the centre of 
 | Current | … F_C is coercive on the constant-speed slice of W^{2,2}(S¹; ℝ³) × W^{1,2}(S¹; ℝ³), weakly lower semicontinuous, and attains a global minimiser … |
 | Proposed | … F_C is coercive on the constant-speed slice of W^{2,2}(S¹; ℝ³) × W^{1,2}(S¹; ℝ³) with γ(0) = 0, weakly lower semicontinuous, and attains a global minimiser … |
 
-The recommendation for questions 2 to 4 was the proposed wording, which he chose, and for question 1 to keep the corrected caption; the choice of question 1, to replot Figure 13 on the path of Figure 12, stays open.
+The recommendation for questions 2 to 4 was the proposed wording, which he chose, and for question 1 to keep the corrected caption. On 18 December 2026 he answered “All” to a set of choices that included replotting Figure 13 on the path of Figure 12, and it was done: Figure 13 now plots the energy along the two curves of steepest descent from the saddle, from Lk = 1 over the saddle to Lk = 0, with the part on which ψ winds once in blue, the part on which it does not in orange, and a dot where v vanishes. Its caption and the sentence of Section 4.3 that points to it are Claude's and wait on his reading:
+
+| | Wording |
+| --- | --- |
+| Caption, before | … planar circular states on one path towards the circular saddle of Theorem 4.4, not the path of Figure 12: with the normal field held at ψ(0) = m, each state is found by lowering the energy from the state before, … |
+| Caption, now | … the planar circular states on the path of Figure 12, the two curves of steepest descent from the circular saddle of Theorem 4.4, from the circle with Lk = 1 over the saddle to the circle with Lk = 0, … The field ψ winds once up to the dot, where v vanishes at one point, and not at all beyond it. Level lines give … |
+| Pointer, before | Figure 13 plots the energy of computed circular states that lead up to the circular saddle, … |
+| Pointer, now | Figure 13 plots the energy along the same path, … |
+
+The head of the script of Figure 12 still describes the old Figure 13; it is corrected when Figure 12 is next rendered on the PC, since a change to its script marks the picture out of date. Whether the path is the one that the audit script computed for Section 7 is not checked.
 
 Not proposed, and not in the paper: the review's suggestion that the Möbius energy adds (2π²/3) α_ex (n³ − n) to the bending blocks (checked by quadrature for n = 2, 3, 4; the argument in function spaces and the preprint it cites were not checked); its stronger lower bound 1.6413 (not checked); and four works of earlier research it says the paper should cite (not opened; the bibliography is yours).
 

@@ -2,7 +2,7 @@
   "figure": "fig13_phase_slip_barrier",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig13_phase_slip_barrier.py": "57b654e968d7ee97984fa76a84b802e42f1d585c1f8a46278539c421a1366b6e",
+    "figures/fig13_phase_slip_barrier.py": "cb2bd9d8ebbcc3ecaa3cf7f0f1dc81b7926fc3ddd18c9120a118f29f525038e2",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
     "results/barrier.json": "7c3b0e37fed31723001a8fa674ecc1c87536331d4a17a4612484841fb9553b70"
   },

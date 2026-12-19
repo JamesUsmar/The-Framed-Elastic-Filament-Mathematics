@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): Figure 13 on the path of Figure 12
+
+- On the author's answer of 18 December 2026 (“All”), Figure 13 plots the energy along the path of steepest descent that Figure 12 draws, from the circle with Lk = 1 over the circular saddle to the circle with Lk = 0, with the two lower bounds and the saddle of Theorem 4.4. Its script stops if the two curves do not meet at the saddle, do not end at their circles, rise away from the saddle, or change winding other than once. Its caption and the sentence of Section 4.3 that points to it are rewritten to match and wait on his reading; the two values that named the old path's range of m are no longer used and are removed from `paper/values.json`.
+
+### Changed (17 December 2026, night): the lettering of the figures
 ### Changed (18 December 2026): what a final check of the figures found
 
 - A final check of the eighteen final pictures and of every page of the PDF, by four sub-sessions that looked and four that tried to refute what the first four found, confirmed the faults below, which are corrected, and the wordings and the older blemishes that `docs/decisions-for-james.md` lists. A second check, by four more sub-sessions, of the pictures made again and of the PDF built from them, confirmed each correction; it also found that Figure 10's note ran across the edge of the window and that Figure 15 drew the slice in the orange of v, both corrected below, and statements of these notes that were wrong or incomplete, which are corrected.
