@@ -179,6 +179,14 @@ On the night of 17 to 18 December 2026 the eighteen rendered figures were made a
 
 Left for the next change to the figures, since none is a question of wording: Figure 14's clear plate shows a dark broken line along its edge, and in Figure 17 the grey arrow of the turn hides the front side of the square of four strands, because the arrow is drawn at the radius of the strands, both there before the final pictures; Figure 3's key, taller in the final pictures, moved what follows it, so that Figure 14 prints two pages after the page that first mentions it and pages 8, 20 and 25 end about a sixth, a sixth and a quarter empty, because the paragraph in plain words that follows does not fit and is not split; in Figure 18 the white end of the leader runs beside the barb of the upper arrowhead; the name of the tangent T in Figure 2 stands about twice as far from its arrow as the other names stand from theirs, which a thin leader would mend; and `figures/studio.py` writes a figure's picture before it saves the Blender file and reads it back for paths of the machine, so a figure that this guard stops keeps its new picture and loses its Blender file, which `test_every_figure_has_its_three_files` then reports, though the studio's account says that a guard that stops writes nothing. The paper's own Claude Project takes these over with the figures.
 
+## Answered on 19 December 2026
+
+**The captions.** James read a pack that set each of the twenty-two figures beside its caption and every sentence that points to it, with the two sentences of Section 6's paragraph in plain words before and after their narrowing of 17 December (`docs/drafts/2026-12-18/figure-captions-for-reading.pdf`). Asked on a decision card “Approve the figure captions and the two Section 6 sentences as they stand?”, he chose “Approve all as they stand”. The card did not put the six wordings of 18 December to him, three of which touch the captions of Figures 11, 16 and 19; they stay open, and the paper keeps its present words.
+
+**Landscape pages.** With the captions settled, every figure and table was looked at in the PDF built that day. Each fits the upright measure with its lettering legible, and the log reports no overfull box, so no page needs to be landscape (clause H23 stays “nothing to judge”).
+
+**The generative-AI statement, three facts.** For the draft of the Declarations he said: name the latest Claude model where model names are commonly cited, otherwise “Anthropic Claude”; Grammarly (Superhuman) and OpenAI's ChatGPT were also used, at no particular date; and the AI-generated review of 16 December 2026 is not to be mentioned, being part of the iterative development, with the use of ChatGPT covered by the statement. The draft in `docs/drafts/2026-12-18/` follows; the statement is still his to sign off.
+
 ## Later, and yours
 
 - **A DOI** for the paper. `paper/manifest.json` has `"doi": null`; the title page prints it once it is set.

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Recorded (19 December 2026): the captions approved, and the facts for the AI statement
+
+- The author approved the captions of all twenty-two figures, their pointers and the two narrowed sentences of Section 6 as they stand. With the captions settled, no figure or table needs a landscape page. He gave the facts for the generative-AI statement, and its draft follows them. `docs/decisions-for-james.md`, the README and the wiki's page “Open decisions” say so. Nothing in the paper changes.
+
 ### Changed (19 December 2026): Figure 13 on the path of Figure 12
 
 - On the author's answer of 18 December 2026 (“All”), Figure 13 plots the energy along the path of steepest descent that Figure 12 draws, from the circle with Lk = 1 over the circular saddle to the circle with Lk = 0, with the two lower bounds and the saddle of Theorem 4.4. Its script stops if the two curves do not meet at the saddle, do not end at their circles, rise away from the saddle, or change winding other than once. Its caption and the sentence of Section 4.3 that points to it are rewritten to match and wait on his reading; the two values that named the old path's range of m are no longer used and are removed from `paper/values.json`.
