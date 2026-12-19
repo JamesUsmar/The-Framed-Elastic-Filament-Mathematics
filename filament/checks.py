@@ -150,6 +150,9 @@ def check_references() -> list[str]:
 
     Every alternative of every choice counts, so an entry cited only in a wording still to be decided is checked
     too; the lines that mark the choices are dropped first, so that a marker after an entry is not read as its text.
+    An entry ends with its DOI, ``\\doi{...}``, resolved at doi.org as the register records; or, for a work with no
+    DOI and only by the author's decision recorded in the register's ``doi_check`` with the address, with a link to
+    a scan of it, ``\\scan{...}``.
     """
     text = re.sub(r"^%(choice|endchoice) .*\n?", "", "".join(_parts().values()), flags=re.M)
     with open(REGISTERS / "references.csv", newline="", encoding="utf-8") as handle:
@@ -162,13 +165,17 @@ def check_references() -> list[str]:
     problems += [f"the entry {k} is never cited" for k in sorted(set(entries) - cited)]
     for key, body in entries.items():
         doi = re.findall(r"\\doi\{([^}]*)\}\s*$", body.strip())
+        scan = re.findall(r"\\scan\{([^}]*)\}\s*$", body.strip())
         row = register.get(key)
-        if not doi:
+        if not doi and not scan:
             problems.append(f"the entry {key} does not end with \\doi{{...}}")
         elif row is None:
             problems.append(f"the entry {key} is not in registers/references.csv")
-        elif row["doi"] != doi[0] or "doi.org" not in row["doi_check"]:
+        elif doi and (row["doi"] != doi[0] or "doi.org" not in row["doi_check"]):
             problems.append(f"the DOI of {key} is not the one registers/references.csv records as resolving")
+        elif scan and (row["doi"] or scan[0] not in row["doi_check"] or "author's decision" not in row["doi_check"]):
+            problems.append(f"the entry {key} links a scan, and registers/references.csv does not record the "
+                            f"author's decision to link that scan in place of a DOI")
     return problems
 
 

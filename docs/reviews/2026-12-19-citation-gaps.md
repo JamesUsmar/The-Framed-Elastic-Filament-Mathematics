@@ -51,6 +51,8 @@ The four pages (181–184) were read from the page images of the scan at RCIN (h
 
 ## 4. The wordings for sign-off
 
+James signed off both wordings as written later the same day, and chose to cite Michell 1890 beside Goriely 2006 by a link to its scan; Section 6.2 then cited Cirel'son 1980, read that day, for the quantum value 2√2.
+
 **C2, Remark 4.2 (the re-entrant window).** Original: "in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations before hardening into $n = 2$ buckling at larger $\lambda$." Proposed: "in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations, and above which its $n = 2$ bending mode is unstable. The criteria concern the second variation alone: they say when a circle loses linear stability, not which shape replaces it. For the classical twisted elastic ring the loss of stability can be abrupt rather than gradual, and when several bending modes are unstable at once the shape that appears follows the mode that grows fastest, which need not be the first to lose stability [Goriely 2006]. Which mode grows fastest depends on a law of motion, which $F_C$ does not fix (Section 6.1)."
 
 **C2, the plain words of Section 4.** Original: "…fail the bending test and would buckle." Proposed: "…fail the bending test and would buckle, though the test does not say what shape they would buckle into."

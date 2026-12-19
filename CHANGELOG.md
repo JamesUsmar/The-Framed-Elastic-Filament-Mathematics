@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): the two wordings signed off, Michell 1890 and Cirel'son 1980 cited
+
+- The author signed off both wordings of 19 December 2026 as written (“Sign off all of them as written”): C2, in Remark 4.2 and the plain words of Section 4, says that the criteria of Theorem 4.1 do not say which shape replaces an unstable circle; C3 adds one sentence to Section 6.1 naming steadily turning shapes as open, with Wolgemuth 2000 in the references. Their original wordings are removed from the sources.
+- On the author's decision of that day (“Yes, cite it beside Goriely 2006”, row C4), Theorem 4.1 cites Michell 1890, the original source of the Michell criterion, which has no DOI; its entry ends with a link to the scan it was read from, `\scan{...}`, in place of a DOI. The check “references” accepts such an entry only where `registers/references.csv` records the author's decision with that address, and a test makes it fail.
+- Section 6.2 cites Cirel'son 1980 for the quantum value 2√2 of the CHSH combination, held since the author's answer of 16 December 2026 until a copy was read.
+- `docs/local-pc.md` records that Perl is installed on the PC since 19 December 2026.
+
 ### Changed (19 December 2026): sources for named results, and two wordings for the author's sign-off
 
 - On the author's message of 19 December 2026 (“identify all citation gaps - and add into our paper”), recorded as row C1 of `registers/decisions.csv`, five works are cited where the paper named a result or method without a source, each read before it was cited: Tuckerman and Barkley 1990 for the Eckhaus criterion and Goriely 2006 for the twisted-ring block of Theorem 4.1, O'Hara 1991 for the Möbius energy of Definition 2.2, Johansson 2017 (Arb) for the ball arithmetic of Proposition 4.5, and E, Ren and Vanden-Eijnden 2007 for the string method of Section 7. Their rows in `registers/references.csv` record how each DOI was resolved and what was read. The script of Proposition 4.5 cites Arb at its head. Eleven named results stay without a source until a copy can be read; `docs/reviews/2026-12-19-citation-gaps.md` lists them.
