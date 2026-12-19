@@ -57,7 +57,7 @@ v_s &= (0,\, -Lk,\, -n,\, 0,\, 0,\, 2Lk/r_0,\, -n,\, 0),
 \end{align}
 added to the diagonal radial block $2\pi[\lambda R_* + (\alpha_\theta/R_*)(n^2 - 6Lk^2)]I_2$ and the $4\times 4$ geometric Michell block of order $n$ with effective twist stiffness $\alpha_\theta r_0^2$.
 
-Because the $(d_1, d_2)$ submatrix is invertible for all $n \ge 1$, taking the Schur complement with respect to $(d_1, d_2)$ annihilates $v_c v_c^\top + v_s v_s^\top$ identically. Thus the radial and geometric blocks decouple with zero cross-terms.
+Because the $(d_1, d_2)$ submatrix is invertible for all $n \ge 1$, taking the Schur complement with respect to $(d_1, d_2)$, a block reduction that keeps signs and zero modes but not eigenvalues, annihilates $v_c v_c^\top + v_s v_s^\top$ identically. Thus the radial and geometric blocks decouple with zero cross-terms.
 
 The radial eigenvalue is smallest at $n = 1$, giving~\eqref{eq:eckhaus}. The $2\times 2$ geometric block at order $n$ has determinant proportional to $\alpha_K^2(n^2 - 1) - \alpha_\theta^2 r_0^4 Lk^2$; at $n = 1$ all four geometric modes are exact rigid-motion zero modes, while for $n \ge 2$ positivity is controlled by $n = 2$, giving~\eqref{eq:michell}.
 \end{proof}
@@ -80,7 +80,7 @@ Figure~\ref{fig:circular_equilibria} shows the four circles of Table~\ref{tab:te
 
 \begin{remark}[Re-entrant $Lk = 2$ stability window]
 \label{rem:window}
-In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$), $Lk = 2$ is Michell-unstable whenever $\alpha_\theta = \alpha_K$ since $2 > \sqrt{3}$. At finite $\lambda$, however, the coupling~\eqref{eq:circ_eq} depresses $r_0^2$ and softens the effective twist stiffness $\alpha_\theta r_0^2$. For $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, this creates a genuine re-entrant stability window $\pv{lk2_low_4} < \lambda < \pv{lk2_high_4}$
+In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$), $Lk = 2$ is Michell-unstable whenever $\alpha_\theta = \alpha_K$ since $2 > \sqrt{3}$. At finite $\lambda$, however, the coupling~\eqref{eq:circ_eq} depresses $r_0^2$ and softens the effective twist stiffness $\alpha_\theta r_0^2$. For $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\alpha_{\mathrm{ex}} = 0$, this creates a genuine re-entrant stability window $\pv{lk2_low_4} < \lambda < \pv{lk2_high_4}$
 in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations, and above which its $n = 2$ bending mode is unstable. The criteria concern the second variation alone: they say when a circle loses linear stability, not which shape replaces it. For the classical twisted elastic ring the loss of stability can be abrupt rather than gradual, and when several bending modes are unstable at once the shape that appears follows the mode that grows fastest, which need not be the first to lose stability \cite{Goriely2006}. Which mode grows fastest depends on a law of motion, which $F_C$ does not fix (Section~\ref{sec:obs_dynamics}).
 \end{remark}
 
@@ -133,7 +133,7 @@ A_n^2 &:= \tfrac12(a_n^2 + a_n'^2), & B_n^2 &:= \tfrac12(b_n^2 + b_n'^2),
 and the explicit chart $\Xi(\xi)(\phi) = R_*((1+\tilde{u})\cos\phi, (1+\tilde{u})\sin\phi, \tilde{w})$.
 %endchoice F15
 
-\begin{proposition}[Holomorphic Cauchy $W^{2,2}$ stability certificate]
+\begin{proposition}[Holomorphic Cauchy $W^{2,2}$ stability estimate, conditional on a bound]
 \label{prop:cauchy}
 %choice F16 original
 On $\mathcal{H}_\perp$, the exact $W^{2,2}$ coercivity constant of $D^2(E \circ \Xi)(0)$ is attained at $n = 2$:
@@ -148,7 +148,7 @@ Moreover, $E \circ \Xi$ extends holomorphically to the complexified ball $\|\zet
 \|D^2(E\circ\Xi)(\xi) - D^2(E\circ\Xi)(0)\|_{\mathcal{L}(\mathcal{H}_\perp)} \le C_R \|\xi\|_{\mathcal{H}}, \qquad
 C_R := \frac{27\,M(\rho_c)}{2(\rho_c - \epsilon_0)^3}.
 \end{equation}
-Consequently, for $\epsilon = \min(\epsilon_0, \lambda_{\mathrm{sur}}/(2C_R))$, $X_*^{(Lk)}$ is the unique strict minimiser of $F_{\mathrm{ring}}$ in $B_\epsilon(0) \subset \mathcal{H}_\perp$ with $\lambda_{\mathrm{loc}} = \lambda_{\mathrm{sur}} - C_R\epsilon \ge \frac{1}{2}\lambda_{\mathrm{sur}} > 0$ and guaranteed chord--arc embeddedness $\delta_{\mathrm{emb}}(\Xi(\xi)) \ge 2/\pi - (c_0 + c_1)\epsilon > 0$.
+Consequently, for $\epsilon = \min(\epsilon_0, \lambda_{\mathrm{sur}}/(2C_R))$, $X_*^{(Lk)}$ is the unique strict minimiser of $F_{\mathrm{ring}}$, modulo constant rotations of the normal field, in $B_\epsilon(0) \subset \mathcal{H}_\perp$ with $\lambda_{\mathrm{loc}} = \lambda_{\mathrm{sur}} - C_R\epsilon \ge \frac{1}{2}\lambda_{\mathrm{sur}} > 0$ and guaranteed chord--arc embeddedness $\delta_{\mathrm{emb}}(\Xi(\xi)) \ge 2/\pi - (c_0 + c_1)\epsilon > 0$.
 \end{proposition}
 
 \begin{proof}[Sketch of proof]
@@ -167,7 +167,7 @@ Fix $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$,
 \begin{equation}
 \sup_{t \in [0,1]} F_C[\gamma_t, v_t] - F_C[X_*^{(\pm 1)}] \ge \pv{barrier_cutoff_4} > 0,
 \end{equation}
-and $\ge \pv{barrier_optimum_4}$ after a numerical minimisation over the length $L$,
+that is, the barrier $\Delta F$, the infimum over all such paths of $\sup_t F_C[\gamma_t, v_t] - F_C[X_*^{(\pm 1)}]$, is at least $\pv{barrier_cutoff_4}$, and $\Delta F \ge \pv{barrier_optimum_4}$ after a numerical minimisation over the length $L$,
 while a numerically computed finite-energy circular phase-slip path has peak energy $\pv{saddle_barrier_4}$ above $X_*^{(\pm 1)}$.
 \end{theorem}
 
@@ -224,7 +224,7 @@ Figure~\ref{fig:phase_slip_states} shows six planar circular states on one path 
 \begin{plainwords}
 In a simpler limit, where the arrow's size is held fixed at one, Proposition~\ref{prop:cauchy} estimates how far a stable ring can be pushed and still be the lowest point near it. That estimate rests on a bound that the paper assumes and does not prove.
 
-The last result of the section asks how much extra energy it takes to turn a ring whose arrow winds once into a ring whose arrow does not wind at all. Any way of doing it must make the arrow vanish somewhere, and the paper proves that every way costs at least about $\pv{barrier_cutoff_3}$ units of energy above the starting ring, or about $\pv{barrier_optimum_3}$ once a computer search over the length of the loop is added. A computer also finds one particular way through that keeps the loop round and costs about $\pv{saddle_barrier_3}$, so the least cost lies between those two figures, as Figure~\ref{fig:barrier} shows. Figure~\ref{fig:phase_slip_states} shows the rings along that way through, and Figure~\ref{fig:barrier_landscape} pictures the result as a landscape. Such a barrier is what lets the linking number stay the same for a long time without being fixed for ever.
+The last result of the section asks how much extra energy it takes to turn a ring whose arrow winds once into a ring whose arrow does not wind at all. Any way of doing it must make the arrow vanish somewhere, and the paper proves that every way costs at least about $\pv{barrier_cutoff_3}$ units of energy above the starting ring, or about $\pv{barrier_optimum_3}$ once a computer search over the length of the loop is added. A computer also finds one particular way through that keeps the loop round and costs about $\pv{saddle_barrier_3}$, so the least cost lies between those two figures, as Figure~\ref{fig:barrier} shows. Figure~\ref{fig:phase_slip_states} shows the rings along that way through, and Figure~\ref{fig:barrier_landscape} pictures the result as a landscape. Such a barrier keeps the two kinds of ring apart by a positive energy gap, so that the linking number is not fixed for ever but changing it costs energy. The paper does not say how long a ring would take to cross it, because $F_C$ fixes no law of motion.
 \end{plainwords}
 \FloatBarrier
 
