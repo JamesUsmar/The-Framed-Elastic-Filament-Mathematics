@@ -25,15 +25,17 @@ def test_every_choice_assembles_both_ways(option):
 def test_build_default_is_the_proposed_wording():
     """F15 and F16 are open and the build uses their proposed wording; F1, F10, F19 and F24 carry the author's answers.
 
-    C2 and C3, the wordings of 19 December 2026 that wait on the author's sign-off, are built with their original
-    wording, so the paper says nothing new until the author signs them off.
+    C2 and C3, the wordings of 19 December 2026, carry the author's sign-off of that day, and C4 his decision to cite
+    Michell 1890, which has no DOI, by a link to its scan.
     """
     rows = assemble.decisions()
-    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F15", "F16", "C2", "C3"}
-    assert {k: rows[k]["build_default"] for k in ("C2", "C3")} == {"C2": "original", "C3": "original"}
+    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"F15", "F16"}
+    assert {k: rows[k]["answer"] for k in ("C2", "C3", "C4")} == {"C2": "proposed", "C3": "proposed", "C4": "proposed"}
     text, _, _ = assemble.assemble()
-    assert "before hardening into $n = 2$ buckling at larger $\\lambda$" in text
-    assert "Wolgemuth2000" not in text and "keep their shape while turning steadily" not in text
+    assert "hardening into" not in text
+    assert "not which shape replaces it" in text and "what shape they would buckle into" in text
+    assert "keep their shape while turning steadily about an axis" in text and "\\cite{Wolgemuth2000}" in text
+    assert "Michell criterion \\cite{Michell1890}" in text and "\\scan{https://rcin.org.pl/" in text
     assert "Variational Existence" in text
     assert "are strict local minimisers of $F_C$ in $\\mathcal{D}_F$, modulo rigid motions" in text
     assert "linearly stable local minimisers" not in text and "linearly stable critical points" not in text
@@ -61,8 +63,8 @@ def test_an_entry_inside_a_choice_is_checked(monkeypatch):
     parts = checks._parts()
     parts["bibliography.tex"] = parts["bibliography.tex"].replace(
         "\\end{thebibliography}",
-        "%choice C3 proposed\n\\bibitem{Nobody2000}\nA.~Nobody, \\emph{Nothing}. \\doi{10.0000/none}\n"
-        "%endchoice C3\n\n\\end{thebibliography}")
+        "%choice F15 proposed\n\\bibitem{Nobody2000}\nA.~Nobody, \\emph{Nothing}. \\doi{10.0000/none}\n"
+        "%endchoice F15\n\n\\end{thebibliography}")
     monkeypatch.setattr(checks, "_parts", lambda: parts)
     problems = checks.check_references()
     assert "the entry Nobody2000 is never cited" in problems
@@ -110,10 +112,25 @@ def test_drafting_word_is_caught(monkeypatch):
 
 
 def test_reference_register_rows_have_a_resolution_record():
-    """Every reference has a DOI and a record of its resolution at doi.org."""
+    """Every reference has a DOI and a record of its resolution at doi.org, or, having none, the author's decision."""
     with open(REGISTERS / "references.csv", newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
-            assert row["doi"] and "doi.org" in row["doi_check"]
+            assert (row["doi"] and "doi.org" in row["doi_check"]) or (
+                not row["doi"] and "author's decision" in row["doi_check"]), row["key"]
+
+
+def test_a_scan_without_the_authors_decision_is_caught(monkeypatch):
+    """An entry that links a scan in place of a DOI, with no decision of the author's in the register, stops the check.
+
+    The scan of Michell 1890 is linked by the author's decision; pointing its entry at another address, which the
+    register does not record, must fail.
+    """
+    parts = checks._parts()
+    parts["bibliography.tex"] = parts["bibliography.tex"].replace(
+        "\\scan{https://rcin.org.pl/", "\\scan{https://example.org/", 1)
+    assert "https://example.org/" in parts["bibliography.tex"]
+    monkeypatch.setattr(checks, "_parts", lambda: parts)
+    assert any("Michell1890 links a scan" in p for p in checks.check_references())
 
 
 def test_formats():
