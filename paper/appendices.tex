@@ -1,0 +1,232 @@
+\clearpage
+\startappendix
+\section{Proof of the second-variation formula}
+\label{app:variation}
+
+\subsection{The moving frame and the local energy}
+Write $m=Lk$ with its sign, $R=R_*$, $a=r_0>0$, $A=\alpha_\theta$, $k=\alpha_K$ and $G=F_C-\alpha_{\mathrm{ex}}E_M$. Use the polar chart~\eqref{eq:polar_chart} and put $Y=\gamma/R=(1+u)e_r+w e_z$, $J=|Y'|$, $P=|Y'_{xy}|$, where the prime denotes angular differentiation. Smallness in $H^2$ keeps $1+u$, $J$ and $P$ positive. Smallness in $H^1$ keeps $a+\rho>0$ and permits a single small periodic phase perturbation. The frame has
+\begin{equation}
+ e_1=(e_z\times Y')/P,\qquad e_2=T\times e_1,\qquad
+ \Omega=\langle e_1',e_2\rangle
+     =\frac{\det(Y'_{xy},Y''_{xy})\,w'}{P^2 J}.
+\label{eq:var_1}
+\end{equation}
+Indeed, $e_2=(J e_z-w'T)/P$ and differentiating $1/P$ contributes a multiple of $e_1$. Since $P^2=(1+u)^2+u'^2$ and the determinant is $(1+u)^2+2u'^2-(1+u)u''$, the expansion along $\epsilon(u,w)$ is
+\begin{equation}
+ \Omega_\epsilon=\epsilon w'-\epsilon^2(u+u'')w'+O_{L^2}(\epsilon^3).
+\label{eq:var_2}
+\end{equation}
+The linear term is present even when $u=0$. Only after using $\theta+w$ as the phase perturbation does the residual connection start at second order.
+
+By differentiating $T=Y'/J$ and using $ds=RJ\,d\varphi$, the density of $RG$ with respect to $d\varphi$ is exactly
+\begin{equation}
+ R^2J\left[\alpha_T+\frac{\lambda}{4}\big((a+\rho)^2-1\big)^2\right]
+ +k\left[\frac{|Y''|^2}{J^3}-\frac{(Y'\cdot Y'')^2}{J^5}\right]
+ +\frac{A}{J}\left[\rho'^2+(a+\rho)^2(m+\theta'+\Omega)^2\right].
+\label{eq:var_3}
+\end{equation}
+This defines a smooth functional locally. The coefficients are smooth functions of $H^1$ variables with denominators bounded away from zero. In one dimension $H^1$ is an algebra embedded in $C^0$, and the remaining products contain at most two $L^2$ factors.
+
+For clarity, the next formulas use terms homogeneous in the perturbations. Through degree two, $J=1+u+(u'^2+w'^2)/2$. Use
+$|Y''|^2=(u''-1-u)^2+4u'^2+w''^2$ and $Y'\cdot Y''=JJ'$. The quadratic part of the bending density divided by $k$ is
+\begin{equation}
+ u^2+4uu''+u''^2+\tfrac32 u'^2+w''^2-\tfrac32 w'^2 .
+\label{eq:var_4}
+\end{equation}
+Equation~\eqref{eq:circ_eq} gives
+$R^2[\alpha_T+\lambda(a^2-1)^2/4]=k+A m^2a^2$ and
+$\lambda R^2(a^2-1)=-2Am^2$. The linear density reduces to
+$-2ku''+2Ama^2(\theta'+w')$, whose integral vanishes. For $D_1=\theta'+w'$ and $V=u'^2+w'^2$, the quadratic density from the first and last terms together is
+\begin{equation}
+ \frac{kV}{2}
+ + A\big[\rho'^2+a^2(D_1-mu)^2+4ma\rho(D_1-mu)-2ma^2(u+u'')w'\big]
+ +\lambda R^2a^2\rho^2 .
+\label{eq:var_5}
+\end{equation}
+Adding the bending term, dropping the periodic derivative $2k(uu')'$ and completing the square gives
+\begin{equation}\begin{aligned}
+ \frac R2 D^2G(0)[x,x]
+ &=\int_0^{2\pi}\!\Big\{ k\big[(u''+u)^2+w''^2-w'^2\big]
+ -2Ama^2(u+u'')w'\\
+ &\hspace{19mm}+A\big[\rho'^2+a^2 B_1^2\big]
+ +(\lambda R^2-6Am^2)\rho^2\Big\}\,d\varphi,\\
+ B_1&=\theta'+w'-mu+2m\rho/a .
+\end{aligned}\label{eq:var_quadratic}\end{equation}
+In the constant mode, $\theta'$ cannot cancel the mean of $B_1$. Keeping it gives precisely the homogeneous block in Section~\ref{sec:stability}. On mean-zero functions the periodic primitive with zero mean maps $L^2$ boundedly into $H^1$ (divide Fourier coefficients by $in$). Adding that primitive of the oscillatory part of $w'-mu+2m\rho/a$ to $\theta$ is a bounded invertible triangular change of variables. This proves the square reduction on the whole Sobolev space.
+
+\subsection{Differentiating the ordered double integral}
+\label{app:mobius}
+Here $p=|\gamma'|$, $T=\gamma'/p$, $L=\int p$, and $d\in[-\pi,\pi]$ is angular separation. Put
+\begin{equation}
+ A_d=\int_0^1p(y+td)\,dt,\qquad B_d=\int_0^1\gamma'(y+td)\,dt,\qquad
+ J_L(z)=z^{-2}-(\pi/L)^2\csc^2(\pi z/L).
+\label{eq:var_6}
+\end{equation}
+The last function has a removable singularity at zero. The circle kernel $(\pi/L)^2\csc^2(\pi z/L)$ is unchanged on replacing the absolute arc separation by its complement. In arclength variables its integral after subtracting the shorter-arc inverse square is
+\begin{equation}
+ 2L\int_0^{L/2}\!\left[(\pi/L)^2\csc^2(\pi z/L)-z^{-2}\right]dz
+ =2L\left[-(\pi/L)\cot(\pi z/L)+1/z\right]_{0}^{L/2}=4 .
+\label{eq:var_7}
+\end{equation}
+Thus $E_M-4$ is the integral in $dy\,dd$ of
+\begin{equation}
+ p(y)p(y+d)\left\{\frac{A_d^2-|B_d|^2}{d^2 A_d^2|B_d|^2}+J_L(d A_d)\right\}.
+\label{eq:var_8}
+\end{equation}
+This representation also resolves the switch of shorter arcs. Near the circle, $A_d$ and $|B_d|$ stay uniformly positive by $C^1$ control (on the circle $|B_d|\ge 2R/\pi$), and $|d A_d|/L$ stays uniformly below one. Write $p_t=p(y+td)$ and similarly for $T_t$. Then
+\begin{equation}
+ A_d^2-|B_d|^2=\tfrac12\int_0^1\!\int_0^1 p_t p_s |T_t-T_s|^2\,dt\,ds,\qquad
+ \left\|(T_t-T_s)/d\right\|_{L^2(dy)}\le |t-s|\|T'\|_2 .
+\label{eq:var_9}
+\end{equation}
+The inequality follows by integrating $T'$ over the intervening interval and using translation invariance. Hence $T\mapsto(T_t-T_s)/d$ is bounded from $H^1$ to $L^2(dy\,dd\,dt\,ds)$. Squaring is a continuous quadratic map to $L^1$. All other factors are smooth maps into bounded functions, since $\gamma\mapsto(p,T)$ is smooth into $H^1$ near the circle. Integration gives a $C^2$ functional on an $H^2$ neighbourhood. It therefore suffices to compute on smooth directions and extend by density.
+
+\subsection{The circle multiplier}
+For smooth curves let $f$ be the increasing lift of normalised arclength, $f'=2\pi p/L$. With $D(d)=4\sin^2(d/2)$,
+\begin{equation}
+ \frac{f'(y)f'(z)}{D(f(y)-f(z))}-\frac1{D(y-z)}
+ =\partial_y\partial_z
+ \log\left|\frac{\sin((f(y)-f(z))/2)}{\sin((y-z)/2)}\right|.
+\label{eq:var_10}
+\end{equation}
+The positive absolute ratio extends smoothly across the diagonal with value $f'(y)$ and is periodic in each variable. Its log has mixed derivative of integral zero. Consequently
+\begin{equation}
+ E_M=4+\iint\left(\frac{p(y)p(z)}{|\gamma(y)-\gamma(z)|^2}-\frac1{D(y-z)}\right)\,dy\,dz .
+\label{eq:var_11}
+\end{equation}
+Scale cancels. For $Y_\epsilon=(1+\epsilon u)e_r+\epsilon w e_z$ the squared chord is
+\begin{equation}
+ D(y-z)(1+\epsilon u(y))(1+\epsilon u(z))
+ +\epsilon^2\big[(u(y)-u(z))^2+(w(y)-w(z))^2\big].
+\label{eq:var_12}
+\end{equation}
+Expanding the two speeds cancels the linear term. Differentiation under the integral is valid here because $p(y)p(y+d)/|B_d|^2$ equals one at $d=0$ and its first $d$ derivative vanishes there for every small $\epsilon$ (both numerator and denominator have derivative $p p'$). Smooth division after subtracting one therefore removes the $d^{-2}$ singularity, including for the first two $\epsilon$ derivatives. The coefficient of $\epsilon^2$ is the sum for $g=u,w$ of
+\begin{equation}
+ \iint\left[\frac{g'(y)^2+g'(z)^2}{2D(y-z)}
+            -\frac{(g(y)-g(z))^2}{D(y-z)^2}\right]dy\,dz .
+\label{eq:var_13}
+\end{equation}
+For a unit sine or cosine of frequency $n\ge1$, integration in $y$ at $z=y+d$ gives
+\begin{equation}
+\frac{\pi}{D(d)}\left[n^2-\frac{\sin^2(nd/2)}{\sin^2(d/2)}\right].
+\label{eq:var_14}
+\end{equation}
+Squaring the geometric sum of $n$ consecutive exponentials gives
+\begin{equation}
+ n^2-\frac{\sin^2(nd/2)}{\sin^2(d/2)}
+ =2\sum_{j=1}^{n-1}(n-j)(1-\cos jd),\qquad
+ \int_{-\pi}^\pi\frac{1-\cos jd}{D(d)}\,dd=\pi j .
+\label{eq:var_15}
+\end{equation}
+The second identity uses the same sum of length $j$ and orthogonality. Thus the coefficient is $2\pi^2\sum_{j=1}^{n-1}j(n-j)=\pi^2 n(n^2-1)/3$. The Hessian is twice this value. The constant mode contributes zero. Angular orthogonality eliminates all mixed frequencies and sine--cosine terms, and the chord expansion separates $u,w$. The resulting form is continuous in $H^2$ since $n^3\le 1+n^4$. This proves the multiplier with the stated normalisation.
+
+\subsection{Why the threshold is sharp}
+The geometric pair $(a_1,b_2)$ has positive off-diagonal sign for $m>0$ since $\int(u+u'')w'=\pi(1-n^2)n a_1 b_2$ on that pair. The pair $(a_2,b_1)$ has the opposite sign. Adding the multiplier above gives the blocks in Section~\ref{sec:stability}. On the slice~\eqref{eq:slice}, the positive phase square after the change of variables controls the transformed mean-zero phase in $H^1$. Dividing the geometric blocks by $n^4$ and the radial blocks by $n^2$ gives limits $(2\pi k/R)I_2$ and $(2\pi A/R)I_2$. Hence strict positivity of the remaining finite modes gives a coercive quadratic form. Conversely, a failed strict inequality supplies a non-positive direction by cancelling the oscillatory phase square on the offending mode. At a boundary with the other test strict this direction is neutral.
+
+For $|m|=2$ and $\alpha_T=k=A=1/2$, put $p=\lambda R^2$ and $x=a^2$. Equation~\eqref{eq:circ_eq} gives $x=1-4/p$, $R^2=6x-1$ and $\lambda=p^2/(5p-24)$. The larger root has $p>48/5$ and $d\lambda/dp=p(5p-48)/(5p-24)^2>0$. The radial test requires $p>23/2$, equivalently $x>15/23$. At zero repulsion the geometric test is $x<\sqrt3/2$, or $p<16+8\sqrt3$. Substitution yields the two endpoints of Remark~\ref{rem:window}.
+
+For $c=\pi\alpha_{\mathrm{ex}}/3$ the determinant margin is
+\begin{equation}
+ f(x)=\big(\tfrac34+c\sqrt{6x-1}\big)\big(1+c\sqrt{6x-1}\big)-x^2,\qquad
+ f''(x)=-2-\frac{63c}{4(6x-1)^{3/2}}<0 .
+\label{eq:var_16}
+\end{equation}
+Here $f(15/23)>0$ and $f(1)=5c^2+7\sqrt5\,c/4-1/4$. If $f(1)\ge0$, concavity gives strict positivity throughout the open interval, including at the critical weight for every finite $\lambda$ on this branch. Otherwise continuity and strict concavity give a unique upper zero (the secant slope from the left endpoint to a zero is negative and subsequent slopes decrease). Solving $f(1)=0$ gives the stated critical weight. At $\lambda=20$ diagonalising the reduced $n=2$ pair gives
+\begin{equation}
+ \frac{3\pi}{R}\left[\frac72-\sqrt{\tfrac14+16x^2}\right]+4\pi^2\alpha_{\mathrm{ex}} .
+\label{eq:var_17}
+\end{equation}
+This number uses real, unit-amplitude Fourier coordinates. A change of coordinates may alter the eigenvalue while preserving its sign.
+\clearpage
+\startappendix
+\section{Exact comparison path and arithmetic for the barrier}
+\label{app:path}
+
+\subsection{A family of circles}
+Use the frame $e_1=-e_r$, $e_2=e_z$ on a radius-$R$ circle. It is parallel in the normal bundle. Represent $v$ by the complex field $\psi=v_1+i v_2$. For the polygonal part of the path take $\psi=\sum_n c_n e^{in\varphi}$ with finitely many real coefficients. There is no conjugate-symmetry constraint because $\psi$ is complex. By $ds=R\,d\varphi$ and Parseval applied to $\psi'$ and $|\psi|^2-1$,
+\begin{equation}
+ U:=\frac{F_C-4\alpha_{\mathrm{ex}}}{\pi}
+  =R+\frac{1+\sum_n n^2c_n^2}{R}
+  +10R\sum_{k=-60}^{60}\left(\sum_j c_j c_{j+k}-\mathbf1_{\{k=0\}}\right)^2 .
+ \label{eq:Ucircle}
+\end{equation}
+The support used here is $[-30,30]$. The factors $10$ and $1/R$ use the full angular integral in~\eqref{eq:FC} at the parameters of Theorem~\ref{thm:barrier}.
+
+For winding $+1$, equation~\eqref{eq:circ_eq} gives $R_1=\sqrt{1+\sqrt{37/40}}$ and $a_1=\sqrt{1-1/(20R_1^2)}$. First interpolate linearly in radius and amplitude from $(R_1,a_1 e^{i\varphi})$ to $(\pv{sb_join_R_lo},e^{i\varphi})$. Throughout, $\pv{sb_join_R_lo}\le R<\pv{sb_join_R_hi}$ and $\pv{sb_join_a}<a\le1$, so
+\begin{equation}
+ U\le \pv{sb_join_R_hi}+2/\pv{sb_join_R_lo}+10(\pv{sb_join_R_hi})(1-\pv{sb_join_a}^2)^2<\pv{sb_join_cap}.
+ \label{eq:joinbound}
+\end{equation}
+Then interpolate between consecutive vertices $0,1,2,3,4$ below. The last vertex $(1,-1)$ can be rotated to $(1,1)$ at $U=2$ by a spatially constant phase. Conjugating the field along the whole path connects winding $-1$ to winding zero with the same energy at each parameter. All radii stay positive, and the resulting paths are strongly continuous in $H^2\times H^1$, including at zeros of the field.
+
+\subsection{Integer data for all five vertices}
+\label{app:vertices}
+Let $D=10^8$. Each row starts with the vertex index, $D R$ and the lowest frequency. The following integers list $D c_n$ in increasing order, continuing across lines. Unlisted coefficients vanish. These are exact data, including the digits of vertex 2.
+\begingroup
+\small\setstretch{1.05}
+\begin{verbatim}
+\pv{sb_vertex_table}
+\end{verbatim}
+\endgroup
+On edge $2\to3$, at angle zero, the field has value $(\pv{sb_zero_fraction}-z)/(1+z)$ for interpolation fraction $z/(1+z)$. In particular this path contains an exact field zero.
+
+\subsection{A strict inequality on every closed edge}
+Take non-negative weights $s,t$, not both zero, and use the fraction $t/(s+t)$ towards the next vertex. Write $A_*=359855965$, $U_*=A_*/D=\pv{sb_cap}$, $S=D(s+t)$, $N=SR$, $C_n=S c_n$. The latter two are homogeneous linear forms with integer coefficients given by the endpoint rows. Form
+\begin{equation}
+\begin{aligned}
+ K_1&=\sum_n n^2 C_n^2,\qquad
+ V_1=\sum_{k=-60}^{60}\left(\sum_j C_j C_{j+k}-\mathbf1_{\{k=0\}}S^2\right)^2,\\
+ P(s,t)&=S^4\left[A_*(s+t)N-N^2-S^2-K_1\right]-10N^2V_1\\
+       &=S^6R\,(U_*-U)=\sum_{\ell=0}^6 p_\ell s^{6-\ell}t^\ell .
+\end{aligned}
+ \label{eq:Ppoly}
+\end{equation}
+The second line follows by multiplying the expression for $U$ through by $S^6R$. The following integer minima include both endpoint coefficients.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cr@{}}
+\toprule
+Edge & $\min_{0\le\ell\le6}p_\ell$\\
+\midrule
+$0\to1$ & \texttt{\pv{sb_min_0}}\\
+$1\to2$ & \texttt{\pv{sb_min_1}}\\
+$2\to3$ & \texttt{\pv{sb_min_2}}\\
+$3\to4$ & \texttt{\pv{sb_min_3}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a finite arithmetic verification, represent $as+bt$ by $[a,b]$, align equal degrees for addition, and replace every product of arrays $x,y$ in the displayed formulas by the array with entries $\sum_i x_i y_{\ell-i}$, reading out-of-range entries as zero. Start with $S=[D,D]$, $A_*(s+t)=[A_*,A_*]$ and the pairs of endpoint integers for $N,C_j$. The resulting seven integers on each edge are recorded in the file \texttt{certificate.json} of the repository's \texttt{proofs/review-2026-12-19/checks/records}. All are positive. At least one monomial is positive even at an endpoint. It follows that $P>0$ everywhere on each edge. In fact the bound is uniform by compactness after setting $s+t=1$.
+
+\subsection{Rational enclosures}
+All decimal endpoints in this calculation are rationals. To enclose $\pi$, sum the first 24 and 25 terms of
+$4\sum_{j\ge0}(-1)^j(2^{-2j-1}+3^{-2j-1})/(2j+1)$.
+The tangent addition rule gives $\arctan(1/2)+\arctan(1/3)=\pi/4$, so the alternating series bounds give $\pi_- =\pv{sb_pi_lo}<\pi<\pv{sb_pi_hi}=\pi_+$. Put $d=\pv{sb_sqrt10_lo}<\sqrt{10}$ by squaring. For $L=2,21/4$ use
+\begin{equation}
+ G_0(L)>\frac{(2\pi_--L)^2}{2L},\qquad
+ H(L)>\frac{4d}3\frac{Q-1}{Q+1},\quad
+ Q=\sum_{j=0}^{40}\frac{(3dL/4)^j}{j!}.
+ \label{eq:enclosure}
+\end{equation}
+Indeed $L<2\pi_-$ and $Q<\exp(3\sqrt{10}L/4)$ with all omitted terms positive. Substitution gives lower estimates exceeding $\pv{sb_enc_1}$, $\pv{sb_enc_2}$, $\pv{sb_enc_3}$ in the three respective length ranges of the proof.
+
+For $a=\pv{sb_a_lo}$, $b=\pv{sb_b_hi}$, squaring gives $(a^2-1)^2<37/40<(b^2-1)^2$, hence $a<R_1<b$ and $a_1^2>1-1/(20a^2)>\pv{sb_join_a}^2$. Substituting the initial field gives
+\begin{equation}
+ U_-:=a+\frac2b-\frac1{40a^3}
+ < U_1=R_1+\frac2{R_1}-\frac1{40R_1^3}
+ < b+\frac2a-\frac1{40b^3}=:U_+ .
+ \label{eq:Uenclosure}
+\end{equation}
+It follows by rational arithmetic that
+\begin{equation}
+ E_1-E_0<\pi_+(U_+-2)<\pv{sb_gap},\qquad
+ \Delta F_\sigma\le\pi_+(U_*-U_-)<\pv{sb_upper}.
+ \label{eq:gapupper}
+\end{equation}
+These estimates require neither a stationary trial vertex nor a discretisation of the connecting paths.
+
+\subsection{Reproducibility protocol and scope}
+Run \texttt{python proofs/review-2026-12-19/checks/run\_all.py} using the pinned dependencies. The program \texttt{certificate.py} checks the inequalities using integer and rational arithmetic. A second calculation, \texttt{alias\_check.py}, uses $|\psi^2|^2$ for the quartic term. The largest absolute frequency is 120, so reduction modulo $X^{127}-1$ recovers the constant term exactly. Seven distinct evaluations determine the polynomial $P(1,z)$ of degree at most six. Four further evaluations use modulus $X^{121}-1$. Any difference in the 28 coefficients rejects the check. A modulus of degree 120 can alias the highest term and is a negative control.
+
+The sign of the lower estimate depends on the field-zero obstruction and the specified costs. The upper estimate needs one explicit admissible path. Allowing general three-dimensional deformations could lower the actual peak relative to this circular construction.

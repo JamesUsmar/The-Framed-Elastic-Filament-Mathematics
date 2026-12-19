@@ -10,9 +10,10 @@
     "sections/02-state-space.tex",
     "sections/03-existence.tex",
     "sections/04-stability.tex",
+    "sections/07-audit.tex",
     "sections/05-triadic.tex",
     "sections/06-obstructions.tex",
-    "sections/07-audit.tex",
+    "appendices.tex",
     "bibliography.tex"
   ]
 }
