@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): the abstract in the third person
+
+- The author signed off the abstract in the third person (“The redrafted abstract looks great - thanks”), row C5 of `registers/decisions.csv`: it opens “This paper formulates and analyses …” and says “The paper establishes …” and “it proves …” where it said “we”. The original wording is removed from the sources.
+
 ### Fixed (19 December 2026): a heading parted from its text, and the PDF built on the PC
 
 - The heading of Section 4.3 stood alone at the foot of page 14. A subsection's heading now asks for eleven lines of room, up from eight, so that the heading and the opening lines of a theorem that follows it stay together.
