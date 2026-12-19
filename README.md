@@ -10,7 +10,7 @@ This repository, JamesUsmar/The-Framed-Elastic-Filament-Mathematics, holds every
 
 ## Status
 
-The text is a **working text**: no version is named and nothing has been released. Two wordings recorded in the register still wait on the author (see [Decisions](#decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. Of the four questions raised by a review he supplied on 16 December 2026, three were answered on 17 December and one choice is left, whether Figure 13 should plot the path of Figure 12; and six more wordings, set out by a final check of the figures on 18 December 2026, wait on him, while the paper keeps its present words. [`docs/decisions-for-james.md`](docs/decisions-for-james.md) sets them all out. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
+The text is a **working text**: no version is named and nothing has been released. Two wordings recorded in the register still wait on the author (see [Decisions](#decisions)); the build uses the proposed wording for each until he decides, and the build manifest lists them as open. Of the four questions raised by a review he supplied on 16 December 2026, three were answered on 17 December and the fourth on 18 December, when Figure 13 was replotted on the path of Figure 12; the captions of the figures were approved on 19 December; and six more wordings, set out by a final check of the figures on 18 December 2026, wait on him, while the paper keeps its present words. [`docs/decisions-for-james.md`](docs/decisions-for-james.md) sets them all out. The paper has no DOI yet; the title page prints one once `paper/manifest.json` carries it.
 
 ## Building
 
