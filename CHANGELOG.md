@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): Figure 13 on the path of Figure 12
+
+- On the author's answer of 18 December 2026 (“All”), Figure 13 plots the energy along the path of steepest descent that Figure 12 draws, from the circle with Lk = 1 over the circular saddle to the circle with Lk = 0, with the two lower bounds and the saddle of Theorem 4.4. Its script stops if the two curves do not meet at the saddle, do not end at their circles, rise away from the saddle, or change winding other than once. Its caption and the sentence of Section 4.3 that points to it are rewritten to match and wait on his reading; the two values that named the old path's range of m are no longer used and are removed from `paper/values.json`.
+
 ### Changed (17 December 2026, night): the lettering of the figures
 
 - On the author's requests of 17 December 2026 about the drafts made on his PC, no words on a figure have an outline or glow behind them, words stand in clear space with thin leaders, and Figure 3's key says what it measures (“cost at each point: least … most”, “each loop has its own scale”) and stands under all five loops. `docs/product-description.md` records the rule as clause F12, with two readings, A4 and A5.
