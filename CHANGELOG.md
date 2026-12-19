@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added (19 December 2026): the checks supplied with the technical review
+
+- `proofs/review-2026-12-19/` keeps, as supplied, the four checks (two exact-integer verifications of the barrier's trial path, 12 symbolic identities and a Cartesian finite-difference Hessian comparison on 136 cases), the proposed amendments as a patch and as an amended paper, and the verification note. All four checks pass when run (Python 3.13, numpy 2.3.5, sympy 1.14.0). `tests/test_review_checks.py` runs them and shows that an altered path stops them. The paper is unchanged by this.
+
 ### Changed (19 December 2026): eleven wording fixes from the review of that day
 
 - On his answer “The wording fixes, then the amended paper as well” (19 December 2026), after “agreed to assessment changes”, the paper carries the wordings of rows W1 to W11 of `registers/decisions.csv`, from the assessment in `docs/reviews/2026-12-19-review-assessment.md`: the plain words of Section 2 no longer call the linking number a number of every shape; those of Section 3 say that the limiting shape's energy cannot be higher than the energies settling towards it (they said it cannot drop); those of Section 4 no longer say “for a long time”, because F_C fixes no law of motion; the Schur complement is called a block reduction and Table 1's column the smallest eigenvalue of the reduced block; Remark 4.2 states α_ex = 0; Proposition 4.3 is a conditional estimate and unique modulo constant rotations; Theorem 4.4 defines the barrier as an infimum of suprema; Proposition 5.1 gives the total rotation as one continuous turn; the audit mentions the two descents; Section 1 defines “metastable”. No number or proof changes.
