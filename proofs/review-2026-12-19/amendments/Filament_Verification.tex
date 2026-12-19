@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet,amsmath,amssymb,booktabs,array,xcolor,fancyhdr,hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\ttdefault}{lmtt}
+\definecolor{ink}{HTML}{122C45}
+\definecolor{deep}{HTML}{076358}
+\definecolor{muted}{HTML}{475E70}
+\hypersetup{colorlinks=true,urlcolor=deep,pdftitle={Verification of the two framed-filament amendments}}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.24}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}FRAMED FILAMENT\quad / \quad INDEPENDENT VERIFICATION}
+\fancyhead[R]{\small\color{muted}19 December 2026}
+\fancyfoot[L]{\small\color{muted}Amendments to the 28-page manuscript}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newcommand{\hdr}[1]{\par\vspace{4pt}{\color{deep}\large\bfseries #1}\par}
+\newcommand{\bigtitle}[1]{{\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+\color{ink}
+\bigtitle{Both results hold under explicit conditions}
+The two proposals in the 19 December review survive independent derivation and counterexample tests. The proofs are in the amended paper. The exact edits, test inputs and outputs are in the companion archive.
+
+\hdr{1\quad The twice-wound circle}
+Use $\alpha_T=\alpha_K=\alpha_\theta=1/2$ on the upper equilibrium branch. At zero repulsion the open interval of positive second variation, modulo symmetries, is
+\[
+ 529/134<\lambda<4(11+7\sqrt3)/13.
+\]
+At $\lambda=20$ the lower reduced bending eigenvalue for mode two is about $-1.57439436+4\pi^2\alpha_{\mathrm{ex}}$. The crossing at $0.03987988$ applies at this single $\lambda$. At $\alpha_{\mathrm{ex}}\ge 3(\sqrt{65}-7)/(8\pi\sqrt5)\simeq0.05670565$, repulsion removes the upper bending cutoff for every finite $\lambda$ above the amplitude threshold.
+
+\textbf{What could break it?} A circle value of four permits the alternative $4+(E_M-4)/2$. At $\alpha_{\mathrm{ex}}=0.05$ that convention gives $-0.58743$ in place of $+0.39953$. Definition 2.2 fixes the full ordered integral. A second trap is interpreting a reduced eigenvalue as a full Hessian eigenvalue. Eliminating the phase preserves inertia. It changes the coordinates used to measure a perturbation.
+
+\textbf{Independent benchmark.} Rebuilding the moving frame and projecting the Cartesian derivative on four grids gave a largest full-matrix entry error of $3.91\times10^{-8}$ or less and a reduced error below $9.04\times10^{-8}$. The comparison includes both sides of all three finite neutral points tested. Reversing the mixed sign, halving repulsion or freezing phase produces discrepancies of $33.15$, $0.987$ or $11.29$ respectively.
+
+\hdr{2\quad The static cost of unwinding}
+At the same three weights, $\lambda=20$ and $\alpha_{\mathrm{ex}}>0$, for either sign of winding,
+\[
+ \boxed{1.6419<\Delta F_\pm<2.447613}.
+\]
+The reference energy is that of the singly wound circle. The lower estimate allows any strongly continuous path of admissible embedded loops and normal fields. A change of linking forces a field zero. The combined length, bending and field cost there exceeds $4.21633$ above the unwound energy. The initial gap is below $2.574411$. The upper bound follows from one continuous circular path.
+
+\textbf{What could break it?} Increasing the calibration rate by 1\% makes the pointwise remainder negative at $r=q=0$. Joining the two outer trial vertices directly passes both endpoint tests and violates the cap halfway. Lowering the normalised trial cap by $4\times10^{-8}$ fails at vertex 2. This rejects that tighter certificate alone. It leaves room for a cheaper path.
+\hdr{What does $F_C$ mean?}
+$F$ is a functional. Given a loop $\gamma$ and an arrow field $v$, it returns one number, the total dimensionless energy. The original heading suggested the word \emph{constrained} without expanding the subscript. Definition 2.2 now adopts this meaning explicitly. The loop must stay embedded and every arrow must be perpendicular to it. An arrow may shrink to zero.
+\newpage
+\bigtitle{Where to apply the amendments}
+Page numbers in the second column refer to the 36-page amended PDF. Equation and result numbers are retained. The original manuscript and repository have been left unchanged.
+
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.237\linewidth}>{\raggedright\arraybackslash}p{.105\linewidth}>{\raggedright\arraybackslash}p{.603\linewidth}@{}}
+\toprule
+\textbf{Location} &\textbf{Pages}&\textbf{Change}\\
+\midrule
+Abstract and \S1 &1, 3--4&Give both precise results and explain that $F_C$ already includes repulsion.\\
+Definition 2.2, (4) &5--6&Define $C$ as \emph{constrained}, identify the five costs and fix the integral. Spell out the reparametrisation group.\\
+Plain-language text &7, 10&Distinguish knot type from integer linking. Correct the direction of lower semicontinuity.\\
+Theorem 4.1, (19), (21)--(22) &10--11&Include $h=\pi R_*\alpha_{\mathrm{ex}}/3$ in the bending test. Correct the connection before the phase shift and retain the homogeneous phase constraint.\\
+Remark 4.2 &13&Separate the strict zero-repulsion window, the threshold at $\lambda=20$ and the limiting cutoff.\\
+Proposition 4.3 &14--15&Make the complex extension and bound hypotheses explicit. Account for normalised length in the chord estimate. Keep the quoted radii conditional.\\
+Theorem 4.4, (28)--(30) &15--16&Define the path topology and minimax value. Prove the degree obstruction and half-loop field estimate.\\
+Figures 12--14, \S4.4 &17--20&Distinguish the plotted saddle from a minimax value and the two comparison guides from the new bound. Clarify the constant-mode scaling.\\
+\S7 and Tables 1--2 &27--28&Identify quoted residuals, numerical comparisons and independent tests.\\
+Appendices A and B &29--34&Supply the full derivations, all five vertices, polynomial proof, strict rational bounds and reproducibility protocol.\\
+References &35--36&Add six numbered sources for conventions, methods and comparison.\\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\hdr{How to check the package}
+Run these commands in the extracted folder with Python 3.12.16. There are no random inputs.\par
+\code{python -m pip install -r requirements.txt}\\
+\code{python checks/run\_all.py}\par
+For the exact barrier calculation alone, \code{python checks/certificate.py} needs only the standard library.
+
+The two exact implementations agree on all 28 coefficients. The script also checks 12 symbolic identities, 136 grid and parameter combinations, and eight deliberately incorrect alternatives. A failing check exits with an error. The patch in \code{amendments/} targets the assembled LaTeX source. The ready-to-compile paper is \code{main.tex}.
+
+\hdr{Limits of this verification}
+The circle multiplier agrees with \href{https://arxiv.org/abs/2610.02797}{Ishizeki, Theorem 1.1}, using the integral convention of \href{https://doi.org/10.1007/s00205-021-01680-1}{Reiter and Schumacher, equation (1)}. Priority for the coupled result is open. No optimal saddle, waiting time, physical identification or unconditional complex-radius certificate follows.
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "sympy": "1.14.0",
+  "identities": [
+    "connection first",
+    "connection second",
+    "first variation modulo periodic derivatives",
+    "quadratic density up to derivative of 2 K u up",
+    "Fourier sum",
+    "paired determinant",
+    "lambda lower",
+    "lambda upper",
+    "radius identity",
+    "concavity",
+    "critical weight",
+    "calibration remainder"
+  ],
+  "control": "1% larger calibration rate fails at r=q=0"
+}

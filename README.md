@@ -51,6 +51,7 @@ FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick sm
 | `source/2026-12-10/` | The text of 10 December 2026 with the 47 edits proposed after review (`changes.md`, `edits.json`), frozen and checked by hash |
 | `docs/` | `decisions-for-james.md`, `build-pipeline.md`, `ai-involvement.md`, `product-description.md` (the house style), `project-instructions.md` (the instructions of the Claude Project), `local-pc.md` (the folder on the author's PC and rendering there), `reviews/` (reviews of material the author supplies), and the wiki's pages in `docs/wiki/` |
 | `proofs/` | `local-minimality/`: the computer-assisted part of the proof of Proposition 4.5 (exact second variation in sympy, positivity in ball arithmetic), its log `run.txt` and the full argument `proof.md` |
+| `proofs/review-2026-12-19/` | The four checks and the proposed amendments supplied with the technical review of 19 December 2026, kept as supplied, with `tests/test_review_checks.py`; not yet in the paper (`README.md` there) |
 | `proofs/obstructions/` | The attempt of 14 December 2026 on the four obstructions of Section 6: a note, scripts and an independent verification for each, with the wordings proposed then; Section 6 of the paper has carried them, tightened after a further check, since the author's answer of 15 December 2026 (`README.md` there) |
 | `tests/` | The tests, run before every pull request |
 

@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "python": "3.12.16",
+  "system": "Linux",
+  "symbolic_identities": 12,
+  "matched_positive_integers": 28,
+  "numerical_cases": 136,
+  "max_abs_error": {
+    "full": 3.901504896930419e-08,
+    "schur": 9.030253522723797e-08,
+    "pair_min": 6.742998394978356e-08,
+    "cross": 7.419047065582163e-08
+  },
+  "display_only": {
+    "length_floors": [
+      4.586419078534022,
+      4.245228849774191,
+      4.216337224795613
+    ],
+    "gap_ceiling": 2.5744106901701618,
+    "lower": 1.6419265346254506,
+    "upper": 2.4476126368983224
+  },
+  "negative_controls": [
+    "cap reduced by 4e-8",
+    "correlation tail removed",
+    "endpoint-only shortcut",
+    "120 aliases the quartic tail, 121 suffices",
+    "1% larger calibration rate fails at r=q=0",
+    "reversed_mixed_sign",
+    "half_repulsion",
+    "frozen_phase"
+  ]
+}
