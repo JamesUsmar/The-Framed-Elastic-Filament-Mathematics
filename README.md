@@ -1,6 +1,6 @@
 # The Framed Elastic Filament Mathematics
 
-The paper *Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament: A Reduced One-Field Model Related to Archematrix Mechanics* by James Alexander Usmar (ORCID 0009-0001-2491-1066), and the Python build that produces its LaTeX, its PDF and its figures. Every number the paper prints is declared in `params/` or computed into `results/` and placed by the build; nothing numerical is typed into the LaTeX.
+The paper *Topological Metastability and Variational Existence for a Framed Filament* by James Alexander Usmar (ORCID 0009-0001-2491-1066), and the Python build that produces its LaTeX, its PDF and its figures. Every number the paper prints is declared in `params/` or computed into `results/` and placed by the build; nothing numerical is typed into the LaTeX.
 
 The paper is a companion to *Principles of Archematrix Mechanics* ([JamesUsmar/Principles-of-Archematrix-Mechanics](https://github.com/JamesUsmar/Principles-of-Archematrix-Mechanics)). It studies one reduced model: a closed elastic filament in ℝ³ carrying a single section of its normal bundle, scored by the functional F_C. It proves existence of minimisers in every knot class, gives the circular equilibria and their Eckhaus and Michell stability criteria in closed form, and bounds the energy barrier between linking sectors. It drops PAM's caging and routing fields, its hard thickness and its burdens, and it does not change PAM's manuscript.
 
@@ -56,11 +56,11 @@ FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick sm
 
 ## Decisions
 
-Six wordings were set out for the author at first. He answered four on 14 December 2026 (F1, F10, F24 and F19), and two are open: F15 and F16, which are to be read from his audit script. He answered three more, from the review of 16 December 2026, on 17 December (R2 to R4). On 19 December he asked for the paper's citation gaps to be filled (C1), signed off the two wordings that followed (C2 and C3), and chose to cite Michell 1890, which has no DOI, by a link to its scan (C4); that day he also suggested that the abstract speak of the paper in the third person, and signed off the wording that followed (C5). They are set out, with the text before and after, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv). The six wordings that a final check of the figures set out on 18 December 2026 are set out in the same file, and wait on him.
+Six wordings were set out for the author at first. He answered four on 14 December 2026 (F1, F10, F24 and F19), and two are open: F15 and F16, which are to be read from his audit script. He answered three more, from the review of 16 December 2026, on 17 December (R2 to R4). On 19 December he asked for the paper's citation gaps to be filled (C1), signed off the two wordings that followed (C2 and C3), and chose to cite Michell 1890, which has no DOI, by a link to its scan (C4); that day he also suggested that the abstract speak of the paper in the third person, and signed off the wording that followed (C5), and chose a new title, “Topological Metastability and Variational Existence for a Framed Filament” (T1). They are set out, with the text before and after, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv). The six wordings that a final check of the figures set out on 18 December 2026 are set out in the same file, and wait on him.
 
 | Item | What it decides | Status |
 | --- | --- | --- |
-| F1 | The title: “Variational Existence … A Reduced One-Field Model” | decided |
+| F1 | The title: “Variational Existence … A Reduced One-Field Model” (replaced by T1) | decided |
 | F10 | r = \|v\| as the inversion degree of freedom is called a modelling choice | decided |
 | F24 | Section 6: the theorems “settle existence, the stability of circular states and a lower bound on the energy barrier between them” | decided |
 | F15 | Whether the norm of Proposition 4.3 uses halved Fourier coefficients | open; build uses proposed |
@@ -74,6 +74,7 @@ Six wordings were set out for the author at first. He answered four on 14 Decemb
 | C3 | One sentence in Section 6.1 naming steadily turning shapes as open | decided |
 | C4 | Theorem 4.1 cites Michell 1890, which has no DOI, by a link to its scan | decided |
 | C5 | The abstract speaks of the paper in the third person (“This paper formulates and analyses …”) in place of “we” | decided |
+| T1 | The title: “Topological Metastability and Variational Existence for a Framed Filament”, with no subtitle | decided |
 
 ## Evidence and claim discipline
 

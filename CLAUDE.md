@@ -4,7 +4,7 @@ Working rules for AI-assisted sessions in this repository. They follow the rules
 
 ## What this is
 
-The paper *Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament* by James Alexander Usmar, a companion to PAM, and the Python build of its LaTeX, PDF and figures. James chose on 10 December 2026 that it is a separate companion paper: PAM's manuscript is not changed by it. On 14 December 2026 he asked for this repository to be built out with Python, a README and a wiki. On 17 December 2026 he renamed it JamesUsmar/The-Framed-Elastic-Filament-Mathematics and gave the paper a Claude Project of its own; `docs/project-instructions.md` is a copy of that project's instructions, which he put in place that day.
+The paper *Topological Metastability and Variational Existence for a Framed Filament* by James Alexander Usmar, a companion to PAM, and the Python build of its LaTeX, PDF and figures. James chose on 10 December 2026 that it is a separate companion paper: PAM's manuscript is not changed by it. On 14 December 2026 he asked for this repository to be built out with Python, a README and a wiki. On 17 December 2026 he renamed it JamesUsmar/The-Framed-Elastic-Filament-Mathematics and gave the paper a Claude Project of its own; `docs/project-instructions.md` is a copy of that project's instructions, which he put in place that day.
 
 ## Where the work is done
 

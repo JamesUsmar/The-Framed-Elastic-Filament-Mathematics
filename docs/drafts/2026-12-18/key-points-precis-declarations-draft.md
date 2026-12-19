@@ -1,6 +1,6 @@
 # Drafts for your sign-off: key points, précis and Declarations
 
-Drafted 18–19 December 2026 for *Topological Metastability and Variational Existence for an Abelian–Higgs Framed Filament*. Nothing here is in the paper. Every claim is taken from the paper's own statements, with the statement it rests on in brackets; the brackets are for checking and would not be printed. Numbers would be placed by the build, not typed.
+Drafted 18–19 December 2026 for *Topological Metastability and Variational Existence for a Framed Filament*. Nothing here is in the paper. Every claim is taken from the paper's own statements, with the statement it rests on in brackets; the brackets are for checking and would not be printed. Numbers would be placed by the build, not typed.
 
 ## 1. Key points (page 2, after the title page)
 
