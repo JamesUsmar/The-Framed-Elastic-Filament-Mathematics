@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (20 December 2026): Ishizeki and He cited at the Hessian of the Möbius energy
+
+- On his answers of 20 December 2026 (“Cite it by its arXiv address now” and “cite the He (2000) ... better to be safe”), Appendix A cites Ishizeki's preprint (version 2, linked by its arXiv address, as Michell is linked by its scan; its DOI was not tested) for the agreement of the Hessian multiplier, and He (2000) as reported by Ishizeki. He's paper was not read; the register says so and the sentence claims nothing beyond Ishizeki's attribution.
+
 ### Changed (20 December 2026): Langer and Singer credited; "linearly stable" made exact
 
 - On his answer “Ishizeki and Langer-Singer” (20 December 2026) to the priority brief he passed on, row W15 credits Langer and Singer (1985) in Theorem 4.1 for the stability of the bending modes of the once-covered circle, with a locator (Example 1 of their Section 2 and Theorem 3.2). Their paper was read in full; its DOI was followed on 20 December.

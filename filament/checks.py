@@ -89,7 +89,7 @@ def check_typed_numbers() -> list[str]:
         for number, line in enumerate(text.splitlines(), start=1):
             if line.startswith("%choice") or line.startswith("%endchoice"):
                 continue
-            for match in DECIMAL.finditer(re.sub(r"\\pv\{[^}]*\}|\\doi\{[^}]*\}|\\(?:vspace|addvspace)\{[^}]*\}|"
+            for match in DECIMAL.finditer(re.sub(r"\\pv\{[^}]*\}|\\doi\{[^}]*\}|\\scan\{[^}]*\}|\\(?:vspace|addvspace)\{[^}]*\}|"
                                                  r"\\\\\[[^\]]*\]|width=[0-9.]+\\textwidth|p\{[0-9.]+\\textwidth\}",
                                                  "", line)):
                 problems.append(f"paper/{name}:{number}: the number {match.group()} is typed, not placed by \\pv")
