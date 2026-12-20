@@ -7,6 +7,7 @@ authors:
     given-names: James Alexander
     orcid: "https://orcid.org/0009-0001-2491-1066"
 repository-code: "https://github.com/JamesUsmar/The-Framed-Elastic-Filament-Mathematics"
+license: CC-BY-4.0
 keywords:
   - calculus of variations
   - framed curves

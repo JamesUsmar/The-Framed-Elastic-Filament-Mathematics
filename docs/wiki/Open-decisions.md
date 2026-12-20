@@ -21,4 +21,6 @@ On 17 December 2026 the author renamed the repository and gave the paper a Claud
 
 On 19 December 2026 he asked why the title page's date was wrong and its ORCID iD not a link. The date had stayed 10 December 2026, the date of the text he supplied, through every change since; it now follows the paper, and the check “date” stops the build when it is older than the newest change. The ORCID iD links to his record. He also suggested that the abstract open “This paper formulates and analyses …”; the abstract in the third person throughout, row C5, went in once he signed it off that day (“The redrafted abstract looks great”). Later that day he chose the title “Topological Metastability and Variational Existence for a Framed Filament”, with no subtitle (row T1), and asked for “ORCID iD”, ORCID's own spelling, on the title page.
 
-Also the author's: the paper's DOI, its licence, naming a version and releasing it.
+On 20 December 2026 he chose the licences: Creative Commons Attribution 4.0 for the paper, as its PDF and LaTeX with the pictures of its figures, and MIT for the code. He also answered the other gaps of the Declarations (no funding, no competing interests, code and data on GitHub); the page waits on his sign-off of its generative-AI statement.
+
+Also the author's: the paper's DOI, naming a version and releasing it.
