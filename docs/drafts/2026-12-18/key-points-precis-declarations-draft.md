@@ -25,7 +25,7 @@ Drafted 18–19 December 2026, and brought up to date with the paper on 20 Decem
 
 ## 3. Declarations (a new page before the References)
 
-Your answers of 20 December 2026 are written in below. Only the licence and the AI statement still need a word from you.
+Your answers of 20 December 2026 are written in below. Only the AI statement still needs your sign-off.
 
 **Competing interests.** “The author declares no competing interests.”
 
@@ -37,4 +37,4 @@ Your answers of 20 December 2026 are written in below. Only the licence and the 
 
 **Generative Artificial Intelligence statement.** **[yours to sign off]** Draft, from your answers of 19 December 2026: “Generative artificial intelligence tools were used in preparing this paper: Anthropic Claude (Claude Opus 5.5) for reviewing the text, for the code that computes and checks the reported numbers, for the figures and their scripts, for the computer-assisted proof of Proposition 4.5 and its code, for the supporting notes of Section 7, for drafting the paragraphs in plain words and the figure captions, and for LaTeX preparation; OpenAI ChatGPT for drafting and review; and Grammarly (Superhuman) for language editing. The author remains responsible for the scientific content, mathematical claims, interpretation and final text.”
 
-**Licence.** **[yours]** Your answer: MIT. Wording: “This paper and the code that builds it are released under the MIT Licence.” The repository has no licence file yet (GitHub shows none), so the chosen licence would be added there too. MIT is written for software. For a paper's text and figures the usual licence is CC BY 4.0, which PAM uses, and a common split reads: “The text and figures of this paper are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0); the code that builds it is released under the MIT Licence.”
+**Licence.** Your answers of 20 December 2026: “The text and figures of this paper are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0); the code that builds it is released under the MIT Licence.”

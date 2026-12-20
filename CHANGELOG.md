@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Recorded (20 December 2026): the licences
+
+- The author chose the licences (row L1 of `registers/decisions.csv`): Creative Commons Attribution 4.0 International for the paper, as its PDF and LaTeX with the pictures of its figures (`LICENSE-paper`), and MIT for the code (`LICENSE`). The README, `CITATION.cff`, the wiki's page “Open decisions” and the draft of the Declarations say so. Nothing in the paper changes; the Declarations page waits on his sign-off of its generative-AI statement.
+
 ### Changed (20 December 2026): Michell's pages corrected to 181–184
 
 - The entry for Michell 1890 gave pages 181 to 183, and the change of 20 December that credited Langer and Singer kept them, reading page 184 as the start of another article. Page 184 holds both: Michell's article ends in its upper part, with the condition on the total twist that Theorem 4.1 cites him for, and Cayley's next article begins below it (the order of the text on that page in the scan's text layer, fetched on 20 December 2026, and a second reading of the page image on the author's PC). The entry now gives 181–184, the register's record of the reading is corrected, and a test holds the range.

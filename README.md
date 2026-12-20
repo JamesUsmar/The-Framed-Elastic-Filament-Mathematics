@@ -89,4 +89,7 @@ The repository is private, so Actions are kept to a minimum. `build.yml` runs th
 
 ## Licence and citation
 
-No licence has been chosen yet; that is the author's decision. `CITATION.cff` gives the citation; it has no DOI until one is assigned.
+- **The paper**, as its PDF and its LaTeX, with the pictures of its figures: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`LICENSE-paper`).
+- **The code** (the package `filament/`, the scripts of the figures and proofs, and the tests): MIT (`LICENSE`).
+
+The author chose both on 20 December 2026. `CITATION.cff` gives the citation; it has no DOI until one is assigned.
