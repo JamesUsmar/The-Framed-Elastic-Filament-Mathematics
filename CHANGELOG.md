@@ -6,6 +6,11 @@
 
 - The entry for Michell 1890 gave pages 181 to 183, and the change of 20 December that credited Langer and Singer kept them, reading page 184 as the start of another article. Page 184 holds both: Michell's article ends in its upper part, with the condition on the total twist that Theorem 4.1 cites him for, and Cayley's next article begins below it (the order of the text on that page in the scan's text layer, fetched on 20 December 2026, and a second reading of the page image on the author's PC). The entry now gives 181–184, the register's record of the reading is corrected, and a test holds the range.
 
+### Changed (20 December 2026): Golovaty, Novack and Sternberg cited before the static barrier
+
+- On his answer “Yes, with the proposed sentence” (20 December 2026), Section 4.3 cites Golovaty, Novack and Sternberg (2021) for a related winding barrier on a fixed interval. The arXiv version 1 was read in full; the journal text was not. Their mountain-pass theorem is not relied on.
+- The build's check for a heading stranded at the foot of a page no longer takes the last line of a displayed fraction for one (it now needs a word of lower-case letters), with a test.
+
 ### Changed (20 December 2026): Ishizeki and He cited at the Hessian of the Möbius energy
 
 - On his answers of 20 December 2026 (“Cite it by its arXiv address now” and “cite the He (2000) ... better to be safe”), Appendix A cites Ishizeki's preprint (version 2, linked by its arXiv address, as Michell is linked by its scan; its DOI was not tested) for the agreement of the Hessian multiplier, and He (2000) as reported by Ishizeki. He's paper was not read; the register says so, and the sentence, which reads “cited here as cited by Ishizeki”, claims nothing beyond Ishizeki's attribution (the author dropped a closing clause saying so, 20 December 2026).
