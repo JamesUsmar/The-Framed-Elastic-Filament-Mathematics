@@ -39,6 +39,7 @@ def test_build_default_is_the_proposed_wording():
     assert "not which shape replaces it" in text and "what shape they would buckle into" in text
     assert "keep their shape while turning steadily about an axis" in text and "\\cite{Wolgemuth2000}" in text
     assert "Michell test \\cite{Michell1890,Goriely2006}" in text and "\\scan{https://rcin.org.pl/" in text
+    assert "Messenger of Mathematics \\textbf{19} (1890), 181--184." in text
     assert "Variational Existence" in text
     assert "is a strict local minimiser of $F_C$ in $\\mathcal{D}_F$ modulo $SE(3)" in text
     assert "linearly stable local minimisers" not in text and "linearly stable critical points" not in text
