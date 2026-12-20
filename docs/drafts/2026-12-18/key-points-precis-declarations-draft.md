@@ -1,5 +1,7 @@
 # Drafts for your sign-off: key points, précis and Declarations
 
+Signed off on 20 December 2026 (“Yes, all three as written”) and printed in the paper since; [`docs/reviews/2026-12-20-key-points/signed_off.md`](../../reviews/2026-12-20-key-points/signed_off.md) is the record. The text below is the text he read.
+
 Drafted 18–19 December 2026, and brought up to date with the paper on 20 December 2026, for *Topological Metastability and Variational Existence for a Framed Filament*. Nothing here is in the paper. Every claim is taken from the paper's own statements, with the statement it rests on in brackets; the brackets are for checking and would not be printed. Numbers would be placed by the build, not typed.
 
 ## 1. Key points (page 2, after the title page)

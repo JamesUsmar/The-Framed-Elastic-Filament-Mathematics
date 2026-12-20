@@ -251,9 +251,17 @@
     "format": "raw",
     "from": "params:static_barrier.json:join_cap"
   },
+  "sb_lk2_high_2": {
+    "format": "floor2",
+    "from": "results:static_barrier.json:window.lk2_high"
+  },
   "sb_lk2_high_5": {
     "format": "f5",
     "from": "results:static_barrier.json:window.lk2_high"
+  },
+  "sb_lk2_low_2": {
+    "format": "ceil2",
+    "from": "results:static_barrier.json:window.lk2_low"
   },
   "sb_lk2_low_5": {
     "format": "f5",
@@ -290,6 +298,10 @@
   "sb_sqrt10_lo": {
     "format": "raw",
     "from": "params:static_barrier.json:sqrt10_lo"
+  },
+  "sb_threshold_4": {
+    "format": "f4",
+    "from": "results:static_barrier.json:repulsion_threshold"
   },
   "sb_threshold_5": {
     "format": "f5",
