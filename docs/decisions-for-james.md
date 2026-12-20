@@ -201,7 +201,7 @@ He answered on a decision card the same day: “Add one sentence to Section 6.1�
 
 **C3, the sentence for Section 6.1.** After “… and a principle that would single out one law remain open.”, proposed: “So does the question whether, under some law of motion, the filament has states that keep their shape while turning steadily about an axis: turning can itself reshape an elastic filament, which, driven to turn at one end in a viscous fluid, stays straight below a critical rate and whirls round in a bent shape above it [Wolgemuth 2000].” He signed it off as written.
 
-**Michell 1890.** The original source of the Michell criterion, Messenger of Mathematics 19, 181–183, was read from the page images of a scan at RCIN and states the criterion of Theorem 4.1 at r_0 = 1. It has no DOI. On his decision Theorem 4.1 cites it beside Goriely 2006, and its entry links the scan in place of a DOI.
+**Michell 1890.** The original source of the Michell criterion, Messenger of Mathematics 19, 181–184, was read from the page images of a scan at RCIN and states the criterion of Theorem 4.1 at r_0 = 1. It has no DOI. On his decision Theorem 4.1 cites it beside Goriely 2006, and its entry links the scan in place of a DOI. The entry first gave pages 181–183; on 20 December 2026 it was corrected to 181–184, because the article ends in the upper half of page 184, which holds the condition on the total twist that the paper cites, and Cayley's next article begins below it.
 
 ## Raised on 19 December 2026: the title page and the abstract
 
@@ -216,7 +216,7 @@ He asked four things that afternoon: why the title is not the repository's name,
 ## Later, and yours
 
 - **A DOI** for the paper. `paper/manifest.json` has `"doi": null`; the title page prints it once it is set.
-- **A licence.** None has been chosen. PAM's manuscript is under CC BY 4.0.
+- **A licence.** None is in place yet. On 20 December 2026 he answered “MIT”, believing the repository already had it; GitHub shows no licence for it. MIT is written for software, and PAM's manuscript is under CC BY 4.0; the draft of the Declarations (`docs/drafts/2026-12-18/`) sets out both wordings. His other answers that day, no funding, no competing interests, and code and data available from GitHub (which holds once the repository is public), are written into that draft.
 - **A version and a release.** Naming the first version and releasing it are yours.
 - **The bound M(ρ_c).** Proposition 4.3 rests on it and says so. Deriving it needs mathematics that has not been supplied.
 - **Sources for named results** still used without citation: Fenchel, Kato, Rellich–Kondrachov and the Sobolev embedding, Bogomol'nyi, Ginzburg–Landau, Richardson extrapolation, spectral differentiation, Each needs a copy read before it is cited; [`docs/reviews/2026-12-19-citation-gaps.md`](reviews/2026-12-19-citation-gaps.md) lists the candidate for each. A copy of Richardson 1911 is in the sources folder on his PC, not yet read. The quantum value 2√2 of the CHSH combination cites Cirel'son 1980 since 19 December 2026. The Eckhaus and Michell criteria, the Möbius energy, the ball arithmetic and the string method are cited since 19 December 2026.
