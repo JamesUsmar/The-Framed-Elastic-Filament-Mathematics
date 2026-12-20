@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed (20 December 2026): Langer and Singer credited; "linearly stable" made exact
+
+- On his answer “Ishizeki and Langer-Singer” (20 December 2026) to the priority brief he passed on, row W15 credits Langer and Singer (1985) in Theorem 4.1 for the stability of the bending modes of the once-covered circle, with a locator (Example 1 of their Section 2 and Theorem 3.2). Their paper was read in full; its DOI was followed on 20 December.
+- Where no law of motion is given, “linearly stable” becomes “has positive second variation, modulo symmetries” in Remark 4.2 and the caption of the Lk = 2 window figure.
+- Not changed: Michell's pages stay 181 to 183 (the scan read on 19 December shows page 184 beginning another article; the brief says 184). Ishizeki (arXiv:2610.02797) is to be cited at the circle Hessian once the test of its DOI has passed (doi.org was rate-limited on 20 December); He (2000) is held until read.
+
 ### Changed (19 December 2026): the multi-branch and obstruction sections become research annexes
 
 - On his answer “Both, related work first” (19 December 2026), the audit is now Section 5 and the two sections that no main result depends on follow it as Sections 6 and 7, titled “Research Annex: …”, with the appendices after them in `paper/appendices.tex`. Section 1 says that Theorems 4.1 and 4.4 are the centre and the annexes are separate. No result changes; every cross-reference is by label.
