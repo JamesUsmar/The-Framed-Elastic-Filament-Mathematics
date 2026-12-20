@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed (20 December 2026): Golovaty, Novack and Sternberg cited before the static barrier
+
+- On his answer “Yes, with the proposed sentence” (20 December 2026), Section 4.3 cites Golovaty, Novack and Sternberg (2021) for a related winding barrier on a fixed interval. The arXiv version 1 was read in full; the journal text was not. Their mountain-pass theorem is not relied on.
+- The build's check for a heading stranded at the foot of a page no longer takes the last line of a displayed fraction for one (it now needs a word of lower-case letters), with a test.
+
 ### Changed (20 December 2026): Ishizeki and He cited at the Hessian of the Möbius energy
 
 - On his answers of 20 December 2026 (“Cite it by its arXiv address now” and “cite the He (2000) ... better to be safe”), Appendix A cites Ishizeki's preprint (version 2, linked by its arXiv address, as Michell is linked by its scan; its DOI was not tested) for the agreement of the Hessian multiplier, and He (2000) as reported by Ishizeki. He's paper was not read; the register says so, and the sentence, which reads “cited here as cited by Ishizeki”, claims nothing beyond Ishizeki's attribution (the author dropped a closing clause saying so, 20 December 2026).

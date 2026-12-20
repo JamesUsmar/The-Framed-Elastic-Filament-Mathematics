@@ -63,12 +63,14 @@ def unembedded_fonts(pdf: Path) -> list[str] | None:
 
 
 def stranded_headings(text: str) -> list[str]:
-    """The numbered headings that are the last line of their page, in the text ``pdftotext -layout`` gives."""
+    """The numbered headings that are the last line of their page, in the text ``pdftotext -layout`` gives.
+
+    A heading has a word of lower-case letters, which keeps the last line of a displayed fraction (such as ``2   L   2L``) from being taken for one."""
     found = []
     for number, page in enumerate(text.split("\f"), start=1):
         lines = [line.strip() for line in page.splitlines() if line.strip()]
         lines = [line for line in lines if not re.fullmatch(r"Page \d+ of \d+", line)]
-        if lines and re.fullmatch(r"\d+(\.\d+)*\s+[A-Z].*[^.\d)]", lines[-1]):
+        if lines and re.fullmatch(r"\d+(\.\d+)*\s+[A-Z].*[a-z]{3}.*[^.\d)]", lines[-1]):
             found.append(f"page {number}: {lines[-1]}")
     return found
 
