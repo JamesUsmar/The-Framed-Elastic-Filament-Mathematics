@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed (19 December 2026): the multi-branch and obstruction sections become research annexes
+
+- On his answer “Both, related work first” (19 December 2026), the audit is now Section 5 and the two sections that no main result depends on follow it as Sections 6 and 7, titled “Research Annex: …”, with the appendices after them in `paper/appendices.tex`. Section 1 says that Theorems 4.1 and 4.4 are the centre and the annexes are separate. No result changes; every cross-reference is by label.
+- A draft related-work section, with the six works it would cite, their DOIs and what of each was read (abstract or record only), is in `docs/drafts/2026-12-19-related-work.md`. It is not in the paper or the bibliography; the author decides.
+
 ### Changed (19 December 2026): the review's amendments adopted, and four corrections
 
 - On his answer “All three” (19 December 2026), rows A1, A2 and A3 of `registers/decisions.csv` are decided: the paper carries the static barrier of Theorem 4.4 with its new Appendix A path section, the bending test with self-repulsion of Theorem 4.1 with the second-variation appendix, Remark 4.2's repulsion paragraph, and the abstract and Section 1 wording. The numbers of the old barrier that the paper no longer prints are removed from `paper/values.json`. Table 2 now lists the proved barrier interval first and presents the cutoff and length-optimised estimates as weaker comparisons and the circular saddle as a numerical illustration, not as ΔF.
