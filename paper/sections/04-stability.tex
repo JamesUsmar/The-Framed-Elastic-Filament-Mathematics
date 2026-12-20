@@ -36,6 +36,7 @@ with energy $E_{Lk} = 2\pi\big[\alpha_T R_* + (\alpha_K + \alpha_\theta Lk^2 r_0
 (\alpha_\theta r_0^2 Lk)^2 < \left(\tfrac32\alpha_K+h\right)(2\alpha_K+h).
 \label{eq:michell}
 \end{equation}
+For $Lk = 0$ without repulsion the right-hand side is positive and the left-hand side is zero, so the test holds: the bending modes of a once-covered circle are stable, which Langer and Singer \cite{LangerSinger1985} show for the bending energy alone (Example~1 of their Section~2, and the theorem of their Section~3 that the only stable closed elastica in $\mathbb{R}^3$ is a once-covered circle).
 \end{itemize}
 \end{enumerate}
 \end{theorem}
@@ -87,7 +88,7 @@ Figure~\ref{fig:circular_equilibria} shows the four circles of Table~\ref{tab:te
 \begin{remark}[Re-entrant $Lk = 2$ stability window]
 \label{rem:window}
 In the fixed-modulus limit ($\lambda \to \infty$, $r_0 \to 1$) at $\alpha_{\mathrm{ex}} = 0$, $Lk = 2$ is Michell-unstable whenever $\alpha_\theta = \alpha_K$ since $2 > \sqrt{3}$. At finite $\lambda$, however, the coupling~\eqref{eq:circ_eq} depresses $r_0^2$ and softens the effective twist stiffness $\alpha_\theta r_0^2$. For $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\alpha_{\mathrm{ex}} = 0$, this creates a genuine re-entrant stability window $\pv{lk2_low_4} < \lambda < \pv{lk2_high_4}$
-in which $X_*^{(2)}$ is linearly stable to both Eckhaus and Michell perturbations, and above which its $n = 2$ bending mode is unstable. The criteria concern the second variation alone: they say when a circle loses linear stability, not which shape replaces it. For the classical twisted elastic ring the loss of stability can be abrupt rather than gradual, and when several bending modes are unstable at once the shape that appears follows the mode that grows fastest, which need not be the first to lose stability \cite{Goriely2006}. Which mode grows fastest depends on a law of motion, which $F_C$ does not fix (Section~\ref{sec:obs_dynamics}).
+in which $X_*^{(2)}$ has positive second variation, modulo symmetries, for both the Eckhaus and the Michell perturbations, and above which its $n = 2$ bending mode is unstable. The criteria concern the second variation alone: they say when a circle loses linear stability, not which shape replaces it. For the classical twisted elastic ring the loss of stability can be abrupt rather than gradual, and when several bending modes are unstable at once the shape that appears follows the mode that grows fastest, which need not be the first to lose stability \cite{Goriely2006}. Which mode grows fastest depends on a law of motion, which $F_C$ does not fix (Section~\ref{sec:obs_dynamics}).
 The first endpoint has a neutral amplitude mode and the second a neutral bending mode. Positive repulsion leaves the lower threshold fixed and raises the upper threshold. For $\alpha_{\mathrm{ex}}\ge\pv{sb_threshold_5}$ there is no upper loss of quadratic positivity at finite $\lambda$; Appendix~\ref{app:variation} proves both statements. This is a static criterion.
 \end{remark}
 
@@ -96,7 +97,7 @@ Figure~\ref{fig:window} plots the margins of the criteria~\eqref{eq:eckhaus} and
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig10_stability_window.png}
-\caption{Plot of computed numbers: the margins of the Eckhaus criterion~\eqref{eq:eckhaus}, $\lambda R_*^2 - \alpha_\theta(6Lk^2 - 1)$, and of the Michell criterion~\eqref{eq:michell}, $\sqrt{3}\,\alpha_K - \alpha_\theta r_0^2 |Lk|$, for the circle with $Lk = 2$ at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\alpha_{\mathrm{ex}} = 0$, computed from the closed form~\eqref{eq:circ_eq}. The circle is linearly stable where both margins are positive, the shaded window of Remark~\ref{rem:window}.}
+\caption{Plot of computed numbers: the margins of the Eckhaus criterion~\eqref{eq:eckhaus}, $\lambda R_*^2 - \alpha_\theta(6Lk^2 - 1)$, and of the Michell criterion~\eqref{eq:michell}, $\sqrt{3}\,\alpha_K - \alpha_\theta r_0^2 |Lk|$, for the circle with $Lk = 2$ at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\alpha_{\mathrm{ex}} = 0$, computed from the closed form~\eqref{eq:circ_eq}. The circle has positive second variation, modulo symmetries, where both margins are positive, the shaded window of Remark~\ref{rem:window}.}
 \label{fig:window}
 \end{figure}
 
