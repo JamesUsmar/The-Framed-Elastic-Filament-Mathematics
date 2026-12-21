@@ -64,6 +64,14 @@ It supports, as numerical exploration at N = 128 with the checks above: that at 
 
 It does not support: any statement of proof; any statement of which shape a filament takes in time; any claim about the toy, which is a different mechanical system; or any claim about physics. The shapes found by lowering the energy are those found from one nudge each; other low shapes may exist. The descents that ended at contact say what happens at the edge of the domain, not beyond it. Discretisation error at N = 128 is about 1% in the thresholds and is not estimated for the shapes beyond the comparison at N = 64 of the passes.
 
+## In the paper
+
+On 21 December 2026 the author asked for one sentence on these results for the paper, and chose “Add the sentence as written” on a decision card (row S1 of `registers/decisions.csv`). It ends Remark 4.2:
+
+> A numerical exploration of a discretisation of $F_C$ at these coefficients, which is a computation and not a proof, finds this pattern for $X_*^{(2)}$: it loses stability abruptly at the upper end of its window, and lowering the energy from it beyond that end leads towards a figure-of-eight loop in which part of the twist has become writhe (`explorations/buckled_shapes.py` in the code that builds this paper).
+
+It rests on `onset.json` (the branch bends back into the window at α_ex = 0, 0.02 and 0.04) and on the three Lk = 2 descents of `descents.json` (Wr between 0.91 and 1.09). “Towards” is there because without self-repulsion the descent ends at self-contact, not at a critical point. `tests/test_buckled_sentence.py` holds the words and those facts.
+
 ## Files
 
 - `filament/buckled.py`: the discretised F_C, continuation, descent and the guards.

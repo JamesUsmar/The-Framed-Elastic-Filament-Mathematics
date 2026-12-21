@@ -4,7 +4,7 @@ What it is for: the author asked on 20 December 2026 for the shapes after the Mi
 F_C (thread "Compute shapes after the circle buckles"). This script runs the computations of
 ``filament/buckled.py`` and writes their numbers and the final shapes into
 ``explorations/2026-12-20-buckled-shapes/``. Its record, with what the numbers do and do not show, is
-``docs/reviews/2026-12-20-buckled-shapes.md``. Nothing here is used by the paper or by ``python -m filament build``.
+``docs/reviews/2026-12-20-buckled-shapes.md``. Remark 4.2 names this script, but ``python -m filament build`` does not run it.
 
 What it reads: params/model.json (alpha_T, alpha_K, alpha_theta, the paper's authored values). The other settings,
 the numbers of vertices, the strengths of self-repulsion alpha_ex = 0.02 and 0.04 and the size of the first
