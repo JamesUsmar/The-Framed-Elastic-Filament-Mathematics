@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (21 December 2026): one sentence in Remark 4.2 on the shapes after the circle buckles
+
+- On his answers of 21 December 2026 (“Both”, then “Add the sentence as written” on a decision card), row S1 ends Remark 4.2 with one sentence: a numerical exploration of a discretised F_C, a computation and not a proof, finds the circle with Lk = 2 losing stability abruptly at the upper end of its window, and the energy falling from it towards a figure-of-eight loop in which part of the twist has become writhe, and it names `explorations/buckled_shapes.py`. The sentence holds no number. `tests/test_buckled_sentence.py` holds its words and checks that the results it reports still say so. The date the paper prints is 21 December 2026. The docstrings of `filament/buckled.py` and `explorations/buckled_shapes.py` now give the record's true paths and say that the remark names them.
+
 ### Changed (20 December 2026): the page of key points and précis, and the Declarations
 
 - On his answer “Yes, all three as written” (20 December 2026) to the drafts he read, page 2, after the title page, prints ten key points and a précis for general readers in three paragraphs, and a new page before the References prints the Declarations: competing interests, funding, data and code, ethics, the generative-AI statement and the licence. The contents list the Declarations. The paper grows from 36 to 38 pages.

@@ -2,8 +2,9 @@
 
 What it is for: a numerical exploration, asked for by the author on 20 December 2026, of the question that Remark 4.2
 leaves open: when a circle of Theorem 4.1 fails the Michell test, what critical points of F_C does the loss of
-stability lead to? It is not used by the paper. Its record is ``docs/explorations/2026-12-20-buckled-shapes.md``
-and its numbers are written by ``python -m filament.buckled`` into ``results/explorations/buckled.json``.
+stability lead to? Remark 4.2 names the exploration, but the paper's build does not run it. Its record is
+``docs/reviews/2026-12-20-buckled-shapes.md``, and its numbers are written by ``explorations/buckled_shapes.py`` into
+``explorations/2026-12-20-buckled-shapes/``.
 
 The discretisation. The curve is a closed polygon of N vertices x_0, ..., x_{N-1} in R^3, edges e_j = x_{j+1} - x_j
 of length l_j and unit tangent t_j. The normal field lives on the edges: v_j = Re(psi_j) u_j + Im(psi_j) w_j, where
@@ -46,8 +47,9 @@ Linking number. Tw is the field's turning relative to parallel transport, summed
 2 pi; Wr is the Gauss double integral of the polygon, done exactly segment by segment. Their sum should stay at the integer Lk while psi is
 nowhere zero; the guards check it.
 
-What it reads: params/parameters.json (alpha_T, alpha_K, alpha_theta) through ``filament.params``. What it writes:
-results/explorations/buckled.json, only when run as a module.
+What it reads: nothing; the coefficients come in a ``Settings`` from the caller (``explorations/buckled_shapes.py``
+reads them from params/model.json), and the closed form of the circles from ``filament.circle``. What it writes:
+nothing.
 
 Guards: every family stops with a ``GuardError`` if Newton's method fails to bring the gradient below its tolerance,
 if Wr + Tw leaves its integer by more than 0.05, or if the field's modulus falls below 0.05 (where the linking number
