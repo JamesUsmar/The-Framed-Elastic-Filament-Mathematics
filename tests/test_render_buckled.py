@@ -73,3 +73,16 @@ def test_placing_keeps_the_twist_and_stands_above_the_floor():
     _, u, w, _ = render.frames(x)
     psi = np.einsum("ij,ij->i", field, u) + 1j * np.einsum("ij,ij->i", field, w)
     assert abs(render.twist(x, psi) - shape["tw"]) < 1e-9
+
+
+def test_the_record_is_clean_and_portable():
+    """The record of the final pictures names a clean commit, uses forward slashes and ends lines with LF alone."""
+    path = render.OUT / "record.json"
+    if not path.is_file():
+        pytest.skip("no final pictures have been rendered")
+    raw = path.read_bytes()
+    assert b"\r" not in raw
+    record = json.loads(raw)
+    assert "+dirty" not in record["_ran_on"] and record["_ran_on"] != "unknown"
+    for picture in record["pictures"]:
+        assert "\\" not in picture["picture"] and "\\" not in picture["shape_file"]

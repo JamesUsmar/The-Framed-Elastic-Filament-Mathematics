@@ -145,7 +145,7 @@ def load(case: str) -> dict:
     field = psi.real[:, None] * u + psi.imag[:, None] * w
     middle = 0.5 * (x + np.roll(x, -1, axis=0))
     return {"x": x, "field": field, "middle": middle, "record": record, "lk": lk, "tw": tw,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "file": str(path.relative_to(ROOT))}
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "file": path.relative_to(ROOT).as_posix()}
 
 
 def placed(shape: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
@@ -198,7 +198,7 @@ def photograph(case: str, shape: dict) -> dict:
     scene.render.filepath = str(out)
     bpy.ops.render.render(write_still=True)
     print(f"{out.relative_to(ROOT)} ({stage.mode})", file=sys.stderr)
-    return {"picture": str(out.relative_to(ROOT)), "what": CASES[case], "shape_file": shape["file"],
+    return {"picture": out.relative_to(ROOT).as_posix(), "what": CASES[case], "shape_file": shape["file"],
             "shape_sha256": shape["sha256"], "Lk": shape["lk"], "Tw": shape["tw"], "Wr": shape["record"]["Wr"],
             "ended": shape["record"]["ended"], "blender": bpy.app.version_string, "device": stage.device,
             "samples": scene.cycles.samples, "width": scene.render.resolution_x,
@@ -208,18 +208,19 @@ def photograph(case: str, shape: dict) -> dict:
 def main(asked: list[str]) -> None:
     """Load and check every case asked for (all by default) before rendering any; then render, and record."""
     cases = asked or list(CASES)
+    ran_on = commit()                                             # before anything is written, so the pictures do not count
     shapes = {case: load(case) for case in cases}
     pictures = [photograph(case, shape) for case, shape in shapes.items()]
     if os.environ.get("FILAMENT_RENDER", "final") == "final":
         record = {"_about": "Pictures of the end points of the descents of explorations/buckled_shapes.py, made by "
                             "explorations/render_buckled_shapes.py; not figures of the paper.",
-                  "_ran_on": commit(), "pictures": pictures}
+                  "_ran_on": ran_on, "pictures": pictures}
         path = OUT / "record.json"
         if path.is_file():                                        # keep the pictures of cases not rendered this time
             kept = json.loads(path.read_text(encoding="utf-8"))["pictures"]
             made = {picture["picture"] for picture in pictures}
             record["pictures"] = [old for old in kept if old["picture"] not in made] + pictures
-        path.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
