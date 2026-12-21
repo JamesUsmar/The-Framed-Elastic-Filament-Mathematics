@@ -4,7 +4,7 @@ What it is for: the column "Min n = 2 Schur eigenvalue" of Table 1, and the chec
 four rigid-motion zero modes at n = 1, the decoupling of the radial and geometric blocks once the phase is
 eliminated, equation (17) for det H0, and the edges of the Lk = 2 window read off the full Hessian). It also
 gives the least ratio of the second variation to the norm of Proposition 4.3 with real Fourier coefficients, which
-is half of equation (24) and is why the convention of the norm matters (open decision F15).
+is half of equation (24) and is why the convention of the norm matters (decision F15: the norm uses halved coefficients).
 
 The method: F_C with alpha_ex = 0 is evaluated on N points of the circle with spectral derivatives, for the curve
 R((1 + u) cos phi, (1 + u) sin phi, w) and the normal field v = r (cos theta e1 + sin theta e2), e2 being the vertical

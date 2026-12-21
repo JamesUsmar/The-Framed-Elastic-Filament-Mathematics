@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed (21 December 2026): F15 and F16 decided
+
+- On his answer “Adopt both proposed readings” (21 December 2026), rows F15 and F16 are decided: the norm of Proposition 4.3 uses halved Fourier coefficients, so that the printed λ_sur (now equation (26)) is the least ratio exactly, and E is the ring energy with the phase minimised out, in the linking class of the circle. The paper already printed both; the original alternatives are taken out of the source and the title page's date moves to 21 December 2026. They were settled by his decision, not read from his audit script, which has not been supplied; the numbers the audit section quotes from it stay quoted.
+- Earlier summaries in the project called these two rows “Figures 15 and 16”, which they are not; his answer of that morning about Figures 15 and 16 was not taken as settling them.
+
 ### Changed (21 December 2026): one sentence in Remark 4.2 on the shapes after the circle buckles
 
 - On his answers of 21 December 2026 (“Both”, then “Add the sentence as written” on a decision card), row S1 ends Remark 4.2 with one sentence: a numerical exploration of a discretised F_C, a computation and not a proof, finds the circle with Lk = 2 losing stability abruptly at the upper end of its window, and the energy falling from it towards a figure-of-eight loop in which part of the twist has become writhe, and it names `explorations/buckled_shapes.py`. The sentence holds no number. `tests/test_buckled_sentence.py` holds its words and checks that the results it reports still say so. The date the paper prints is 21 December 2026. The docstrings of `filament/buckled.py` and `explorations/buckled_shapes.py` now give the record's true paths and say that the remark names them.

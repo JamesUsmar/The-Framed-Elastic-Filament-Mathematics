@@ -67,7 +67,7 @@ def test_geometric_excess_closed_form():
 
 
 def test_lambda_sur_and_real_coefficients():
-    """With real coefficients the least ratio is half of equation (24): the convention of open decision F15."""
+    """With real coefficients the least ratio is half of equation (24): the convention that decision F15 settles."""
     for lk in (0, 1):
         ratio = hessian.fixed_modulus_ratio(hessian.Grid(64), C, 2, lk)
         assert abs(ratio - circle.lambda_sur(C, lk) / 2) < 1e-6

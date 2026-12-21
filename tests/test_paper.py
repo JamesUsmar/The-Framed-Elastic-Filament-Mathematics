@@ -23,7 +23,7 @@ def test_every_choice_assembles_both_ways(option):
 
 
 def test_build_default_is_the_proposed_wording():
-    """F15 and F16 are open and the build uses their proposed wording; F1, F10, F19 and F24 carry the author's answers.
+    """A4 is open and the build uses its proposed wording; F1, F10, F15, F16, F19 and F24 carry the author's answers.
 
     T1, the title the author chose on 19 December 2026, replaces F1's title and has no subtitle; the title page
     prints “ORCID iD”, linked to his record.
@@ -32,7 +32,8 @@ def test_build_default_is_the_proposed_wording():
     Michell 1890, which has no DOI, by a link to its scan, and C5 his sign-off of the abstract in the third person.
     """
     rows = assemble.decisions()
-    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"A4", "F15", "F16"}
+    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"A4"}
+    assert {k: rows[k]["answer"] for k in ("F15", "F16")} == {"F15": "proposed", "F16": "proposed"}
     assert {k: rows[k]["answer"] for k in ("C2", "C3", "C4", "C5")} == dict.fromkeys(("C2", "C3", "C4", "C5"), "proposed")
     text, _, _ = assemble.assemble()
     assert "hardening into" not in text
@@ -78,8 +79,8 @@ def test_an_entry_inside_a_choice_is_checked(monkeypatch):
     parts = checks._parts()
     parts["bibliography.tex"] = parts["bibliography.tex"].replace(
         "\\end{thebibliography}",
-        "%choice F15 proposed\n\\bibitem{Nobody2000}\nA.~Nobody, \\emph{Nothing}. \\doi{10.0000/none}\n"
-        "%endchoice F15\n\n\\end{thebibliography}")
+        "%choice A4 proposed\n\\bibitem{Nobody2000}\nA.~Nobody, \\emph{Nothing}. \\doi{10.0000/none}\n"
+        "%endchoice A4\n\n\\end{thebibliography}")
     monkeypatch.setattr(checks, "_parts", lambda: parts)
     problems = checks.check_references()
     assert "the entry Nobody2000 is never cited" in problems
@@ -87,16 +88,17 @@ def test_an_entry_inside_a_choice_is_checked(monkeypatch):
     assert not any("Nobody2000 does not end" in p for p in problems)
 
 
-def test_original_wording_matches_the_supplied_before_text():
-    """The original option of each choice is word for word the 'before' text of source/2026-12-10/edits.json."""
+def test_decided_readings_print_the_supplied_after_text():
+    """F15 and F16, decided by the author on 21 December 2026, print word for word the 'after' text of
+    source/2026-12-10/edits.json, and F16's 'before' sentence, which left E undefined, is gone."""
     import json
     edits = {e["id"]: e for e in json.loads((SOURCE / "2026-12-10" / "edits.json").read_text())}
-    text, _, _ = assemble.assemble({k: "original" for k in assemble.decisions()})
+    text, _, _ = assemble.assemble()
     flat = re.sub(r"\s+", " ", text)
-    for key in ("F16",):
-        before = re.sub(r"\s+", " ", values.substitute(edits[key]["before"].replace("0.5", "\\pv{alpha}")
-                                                       .replace("\\lambda = 20", "\\lambda = \\pv{lambda}")))
-        assert before in flat, key
+    for key in ("F15", "F16"):
+        assert re.sub(r"\s+", " ", edits[key]["after"]) in flat, key
+    assert "the linking class of $X_*^{(Lk)}$. On $\\mathcal{H}_\\perp$" in flat
+    assert flat.count("On $\\mathcal{H}_\\perp$, the exact $W^{2,2}$ coercivity constant") == 1
 
 
 def test_typed_number_is_caught(monkeypatch):
