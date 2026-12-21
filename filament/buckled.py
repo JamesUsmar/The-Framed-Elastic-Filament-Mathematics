@@ -70,6 +70,7 @@ except ImportError as _error:  # pragma: no cover - the exploration needs JAX, t
     raise ImportError("filament.buckled needs JAX: pip install -r requirements-explore.txt") from _error
 
 from .circle import Coefficients, equilibrium
+from .framed_polygon import polygon_writhe  # noqa: F401  (used below and by the tests)
 from .paths import GuardError
 
 jax.config.update("jax_enable_x64", True)
@@ -202,42 +203,6 @@ def energy(z, lam, alpha_ex, st: Settings):
     value = (c.alpha_T * total + c.alpha_K * bend + c.alpha_theta * phase + lam / 4.0 * pot
              + st.mu * jnp.sum((length - total / n) ** 2))
     return value + alpha_ex * moebius(x)
-
-
-def polygon_writhe(x) -> float:
-    """The writhe of a closed polygon, exactly: the Gauss double integral done segment by segment.
-
-    For two straight segments the Gauss integral is the signed solid angle that one subtends as seen along the other,
-    divided by 4 pi; the solid angle is the area of the spherical quadrilateral whose corners are the unit normals
-    n1 = r13 x r14, n2 = r14 x r24, n3 = r24 x r23, n4 = r23 x r13 (normalised), r_ab being the vector from end a
-    to end b (ends 1, 2 of the first segment, 3, 4 of the second), which is the sum of the arcsines of n1.n2, n2.n3,
-    n3.n4 and n4.n1, with the sign of (r34 x r12).r13. Neighbouring segments and a segment with itself give nothing.
-    Unlike a midpoint sum it stays exact when two strands come closer than the spacing of the vertices;
-    ``tests/test_buckled.py`` compares it with a fine Gauss sum.
-    """
-    p1 = np.asarray(x, dtype=float)
-    p2 = np.roll(p1, -1, axis=0)
-    n = len(p1)
-    a1, a2 = p1[:, None, :], p2[:, None, :]
-    b1, b2 = p1[None, :, :], p2[None, :, :]
-    r13, r14, r23, r24 = b1 - a1, b2 - a1, b1 - a2, b2 - a2
-
-    def unit(v):
-        """v divided by its length (zero where it has none)."""
-        norm = np.linalg.norm(v, axis=-1, keepdims=True)
-        return np.divide(v, norm, out=np.zeros_like(v), where=norm > 1e-300)
-
-    n1, n2 = unit(np.cross(r13, r14)), unit(np.cross(r14, r24))
-    n3, n4 = unit(np.cross(r24, r23)), unit(np.cross(r23, r13))
-    asin = lambda u, v: np.arcsin(np.clip(np.sum(u * v, axis=-1), -1.0, 1.0))  # noqa: E731
-    omega = asin(n1, n2) + asin(n2, n3) + asin(n3, n4) + asin(n4, n1)
-    r12 = (p2 - p1)[:, None, :]
-    r34 = (p2 - p1)[None, :, :]
-    sign = np.sign(np.sum(np.cross(r34, r12) * r13, axis=-1))
-    idx = np.arange(n)
-    sep = np.abs(idx[:, None] - idx[None, :])
-    sep = np.minimum(sep, n - sep)
-    return float(np.sum(np.where(sep > 1, omega * sign, 0.0)) / (4 * math.pi))
 
 
 def linking(z, n):

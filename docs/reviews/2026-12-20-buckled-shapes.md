@@ -72,6 +72,8 @@ On 21 December 2026 the author asked for one sentence on these results for the p
 
 It rests on `onset.json` (the branch bends back into the window at α_ex = 0, 0.02 and 0.04) and on the three Lk = 2 descents of `descents.json` (Wr between 0.91 and 1.09). “Towards” is there because without self-repulsion the descent ends at self-contact, not at a critical point. `tests/test_buckled_sentence.py` holds the words and those facts.
 
+On 21 December 2026 he chose to add the settled loop at α_ex = 0.02 as Figure 12, after Figure 11, and signed off its caption and pointing sentence as written (row G1). The figure reads `results/buckled_shape.json`, which `filament/buckled_shape.py` checks against the exploration: the edges stay between 97% and 110% of the mean, the field's modulus above 0.99, and the twist and the exact writhe recomputed agree with the record to 1e-6.
+
 ## Files
 
 - `filament/buckled.py`: the discretised F_C, continuation, descent and the guards.

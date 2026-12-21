@@ -1,0 +1,96 @@
+{
+  "computed": {
+    "M, E, |p| and E^2 - |p|^2 - M^2, with M = 1 in arbitrary units": {
+      "E": 1.25,
+      "E^2 - |p|^2 - M^2": 0.0,
+      "M": 1.0,
+      "|p|": 0.75
+    },
+    "angle of the line of c from the vertical in the scene, in degrees": 45.0,
+    "centres (x, y) of the moving slices, from the place of the centre at t = 0": [
+      [
+        -0.0,
+        0.0
+      ],
+      [
+        0.6,
+        0.0
+      ],
+      [
+        1.2,
+        0.0
+      ]
+    ],
+    "distance in x by which the slanted tube stays inside the line of c at its top": 0.92,
+    "factor sqrt(1 - beta^2) of shortening along the motion": 0.8,
+    "largest difference of the heights at which the two slices of one time are seen, in heights of the picture": 0.0,
+    "largest error of the moving slices from the boosted circle, their times and x = beta t": 8.881784197001252e-16,
+    "largest error of the ring at rest and its tube from the circle of radius R": 5.551115123125783e-16,
+    "largest error of the slanted tube from the boosted circle": 1.5543122344752192e-15,
+    "least clear gap between the two worldsheets": 0.62,
+    "least distance in x by which the slanted tube stays inside the line of c, per unit of time elapsed": 0.4,
+    "least height of a frosted tube above the floor": 0.14,
+    "radius R of the ring at rest": 1.0,
+    "slope dx/dt of the line of c": 1.0,
+    "slopes dx/dt of the generators of the tube at rest and of the slanted tube, and their largest errors": [
+      {
+        "largest error": 0.0,
+        "slope dx/dt": 0.0
+      },
+      {
+        "largest error": 7.771561172376096e-15,
+        "slope dx/dt": 0.6
+      }
+    ],
+    "speed beta of the moving ring, in units of c": 0.6,
+    "times of the slices": [
+      0.0,
+      1.0,
+      2.0
+    ]
+  },
+  "figure": "fig22_worldsheets",
+  "inputs": {
+    "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
+    "figures/fig22_worldsheets.py": "fc313c796df498cc4a82b45dd3eb69c4e00a0b827f4eb191f63d1477613107e2",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "at rest: energy $M$",
+      "x": 0.2421,
+      "y": 0.935
+    },
+    {
+      "text": "in motion: energy $E$, momentum $p$",
+      "x": 0.7256,
+      "y": 0.935
+    },
+    {
+      "text": "$E^2 = |p|^2 + M^2$ under the added action; $F_C$ itself has no time",
+      "x": 0.5,
+      "y": 0.04
+    },
+    {
+      "text": "time",
+      "x": 0.0505,
+      "y": 0.8552
+    },
+    {
+      "text": "the speed $c$\nof the added action",
+      "x": 0.7581,
+      "y": 0.4625
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
+    "engine": "Cycles",
+    "height": 1000,
+    "samples": 256,
+    "width": 2000
+  }
+}

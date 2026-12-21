@@ -1,0 +1,87 @@
+{
+  "computed": {
+    "difference in the picture between the top of the staff and the pass": 0.0,
+    "greatest departure of the cut from the line of basins, as a share of the passes' height": 0.00285,
+    "greatest height of the block, as an energy above E_0": 6.47841,
+    "ground at the foot of the staff above the floor of its basin, as an energy": 0.2572,
+    "height drawn for E_0 above the studio's floor": 0.06,
+    "height drawn for one unit of energy": 0.4,
+    "heights above E_0, as read": {
+      "floor of the middle basin": 0.0,
+      "floors of the side basins": 2.574410652889094,
+      "passes and top of the staff": 5.022023139326677,
+      "proved level and top of the glass": 3.49321527622059,
+      "sharper level": 3.981069400689183
+    },
+    "heights above the floors of the side basins": {
+      "passes": 2.447612486437583,
+      "proved level": 0.9188046233314959,
+      "sharper level": 1.4066587478000887
+    },
+    "heights in the scene": {
+      "middle": 0.06,
+      "proved": 1.457286,
+      "saddle": 2.068809,
+      "sharper": 1.652428,
+      "side": 1.089764
+    },
+    "index of refraction of the glass": 1.4500000476837158,
+    "least height of the rim, as an energy above E_0": 5.725106,
+    "least room about a piece of lettering, in points": 5.79,
+    "points of the sampled surface under the glass, in the three basins": [
+      1831,
+      3999,
+      1831
+    ]
+  },
+  "figure": "fig15_barrier_landscape",
+  "inputs": {
+    "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
+    "figures/fig15_barrier_landscape.py": "434327dfcea1c7db61cd5d97bd1858c0ddef9495e34597d840fcfeec0d41c6b8",
+    "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
+    "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
+    "results/barrier.json": "7c3b0e37fed31723001a8fa674ecc1c87536331d4a17a4612484841fb9553b70"
+  },
+  "kind": "schematic",
+  "labels": [
+    {
+      "text": "$Lk = -1$",
+      "x": 0.2306,
+      "y": 0.055
+    },
+    {
+      "text": "$Lk = 0$",
+      "x": 0.5,
+      "y": 0.055
+    },
+    {
+      "text": "$Lk = +1$",
+      "x": 0.7694,
+      "y": 0.055
+    },
+    {
+      "text": "proved: no path to the middle\nstays below this level",
+      "x": 0.2177,
+      "y": 0.467
+    },
+    {
+      "text": "one path found by\ncomputer crosses here",
+      "x": 0.6514,
+      "y": 0.5722
+    },
+    {
+      "text": "sharper bound from\na numerical search",
+      "x": 0.8081,
+      "y": 0.4702
+    }
+  ],
+  "render": {
+    "blender": "5.3.1",
+    "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
+    "engine": "Cycles",
+    "height": 1000,
+    "samples": 256,
+    "width": 2000
+  }
+}

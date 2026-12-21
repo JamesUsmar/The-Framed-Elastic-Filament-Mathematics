@@ -1,0 +1,10 @@
+{
+  "figure": "fig17_coercivity_by_mode",
+  "inputs": {
+    "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
+    "figures/fig17_coercivity_by_mode.py": "948c9cba35a1de1252b13883ea56479c4b8f7d006fed2a78d72c2aacff8d63c7",
+    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
+    "results/minimality.json": "1743f6894fbc8be0bd2e78ba8307156a97e9eafd99b7beef0e0e577ef5a2fa51"
+  },
+  "kind": "plot of computed numbers"
+}

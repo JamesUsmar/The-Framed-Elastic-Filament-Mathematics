@@ -1,9 +1,0 @@
-{
-  "figure": "fig15_minimality_schematic",
-  "inputs": {
-    "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig15_minimality_schematic.py": "0cae4b554cfcfceaa8426ea798b9f972445e0a0f458cbdd49cbe25bba8255bbc",
-    "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
-  },
-  "kind": "schematic"
-}

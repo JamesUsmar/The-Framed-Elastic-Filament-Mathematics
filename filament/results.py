@@ -2,7 +2,8 @@
 
 What it reads: ``params/model.json`` and ``params/quoted.json``. What it writes: ``results/circle.json`` (the
 circular equilibria, Table 1, the stability windows, Proposition 4.3), ``results/barrier.json`` (the lower bound and
-the saddle of Theorem 4.4, and the path of steepest descent from the saddle to the two circles), ``results/minimality.json`` (the numbers printed beside Proposition 4.5) and ``results/MANIFEST.json`` (the SHA-256 of each, the parameter files they were made
+the saddle of Theorem 4.4, and the path of steepest descent from the saddle to the two circles), ``results/minimality.json`` (the numbers printed beside Proposition 4.5),
+``results/buckled_shape.json`` (the shape of Figure 12, read from the exploration by ``filament/buckled_shape.py``) and ``results/MANIFEST.json`` (the SHA-256 of each, the parameter files they were made
 from and the commit). No seed is needed: nothing here is sampled.
 
 How it is run: ``python -m filament results`` writes; ``python -m filament results --check`` recomputes and compares,
@@ -20,11 +21,11 @@ from typing import Any
 
 import numpy as np
 
-from . import barrier, circle, hessian, minimality, static_barrier
+from . import barrier, buckled_shape, circle, hessian, minimality, static_barrier
 from .params import model, quoted
 from .paths import PARAMS, RESULTS, GuardError, git_commit, read_json, sha256_file, write_json
 
-FILES = ("circle.json", "barrier.json", "minimality.json", "static_barrier.json")
+FILES = ("circle.json", "barrier.json", "minimality.json", "static_barrier.json", "buckled_shape.json")
 TOLERANCE = 1e-7
 
 
@@ -121,7 +122,7 @@ def compute_static_barrier() -> dict[str, Any]:
 def compute() -> dict[str, dict[str, Any]]:
     """Every result file, by name."""
     return {"circle.json": compute_circle(), "barrier.json": compute_barrier(), "minimality.json": compute_minimality(),
-            "static_barrier.json": compute_static_barrier()}
+            "static_barrier.json": compute_static_barrier(), "buckled_shape.json": buckled_shape.compute()}
 
 
 def write() -> dict[str, str]:
