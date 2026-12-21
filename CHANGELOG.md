@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (21 December 2026): Figure 12 photographed from the other side
+
+- At the author's choice of 21 December 2026 (“View from behind works best”, of the views of the smooth model), Figure 12 is photographed from 205° round and 30° above, in place of 25° and 38°, so that the band's turn through the crossing is seen face on and not edge-on. The loop, the field, the caption and the sentence that points to the figure are unchanged.
+
 ### Added (21 December 2026): a smooth Blender model of the loop of Figure 12
 
 - `explorations/model_buckled_loop.py` builds the loop of Figure 12 as a smooth curve with a smooth band (a periodic cubic spline through the computed vertices, and the computed field carried along it), saves it as a Blender scene on a turntable, and photographs it from five sides, on the author's PC, after he asked to see the loop built properly in 3D. Its guards hold the smooth model to the computed writhe and twist; `tests/test_model_buckled.py` makes each fail. It is not a figure of the paper and changes nothing in it.
