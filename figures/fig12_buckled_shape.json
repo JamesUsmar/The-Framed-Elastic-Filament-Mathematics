@@ -1,8 +1,8 @@
 {
   "computed": {
     "camera, in degrees round the model and above it": [
-      25.0,
-      38.0
+      205.0,
+      30.0
     ],
     "extent of the loop": 2.438743646146622,
     "least clearance of the band from another stretch's tube, in extents": 0.027826,
@@ -16,7 +16,7 @@
   "figure": "fig12_buckled_shape",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig12_buckled_shape.py": "a3f0f00925fbecb1e6434607b6d6e3c93a0f88503815f81fe103cf990a14d83b",
+    "figures/fig12_buckled_shape.py": "7d623d47435fe89b52662a24e7f31680cbbf3d0d83cc98edf8c9db7a8cc3b3f0",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
     "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
