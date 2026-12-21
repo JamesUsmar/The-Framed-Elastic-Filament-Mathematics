@@ -50,9 +50,9 @@ This circle is unstable to two modes at once only for weak repulsion (below abou
 | n = 3, α_ex = 0 | contact | 16.878, from 19.658 | 1.007, 1.993 |
 | n = 2, α_ex = 0.002 | contact | 14.604, from 19.666 | 1.976, 1.025 |
 | n = 3, α_ex = 0.002 | contact | 15.059, from 19.666 | 1.632, 1.368 |
-| n = 2, α_ex = 0.02 | LK3_STRONG |
+| n = 2, α_ex = 0.02 | still creeping after 4000 steps, its least distance from itself steady near 0.16 | 15.940, from 19.738 | 1.971, 1.029 |
 
-With no repulsion both modes reach contact at a figure of eight with about one unit of writhe, at nearly the same energy. With weak repulsion the strands meet and then slide along one another and twist round each other over a stretch at the centre, converting nearly two of the three turns into writhe before the least distance falls below 0.02; the route that began along n = 2 ends lower than the one that began along n = 3. Which of the two a moving filament would follow is not decided by F_C, which fixes no law of motion (Remark 4.2 and Section 6.1); these runs show only that both routes lead to coiled figures of eight.
+With no repulsion both modes reach contact at a figure of eight with about one unit of writhe, at nearly the same energy. With weak repulsion the strands meet and then slide along one another and twist round each other over a stretch at the centre, converting nearly two of the three turns into writhe before the least distance falls below 0.02; the route that began along n = 2 ends lower than the one that began along n = 3. With α_ex = 0.02 only the mode n = 2 is open; the route from it reached a figure of eight with nearly two units of writhe, its strands held about 0.16 apart, and was still lowering its energy very slowly when it was stopped, so it is not counted as a critical point. Which of the two a moving filament would follow is not decided by F_C, which fixes no law of motion (Remark 4.2 and Section 6.1); these runs show only that both routes lead to coiled figures of eight.
 
 ## What this supports, and what it does not
 
