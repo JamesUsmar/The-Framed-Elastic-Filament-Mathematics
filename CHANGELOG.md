@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (21 December 2026): the paper's DOI
+
+- The author gave the paper's DOI, 10.5281/zenodo.25478423, the Zenodo DOI that always points to its latest version. `paper/manifest.json` carries it, so the title page prints it under the correspondence line as a link to doi.org; `CITATION.cff` and the README give it too. Tested that day through doi.org's handle interface, it did not resolve, while a control DOI fetched by the same route did; a DOI that Zenodo has reserved resolves once its record is published. A test holds the title page and `CITATION.cff` to the same DOI.
+
 ### Added (21 December 2026): a script that photographs the buckled shapes
 
 - `explorations/render_buckled_shapes.py` photographs five end shapes of the exploration in Blender (a steel tube with the field as a green and purple ribbon), for the author to look at; they are not figures of the paper. It is run on the author's PC. Its guards check each shape file against its record (the twist recomputed without JAX), and refuse a polygon with an edge under a fifth of the mean; `tests/test_render_buckled.py` makes each fail.
