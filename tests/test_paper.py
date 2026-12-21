@@ -183,3 +183,14 @@ def test_formats():
     assert values.fmt(0.918805, "floor3") == "0.918"
     with pytest.raises(GuardError):  # 1.4 is stored just below 1.4, so "1.4" would claim more than the value
         values.fmt(1.4, "floor1")
+
+
+def test_the_title_page_and_the_citation_file_carry_the_same_doi():
+    """The DOI the author gave on 21 December 2026 is printed on the title page as a link to doi.org, and
+    CITATION.cff gives the same DOI."""
+    from filament.paths import ROOT
+    doi = assemble.manifest()["doi"]
+    assert doi == "10.5281/zenodo.25478423"
+    text, _, _ = assemble.assemble()
+    assert f"DOI: \\href{{https://doi.org/{doi}}}{{{doi}}}" in text
+    assert f'doi: "{doi}"' in (ROOT / "CITATION.cff").read_text(encoding="utf-8")

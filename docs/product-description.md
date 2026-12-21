@@ -46,7 +46,7 @@ The values are PAM's (H1). Nothing in this repository checks the preamble agains
 | **H14. Tables** | `booktabs` rules; rows at 1.18 with 1.2 pt of extra height; column padding 4 pt (PAM's reading R15) | Met, not held |
 | **H15. Captions** | Small type, the label in bold | Met, not held |
 | **H16. Links** | No colour and no box | Met, not held: every link is black and none is boxed |
-| **H17. Title page** | A page of its own with no header or footer, counted as page 1: title, author, affiliation, correspondence and ORCID, DOI and date, then the abstract | Met in part: everything but the DOI, which the paper does not have yet; the title page prints it once `paper/manifest.json` carries it, and the DOI is James's. The ORCID iD links to his record. The date is held by the check “date”, which stops the build when it is older than the newest change, and the PDF records the same date as its own |
+| **H17. Title page** | A page of its own with no header or footer, counted as page 1: title, author, affiliation, correspondence and ORCID, DOI and date, then the abstract | Met: the title page prints the DOI James gave on 21 December 2026, 10.5281/zenodo.25478423, from `paper/manifest.json`, as a link to doi.org; that day it did not yet resolve there (a DOI Zenodo has reserved resolves once its record is published). The ORCID iD links to his record. The date is held by the check “date”, which stops the build when it is older than the newest change, and the PDF records the same date as its own |
 | **H18. Running header** | At the left over a rule of 0.4 pt, head height 14 pt; the words are the paper's own (PAM's reading R4) | Met, not held: the paper's title at the left and the author at the right |
 | **H19. Footer** | “Page N of M”, centred, under a rule of 1 pt, on every page after the title page | Met, not held |
 | **H20. Contents** | On pages of their own, at a stretch of 1.05 with no space between paragraphs | Met in part, not held: the contents stand on a page of their own, at the text's stretch of 1.2 |
@@ -103,10 +103,9 @@ The paper has twenty-two figures, in six of its seven sections: eighteen are pho
 
 ## 6. What the paper does not yet meet, and what would hold it
 
-The paper meets the house style in its settings, its equations, its figures and its code, and since 20 December 2026 it has the page of key points and précis (H26) and the Declarations (H21), in the words James signed off. Two things are missing, the first his to decide:
+The paper meets the house style in its settings, its equations, its figures and its code, and since 20 December 2026 it has the page of key points and précis (H26) and the Declarations (H21), in the words James signed off. Since 21 December 2026 the title page also prints the DOI James gave (H17). One thing is missing:
 
-1. **The DOI (H17).** The title page, `CITATION.cff` and the README print it once he gives one.
-2. **A check of the house style.** Nothing holds the settings of section 2. A check like PAM's would stop the build when the preamble drops one, and a test would show that it fails. This is build work, which Claude can do without asking.
+1. **A check of the house style.** Nothing holds the settings of section 2. A check like PAM's would stop the build when the preamble drops one, and a test would show that it fails. This is build work, which Claude can do without asking.
 
 One smaller setting differs from PAM's and can be brought into line with that check: the contents at a stretch of 1.05 with no space between paragraphs (H20).
 

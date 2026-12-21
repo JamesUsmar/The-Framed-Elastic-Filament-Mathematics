@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (21 December 2026): the paper's DOI
+
+- The author gave the paper's DOI, 10.5281/zenodo.25478423, the Zenodo DOI that always points to its latest version. `paper/manifest.json` carries it, so the title page prints it under the correspondence line as a link to doi.org; `CITATION.cff` and the README give it too. Tested that day through doi.org's handle interface, it did not resolve, while a control DOI fetched by the same route did; a DOI that Zenodo has reserved resolves once its record is published. A test holds the title page and `CITATION.cff` to the same DOI.
+
 ### Changed (21 December 2026): F15 and F16 decided
 
 - On his answer “Adopt both proposed readings” (21 December 2026), rows F15 and F16 are decided: the norm of Proposition 4.3 uses halved Fourier coefficients, so that the printed λ_sur (now equation (26)) is the least ratio exactly, and E is the ring energy with the phase minimised out, in the linking class of the circle. The paper already printed both; the original alternatives are taken out of the source and the title page's date moves to 21 December 2026. They were settled by his decision, not read from his audit script, which has not been supplied; the numbers the audit section quotes from it stay quoted.
