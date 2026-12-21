@@ -1,0 +1,87 @@
+{
+ "_about": "A smooth model of the loop of Figure 12, made by explorations/model_buckled_loop.py; not a figure of the paper.",
+ "_ran_on": "0cb0837",
+ "result": "results/buckled_shape.json",
+ "result_sha256": "28a4d1fb1aa9849405c9cfbf928563933c469152f1eca5a686294925c94d5d11",
+ "blender": "5.3.1",
+ "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
+ "checks": {
+  "points of the smooth curve": 1024,
+  "largest distance of the smooth curve from the polygon, in extents": 0.000644,
+  "twist of the smooth band": 0.908024,
+  "writhe of the smooth curve": 1.091976,
+  "twist and writhe recorded": [
+   0.907987799816407,
+   1.0920122001834087
+  ],
+  "least height above the floor, in extents": 0.3,
+  "least clearance of the band from another stretch's tube, in extents": 0.014628,
+  "least gap between the tubes of two stretches, in extents": 0.048958
+ },
+ "views": [
+  {
+   "view": "as-in-figure-12",
+   "degrees round and above": [
+    25.0,
+    38.0
+   ],
+   "picture": "explorations/2026-12-20-buckled-shapes/model/view_as-in-figure-12.jpg",
+   "samples": 256,
+   "width": 2000,
+   "height": 1124
+  },
+  {
+   "view": "from-above",
+   "degrees round and above": [
+    0.0,
+    88.0
+   ],
+   "picture": "explorations/2026-12-20-buckled-shapes/model/view_from-above.jpg",
+   "samples": 256,
+   "width": 2000,
+   "height": 1124
+  },
+  {
+   "view": "from-the-right",
+   "degrees round and above": [
+    115.0,
+    18.0
+   ],
+   "picture": "explorations/2026-12-20-buckled-shapes/model/view_from-the-right.jpg",
+   "samples": 256,
+   "width": 2000,
+   "height": 1124
+  },
+  {
+   "view": "from-behind",
+   "degrees round and above": [
+    205.0,
+    30.0
+   ],
+   "picture": "explorations/2026-12-20-buckled-shapes/model/view_from-behind.jpg",
+   "samples": 256,
+   "width": 2000,
+   "height": 1124
+  },
+  {
+   "view": "from-the-left",
+   "degrees round and above": [
+    295.0,
+    18.0
+   ],
+   "picture": "explorations/2026-12-20-buckled-shapes/model/view_from-the-left.jpg",
+   "samples": 256,
+   "width": 2000,
+   "height": 1124
+  }
+ ],
+ "scene": "explorations/2026-12-20-buckled-shapes/model/loop.blend",
+ "turntable": {
+  "picture": "explorations/2026-12-20-buckled-shapes/model/turntable.gif",
+  "frames": 72,
+  "width": 720,
+  "samples": 32,
+  "elevation": 25.0,
+  "milliseconds": 70
+ }
+}
