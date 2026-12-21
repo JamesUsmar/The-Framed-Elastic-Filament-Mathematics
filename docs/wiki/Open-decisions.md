@@ -23,4 +23,4 @@ On 19 December 2026 he asked why the title page's date was wrong and its ORCID i
 
 On 20 December 2026 he chose the licences: Creative Commons Attribution 4.0 for the paper, as its PDF and LaTeX with the pictures of its figures, and MIT for the code. He also answered the other gaps of the Declarations (no funding, no competing interests, code and data on GitHub). The same day he signed off the key points, the précis and the Declarations, the generative-AI statement included, as written: the paper prints the key points and the précis on page 2 and the Declarations on a page before the References, and a test holds both pages to the words he read. The statement on data and code holds once the repository is public.
 
-Also the author's: the paper's DOI, naming a version and releasing it.
+On 21 December 2026 he gave the paper's DOI, 10.5281/zenodo.25478423, the Zenodo DOI that always points to the latest version; the title page and `CITATION.cff` carry it. That day it did not yet resolve at doi.org, as a DOI Zenodo has reserved does not until its record is published. Also the author's: naming a version and releasing it.

@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "If you cite this paper, please cite it as below. A DOI will be added when one is assigned."
+message: "If you cite this paper, please cite it as below."
 type: article
+doi: "10.5281/zenodo.25478423"
 title: "Topological Metastability and Variational Existence for a Framed Filament"
 authors:
   - family-names: Usmar
