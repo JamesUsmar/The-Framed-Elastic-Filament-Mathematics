@@ -1,0 +1,169 @@
+{
+  "_ran_on": "074fe37",
+  "_settings": {
+    "alpha_ex_values": {
+      "source": "proposed: Claude, 20 Dec 2026, below the threshold 0.0567 above which the Lk = 2 circle has no upper loss of stability (Remark 4.2)",
+      "value": [
+        0.0,
+        0.02,
+        0.04
+      ]
+    },
+    "nudge": {
+      "source": "proposed: Claude; the first step off the circle, times sqrt(N)",
+      "value": 0.05
+    }
+  },
+  "lk2_lambda20_aex0.02_moden2": {
+    "Tw": 0.9079877998150702,
+    "Wr": 1.0920122001843566,
+    "Wr_plus_Tw": 1.9999999999994267,
+    "_ran_on": "dc1277d",
+    "circle_eigenvalue_used": -0.002200163718619877,
+    "circle_energy": 14.013442736749829,
+    "downhill_directions": 0,
+    "ended": "critical point",
+    "energy": 13.118569038049827,
+    "least_abs_psi": 0.9945769127386929,
+    "least_self_distance": 0.18756712273723022,
+    "length": 12.280171266459508,
+    "principal_spreads": [
+      17.401993,
+      5.811264,
+      1.361052
+    ]
+  },
+  "lk2_lambda20_aex0_moden2": {
+    "Tw": 1.011860934071692,
+    "Wr": 0.988139065921924,
+    "Wr_plus_Tw": 1.999999999993616,
+    "_ran_on": "dc1277d",
+    "circle_eigenvalue_used": -0.004538744420259976,
+    "circle_energy": 13.93344273674983,
+    "downhill_directions": null,
+    "ended": "self-contact",
+    "energy": 12.579988950214688,
+    "least_abs_psi": 0.9914446555662814,
+    "least_self_distance": 0.01958710306633444,
+    "length": 12.730210379881644,
+    "principal_spreads": [
+      17.30827,
+      6.606449,
+      0.22352
+    ]
+  },
+  "lk2_lambda25_aex0.04_moden2": {
+    "Tw": 1.0886196893958728,
+    "Wr": 0.9113803106046621,
+    "Wr_plus_Tw": 2.0000000000005347,
+    "_ran_on": "dc1277d",
+    "circle_eigenvalue_used": -0.0003091764759103707,
+    "circle_energy": 14.11753658846367,
+    "downhill_directions": 0,
+    "ended": "critical point",
+    "energy": 13.80532718128172,
+    "least_abs_psi": 0.9941456688385779,
+    "least_self_distance": 0.49567649908615263,
+    "length": 12.662285525281964,
+    "principal_spreads": [
+      17.698352,
+      6.378835,
+      1.524653
+    ]
+  },
+  "lk3_lambda20_aex0.002_moden2": {
+    "Tw": 1.02450376966827,
+    "Wr": 1.9754962303307875,
+    "Wr_plus_Tw": 2.9999999999990576,
+    "_ran_on": "dc1277d+dirty",
+    "circle_eigenvalue_used": -0.010308771894726076,
+    "circle_energy": 19.66629491856772,
+    "downhill_directions": null,
+    "ended": "self-contact",
+    "energy": 14.604272487488908,
+    "least_abs_psi": 0.9853279585484179,
+    "least_self_distance": 0.019435994685089403,
+    "length": 14.784779182749974,
+    "principal_spreads": [
+      22.337845,
+      5.61506,
+      0.69374
+    ]
+  },
+  "lk3_lambda20_aex0.002_moden3": {
+    "Tw": 1.368335481297369,
+    "Wr": 1.6316645187024614,
+    "Wr_plus_Tw": 2.9999999999998304,
+    "_ran_on": "dc1277d+dirty",
+    "circle_eigenvalue_used": -0.00023692401707523932,
+    "circle_energy": 19.66629491856772,
+    "downhill_directions": null,
+    "ended": "self-contact",
+    "energy": 15.05944570765778,
+    "least_abs_psi": 0.9871278702843912,
+    "least_self_distance": 0.01999472827261,
+    "length": 14.823202695227202,
+    "principal_spreads": [
+      20.748287,
+      4.818224,
+      2.885061
+    ]
+  },
+  "lk3_lambda20_aex0.02_moden2": {
+    "Tw": 1.0287260748066527,
+    "Wr": 1.9712690378163815,
+    "Wr_plus_Tw": 2.999995112623034,
+    "_ran_on": "dc1277d",
+    "circle_eigenvalue_used": -0.009208962290876838,
+    "circle_energy": 19.738294918567718,
+    "downhill_directions": null,
+    "ended": "not converged",
+    "energy": 15.939946715449626,
+    "least_abs_psi": 0.9942354070902274,
+    "least_self_distance": 0.15577069201815852,
+    "length": 14.06520498667053,
+    "principal_spreads": [
+      21.18303,
+      5.012319,
+      0.675728
+    ]
+  },
+  "lk3_lambda20_aex0_moden2": {
+    "Tw": 2.0364326717829195,
+    "Wr": 0.9635673282183109,
+    "Wr_plus_Tw": 3.0000000000012306,
+    "_ran_on": "dc1277d+dirty",
+    "circle_eigenvalue_used": -0.010431149585205982,
+    "circle_energy": 19.65829491856772,
+    "downhill_directions": null,
+    "ended": "self-contact",
+    "energy": 16.94361465912106,
+    "least_abs_psi": 0.9613677101036305,
+    "least_self_distance": 0.014123936712867989,
+    "length": 16.77236389599348,
+    "principal_spreads": [
+      24.525149,
+      8.228119,
+      0.708434
+    ]
+  },
+  "lk3_lambda20_aex0_moden3": {
+    "Tw": 1.9926700922491298,
+    "Wr": 1.007329907751446,
+    "Wr_plus_Tw": 3.0000000000005755,
+    "_ran_on": "dc1277d+dirty",
+    "circle_eigenvalue_used": -0.0007327615766904225,
+    "circle_energy": 19.65829491856772,
+    "downhill_directions": null,
+    "ended": "self-contact",
+    "energy": 16.87842869505311,
+    "least_abs_psi": 0.9664210236685296,
+    "least_self_distance": 0.01708234175336841,
+    "length": 16.425018732105727,
+    "principal_spreads": [
+      19.972165,
+      7.872486,
+      3.177937
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "Tw": 2.0364326717829195,
+  "Wr": 0.9635673282183109,
+  "Wr_plus_Tw": 3.0000000000012306,
+  "_ran_on": "dc1277d+dirty",
+  "circle_eigenvalue_used": -0.010431149585205982,
+  "circle_energy": 19.65829491856772,
+  "downhill_directions": null,
+  "ended": "self-contact",
+  "energy": 16.94361465912106,
+  "least_abs_psi": 0.9613677101036305,
+  "least_self_distance": 0.014123936712867989,
+  "length": 16.77236389599348,
+  "principal_spreads": [
+    24.525149,
+    8.228119,
+    0.708434
+  ]
+}

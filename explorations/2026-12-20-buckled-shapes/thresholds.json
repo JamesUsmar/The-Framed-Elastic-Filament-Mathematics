@@ -1,0 +1,80 @@
+{
+  "_ran_on": "074fe37",
+  "_settings": {
+    "alpha_ex_values": {
+      "source": "proposed: Claude, 20 Dec 2026, below the threshold 0.0567 above which the Lk = 2 circle has no upper loss of stability (Remark 4.2)",
+      "value": [
+        0.0,
+        0.02,
+        0.04
+      ]
+    },
+    "nudge": {
+      "source": "proposed: Claude; the first step off the circle, times sqrt(N)",
+      "value": 0.05
+    }
+  },
+  "index_at_lambda_20": {
+    "128": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 4
+    },
+    "256": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 4
+    },
+    "64": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 2
+    }
+  },
+  "lk2_lambda": {
+    "0.0": {
+      "high_N128": 7.1861288896275255,
+      "high_N64": 7.410123590445892,
+      "high_closed_form": 7.1151863547637575,
+      "high_extrapolated": 7.1114639893547364,
+      "low_N128": 3.946992473244018,
+      "low_N64": 3.944687536187165,
+      "low_extrapolated": 3.947760785596303
+    },
+    "0.02": {
+      "high_N128": 10.205519588246261,
+      "high_N64": 10.75920630183873,
+      "high_closed_form": 10.035146700014492,
+      "high_extrapolated": 10.020957350382105,
+      "low_N128": 3.946992473242017,
+      "low_N64": 3.9446875361521494,
+      "low_extrapolated": 3.9477607856053063
+    },
+    "0.04": {
+      "high_N128": 20.963468090551487,
+      "high_N64": 23.96005109981843,
+      "high_closed_form": 20.132828134558725,
+      "high_extrapolated": 19.964607087462507,
+      "low_N128": 3.946992473242017,
+      "low_N64": 3.944687536118134,
+      "low_extrapolated": 3.9477607856166443
+    }
+  },
+  "lk3_alpha_ex_at_lambda_20": {
+    "n2": {
+      "N128": 0.1738292753696442,
+      "N256": 0.17421481013298037,
+      "closed_form": 0.1743427596568585,
+      "extrapolated": 0.1743433217207591
+    },
+    "n3": {
+      "N128": 0.0029565632343292233,
+      "N256": 0.003918224573135376,
+      "closed_form": 0.004238665051982516,
+      "extrapolated": 0.004238778352737426
+    }
+  }
+}

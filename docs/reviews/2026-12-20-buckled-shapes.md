@@ -2,7 +2,7 @@
 
 The author asked on 20 December 2026 for the shapes that the circles of Theorem 4.1 give way to, when they fail the Michell test, to be computed for F_C, and for his original toy to be read against the paper. He chose “Yes, all three stages” on the plan that followed: build a computer model of F_C and check it against Theorem 4.1, follow the shapes that leave the circle with Lk = 2, and compare the two shapes open to the circle with Lk = 3.
 
-Nothing in the paper changes. This is **numerical exploration of a discretisation, not proof**. Where a sentence below rests on a run, the run is `explorations/buckled_shapes.py` on the commit recorded in each JSON file of `explorations/2026-12-20-buckled-shapes/`; the code is `filament/buckled.py`, and `tests/test_buckled.py` makes each of its guards fail.
+Nothing in the paper changes. This is **numerical exploration of a discretisation, not proof**. Where a sentence below rests on a run, the run is `explorations/buckled_shapes.py` on the commit recorded in each JSON file of `explorations/2026-12-20-buckled-shapes/`; the code is `filament/buckled.py`, and `tests/test_buckled.py` makes each of its guards fail. The runs were made on commit dc1277d, the thresholds on 074fe37, which differs from it only in this record; where a file says `dc1277d+dirty`, the one uncommitted file at the time was this record, not the code. Every part was run twice, once before the code was committed and once after, and gave the same numbers.
 
 ## The toy
 
