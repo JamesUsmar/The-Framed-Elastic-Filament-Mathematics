@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed (21 December 2026): F15 and F16 decided
+
+- On his answer “Adopt both proposed readings” (21 December 2026), rows F15 and F16 are decided: the norm of Proposition 4.3 uses halved Fourier coefficients, so that the printed λ_sur (now equation (26)) is the least ratio exactly, and E is the ring energy with the phase minimised out, in the linking class of the circle. The paper already printed both; the original alternatives are taken out of the source and the title page's date moves to 21 December 2026. They were settled by his decision, not read from his audit script, which has not been supplied; the numbers the audit section quotes from it stay quoted.
+- Earlier summaries in the project called these two rows “Figures 15 and 16”, which they are not; his answer of that morning about Figures 15 and 16 was not taken as settling them.
+
 ### Changed (20 December 2026): the page of key points and précis, and the Declarations
 
 - On his answer “Yes, all three as written” (20 December 2026) to the drafts he read, page 2, after the title page, prints ten key points and a précis for general readers in three paragraphs, and a new page before the References prints the Declarations: competing interests, funding, data and code, ethics, the generative-AI statement and the licence. The contents list the Declarations. The paper grows from 36 to 38 pages.

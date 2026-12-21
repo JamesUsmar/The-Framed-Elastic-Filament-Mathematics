@@ -4,12 +4,12 @@ Six wordings were set out for the author at first, and three more on 17 December
 
 He answered four on 14 December 2026: F1 (the title says “Variational Existence” and “A Reduced One-Field Model Related to Archematrix Mechanics”), F10 (r = \|v\| is called a modelling choice), F24 (Section 6 says the theorems “settle existence, the stability of circular states and a lower bound on the energy barrier between them”) and F19 (Theorem 4.4 calls the circles at λ = 20 strict local minimisers, proved by the computer-assisted Proposition 4.5, which has a paragraph in plain words, a schematic and a plot of the coercivity ratio by Fourier mode).
 
-Two are open, and the build uses the proposed wording for each:
+Two were readings of Proposition 4.3, to be read from the author's audit script. He settled both on 21 December 2026 without it, adopting the proposed readings, which the paper already printed:
 
-| Item | Kind | Question | Waiting on |
+| Item | Kind | What it settles | Answer |
 | --- | --- | --- | --- |
-| F15 | Reading | The norm of Proposition 4.3 uses halved Fourier coefficients | The author's audit script |
-| F16 | Reading | E is F_ring with the phase minimised out | The author's audit script |
+| F15 | Reading | The norm of Proposition 4.3 uses halved Fourier coefficients, so the printed λ_sur is the least ratio exactly | Adopted, 21 December 2026 |
+| F16 | Reading | E is F_ring with the phase minimised out, in the linking class of the circle | Adopted, 21 December 2026 |
 
 Three questions raised by a review the author supplied on 16 December 2026, which is not peer review, were answered on 17 December 2026 (“Apply all three”; rows R2 to R4): every printed lower bound is rounded down, Remark 5.2 says that only the cube root of the full twist comes from a rigid twist, and Theorem 3.1 states coercivity with γ(0) = 0. `docs/decisions-for-james.md` keeps each with the text before and after. A fourth, the caption of Figure 13, which described the states on its path wrongly, was in Claude's words and was corrected; on his answer of 18 December 2026 (“All”) Figure 13 now plots the energy along the path of steepest descent that Figure 12 draws, and its new caption waits on his reading with the others.
 

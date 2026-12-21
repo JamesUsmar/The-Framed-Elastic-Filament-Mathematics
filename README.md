@@ -58,15 +58,15 @@ FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick sm
 
 ## Decisions
 
-Six wordings were set out for the author at first. He answered four on 14 December 2026 (F1, F10, F24 and F19), and two are open: F15 and F16, which are to be read from his audit script. He answered three more, from the review of 16 December 2026, on 17 December (R2 to R4). On 19 December he asked for the paper's citation gaps to be filled (C1), signed off the two wordings that followed (C2 and C3), and chose to cite Michell 1890, which has no DOI, by a link to its scan (C4); that day he also suggested that the abstract speak of the paper in the third person, and signed off the wording that followed (C5), and chose a new title, “Topological Metastability and Variational Existence for a Framed Filament” (T1). They are set out, with the text before and after, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv). The six wordings that a final check of the figures set out on 18 December 2026 are set out in the same file, and wait on him.
+Six wordings were set out for the author at first. He answered four on 14 December 2026 (F1, F10, F24 and F19). The other two, F15 and F16, were to be read from his audit script; on 21 December 2026 he settled both without it, adopting the proposed readings. He answered three more, from the review of 16 December 2026, on 17 December (R2 to R4). On 19 December he asked for the paper's citation gaps to be filled (C1), signed off the two wordings that followed (C2 and C3), and chose to cite Michell 1890, which has no DOI, by a link to its scan (C4); that day he also suggested that the abstract speak of the paper in the third person, and signed off the wording that followed (C5), and chose a new title, “Topological Metastability and Variational Existence for a Framed Filament” (T1). They are set out, with the text before and after, in [`docs/decisions-for-james.md`](docs/decisions-for-james.md), and recorded in [`registers/decisions.csv`](registers/decisions.csv). The six wordings that a final check of the figures set out on 18 December 2026 are set out in the same file, and wait on him.
 
 | Item | What it decides | Status |
 | --- | --- | --- |
 | F1 | The title: “Variational Existence … A Reduced One-Field Model” (replaced by T1) | decided |
 | F10 | r = \|v\| as the inversion degree of freedom is called a modelling choice | decided |
 | F24 | Section 6: the theorems “settle existence, the stability of circular states and a lower bound on the energy barrier between them” | decided |
-| F15 | Whether the norm of Proposition 4.3 uses halved Fourier coefficients | open; build uses proposed |
-| F16 | Whether E is F_ring with the phase minimised out | open; build uses proposed |
+| F15 | The norm of Proposition 4.3 uses halved Fourier coefficients | decided |
+| F16 | E is F_ring with the phase minimised out | decided |
 | F19 | Theorem 4.4 calls the circles at λ = 20 strict local minimisers, by the computer-assisted Proposition 4.5 | decided |
 | R2 | Every printed lower bound is rounded down, so that each inequality says no more than was proved | decided |
 | R3 | Remark 5.2: only the cube root of the full twist in B₃ comes from a rigid twist; Proposition 5.1: Δ² generates the centre of B_N for N ≥ 3 | decided |
