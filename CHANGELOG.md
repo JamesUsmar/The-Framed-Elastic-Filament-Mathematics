@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added (21 December 2026): a smooth Blender model of the loop of Figure 12
+
+- `explorations/model_buckled_loop.py` builds the loop of Figure 12 as a smooth curve with a smooth band (a periodic cubic spline through the computed vertices, and the computed field carried along it), saves it as a Blender scene on a turntable, and photographs it from five sides, on the author's PC, after he asked to see the loop built properly in 3D. Its guards hold the smooth model to the computed writhe and twist; `tests/test_model_buckled.py` makes each fail. It is not a figure of the paper and changes nothing in it.
+
 ### Changed (21 December 2026): a new Figure 12, the computed figure-of-eight loop
 
 - On his answers of 21 December 2026 (“Add”, then “yes, as written” to the words shown), row G1 adds Figure 12 after Figure 11: the loop that the exploration reaches from the circle with Lk = 2 at λ = 20 and α_ex = 0.02, a critical point of the discretisation with no downhill direction, rendered as a blue tube with its normal field as a band (`figures/fig12_buckled_shape.py`), with the caption and the sentence that points to it as he read them. Its numbers are placed by the build from `results/buckled_shape.json`, which `filament/buckled_shape.py` reads from the exploration and checks with numpy alone (`filament/framed_polygon.py`, which `filament/buckled.py` now uses for the writhe); four new keys in `paper/values.json`. `tests/test_buckled_figure.py` makes each guard fail.
