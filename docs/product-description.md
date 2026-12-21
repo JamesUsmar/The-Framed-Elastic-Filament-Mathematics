@@ -47,15 +47,15 @@ The values are PAM's (H1). Nothing in this repository checks the preamble agains
 | **H15. Captions** | Small type, the label in bold | Met, not held |
 | **H16. Links** | No colour and no box | Met, not held: every link is black and none is boxed |
 | **H17. Title page** | A page of its own with no header or footer, counted as page 1: title, author, affiliation, correspondence and ORCID, DOI and date, then the abstract | Met in part: everything but the DOI, which the paper does not have yet; the title page prints it once `paper/manifest.json` carries it, and the DOI is James's. The ORCID iD links to his record. The date is held by the check “date”, which stops the build when it is older than the newest change, and the PDF records the same date as its own |
-| **H18. Running header** | At the left over a rule of 0.4 pt, head height 14 pt; the words are the paper's own (PAM's reading R4) | Met, not held: “Abelian–Higgs Framed Filament” at the left and the author at the right |
+| **H18. Running header** | At the left over a rule of 0.4 pt, head height 14 pt; the words are the paper's own (PAM's reading R4) | Met, not held: the paper's title at the left and the author at the right |
 | **H19. Footer** | “Page N of M”, centred, under a rule of 1 pt, on every page after the title page | Met, not held |
 | **H20. Contents** | On pages of their own, at a stretch of 1.05 with no space between paragraphs | Met in part, not held: the contents stand on a page of their own, at the text's stretch of 1.2 |
-| **H21. New pages** | The declarations start a new page, and so do the references | Met for the references, not held. Not met for the declarations: the paper has none. What they say (the generative-AI statement, data and code, the licence) is James's |
+| **H21. New pages** | The declarations start a new page, and so do the references | Met. The Declarations start a new page before the references, and the contents list them; `tests/test_front_matter.py` holds that and holds their six statements (competing interests, funding, data and code, ethics, the generative-AI statement, the licence) to the words James signed off on 20 December 2026 (`docs/reviews/2026-12-20-key-points/`). The references start a new page, which nothing holds |
 | **H22. References** | Listed in the contents; no entry split across two pages | Met, not held: the contents list them, and `\interlinepenalty` keeps each entry whole |
 | **H23. Landscape pages** | A figure or table too wide for the upright page goes on a landscape page built at 297 mm by 210 mm, with no rotation | Nothing to judge: no page needs one |
 | **H24. Floats** | A float stays in its section; a page of floats is centred | Met: the check “figures” requires `[!htbp]` and a `\FloatBarrier` before the next heading; the preamble centres a page of floats |
 | **H25. A long table** | Repeats its heading on each page and says it is continued | Nothing to judge: both tables fit on one page |
-| **H26. Key points and précis** | After the title page, a page of key points and a précis for general readers, whose words James signs off before they go in | Not met: the paper has no such page. Its words are his to sign off |
+| **H26. Key points and précis** | After the title page, a page of key points and a précis for general readers, whose words James signs off before they go in | Met, held: page 2 prints the ten key points and the three paragraphs of the précis that James signed off on 20 December 2026, set at a line spacing of 1.0, as PAM sets its précis, so that they fit on the page. `tests/test_front_matter.py` compares the page, in the LaTeX and in the PDF, with the record of his sign-off (`docs/reviews/2026-12-20-key-points/signed_off.md`) |
 
 ## 3. Equations
 
@@ -103,12 +103,10 @@ The paper has twenty-two figures, in six of its seven sections: eighteen are pho
 
 ## 6. What the paper does not yet meet, and what would hold it
 
-The paper meets the house style in its settings, its equations, its figures and its code. Four things are missing, three of them James's to decide:
+The paper meets the house style in its settings, its equations, its figures and its code, and since 20 December 2026 it has the page of key points and précis (H26) and the Declarations (H21), in the words James signed off. Two things are missing, the first his to decide:
 
-1. **The page of key points and the précis (H26).** Their words are his to sign off. Claude can draft them from the paper's own statements, for him to read.
-2. **The declarations (H21).** A section on a new page before the references, with the generative-AI statement, the availability of data and code, and the licence; what they say is his.
-3. **The DOI (H17).** The title page, `CITATION.cff` and the README print it once he gives one.
-4. **A check of the house style.** Nothing holds the settings of section 2. A check like PAM's would stop the build when the preamble drops one, and a test would show that it fails. This is build work, which Claude can do without asking.
+1. **The DOI (H17).** The title page, `CITATION.cff` and the README print it once he gives one.
+2. **A check of the house style.** Nothing holds the settings of section 2. A check like PAM's would stop the build when the preamble drops one, and a test would show that it fails. This is build work, which Claude can do without asking.
 
 One smaller setting differs from PAM's and can be brought into line with that check: the contents at a stretch of 1.05 with no space between paragraphs (H20).
 
