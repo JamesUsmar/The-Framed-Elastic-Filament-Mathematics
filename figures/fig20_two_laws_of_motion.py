@@ -1,4 +1,4 @@
-"""Figure 19: one energy, two laws of motion (Section 6.1).
+"""Figure 20: one energy, two laws of motion (Section 6.1).
 
 What it is for: a rendered model of the first two paragraphs of Section 6.1, Dynamics. F_C scores shapes that stand
 still and does not itself select a law by which they move in time: a dissipative law needs a metric on the space of

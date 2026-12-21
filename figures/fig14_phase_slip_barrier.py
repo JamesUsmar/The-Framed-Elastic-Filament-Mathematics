@@ -1,9 +1,9 @@
-"""Figure 13: energy along the path of steepest descent of Figure 12, and the bounds of Theorem 4.4 (Section 4.3).
+"""Figure 14: energy along the path of steepest descent of Figure 13, and the bounds of Theorem 4.4 (Section 4.3).
 
 What it is for: it shows, as a plot of computed numbers, the energy above E_0 of the planar circular states on the
-path that Figure 12 draws: the two curves of steepest descent that leave the circular saddle of Theorem 4.4 along its
+path that Figure 13 draws: the two curves of steepest descent that leave the circular saddle of Theorem 4.4 along its
 one unstable direction, one down to the circle with Lk = 1 and one down to the circle with Lk = 0 (Part 3 of
-``filament/barrier.py``). The path runs from left to right in the order of Figure 12, from the circle with Lk = 1 over
+``filament/barrier.py``). The path runs from left to right in the order of Figure 13, from the circle with Lk = 1 over
 the saddle to the circle with Lk = 0, against the distance travelled along it in the measure of ``descent``,
 dR^2 + int |d psi|^2 dphi. The part on which psi winds once is drawn in one colour and the part on which it does not
 wind in another, and a dot marks the state at which the normal field vanishes at one point. Level lines give E_{+-1},
@@ -39,7 +39,7 @@ def down(value: float) -> float:
 
 
 def check(descent: dict, saddle: dict, bound: dict) -> None:
-    """Stop the figure if the path it reads is not the path that Theorem 4.4 and Figure 12 describe."""
+    """Stop the figure if the path it reads is not the path that Theorem 4.4 and Figure 13 describe."""
     up, down_ = descent["to_lk1"], descent["to_lk0"]
     for name, branch, end in (("to_lk1", up, bound["gap"]), ("to_lk0", down_, 0.0)):
         excess = branch["excess"]

@@ -1,4 +1,4 @@
-"""Figure 21: a ring at rest and the same ring in motion, as worldsheets of an added relativistic action (Section 6.3).
+"""Figure 22: a ring at rest and the same ring in motion, as worldsheets of an added relativistic action (Section 6.3).
 
 What it is for: a rendered model of the second paragraph of Section 6.3, Emergent Lorentzian geometry. F_C is defined
 on a static Euclidean arena and contains no time, no limiting speed and no metric degree of freedom. The section says

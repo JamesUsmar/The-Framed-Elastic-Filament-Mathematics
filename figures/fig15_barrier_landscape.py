@@ -1,4 +1,4 @@
-"""Figure 14: the barrier of Theorem 4.4 as a landscape with three basins (Section 4.3).
+"""Figure 15: the barrier of Theorem 4.4 as a landscape with three basins (Section 4.3).
 
 What it is for: a rendered model that sets the energies of Theorem 4.4 beside one another as heights. A block of
 plaster is hollowed into three basins in a row, one for each circular equilibrium: the ring with Lk = -1 on the left,

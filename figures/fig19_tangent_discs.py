@@ -1,4 +1,4 @@
-"""Figure 18: equal rods cut level, whose tops all touch one another: at most three in a plane (Section 5, Remark 5.2).
+"""Figure 19: equal rods cut level, whose tops all touch one another: at most three in a plane (Section 5, Remark 5.2).
 
 What it is for: a rendered model of one sentence of Remark 5.2: if caging is stipulated to force a common normal
 cross-section meeting all N strands in pairwise tangent discs of equal radius, then N <= 3 follows, because at most

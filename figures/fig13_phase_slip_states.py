@@ -1,9 +1,9 @@
-"""Figure 12: the phase slip, state by state (Section 4.3, Theorem 4.4 and its proof).
+"""Figure 13: the phase slip, state by state (Section 4.3, Theorem 4.4 and its proof).
 
 What it is for: a rendered model of six states on a path, within the family of planar circular states, from the
 circle with Lk = 1 over the saddle of Theorem 4.4 to the circle with Lk = 0, at the paper's parameter record and
-alpha_ex = 0. Figure 13 plots the energies of circular states on a path up to that saddle, each held at psi(0) = m;
-this figure shows, as rings, six states of the path of steepest descent from the saddle. Each state is a planar
+alpha_ex = 0. Figure 14 plots the energy along the same path of steepest descent from the saddle; this figure
+shows six of its states as rings. Each state is a planar
 circle gamma, a blue tube, with its normal field v, orange arrows, and the six stand in the order of the path, from
 the ring with Lk = 1 on the left to the ring with Lk = 0 on the right: the circle with Lk = 1, a state half way up in
 energy, the saddle, the state at which v vanishes at one point, a state half way down, and the circle with Lk = 0.

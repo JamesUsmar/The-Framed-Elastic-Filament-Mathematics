@@ -1,4 +1,4 @@
-"""Figure 15: the chart and the slice of Proposition 4.5, and what a minimum modulo symmetries looks like (Section 4.4).
+"""Figure 16: the chart and the slice of Proposition 4.5, and what a minimum modulo symmetries looks like (Section 4.4).
 
 What it is for: a schematic in three panels. (a) The coordinates of the proof: a curve near the circle is written by its
 polar angle phi, with u the relative change of radius and w the height, and the normal field v is written as

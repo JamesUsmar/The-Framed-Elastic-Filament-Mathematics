@@ -1,4 +1,4 @@
-"""Figure 16: the coercivity ratio of each Fourier mode on the slice, for the circles of Proposition 4.5 (Section 4.4).
+"""Figure 17: the coercivity ratio of each Fourier mode on the slice, for the circles of Proposition 4.5 (Section 4.4).
 
 What it is for: it shows, as a plot of computed numbers, the least eigenvalue of the Fourier block H_n of the second
 variation, measured against the norm of X = H^2 x H^2 x H^1 x H^1 and restricted to the coordinates that the slice

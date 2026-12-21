@@ -1,4 +1,4 @@
-"""The Fourier blocks of the second variation at the circles in closed form, for Proposition 4.5 and Figure 16.
+"""The Fourier blocks of the second variation at the circles in closed form, for Proposition 4.5 and Figure 17.
 
 What it is for: Proposition 4.5 says that the circles X*(0), X*(+1), X*(-1) at the declared parameters are strict local
 minimisers of F_C. Its proof has two parts. The exact, rigorous part is carried out by

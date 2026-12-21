@@ -1,5 +1,7 @@
 # Decisions for James
 
+Figure numbers: on 21 December 2026 a new Figure 12 (the computed figure-of-eight loop beside Remark 4.2) was added, and the figures that were 12 to 22 became 13 to 23. An entry dated before that day gives the numbers the figures had then.
+
 These are the choices about the paper that are yours. Each choice whose options are written into the paper's sources is recorded in `registers/decisions.csv`: while it is open the build uses the option in the column “Build default” and the build manifest lists it as open; once you answer, the row is marked decided with your answer and the day, and the other options are removed from the sources. The six wordings that the final check of the figures set out on 18 December 2026 are set out in this file alone, and until you answer the paper keeps its present words.
 
 ## Answered on 14 December 2026

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed (21 December 2026): a new Figure 12, the computed figure-of-eight loop
+
+- On his answers of 21 December 2026 (“Add”, then “yes, as written” to the words shown), row G1 adds Figure 12 after Figure 11: the loop that the exploration reaches from the circle with Lk = 2 at λ = 20 and α_ex = 0.02, a critical point of the discretisation with no downhill direction, rendered as a blue tube with its normal field as a band (`figures/fig12_buckled_shape.py`), with the caption and the sentence that points to it as he read them. Its numbers are placed by the build from `results/buckled_shape.json`, which `filament/buckled_shape.py` reads from the exploration and checks with numpy alone (`filament/framed_polygon.py`, which `filament/buckled.py` now uses for the writhe); four new keys in `paper/values.json`. `tests/test_buckled_figure.py` makes each guard fail.
+- The figures that were 12 to 22 are now 13 to 23: their scripts, pictures, Blender files and records are renamed, the text includes them by their new names, and the heads of their scripts, `filament/barrier.py`, `filament/minimality.py`, the wiki's page “The paper” and the description of the Product give the new numbers. The drawn figures were drawn again in the cloud; the rendered ones are rendered again on the author's PC. The head of the script of Figure 13 (the phase slip) no longer describes the plot of Figure 14 as it was before 18 December.
+
 ### Changed (21 December 2026): the paper's DOI
 
 - The author gave the paper's DOI, 10.5281/zenodo.25478423, the Zenodo DOI that always points to its latest version. `paper/manifest.json` carries it, so the title page prints it under the correspondence line as a link to doi.org; `CITATION.cff` and the README give it too. Tested that day through doi.org's handle interface, it did not resolve, while a control DOI fetched by the same route did; a DOI that Zenodo has reserved resolves once its record is published. A test holds the title page and `CITATION.cff` to the same DOI.

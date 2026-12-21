@@ -1,4 +1,4 @@
-"""Figure 20: the hypotheses of the CHSH bound, as a bench with a source and two stations (Section 6.2, Remark 6.1).
+"""Figure 21: the hypotheses of the CHSH bound, as a bench with a source and two stations (Section 6.2, Remark 6.1).
 
 What it is for: a rendered model of the hypotheses of Remark 6.1, the bound of Clauser, Horne, Shimony and Holt on
 the combination S of equation (35) for a local classical completion of the model. A plain bench, a long low block,

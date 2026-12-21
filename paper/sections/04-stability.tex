@@ -110,6 +110,15 @@ Figure~\ref{fig:two_instabilities} shows the circle with $Lk = 2$ below, inside 
 \label{fig:two_instabilities}
 \end{figure}
 
+Figure~\ref{fig:buckled_shape} shows the loop that this exploration reaches with a weak self-repulsion.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_buckled_shape.jpg}
+\caption{Plot of computed numbers, a computation and not a proof: the shape reached by lowering the energy of a discretisation of $F_C$ with $N = \pv{buckled_N}$ vertices from the circle $X_*^{(2)}$ at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$, $\lambda = \pv{lambda}$ and a weak self-repulsion $\alpha_{\mathrm{ex}} = \pv{buckled_alpha_ex}$, beyond the upper end of its window. The tube is the curve and the ribbon its normal field, one colour on each face. Part of the twist has become writhe ($\mathrm{Wr} = \pv{buckled_Wr}$, $\mathrm{Tw} = \pv{buckled_Tw}$), and the discretised energy has no downhill direction there.}
+\label{fig:buckled_shape}
+\end{figure}
+
 \begin{plainwords}
 A flat round loop whose arrow winds round it a whole number of times is a balanced shape (Figure~\ref{fig:circular_equilibria}), and Theorem~\ref{thm:eckhaus_michell} gives its radius and the arrow's size by a formula. To find out whether such a ring is stable, the paper nudges it in every possible way and checks whether the energy always goes up. The nudges fall into separate groups that do not affect one another: changes in the arrow's size, and bendings of the loop (Figure~\ref{fig:fourier_modes}). Each group gives one simple test.
 
@@ -224,21 +233,21 @@ Figures~\ref{fig:phase_slip_states}, \ref{fig:barrier} and~\ref{fig:barrier_land
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig12_phase_slip_states.jpg}
+\includegraphics[width=\textwidth]{figures/fig13_phase_slip_states.jpg}
 \caption{Plot of computed numbers: a numerical benchmark. Six states along the two circular descents from the computed saddle at $\alpha_{\mathrm{ex}}=0$. The post heights give energy above $E_0$. Radii and arrow lengths have separate scales. Going from winding one to zero, the shortest arrow is still non-zero at the saddle and vanishes just beyond it. The horizontal ordering carries no time scale.}
 \label{fig:phase_slip_states}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig13_phase_slip_barrier.png}
+\includegraphics[width=\textwidth]{figures/fig14_phase_slip_barrier.png}
 \caption{Plot of computed numbers: a numerical benchmark at $\lambda=\pv{lambda}$ and $\alpha_T=\alpha_K=\alpha_\theta=1/2$. The circular path in Figure~\ref{fig:phase_slip_states} is plotted above $E_0$. The dot marks the zero of the field, after the peak when unwinding. The two lower guides show weaker comparison estimates from Table~\ref{tab:summary}. The plotted peak measures the circular saddle excess. The rigorous interval for the static barrier is~\eqref{eq:staticbarrier}.}
 \label{fig:barrier}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig14_barrier_landscape.jpg}
+\includegraphics[width=\textwidth]{figures/fig15_barrier_landscape.jpg}
 \caption{Schematic landscape. The three balls denote the circular equilibria. Heights are relative to $E_0$. The glass and collars illustrate the two weaker comparison estimates in Table~\ref{tab:summary}. The passes illustrate a numerical circular saddle. Equation~\eqref{eq:fieldfloor} gives a higher compulsory level at a field zero. No optimal saddle is assumed.}
 \label{fig:barrier_landscape}
 \end{figure}
@@ -270,7 +279,7 @@ the conditions of $\mathcal{H}_\perp$ together with $\int\theta = 0$ for the con
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig15_minimality_schematic.png}
+\includegraphics[width=\textwidth]{figures/fig16_minimality_schematic.png}
 \caption{Schematic: (a) the coordinates~\eqref{eq:polar_chart} about the circle, with the change of radius $R_*u$, the height $R_*w$ and the angle $Lk\,\varphi + \theta$ of $v$ in the frame $(e_1, e_2)$; (b) a landscape of energy near the circle, whose floor, the orbit of rigid motions and turns of $v$, is flat and is crossed by the slice $\Sigma$; (c) along $\Sigma$ the energy rises at least as $c\,\|\hat{x}\|^2$, the inequality~\eqref{eq:quadratic_growth}. Panels (b) and (c) illustrate the meaning of Proposition~\ref{prop:localmin} and are not plots of $F_C$.}
 \label{fig:localmin_schematic}
 \end{figure}
@@ -312,7 +321,7 @@ Figure~\ref{fig:coercivity} shows, as floating-point numbers, how far each Fouri
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig16_coercivity_by_mode.png}
+\includegraphics[width=\textwidth]{figures/fig17_coercivity_by_mode.png}
 \caption{Plot of computed numbers: the least eigenvalue of the block $H_n$ of~\eqref{eq:fourier_blocks}, measured against the norm of $X$ and restricted to the coordinates that $\Sigma$ leaves free, for $n = 0$ to $60$, at $\alpha_T = \alpha_K = \alpha_\theta = \pv{alpha}$ and $\lambda = \pv{lambda}$, with its limit as $n \to \infty$ (dashed). Every value is positive; the proof of Proposition~\ref{prop:localmin} establishes this in interval arithmetic for every $n$.}
 \label{fig:coercivity}
 \end{figure}

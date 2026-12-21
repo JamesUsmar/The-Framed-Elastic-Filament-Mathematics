@@ -1,4 +1,4 @@
-"""Figure 17: cages of N strands twisted rigidly, for N = 2, 3 and 4 (Section 5, Proposition 5.1).
+"""Figure 18: cages of N strands twisted rigidly, for N = 2, 3 and 4 (Section 5, Proposition 5.1).
 
 What it is for: a rendered model of the rigid twist of Proposition 5.1, with k = 1. Three upright cages stand side by
 side, with N = 2, 3 and 4 strands. In each, strand j is the helix

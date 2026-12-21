@@ -27,6 +27,22 @@
     "format": "floor5",
     "from": "results:barrier.json:lower_bound.barrier_optimum"
   },
+  "buckled_N": {
+    "format": "int",
+    "from": "results:buckled_shape.json:N"
+  },
+  "buckled_Tw": {
+    "format": "f2",
+    "from": "results:buckled_shape.json:Tw"
+  },
+  "buckled_Wr": {
+    "format": "f2",
+    "from": "results:buckled_shape.json:Wr"
+  },
+  "buckled_alpha_ex": {
+    "format": "g",
+    "from": "results:buckled_shape.json:alpha_ex"
+  },
   "c0_bound": {
     "format": "ceil2",
     "from": "results:circle.json:fixed_modulus_limit.c0"

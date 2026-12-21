@@ -1,4 +1,4 @@
-"""Figure 22: one, two and three separate loops, and the extra energy per loop that the other loops add (Section 6.4).
+"""Figure 23: one, two and three separate loops, and the extra energy per loop that the other loops add (Section 6.4).
 
 What it is for: a rendered model of the extension of F_C to several separate closed loops that Section 6.4 examines:
 F_C extended by its own terms alone, the Moebius energy of the union of the loops, a modelling choice that adds no

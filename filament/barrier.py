@@ -1,6 +1,6 @@
 """The lower bound of Theorem 4.4 and the circular phase-slip saddle that bounds the barrier above.
 
-What it is for: the proof of Theorem 4.4 and the barrier rows of Table 2, and Figures 12, 13 and 14.
+What it is for: the proof of Theorem 4.4 and the barrier rows of Table 2, and Figures 13, 14 and 15.
 
 Part 1, the lower bound, is the arithmetic of the proof at alpha_T = alpha_K = alpha_theta = alpha and lambda: the
 geometric excess Delta_geom(L) = alpha_T L + 4 pi^2 alpha_K / L - 2 pi (alpha_T + alpha_K), which is
@@ -26,7 +26,7 @@ the number of points. Along each curve the energy only falls, so the highest ene
 circle with Lk = 1 over the saddle to the circle with Lk = 0, is the saddle's. The winding of psi is 1 at the
 saddle, where |psi| is small on one side and nowhere zero; psi passes through zero at one point on the way down to
 the circle with Lk = 0, and it is there that the winding changes. This part was written by Claude on 17 December
-2026 for Figure 12.
+2026 for Figure 13.
 
 What it reads: nothing; the coefficients are passed in. What it writes: nothing.
 
@@ -221,7 +221,7 @@ def descent(c: Coefficients, lam: float, n_points: int, state: dict) -> dict:
     ``state`` is the saddle as ``saddle`` returns it. Each curve is recorded at equal steps of its arc length s from
     the saddle, in the measure dR^2 + int |d psi|^2 dphi: the energy above E_0, the radius, the least |psi| and the
     winding. ``vanishing`` is the state on the way to Lk = 0 at which psi is zero at one point, and ``states`` are
-    the six states that Figure 12 shows, in order from the circle with Lk = 1 to the circle with Lk = 0.
+    the six states that Figure 13 shows, in order from the circle with Lk = 1 to the circle with Lk = 0.
     """
     ring = Ring(c, lam, n_points)
     n = n_points
