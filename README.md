@@ -53,6 +53,7 @@ FILAMENT_RENDER=draft python figures/fig08_circular_equilibria.py   # a quick sm
 | `proofs/` | `local-minimality/`: the computer-assisted part of the proof of Proposition 4.5 (exact second variation in sympy, positivity in ball arithmetic), its log `run.txt` and the full argument `proof.md` |
 | `proofs/review-2026-12-19/` | The four checks and the proposed amendments supplied with the technical review of 19 December 2026, kept as supplied, with `tests/test_review_checks.py`; its results are in the paper as Theorems 4.1 and 4.4 and their appendices (`README.md` there) |
 | `proofs/obstructions/` | The attempt of 14 December 2026 on the four obstructions of Section 6: a note, scripts and an independent verification for each, with the wordings proposed then; Section 6 of the paper has carried them, tightened after a further check, since the author's answer of 15 December 2026 (`README.md` there) |
+| `explorations/` | Numerical explorations that the paper does not use: `buckled_shapes.py`, the shapes that the circles of Theorem 4.1 give way to (with `filament/buckled.py`, which needs JAX, `requirements-explore.txt`), and its results; the record is `docs/reviews/2026-12-20-buckled-shapes.md` |
 | `tests/` | The tests, run before every pull request |
 
 ## Decisions

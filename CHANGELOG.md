@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added (20 December 2026): an exploration of the shapes after the circle buckles
+
+- On his answer “Yes, all three stages” (20 December 2026), a discretised F_C (`filament/buckled.py`), checked against the thresholds of Theorem 4.1 with and without self-repulsion, follows the shapes that leave the circles with Lk = 2 and 3 when they fail the Michell test (`explorations/buckled_shapes.py`, results in `explorations/2026-12-20-buckled-shapes/`). The record is `docs/reviews/2026-12-20-buckled-shapes.md`. It is numerical exploration, not used by the paper; nothing in the paper changes. JAX, which it needs, is in `requirements-explore.txt`, not in the build's requirements; `tests/test_buckled.py` is skipped without it.
+
 ### Recorded (20 December 2026): the licences
 
 - The author chose the licences (row L1 of `registers/decisions.csv`): Creative Commons Attribution 4.0 International for the paper, as its PDF and LaTeX with the pictures of its figures (`LICENSE-paper`), and MIT for the code (`LICENSE`). The README, `CITATION.cff`, the wiki's page “Open decisions” and the draft of the Declarations say so. Nothing in the paper changes; the Declarations page waits on his sign-off of its generative-AI statement.

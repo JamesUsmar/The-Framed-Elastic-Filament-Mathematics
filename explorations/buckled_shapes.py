@@ -16,6 +16,8 @@ ran on, descents/<name>.json for each descent, and shapes/<name>.json, the verti
 
 How it is run (needs JAX: pip install -r requirements-explore.txt):
 
+    BUCKLED_OUT=<folder> writes elsewhere (so that the commit recorded is clean), to be copied in afterwards.
+
     python explorations/buckled_shapes.py thresholds
     python explorations/buckled_shapes.py onset
     python explorations/buckled_shapes.py saddles
@@ -30,6 +32,7 @@ the polygon circle near the closed form); a part that a guard stops writes what 
 from __future__ import annotations
 
 import json
+import os
 import math
 import sys
 from pathlib import Path
@@ -47,7 +50,7 @@ from filament.buckled import (BranchStopped, Model, Settings, descend, discrete_
 from filament.circle import Coefficients, equilibrium  # noqa: E402
 from filament.paths import git_commit, write_json  # noqa: E402
 
-OUT = ROOT / "explorations" / "2026-12-20-buckled-shapes"
+OUT = Path(os.environ.get("BUCKLED_OUT", ROOT / "explorations" / "2026-12-20-buckled-shapes"))
 SETTINGS = {
     "alpha_ex_values": {"value": [0.0, 0.02, 0.04], "source": "proposed: Claude, 20 Dec 2026, below the threshold "
                         "0.0567 above which the Lk = 2 circle has no upper loss of stability (Remark 4.2)"},
@@ -204,7 +207,8 @@ def descent_case(i: int) -> dict:
     zc = discrete_circle(model, lk, lam, aex)
     vals, vecs = model.reduced_spectrum(zc, lam, aex)
     z0 = zc + SETTINGS["nudge"]["value"] * math.sqrt(n) * vecs[:, mode]
-    row = {"circle_energy": float(model.f(zc, lam, aex)), "circle_eigenvalue_used": float(vals[mode])}
+    row = {"circle_energy": float(model.f(zc, lam, aex)), "circle_eigenvalue_used": float(vals[mode]),
+           "_ran_on": git_commit()}
     try:
         z, how = descend(model, z0, lam, aex, lk, max_iter=4000)
     except BranchStopped as stopped:
