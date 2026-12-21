@@ -139,10 +139,10 @@
     },
     "the saddle less the state where the field vanishes, in energy": 0.074402723
   },
-  "figure": "fig12_phase_slip_states",
+  "figure": "fig13_phase_slip_states",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig12_phase_slip_states.py": "dd86ed43149fecc61cf41b03a93dc863e36ba307e4a37871da35d611c2a002db",
+    "figures/fig13_phase_slip_states.py": "d627e1e8b17986b322809131d297d08ca236f53b905b35bace5d8963ae4dc0d5",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
     "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",

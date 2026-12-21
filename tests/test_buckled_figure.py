@@ -15,10 +15,19 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "figures"))
-sys.modules.setdefault("studio", types.ModuleType("studio"))
-
 import common                                                       # noqa: E402
-import fig12_buckled_shape as figure                                # noqa: E402
+
+# The stand-in is in place only while the figure's script is imported, so that where Blender is installed the tests
+# of the real studio (tests/test_studio.py) still import the real module.
+_real_studio = sys.modules.get("studio")
+sys.modules["studio"] = types.ModuleType("studio")
+try:
+    import fig12_buckled_shape as figure                            # noqa: E402
+finally:
+    if _real_studio is None:
+        del sys.modules["studio"]
+    else:
+        sys.modules["studio"] = _real_studio
 from filament import buckled_shape                                  # noqa: E402
 from filament.framed_polygon import field                           # noqa: E402
 from filament.paths import GuardError                               # noqa: E402

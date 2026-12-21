@@ -51,10 +51,10 @@
       ]
     }
   },
-  "figure": "fig20_chsh_bench",
+  "figure": "fig21_chsh_bench",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig20_chsh_bench.py": "70833c4ed683bf2a20015930b7ac3ace14cb6e2031d0273c698f23bacd9050c7",
+    "figures/fig21_chsh_bench.py": "ba242fef7d0696cbddb2209e1a69e09d3940743dcdb6d8643f0e1c829d2b3f9b",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
     "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"

@@ -66,10 +66,10 @@
     "least clear distance between two plates": 0.26,
     "radius a of the rods": 0.3
   },
-  "figure": "fig18_tangent_discs",
+  "figure": "fig19_tangent_discs",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig18_tangent_discs.py": "e9856c415e7e28091c4e088702ea430691553f04525d019aba00238c4bd5a751",
+    "figures/fig19_tangent_discs.py": "a33a828de3c8d207f118ce554abb24ef1ecf0adfeafd392d6c05350aff60c69b",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
     "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"

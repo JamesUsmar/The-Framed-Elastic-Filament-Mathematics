@@ -125,10 +125,10 @@
     "radius of the tube": 0.06,
     "spacing h of the rings of a stack": 0.9
   },
-  "figure": "fig22_separate_loops",
+  "figure": "fig23_separate_loops",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig22_separate_loops.py": "9fbb3cfe2dca276f0956e39e362ce052a93f9cf686999da61a41b0b495854201",
+    "figures/fig23_separate_loops.py": "7866a2af04505ad18af0ca64d120111ed3a1a97389bbd7e7f797a87bb8f1b25a",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
     "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"

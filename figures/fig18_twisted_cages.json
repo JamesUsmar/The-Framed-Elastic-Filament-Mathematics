@@ -72,10 +72,10 @@
     "least clear distance between the plates of two chambers": 0.61,
     "radius of a strand's tube": 0.042
   },
-  "figure": "fig17_twisted_cages",
+  "figure": "fig18_twisted_cages",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig17_twisted_cages.py": "33100c6bb74d1a64543a5aa2a2462b34dbfc045dc9e6feb9fbb158da02afa896",
+    "figures/fig18_twisted_cages.py": "626874b354bfbf2eb2d38fdc074714a2944b4858cee6a648704af06a2d0198a5",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
     "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"

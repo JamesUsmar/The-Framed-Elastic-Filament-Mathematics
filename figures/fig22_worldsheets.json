@@ -49,10 +49,10 @@
       2.0
     ]
   },
-  "figure": "fig21_worldsheets",
+  "figure": "fig22_worldsheets",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig21_worldsheets.py": "8df13fb57119d2a12fdb41e446a9905296d61a9bc935fdf74c59ef9db6c7a190",
+    "figures/fig22_worldsheets.py": "fc313c796df498cc4a82b45dd3eb69c4e00a0b827f4eb191f63d1477613107e2",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
     "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
