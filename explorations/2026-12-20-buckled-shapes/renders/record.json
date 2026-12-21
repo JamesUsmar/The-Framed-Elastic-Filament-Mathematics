@@ -1,0 +1,81 @@
+{
+ "_about": "Pictures of the end points of the descents of explorations/buckled_shapes.py, made by explorations/render_buckled_shapes.py; not figures of the paper.",
+ "_ran_on": "f316c19",
+ "pictures": [
+  {
+   "picture": "explorations/2026-12-20-buckled-shapes/renders/lk2_lambda20_aex0.02_moden2.jpg",
+   "what": "Lk = 2, lambda = 20, alpha_ex = 0.02: a critical point with no downhill direction",
+   "shape_file": "explorations/2026-12-20-buckled-shapes/shapes/lk2_lambda20_aex0.02_moden2.json",
+   "shape_sha256": "f737759a4266bdd9418104d378dcddcd039bbfe8b65d56fb9f2014603d6d7f5d",
+   "Lk": 2,
+   "Tw": 0.9079877998164069,
+   "Wr": 1.0920122001843566,
+   "ended": "critical point",
+   "blender": "5.3.1",
+   "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
+   "samples": 256,
+   "width": 2000,
+   "height": 1500
+  },
+  {
+   "picture": "explorations/2026-12-20-buckled-shapes/renders/lk2_lambda25_aex0.04_moden2.jpg",
+   "what": "Lk = 2, lambda = 25, alpha_ex = 0.04: a critical point with no downhill direction",
+   "shape_file": "explorations/2026-12-20-buckled-shapes/shapes/lk2_lambda25_aex0.04_moden2.json",
+   "shape_sha256": "708a7d1f3b03555f257115e4120e0b7c2255b82edfd090a263781e51690840b8",
+   "Lk": 2,
+   "Tw": 1.0886196894014288,
+   "Wr": 0.9113803106046621,
+   "ended": "critical point",
+   "blender": "5.3.1",
+   "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
+   "samples": 256,
+   "width": 2000,
+   "height": 1500
+  },
+  {
+   "picture": "explorations/2026-12-20-buckled-shapes/renders/lk2_lambda20_aex0_moden2.jpg",
+   "what": "Lk = 2, lambda = 20, no repulsion: where the descent reached self-contact",
+   "shape_file": "explorations/2026-12-20-buckled-shapes/shapes/lk2_lambda20_aex0_moden2.json",
+   "shape_sha256": "5cdb18a43fa2be98ef348bee5f1369260bc28c7501529ac1c5b28659eb52a7fb",
+   "Lk": 2,
+   "Tw": 1.0118609340749727,
+   "Wr": 0.988139065921924,
+   "ended": "self-contact",
+   "blender": "5.3.1",
+   "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
+   "samples": 256,
+   "width": 2000,
+   "height": 1500
+  },
+  {
+   "picture": "explorations/2026-12-20-buckled-shapes/renders/lk3_lambda20_aex0.002_moden2.jpg",
+   "what": "Lk = 3, lambda = 20, alpha_ex = 0.002, from the n = 2 mode: self-contact",
+   "shape_file": "explorations/2026-12-20-buckled-shapes/shapes/lk3_lambda20_aex0.002_moden2.json",
+   "shape_sha256": "9360448dba1b57cb4458190e2543bd4bbd1ee3b511e2bcb0e0e06b5b8e6f9550",
+   "Lk": 3,
+   "Tw": 1.0245037696715715,
+   "Wr": 1.9754962303307875,
+   "ended": "self-contact",
+   "blender": "5.3.1",
+   "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
+   "samples": 256,
+   "width": 2000,
+   "height": 1500
+  },
+  {
+   "picture": "explorations/2026-12-20-buckled-shapes/renders/lk3_lambda20_aex0.002_moden3.jpg",
+   "what": "Lk = 3, lambda = 20, alpha_ex = 0.002, from the n = 3 mode: self-contact",
+   "shape_file": "explorations/2026-12-20-buckled-shapes/shapes/lk3_lambda20_aex0.002_moden3.json",
+   "shape_sha256": "cc54a2cf081cbe3ddf505f5ba83bfe436cd2e2482083a7e21968646df9478483",
+   "Lk": 3,
+   "Tw": 1.3683354812943032,
+   "Wr": 1.6316645187024614,
+   "ended": "self-contact",
+   "blender": "5.3.1",
+   "device": "OPTIX: NVIDIA GeForce RTX 5060 Ti",
+   "samples": 256,
+   "width": 2000,
+   "height": 1500
+  }
+ ]
+}
