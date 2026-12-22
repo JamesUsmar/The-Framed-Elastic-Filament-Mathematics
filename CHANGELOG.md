@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Changed (22 December 2026): the six wordings of 18 December, one more, and the Möbius integral
+
+- At the author's choice of 22 December 2026 (“All eight as proposed, with strand”, on a card after he read each wording beside the present one; `docs/reviews/2026-12-22-open-wordings/`), rows W16 to W22 and A4 are decided:
+  - the caption of Figure 11 says that the thin frosted circle marks where the right-hand ring was (W16); that of Figure 17 names its two curves, Lk = 0 and Lk = ±1, each with its own dashed limit (W17); that of Figure 20 names the orange line of the ball's path (W18);
+  - the title of Section 7 says “Towards” (W20);
+  - Remark 4.2 prints the window of the circle with Lk = 2 as 3.9478 < λ < 7.1151: its ends are printed with the formats `ceil4` and `floor4`, whose guards stop the build if a printed end lies outside the computed window, and Table 2's ends, and the lower end of its Lk = 1 row, with `ceil3` and `floor3`, which print the same digits as before; Table 1's last heading and three rows of Table 2 say “positive second variation” in place of “stable” (W21);
+  - Figure 10 is redrawn with the label “positive second variation for 3.948 < λ < 7.115” (W22);
+  - Definition 2.2 writes the Möbius energy out as the full ordered double integral, with |γ̇(u)| |γ̇(y)| in the integrand to match the length in the same sentence, and its alternatives leave the source (A4). No choice is open.
+- Figures 11 and 23 keep “linearly stable” and “loop” until they are next rendered on the author's PC (W22, W19).
+- Section and subsection headings are set ragged right with no hyphenation, so that the titles of Sections 6 and 7 no longer break “Question” and “Physics”; the build now stops on a numbered heading that breaks a word with a hyphen (`filament/latex.py`, with a test that makes it fail).
+
 ### Changed (22 December 2026): the energies $E_0$ and $E_1$ named in the barrier figures
 
 - On his answer of 22 December 2026 (“yes cite Ishizeki's paper at the circle Hessian and make the three small fixes”), the captions of Figures 13 to 15 say what $E_0$ and $E_1$ are, and Figure 14 draws the level that Theorem 4.4 guarantees at a field zero (read from `results/static_barrier.json`, with a guard that the saddle lies at or above it). The labels inside the Blender pictures (Figures 13 and 15) are not changed: they are rendered on his PC.

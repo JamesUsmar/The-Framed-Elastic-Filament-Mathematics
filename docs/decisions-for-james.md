@@ -2,7 +2,7 @@
 
 Figure numbers: on 21 December 2026 a new Figure 12 (the computed figure-of-eight loop beside Remark 4.2) was added, and the figures that were 12 to 22 became 13 to 23. An entry dated before that day gives the numbers the figures had then.
 
-These are the choices about the paper that are yours. Each choice whose options are written into the paper's sources is recorded in `registers/decisions.csv`: while it is open the build uses the option in the column “Build default” and the build manifest lists it as open; once you answer, the row is marked decided with your answer and the day, and the other options are removed from the sources. The six wordings that the final check of the figures set out on 18 December 2026 are set out in this file alone, and until you answer the paper keeps its present words.
+These are the choices about the paper that are yours. Each choice whose options are written into the paper's sources is recorded in `registers/decisions.csv`: while it is open the build uses the option in the column “Build default” and the build manifest lists it as open; once you answer, the row is marked decided with your answer and the day, and the other options are removed from the sources. The six wordings that the final check of the figures set out on 18 December 2026 were set out in this file alone; you answered them on 22 December 2026 (rows W16 to W22, below).
 
 ## Answered on 14 December 2026
 
@@ -143,7 +143,7 @@ The head of the script of Figure 12 still describes the old Figure 13; it is cor
 
 Not proposed, and not in the paper: the review's suggestion that the Möbius energy adds (2π²/3) α_ex (n³ − n) to the bending blocks (checked by quadrature for n = 2, 3, 4; the argument in function spaces and the preprint it cites were not checked); its stronger lower bound 1.6413 (not checked); and four works of earlier research it says the paper should cite (not opened; the bibliography is yours).
 
-## The final check of the figures (18 December 2026): six wordings, and what is left for later
+## The final check of the figures (18 December 2026): six wordings, answered on 22 December, and what is left for later
 
 On the night of 17 to 18 December 2026 the eighteen rendered figures were made at their final size on James's PC. A final check of those pictures and of every page of the PDF, by four AI sub-sessions that looked and four that tried to refute what the first four found, found faults in the lettering and in the drawn figures, which are corrected (`CHANGELOG.md`); a second check, by four more sub-sessions, of the pictures made again and of the PDF built from them confirmed each correction. The two checks also found six places where the words could be clearer or say slightly more than was computed. Each changes what the paper says, so each is his. For each, the words now and the words proposed; the recommendation is the proposal, except where it says otherwise.
 
@@ -218,6 +218,12 @@ He asked four things that afternoon: why the title is not the repository's name,
 ## Answered on 20 December 2026: the key points, the précis and the Declarations
 
 Asked on a decision card “Sign off the key points, précis and Declarations as drafted?”, with the text in front of him (`docs/drafts/2026-12-18/key-points-precis-declarations-draft.md`, brought up to date with the paper that day), he chose “Yes, all three as written”. Page 2 now prints the ten key points and the précis, and a page before the References prints the Declarations: competing interests, funding, data and code, ethics, the generative-AI statement and the licence. The brackets that named the statement behind each key point were for checking and are not printed, and the numbers are placed by the build. [`docs/reviews/2026-12-20-key-points/signed_off.md`](reviews/2026-12-20-key-points/signed_off.md) records his answer, the text shown and how the paper prints it, and `tests/test_front_matter.py` holds both pages to it, word for word. A change to either takes his sign-off of the new words.
+
+## Answered on 22 December 2026: the six wordings, one more, and the Möbius integral
+
+You asked to see the open wordings before and after. Checked against the paper as it built that day, none of the six of 18 December had been settled by a later change. They were set out for you with their present and proposed wordings, numbered as the paper now prints them (the Figures 16, 19 and 22 of 18 December are 17, 20 and 23, and Section 6 is Section 7), with the Möbius integral of Definition 2.2 (row A4), as eight items. Two differed from 18 December: item 6 proposed “positive second variation” in Tables 1 and 2, not “linearly stable”, because row W15 had made that the paper's term where no law of motion is given; and item 7 was new, the lettering “linearly stable” on Figures 10 and 11. Asked on a decision card “Which of the open wordings should go into the paper?”, you chose “All eight as proposed, with strand”.
+
+The paper now prints: the captions of Figures 11, 17 and 20 naming the frosted circle, the two curves and the orange path (W16 to W18); “Towards” in the title of Section 7 (W20); the window of Remark 4.2 as 3.9478 < λ < 7.1151, its ends rounded inwards under guards, and “positive second variation” in Table 1's last heading and three rows of Table 2 (W21); the label of Figure 10 (W22); and the integral of Definition 2.2 written out, with \|γ̇\| in the integrand to match the length in the same sentence (A4). No choice is open. Figures 11 and 23 take their new lettering, “positive second variation” and “strand” (W22, W19), when they are next rendered on your PC. Two section titles that broke a word with a hyphen are now set ragged right, and the build stops on a heading that does so. The record is [`docs/reviews/2026-12-22-open-wordings/`](reviews/2026-12-22-open-wordings/).
 
 ## Later, and yours
 

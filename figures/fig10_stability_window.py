@@ -57,7 +57,7 @@ def main() -> None:
         ax.set_xlabel(r"$\lambda$")
         ax.set_title(label, loc="left")
         ax.set_xlim(lam[0], lam[-1])
-    axes[0].text(0.5 * (low + high), 32.0, "linearly stable for\n" + rf"${shown[0]:.3f} < \lambda < {shown[1]:.3f}$",
+    axes[0].text(0.5 * (low + high), 32.0, "positive second\nvariation for\n" + rf"${shown[0]:.3f} < \lambda < {shown[1]:.3f}$",
                  ha="center", va="top", fontsize=common.SMALL_PT, color=common.INK)   # centred in the window, in
                                                                                      # the clear space over the curve
     common.save(fig, __file__, ["circle.json"], "plot of computed numbers")

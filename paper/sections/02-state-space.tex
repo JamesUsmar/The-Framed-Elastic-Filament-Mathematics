@@ -43,11 +43,7 @@ F_C[\gamma, v] := \alpha_T L[\gamma]
 + \alpha_{\mathrm{ex}} E_M[\gamma],
 \label{eq:FC}
 \end{equation}
-%choice A4 original
-where $L[\gamma] = \int_{S^1}|\dot{\gamma}(u)|\,du$ is the filament length and $E_M[\gamma]$ is the M\"obius self-repulsion energy \cite{OHara1991, Freedman1994} normalised so that every round circle attains the global minimum $E_M[\text{circle}] = 4$. The finite-cost domain is $\mathcal{D}_F = \{X = (\gamma, v) : F_C[X] < \infty\}$.
-%choice A4 proposed
-where $L[\gamma] = \int_{S^1}|\dot{\gamma}(u)|\,du$ is the filament length and $E_M[\gamma]$ is the M\"obius self-repulsion energy \cite{OHara1991, Freedman1994} given by the full ordered double integral $\iint_{S^1\times S^1}\big(|\gamma(u)-\gamma(y)|^{-2}-d_\gamma(u,y)^{-2}\big)\,|\gamma'(u)|\,|\gamma'(y)|\,du\,dy$, where $d_\gamma(u,y)$ is the shorter arclength between the two points. There is no factor of $1/2$, and every round circle attains the global minimum $E_M[\text{circle}] = 4$. The finite-cost domain is $\mathcal{D}_F = \{X = (\gamma, v) : F_C[X] < \infty\}$.
-%endchoice A4
+where $L[\gamma] = \int_{S^1}|\dot{\gamma}(u)|\,du$ is the filament length and $E_M[\gamma]$ is the M\"obius self-repulsion energy \cite{OHara1991, Freedman1994} given by the full ordered double integral $\iint_{S^1\times S^1}\big(|\gamma(u)-\gamma(y)|^{-2}-d_\gamma(u,y)^{-2}\big)\,|\dot{\gamma}(u)|\,|\dot{\gamma}(y)|\,du\,dy$, where $d_\gamma(u,y)$ is the shorter arclength between the two points. There is no factor of $1/2$, and every round circle attains the global minimum $E_M[\text{circle}] = 4$. The finite-cost domain is $\mathcal{D}_F = \{X = (\gamma, v) : F_C[X] < \infty\}$.
 \end{definition}
 
 Figure~\ref{fig:five_costs} shows, on one illustrative shape, how each of the five terms of~\eqref{eq:FC} is spread along the loop.

@@ -86,6 +86,10 @@
 \AtBeginEnvironment{corollary}{\Needspace{6\baselineskip}}
 \AtBeginEnvironment{definition}{\Needspace{7\baselineskip}}
 \AtBeginEnvironment{remark}{\Needspace{6\baselineskip}}
+\makeatletter
+\patchcmd{\section}{\bfseries}{\bfseries\raggedright\hyphenpenalty\@M}{}{\PackageError{paper}{cannot set the section headings ragged right}{The definition of section is not the one expected.}}
+\patchcmd{\subsection}{\bfseries}{\bfseries\raggedright\hyphenpenalty\@M}{}{\PackageError{paper}{cannot set the subsection headings ragged right}{The definition of subsection is not the one expected.}}
+\makeatother
 \pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
 \pretocmd{\subsection}{\Needspace{11\baselineskip}}{}{}
 \pretocmd{\paragraph}{\Needspace{5\baselineskip}}{}{}

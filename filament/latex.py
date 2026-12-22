@@ -10,7 +10,8 @@ Needs ``latexmk`` and ``pdflatex`` with the Helvetica fonts and the British hyph
 
 Guards: the build stops with a ``GuardError`` when LaTeX fails, when the log reports an undefined reference or
 citation, an overfull or underfull box, or that babel fell back to other hyphenation patterns, and when
-``pdffonts`` reports a font that is not embedded. The compile runs in an empty folder and fixes the PDF's dates
+``pdffonts`` reports a font that is not embedded; and, where ``pdftotext`` is present, when a numbered heading is
+the last line of its page or breaks a word with a hyphen. The compile runs in an empty folder and fixes the PDF's dates
 from ``SOURCE_DATE_EPOCH``, set to the date the title page prints, so that two builds of the same sources give the
 same file.
 """
@@ -75,6 +76,19 @@ def stranded_headings(text: str) -> list[str]:
     return found
 
 
+def hyphenated_headings(text: str) -> list[str]:
+    """The numbered headings that break a word with a hyphen at the end of a line, in the text ``pdftotext -layout``
+    gives. A heading starts with its number, or an appendix letter, and two spaces or more, which keeps a line of
+    running text that happens to start with a number or the word "A" from being taken for one."""
+    found = []
+    for number, page in enumerate(text.split("\f"), start=1):
+        for line in page.splitlines():
+            line = line.strip()
+            if re.fullmatch(r"(\d+|[A-Z])(\.\d+)*\s{2,}[A-Z].*[A-Za-z]-", line):
+                found.append(f"page {number}: {line}")
+    return found
+
+
 def compile_pdf() -> dict[str, Any]:
     """Compile ``build/<basename>.tex`` and check the log. Returns the build manifest it writes."""
     missing = missing_tools()
@@ -113,6 +127,9 @@ def compile_pdf() -> dict[str, Any]:
         stranded = stranded_headings(text.decode("utf-8"))
         if stranded:
             raise GuardError(f"headings parted from their text at the foot of a page: {'; '.join(stranded)}")
+        hyphenated = hyphenated_headings(text.decode("utf-8"))
+        if hyphenated:
+            raise GuardError(f"headings that break a word with a hyphen: {'; '.join(hyphenated)}")
     pages = re.search(r"Output written on .*?\((\d+) pages?", log, re.S)
     record = {"commit": git_commit(), "choices": assemble.selection(),
               "open_choices": sorted(k for k, r in assemble.decisions().items() if r["status"] == "open"),
