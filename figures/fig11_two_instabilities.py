@@ -2,7 +2,7 @@
 
 What it is for: a rendered model of three circular equilibria X_*^(2) of Theorem 4.1, the ring whose arrow winds
 twice, side by side at three values of lambda and at alpha_ex = 0: one below the window of Remark 4.2 in which that
-ring is linearly stable, one inside it and one above it. The plot of Figure 10 shows the margins of the two criteria
+ring has positive second variation, one inside it and one above it. The plot of Figure 10 shows the margins of the two criteria
 against lambda; this figure shows what the ring itself does. The ring in the middle is the undisturbed circle. The
 ring on the left is displaced along the direction in which its energy first falls below the window, where the
 Eckhaus criterion (18) fails: the arrow's size would give way on one side of the ring, and the ring keeps its place. The
@@ -139,7 +139,7 @@ RULE = {1: 4, 2: 2}          # the coefficient made greatest to fix a mode's eig
 ZERO_MODES = {1: 4, 2: 0}    # the zero eigenvalues of a mode's Hessian: two slides and two tilts for n = 1, none for 2
 AMPLITUDE = {"below": 0.50, "inside": 0.0, "above": 0.25}    # the size at which each unit eigenvector is drawn
 WORDS = {"below": ("below the window:", "the arrow’s size would give way"),     # the two lines of words under each ring
-         "inside": ("inside the window:", "linearly stable"),
+         "inside": ("inside the window:", "positive second variation"),
          "above": ("above the window:", "the ring would buckle")}
 # Lengths of the model, in the paper's units, in which the three radii lie between about 1.7 and 2.2.
 TUBE = 0.070                 # the radius of the tube, the same for the three rings
