@@ -6,18 +6,18 @@ one unstable direction, one down to the circle with Lk = 1 and one down to the c
 ``filament/barrier.py``). The path runs from left to right in the order of Figure 13, from the circle with Lk = 1 over
 the saddle to the circle with Lk = 0, against the distance travelled along it in the measure of ``descent``,
 dR^2 + int |d psi|^2 dphi. The part on which psi winds once is drawn in one colour and the part on which it does not
-wind in another, and a dot marks the state at which the normal field vanishes at one point. Level lines give E_{+-1},
-the saddle, and the two lower bounds that the theorem proves for every path. It claims no more than Theorem 4.4: the
+wind in another, and a dot marks the state at which the normal field vanishes at one point. Level lines give E_{+-1} - E_0,
+the level that Theorem 4.4 guarantees at a field zero, the saddle, and the two weaker comparison bounds. It claims no more than Theorem 4.4: the
 path is one path within the family of planar circular states, and the least barrier is not known. The lower bounds
 are printed rounded down and the saddle to the nearest digit, so that each printed inequality holds.
 
-What it reads: ``results/barrier.json`` (``descent``, ``saddle`` and ``lower_bound``), checked against
+What it reads: ``results/barrier.json`` (``descent``, ``saddle`` and ``lower_bound``), ``results/static_barrier.json`` (``barrier.length_floors``), checked against
 ``results/MANIFEST.json``, and ``params/model.json``. What it writes: ``figures/fig13_phase_slip_barrier.png``,
 ``.svg`` and ``.json``.
 
 Guards: those of ``figures/common.py``; and the script stops if the two curves do not meet at the saddle's energy, if
 either does not end at the energy of its circle, if the energy rises along either away from the saddle, if the
-winding does not change exactly once and on the way to Lk = 0, or if the saddle lies below the optimised lower bound;
+winding does not change exactly once and on the way to Lk = 0, if the saddle lies below the optimised lower bound, or if it lies below the level guaranteed at a field zero;
 each would contradict the results it draws.
 
 How it is run: ``python figures/fig13_phase_slip_barrier.py`` from the repository's root.
@@ -38,7 +38,7 @@ def down(value: float) -> float:
     return math.floor(value * 1000) / 1000
 
 
-def check(descent: dict, saddle: dict, bound: dict) -> None:
+def check(descent: dict, saddle: dict, bound: dict, floor: float) -> None:
     """Stop the figure if the path it reads is not the path that Theorem 4.4 and Figure 13 describe."""
     up, down_ = descent["to_lk1"], descent["to_lk0"]
     for name, branch, end in (("to_lk1", up, bound["gap"]), ("to_lk0", down_, 0.0)):
@@ -56,6 +56,8 @@ def check(descent: dict, saddle: dict, bound: dict) -> None:
         raise common.FigureError("the winding does not change exactly once, from 1 to 0, on the way to Lk = 0")
     if saddle["excess"] < bound["optimum"]:
         raise common.FigureError("the saddle lies below the optimised lower bound")
+    if saddle["excess"] < floor:
+        raise common.FigureError("the saddle, whose path has a field zero, lies below the level that Theorem 4.4 guarantees there")
 
 
 def main() -> None:
@@ -63,8 +65,9 @@ def main() -> None:
     common.style()
     cutoff = common.model()["L_cutoff"]
     data = common.result("barrier.json")
+    floor = common.result("static_barrier.json")["barrier"]["length_floors"][2]    # Theorem 4.4: the level every path reaches at a field zero
     bound, saddle, descent = data["lower_bound"], data["saddle"], data["descent"]
-    check(descent, saddle, bound)
+    check(descent, saddle, bound, floor)
     up, down_ = descent["to_lk1"], descent["to_lk0"]
     # Distance from the circle with Lk = 1: the curve to Lk = 1 is read backwards, then the curve to Lk = 0 forwards.
     first = up["arc"][-1]
@@ -80,16 +83,17 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(common.TEXT_WIDTH_IN, 3.6), constrained_layout=True)
     ax.plot(x_once, e_once, color=common.BLUE, lw=1.6, zorder=3,
-            label=r"states on which $\psi$ winds once ($Lk = 1$)")    # over the levels, so that no level hides the path
+            label=r"$\psi$ winds once ($Lk = 1$)")    # over the levels, so that no level hides the path
     ax.plot(x_none, e_none, color=common.ORANGE, lw=1.6, zorder=3,
-            label=r"states on which $\psi$ does not wind ($Lk = 0$)")
+            label=r"$\psi$ does not wind ($Lk = 0$)")
     ax.plot([first + vanish["arc"]], [vanish["excess"]], "o", color=common.INK, ms=4, zorder=4,
             label=r"$v$ vanishes at one point")
-    levels = ((bound["gap"], common.GREY, "solid", r"$E_{\pm1} - E_0$, the circles with $Lk = \pm 1$"),
+    levels = ((floor, common.INK, "solid", rf"guaranteed at a field zero, $F_C - E_0 \geq {down(floor):.3f}$"),
+              (bound["gap"], common.GREY, "solid", r"$E_{\pm1} - E_0$, the circles with $Lk = \pm 1$"),
               (bound["at_cutoff"], common.GREY, "dashed", f"lower bound at $L_c = {cutoff:g}$, "
                rf"$\Delta F \geq {down(bound['barrier_cutoff']):.3f}$"),
               (bound["optimum"], common.INK, "dashdot",
-               rf"lower bound numerically minimised over $L$, $\Delta F \geq {down(bound['barrier_optimum']):.3f}$"),
+               rf"lower bound minimised over $L$, $\Delta F \geq {down(bound['barrier_optimum']):.3f}$"),
               (saddle["excess"], common.INK, "dotted", rf"circular saddle, $\Delta F = {saddle['barrier']:.3f}$"))
     for level, colour, style, label in levels:
         ax.axhline(level, color=colour, ls=style, lw=0.9, label=label)

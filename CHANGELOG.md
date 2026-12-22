@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (22 December 2026): the energies $E_0$ and $E_1$ named in the barrier figures
+
+- On his answer of 22 December 2026 (“yes cite Ishizeki's paper at the circle Hessian and make the three small fixes”), the captions of Figures 13 to 15 say what $E_0$ and $E_1$ are, and Figure 14 draws the level that Theorem 4.4 guarantees at a field zero (read from `results/static_barrier.json`, with a guard that the saddle lies at or above it). The labels inside the Blender pictures (Figures 13 and 15) are not changed: they are rendered on his PC.
+
 ### Changed (21 December 2026): Figure 12 photographed from the other side
 
 - At the author's choice of 21 December 2026 (“View from behind works best”, of the views of the smooth model), Figure 12 is photographed from 205° round and 30° above, in place of 25° and 38°, so that the band's turn through the crossing is seen face on and not edge-on. The loop, the field, the caption and the sentence that points to the figure are unchanged.
