@@ -128,7 +128,7 @@
   "figure": "fig23_separate_loops",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig23_separate_loops.py": "7866a2af04505ad18af0ca64d120111ed3a1a97389bbd7e7f797a87bb8f1b25a",
+    "figures/fig23_separate_loops.py": "20cce644cd98a5fdf2624cfc5d490e92e5427c6347a235d6ff54fd936cf7188c",
     "figures/geometry.py": "e193c767930c57152dfd1104078176018100008bcfd8ed0a0cba68c3d8c58efb",
     "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b"
@@ -136,17 +136,17 @@
   "kind": "schematic",
   "labels": [
     {
-      "text": "one loop",
+      "text": "one strand",
       "x": 0.1199,
       "y": 0.165
     },
     {
-      "text": "two loops",
+      "text": "two strands",
       "x": 0.4641,
       "y": 0.165
     },
     {
-      "text": "three loops",
+      "text": "three strands",
       "x": 0.8018,
       "y": 0.165
     },
@@ -156,12 +156,12 @@
       "y": 0.3298
     },
     {
-      "text": "extra energy per loop\nfrom the other loops",
+      "text": "extra energy per strand\nfrom the other strands",
       "x": 0.6005,
       "y": 0.5326
     },
     {
-      "text": "$F_C$ extended from one loop to several in one chosen way",
+      "text": "$F_C$ extended from one strand to several in one chosen way",
       "x": 0.5,
       "y": 0.03
     }
