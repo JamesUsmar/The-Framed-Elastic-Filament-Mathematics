@@ -13,7 +13,7 @@ All four fail-closed gates passed. Apart from the residuals and the constants $C
 \label{tab:test1}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
-$Lk$ & $R_*$ & $r_0$ & $E_{Lk}$ ($\alpha_{\mathrm{ex}}=0$) & Min $n=2$ eig.\ of reduced block & Stable at $\lambda=\pv{lambda}$, $\alpha_{\mathrm{ex}}=0$ \\
+$Lk$ & $R_*$ & $r_0$ & $E_{Lk}$ ($\alpha_{\mathrm{ex}}=0$) & Min $n=2$ eig.\ of reduced block & \begin{tabular}[b]{@{}c@{}}Positive second variation\\ at $\lambda=\pv{lambda}$, $\alpha_{\mathrm{ex}}=0$\end{tabular} \\
 \midrule
 $0$ & $\pv{t1_R_0}$ & $\pv{t1_r0_0}$ & $\pv{t1_E_0}$ & $\pv{t1_schur_0}$ & \pv{t1_stable_0} \\
 $1$ & $\pv{t1_R_1}$ & $\pv{t1_r0_1}$ & $\pv{t1_E_1}$ & $\pv{t1_schur_1}$ & \pv{t1_stable_1} \\
@@ -31,9 +31,9 @@ $3$ & $\pv{t1_R_3}$ & $\pv{t1_r0_3}$ & $\pv{t1_E_3}$ & $\pv{t1_schur_3}$ & \pv{t
 \toprule
 Audit Item & Verified Result \\
 \midrule
-$Lk = 1$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk1}$; stable $\lambda > \pv{stable_lk1_3}$ \\
-$Lk = 2$ re-entrant window (Test 2) & Exists $\lambda > \pv{exists_lk2}$; stable $529/134 < \lambda < 4(11+7\sqrt3)/13$, that is $\pv{lk2_low_3} < \lambda < \pv{lk2_high_3}$ ($r_0 = \pv{lk2_r0_quoted}$ at $\lambda = \pv{lambda_quoted_r0}$) \\
-$Lk = 3$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk3}$; no stable circular window on $[\pv{scan_low}, \pv{scan_high}]$ \\
+$Lk = 1$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk1}$; positive second variation for $\lambda > \pv{stable_lk1_3}$ \\
+$Lk = 2$ re-entrant window (Test 2) & Exists $\lambda > \pv{exists_lk2}$; positive second variation for $529/134 < \lambda < 4(11+7\sqrt3)/13$, that is $\pv{lk2_low_3} < \lambda < \pv{lk2_high_3}$ ($r_0 = \pv{lk2_r0_quoted}$ at $\lambda = \pv{lambda_quoted_r0}$) \\
+$Lk = 3$ stability window (Test 2) & Exists $\lambda > \pv{exists_lk3}$; no window of positive second variation on $[\pv{scan_low}, \pv{scan_high}]$ \\
 Static barrier (Test 3) & $\pv{sb_lower} < \Delta F_\sigma < \pv{sb_upper}$ by~\eqref{eq:staticbarrier} \\
 Cutoff comparison, $L_c = \pv{L_cutoff}$ (Test 3) & $F_C - E_0 \ge \pv{case3_5}$ ($\Delta F \ge \pv{barrier_cutoff_5}$ above $E_1$) \\
 Length optimisation, weaker comparison (Test 3) & $F_C - E_0 \ge \pv{optimum_5}$ ($\Delta F \ge \pv{barrier_optimum_5}$ above $E_1$, at $L = \pv{optimum_L_4}$) \\

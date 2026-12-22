@@ -23,7 +23,7 @@ def test_every_choice_assembles_both_ways(option):
 
 
 def test_build_default_is_the_proposed_wording():
-    """A4 is open and the build uses its proposed wording; F1, F10, F15, F16, F19 and F24 carry the author's answers.
+    """No choice is open; F1, F10, F15, F16, F19, F24 and A4 carry the author's answers.
 
     T1, the title the author chose on 19 December 2026, replaces F1's title and has no subtitle; the title page
     prints “ORCID iD”, linked to his record.
@@ -32,7 +32,7 @@ def test_build_default_is_the_proposed_wording():
     Michell 1890, which has no DOI, by a link to its scan, and C5 his sign-off of the abstract in the third person.
     """
     rows = assemble.decisions()
-    assert {r["id"] for r in rows.values() if r["status"] == "open"} == {"A4"}
+    assert {r["id"] for r in rows.values() if r["status"] == "open"} == set()
     assert {k: rows[k]["answer"] for k in ("F15", "F16")} == {"F15": "proposed", "F16": "proposed"}
     assert {k: rows[k]["answer"] for k in ("C2", "C3", "C4", "C5")} == dict.fromkeys(("C2", "C3", "C4", "C5"), "proposed")
     text, _, _ = assemble.assemble()
@@ -60,6 +60,34 @@ def test_build_default_is_the_proposed_wording():
     abstract = text.split("\\begin{minipage}{\\textwidth}", 1)[1].split("\\end{minipage}", 1)[0]
     assert "This paper formulates and analyses" in abstract and "The paper establishes three" in abstract
     assert re.search(r"\b[Ww]e\b", abstract) is None
+
+
+def test_the_wordings_decided_on_22_december_are_printed():
+    """Rows W16 to W22 and A4, which the author chose on 22 December 2026 ('All eight as proposed, with strand'),
+    print the wordings of docs/reviews/2026-12-22-open-wordings/, and the words they replace are gone.
+
+    The lettering of Figures 11 and 23 (W19 and part of W22) waits for a render on the author's PC; Figure 10's
+    lettering is checked here in its script.
+    """
+    rows = assemble.decisions()
+    assert {k: rows[k]["answer"] for k in ("A4", *[f"W{i}" for i in range(16, 23)])} == dict.fromkeys(
+        ("A4", *[f"W{i}" for i in range(16, 23)]), "proposed")
+    text, _, _ = assemble.assemble()
+    flat = re.sub(r"\s+", " ", text)
+    assert "fails, with a thin frosted circle where the ring was.}" in flat
+    assert ("for the circle with $Lk = 0$ and the circles with $Lk = \\pm 1$" in flat
+            and "with the limit of each as $n \\to \\infty$ (dashed)" in flat and "with its limit as" not in flat)
+    assert "(frosted), an orange line its path, and the dashed ring the starting height." in flat
+    assert "\\section{Research Annex: Open Obstructions Towards Fundamental Physics}" in flat and "Toward " not in flat
+    assert "window $3.9478 < \\lambda < 7.1151$ in which" in flat
+    assert "Positive second variation\\\\ at $\\lambda=20$, $\\alpha_{\\mathrm{ex}}=0$" in flat and "Stable at" not in flat
+    assert "positive second variation for $\\lambda > 1.786$" in flat and "stable $\\lambda" not in flat
+    assert "positive second variation for $529/134" in flat and "no window of positive second variation on $[0.1, 50]$" in flat
+    assert "no stable circular window" not in flat
+    assert "|\\dot{\\gamma}(u)|\\,|\\dot{\\gamma}(y)|\\,du\\,dy" in flat and "normalised so that every round circle" not in flat
+    assert "\\bfseries\\raggedright\\hyphenpenalty\\@M" in flat
+    figure10 = (SOURCE.parent / "figures" / "fig10_stability_window.py").read_text(encoding="utf-8")
+    assert '"positive second\\nvariation for\\n"' in figure10 and "linearly stable" not in figure10
 
 
 def test_decided_choice_left_in_the_source_is_caught(monkeypatch):

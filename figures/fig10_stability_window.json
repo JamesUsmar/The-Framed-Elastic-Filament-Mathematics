@@ -2,7 +2,7 @@
   "figure": "fig10_stability_window",
   "inputs": {
     "figures/common.py": "5c4bc44b53431ffc612fe99a9125be4b8c662b5be8a5c8f736369ea48b9b5f75",
-    "figures/fig10_stability_window.py": "ccdbe7f28f712b2d3f2e1359668effc56ebbc2ed450bd14a4d902fd332654613",
+    "figures/fig10_stability_window.py": "e90adb34aab2af2e7b6369fd2420521ed20d17573934f3555c6da7575edca9b4",
     "params/model.json": "436d956e133071255dfcb0da597f9334c010155ef5565b9d26f1386bdd15313b",
     "results/circle.json": "492dd101f46c8285b67e571711a43bde08d6448ad94b643e1072d7a35265e447"
   },

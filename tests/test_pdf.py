@@ -22,3 +22,15 @@ def test_a_heading_alone_at_the_foot_of_a_page_is_found():
     assert latex.stranded_headings("Some text.\n" + heading + foot) == ["page 1: " + heading.strip()]
     assert latex.stranded_headings(heading + "Theorem 4.4. Some text.\n" + foot) == []
     assert latex.stranded_headings("Some text.\n  2   L            2L\n" + foot) == []
+
+
+def test_a_heading_that_breaks_a_word_with_a_hyphen_is_found():
+    """A numbered heading whose line ends in a broken word is reported; whole headings and running text are not."""
+    page = ("7     Research Annex: Open Obstructions Towards Fundamental Phys-\n      ics\n"
+            "4.3    Finite-barrier topological metastability\n"
+            "A     Proof of the second-variation formula\n"
+            "A Lagrangian law needs a kinetic energy, which is an added struc-\n"
+            "2 Then the circle is a strict local min-\n")
+    assert latex.hyphenated_headings(page) == [
+        "page 1: 7     Research Annex: Open Obstructions Towards Fundamental Phys-"]
+    assert latex.hyphenated_headings("A.2    Differentiating the ordered double integral\n") == []
