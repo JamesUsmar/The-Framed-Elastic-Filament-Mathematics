@@ -66,8 +66,8 @@ def test_the_wordings_decided_on_22_december_are_printed():
     """Rows W16 to W22 and A4, which the author chose on 22 December 2026 ('All eight as proposed, with strand'),
     print the wordings of docs/reviews/2026-12-22-open-wordings/, and the words they replace are gone.
 
-    The lettering of Figures 11 and 23 (W19 and part of W22) waits for a render on the author's PC; Figure 10's
-    lettering is checked here in its script.
+    The lettering of Figures 10, 11 and 23 is checked here in their scripts; the check "figures" holds each picture
+    to its script.
     """
     rows = assemble.decisions()
     assert {k: rows[k]["answer"] for k in ("A4", *[f"W{i}" for i in range(16, 23)])} == dict.fromkeys(
@@ -88,6 +88,12 @@ def test_the_wordings_decided_on_22_december_are_printed():
     assert "\\bfseries\\raggedright\\hyphenpenalty\\@M" in flat
     figure10 = (SOURCE.parent / "figures" / "fig10_stability_window.py").read_text(encoding="utf-8")
     assert '"positive second\\nvariation for\\n"' in figure10 and "linearly stable" not in figure10
+    figure11 = (SOURCE.parent / "figures" / "fig11_two_instabilities.py").read_text(encoding="utf-8")
+    assert '("inside the window:", "positive second variation")' in figure11 and "linearly stable" not in figure11
+    figure23 = (SOURCE.parent / "figures" / "fig23_separate_loops.py").read_text(encoding="utf-8")
+    assert 'NAMES = ("one strand", "two strands", "three strands")' in figure23
+    assert '"extra energy per strand\\nfrom the other strands"' in figure23
+    assert 'extended from one strand to several in one chosen way"' in figure23
 
 
 def test_decided_choice_left_in_the_source_is_caught(monkeypatch):

@@ -10,7 +10,7 @@
   - Remark 4.2 prints the window of the circle with Lk = 2 as 3.9478 < λ < 7.1151: its ends are printed with the formats `ceil4` and `floor4`, whose guards stop the build if a printed end lies outside the computed window, and Table 2's ends, and the lower end of its Lk = 1 row, with `ceil3` and `floor3`, which print the same digits as before; Table 1's last heading and three rows of Table 2 say “positive second variation” in place of “stable” (W21);
   - Figure 10 is redrawn with the label “positive second variation for 3.948 < λ < 7.115” (W22);
   - Definition 2.2 writes the Möbius energy out as the full ordered double integral, with |γ̇(u)| |γ̇(y)| in the integrand to match the length in the same sentence, and its alternatives leave the source (A4). No choice is open.
-- Figures 11 and 23 keep “linearly stable” and “loop” until they are next rendered on the author's PC (W22, W19).
+- Figures 11 and 23 are rendered again on the author's PC with their new lettering, “positive second variation” and “strand” (W22, W19).
 - Section and subsection headings are set ragged right with no hyphenation, so that the titles of Sections 6 and 7 no longer break “Question” and “Physics”; the build now stops on a numbered heading that breaks a word with a hyphen (`filament/latex.py`, with a test that makes it fail).
 
 ### Changed (22 December 2026): the energies $E_0$ and $E_1$ named in the barrier figures

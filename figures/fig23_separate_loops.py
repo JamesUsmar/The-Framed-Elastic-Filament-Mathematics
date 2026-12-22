@@ -1,6 +1,6 @@
-"""Figure 23: one, two and three separate loops, and the extra energy per loop that the other loops add (Section 6.4).
+"""Figure 23: one, two and three separate strands, and the extra energy per strand that the other strands add (Section 7.4).
 
-What it is for: a rendered model of the extension of F_C to several separate closed loops that Section 6.4 examines:
+What it is for: a rendered model of the extension of F_C to several separate closed loops that Section 7.4 examines:
 F_C extended by its own terms alone, the Moebius energy of the union of the loops, a modelling choice that adds no
 coefficient. Under it the energy of N loops is the sum of their energies one by one and alpha_ex times the sum, over
 the ordered pairs i != j, of the mutual term M(gamma_i, gamma_j), the double integral of
@@ -19,8 +19,8 @@ and its height above the plate is SCALE times the mutual energy per loop of the 
 one ring, whose plate is bare, a block for two rings and a taller block for three. M is computed here by
 quadrature on the curves drawn and is checked against the closed form for coaxial circles of the record,
 4 pi^2 R1 R2 / sqrt(((R1 - R2)^2 + h^2)((R1 + R2)^2 + h^2)). The words name the groups, mark the bare plate
-"none" and the block of two rings "extra energy per loop from the other loops", and say at the foot that F_C is
-extended from one loop to several in one chosen way, because F_C itself is defined for one loop and the extension
+"none" and the block of two rings "extra energy per strand from the other strands", and say at the foot that F_C is
+extended from one strand to several in one chosen way, because F_C itself is defined for one strand and the extension
 is a modelling choice.
 
 What is to scale: in one scale of length, the radii R_* of the rings and their spacing h; and the heights of the
@@ -35,13 +35,13 @@ numbers of loops.
 
 Sources: the Moebius energy of a closed curve is that of Freedman, He and Wang (doi:10.2307/2946626), the entry
 Freedman1994 of the paper. Its extension to several loops, the Moebius energy of their union, is taken from
-Section 6.4, where it is a modelling choice, and from Definition B of the record; the figure cites no work for it.
+Section 7.4, where it is a modelling choice, and from Definition B of the record; the figure cites no work for it.
 The closed form for two coaxial circles is that of the record (Part B3), from the integral of dphi / (A - B cos phi)
 over [0, 2 pi], which is 2 pi / sqrt(A^2 - B^2).
 
 What it reads: ``params/model.json`` (through ``common``): the coefficients alpha_T, alpha_K, alpha_theta and
 lambda, from which ``filament.circle.equilibrium`` gives R_* and r_0 of the circle X_*^(0). No result file is read.
-What it writes: ``figures/fig22_separate_loops.jpg``, ``.blend`` and ``.json``; the record holds the radius and the
+What it writes: ``figures/fig23_separate_loops.jpg``, ``.blend`` and ``.json``; the record holds the radius and the
 modulus of the rings, the spacing h, for every group the linking number measured on each ring's field, every
 ordered pair's M by quadrature and by the closed form with their relative difference, the mutual energy per loop and
 the height of the block drawn for it, the vertical scale, and the least clearances checked.
@@ -67,7 +67,7 @@ Guards (each stops the script and nothing is written): those of ``figures/studio
   clear of the reach of every ring's arrows, and nothing reaches the floor but the plates and the blocks
   (``require_clear``).
 
-How it is run: ``python figures/fig22_separate_loops.py`` from the repository's root; with
+How it is run: ``python figures/fig23_separate_loops.py`` from the repository's root; with
 ``FILAMENT_RENDER=draft`` it writes a quick small picture to ``build/drafts/`` instead.
 """
 from __future__ import annotations
@@ -81,7 +81,7 @@ import studio
 from filament import circle
 
 GROUPS = (1, 2, 3)           # the number of rings in each group, from left to right
-NAMES = ("one loop", "two loops", "three loops")   # the words lettered under the groups
+NAMES = ("one strand", "two strands", "three strands")   # the words lettered under the groups
 LINKING = 0                  # the linking number of every ring
 OUTWARD = np.pi              # the angle theta of every field drawn, in the frame of Theorem 4.1: the theorem's field
                              # for Lk = 0, theta = 0, which points to the centre, turned through a half turn about
@@ -108,7 +108,7 @@ AZIMUTH, ELEVATION, LENS = -8.0, 27.0, 160.0     # the camera: degrees to the ri
 ROOM = (0.0, 0.0, 0.10, 0.02)            # the parts of the picture kept free at its left, right, bottom and top
 MARGIN = 1.05                # the camera's margin about the model
 NAMES_Y = 0.165              # the baseline of the names of the groups, as a fraction of the picture's height
-FOOTER = r"$F_C$ extended from one loop to several in one chosen way"   # the words at the foot of the picture
+FOOTER = r"$F_C$ extended from one strand to several in one chosen way"   # the words at the foot of the picture
 FOOTER_Y = 0.03              # the height of the foot of those words, as a fraction of the picture's height
 AGREE = 1e-6                 # how nearly M by quadrature must agree with the closed form, relatively
 BUILT = 1e-6                 # how nearly a mesh as built must have the height asked for (Blender keeps its points
@@ -381,7 +381,7 @@ def main() -> None:
     stage.label("none", (bare[0], bare[1], PLATE[2]), offset=(0, 22), va="bottom", leader=True,
                 size=common.SMALL_PT)
     middle = made[1]
-    stage.label("extra energy per loop\nfrom the other loops",
+    stage.label("extra energy per strand\nfrom the other strands",
                 (middle["plate"][0] - 0.25 * BLOCK[0], middle["plate"][1] - 0.5 * BLOCK[1],
                  PLATE[2] + heights[1]), offset=(-14, 34), va="bottom", leader=True, size=common.SMALL_PT)
     stage.label(FOOTER, (0.5, FOOTER_Y), va="bottom")
