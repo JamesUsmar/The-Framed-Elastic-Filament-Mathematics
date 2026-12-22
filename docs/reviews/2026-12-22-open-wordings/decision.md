@@ -30,7 +30,7 @@ At 15:48 he chose **"All eight as proposed, with strand"**.
 
 The window's ends are printed with the formats `ceil4` and `floor4` (and Table 2's with `ceil3` and `floor3`, which print the same digits as before), whose guards stop the build if a printed end falls outside the computed window; the lower end of the Lk = 1 row of Table 2 likewise takes `ceil3`, which prints the same 1.786.
 
-Items 4 and 7, as far as they concern Figures 11 and 23, are Blender pictures and are rendered only on his PC. Until that render the two pictures keep their old lettering; their scripts are changed in the same change as the render, so that the check "figures" never passes a script whose picture was not drawn from it.
+Items 4 and 7, as far as they concern Figures 11 and 23, are Blender pictures and are rendered only on his PC. Until that render the two pictures keep their old lettering; their scripts are changed in the same change as the render, so that the check "figures" never passes a script whose picture was not drawn from it. Both were rendered on his PC that evening, on its graphics card (12 and 9 seconds), and looked at there and in this thread: only the words differ from the pictures before.
 
 ## Typography in the same change
 
