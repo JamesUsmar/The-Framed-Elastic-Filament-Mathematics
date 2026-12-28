@@ -30,7 +30,7 @@ Each waits on James. Both can be seen in the preview PDF given with the question
 
 **1. The statement on data and code.** The paper says in Section 5 that the residuals and the constants C_R are quoted from a verification script. That script is not in the repository (`params/quoted.json`), so the present sentence claims too much.
 
-| | |
+| | Wording |
 | --- | --- |
 | Now | The code that computes every number and draws every figure, the declared parameters, the computed results and the scripts of the figures are available at [the repository]. |
 | Proposed | The code that computes the numbers and draws every figure, the declared parameters, the computed results and the scripts of the figures are available at [the repository]. The residuals and the constants C_R of Section 5 are quoted from the run of a separate verification script, which is not included there. |
@@ -39,7 +39,7 @@ If James supplies the script, it can go into the repository instead and the sent
 
 **2. The link of reference 12 (Ishizeki).** The entry prints “scan:” before an arXiv address, because it borrowed the form made for Michell's scanned paper. On 20 December James chose the address because the DOI could not be tested. It has now been tested.
 
-| | |
+| | Wording |
 | --- | --- |
 | Now | scan: https://arxiv.org/abs/2610.02797 |
 | Proposed | doi:10.48550/arXiv.2610.02797 |
