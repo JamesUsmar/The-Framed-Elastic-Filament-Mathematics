@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Recorded (28 December 2026): the first release prepared
+
+- `docs/releases/v1.0.0/` holds the draft release notes, the entries for the Zenodo record and the checks made before a first release, with two corrections to the text that wait on the author. The version number is a proposal; nothing is tagged or released, and the paper is unchanged. The register records that the DOI of Ishizeki's preprint now has a record at doi.org, and the README of the review checks no longer says that the paper does not carry their results.
+
 ### Changed (22 December 2026): the six wordings of 18 December, one more, and the Möbius integral
 
 - At the author's choice of 22 December 2026 (“All eight as proposed, with strand”, on a card after he read each wording beside the present one; `docs/reviews/2026-12-22-open-wordings/`), rows W16 to W22 and A4 are decided:

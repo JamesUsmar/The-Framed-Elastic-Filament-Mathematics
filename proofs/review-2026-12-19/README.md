@@ -1,6 +1,6 @@
 # Checks supplied with the technical review of 19 December 2026
 
-The author supplied, on 19 December 2026, a technical review and a package of proposed amendments with four checks. This folder keeps the checks and the proposal as supplied, unchanged apart from their place, so that the claims they support can be re-run. Nothing here is in the paper yet, and none of it is peer review.
+The author supplied, on 19 December 2026, a technical review and a package of proposed amendments with four checks. This folder keeps the checks and the proposal as supplied, unchanged apart from their place, so that the claims they support can be re-run. The paper has carried its results since the author adopted them on 19 December 2026 (rows A1 to A3 of `registers/decisions.csv`), and Appendix B cites the checks. None of it is peer review.
 
 What is here:
 
