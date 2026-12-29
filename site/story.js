@@ -1,0 +1,144 @@
+/* The story: which screen the reader is on, how far through it, and what the stage and the panels show there. */
+import { Loop, Marker, Stage } from './band.js';
+
+const $ = id => document.getElementById(id), root = document.documentElement, TAU = 2 * Math.PI;
+const WIDE = matchMedia('(min-width: 900px)'), CALM = matchMedia('(prefers-reduced-motion: reduce)');
+const BAND = 0.42;                       // how wide the band is drawn for an arrow of size one, in units of length
+
+/* ---- the voice: one switch for the words and the film ---- */
+function voice(name) {
+  const card = nearest(); root.dataset.voice = name;
+  const film = $('film-player'); if (film) { const src = film.dataset[name]; if (!film.src.endsWith(src)) { film.pause(); film.src = src; } }
+  if (card && scrollY > 200) card.scrollIntoView({ block: WIDE.matches ? 'center' : 'end' });
+}
+const nearest = () => [...document.querySelectorAll('.card')].map(c => [Math.abs(middle(c) - line()), c]).filter(([d]) => d < innerHeight / 2).sort((a, b) => a[0] - b[0])[0]?.[1];
+const middle = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+const line = () => innerHeight * (WIDE.matches ? 0.5 : 0.76);
+for (const input of document.querySelectorAll('input[name=voice]')) input.addEventListener('change', () => voice(input.value));
+
+start().catch(error => { root.classList.add('no3d'); console.error(error); });
+
+async function start() {
+  const answer = await fetch('data.json'); if (!answer.ok) throw new Error(`data.json: ${answer.status}`);
+  const data = await answer.json(); root.classList.remove('no3d');          // the stage is measured only once it is shown
+  const stage = new Stage($('stage')), N = data.route[0].re.length;
+
+  /* ---- the shapes ---- */
+  const circle = (R, field) => {
+    const points = [], arrows = [];
+    for (let i = 0; i < N; i++) { const f = TAU * i / N, c = Math.cos(f), s = Math.sin(f), [re, im] = field(i, f); points.push([R * c, R * s, 0]); arrows.push([-BAND * re * c, -BAND * re * s, BAND * im]); }
+    return [points, arrows];
+  };
+  const at = [-3.5, 0, 5.1], rings = data.rings.map((ring, k) => {
+    const loop = new Loop(N); loop.set(...circle(ring.radius, (i, f) => [ring.size * Math.cos(ring.turns * f), ring.size * Math.sin(ring.turns * f)])); loop.group.position.x = at[k]; return loop;
+  });
+  const route = new Loop(N), eight = new Loop(data.eight.points.length), marker = new Marker();
+  eight.set(data.eight.points, data.eight.field.map(v => v.map(x => x * BAND)));
+  stage.scene.add(...rings.map(r => r.group), route.group, eight.group, marker.group);
+
+  /* The state at a place on the route, between two computed steps by a straight line. */
+  const path = data.route;
+  function state(s) {
+    let k = path.findIndex(one => one.s >= s); if (k < 0) k = path.length - 1; if (k === 0) k = 1;
+    const a = path[k - 1], b = path[k], t = Math.max(0, Math.min(1, (s - a.s) / (b.s - a.s))), mix = (x, y) => x + (y - x) * t;
+    return { radius: mix(a.radius, b.radius), re: a.re.map((x, i) => mix(x, b.re[i])), im: a.im.map((x, i) => mix(x, b.im[i])), excess: mix(a.excess, b.excess), least: mix(a.least, b.least), turns: Math.abs(s - data.vanish) < 1e-6 ? null : s < data.vanish ? 1 : 0 };
+  }
+  const ends = [path[0].s, path.at(-1).s];
+
+  /* ---- counting turns ---- */
+  const count = { k: 1, u: 0 };
+  function showCount(k, u, focus) {
+    count.k = k; count.u = u; const ring = data.rings[k], f = TAU * u, R = ring.radius, a = ring.turns * f, L = BAND * ring.size;
+    const c = Math.cos(f), s = Math.sin(f), inward = L * Math.cos(a);
+    marker.set([at[k] + R * c, R * s, 0], [-inward * c * 1.35, -inward * s * 1.35, L * Math.sin(a) * 1.35], 1);
+    marker.group.visible = focus; rings.forEach((one, i) => one.group.visible = !focus || i === k);
+    $('needle').setAttribute('transform', `rotate(${-a * 180 / Math.PI} 60 60)`);
+    $('count').textContent = Math.floor(ring.turns * u + 1e-6); $('round').value = Math.round(u * 1000); $('round').setAttribute('aria-valuetext', `${Math.round(u * 100)} per cent of the way round, ${$('count').textContent} turns counted`);
+    for (const b of document.querySelectorAll('[data-ring]')) b.setAttribute('aria-pressed', String(+b.dataset.ring === k));
+    if (focus) stage.look(18, 34, [at[k], 0, 0], R + 0.55, R * 0.62 + 0.35); else stage.look(0, 38, [1.35, 0, 0], 6.4, 2);
+    stage.dirty = true;
+  }
+
+  /* ---- losing the turn ---- */
+  const stops = [...document.querySelectorAll('#losing .card')].map(c => c.dataset.s === 'first' ? ends[0] : c.dataset.s === 'last' ? ends[1] : c.dataset.s === 'vanish' ? data.vanish : +c.dataset.s);
+  /* Each card has its place on the route. Between them the place moves smoothly and never backwards (a monotone cubic). */
+  const rise = stops.slice(1).map((v, i) => v - stops[i]), slope = stops.map((_, i) => i === 0 ? rise[0] : i === stops.length - 1 ? rise[i - 1] : 2 * rise[i - 1] * rise[i] / (rise[i - 1] + rise[i]));
+  const along = t => { const x = t * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(x)), h = x - k, g = h * h * (3 - 2 * h); return stops[k] + rise[k] * g + h * (1 - h) * ((1 - h) * slope[k] - h * slope[k + 1]); };
+  const gx = t => 12 + 296 * t, gy = e => 104 - 90 * e / 5.4;
+  $('curve').setAttribute('d', 'M' + Array.from({ length: 241 }, (_, i) => `${gx(i / 240).toFixed(1)} ${gy(state(along(i / 240)).excess).toFixed(1)}`).join('L'));
+  $('from').setAttribute('y1', gy(path[0].excess)); $('from').setAttribute('y2', gy(path[0].excess));
+  let lost = 0, scene = '';
+  function showRoute(t) {
+    lost = t; const one = state(along(t)); route.set(...circle(one.radius, i => [one.re[i], one.im[i]]));
+    route.R = one.radius;
+    if (scene === 'losing') { marker.group.visible = true; marker.set([one.radius, 0, 0], [-BAND * one.re[0] * 1.35, 0, BAND * one.im[0] * 1.35], 0.6); }          // the white arrow stands where the least arrow is
+    const x = gx(t), y = gy(one.excess); $('dot').setAttribute('cx', x); $('dot').setAttribute('cy', y); $('drop').setAttribute('x1', x); $('drop').setAttribute('x2', x); $('drop').setAttribute('y1', y); if (scene === 'losing') near();
+    const turns = one.turns === null ? '–' : String(one.turns);
+    $('energy').textContent = one.excess.toFixed(2); $('least').textContent = Math.abs(one.least).toFixed(2); $('left').textContent = turns;
+    $('where').value = Math.round(t * 1000); $('where').setAttribute('aria-valuetext', `energy ${one.excess.toFixed(2)}, shortest arrow ${Math.abs(one.least).toFixed(2)}, turns ${one.turns ?? 'cannot be counted'}`);
+    stage.dirty = true;
+  }
+  /* The camera stands where the band will close, and comes nearer as the arrow there shrinks. */
+  const near = () => { const c = 1 - Math.min(1, Math.abs(state(along(lost)).least)), g = c * c; stage.look(66, 34, [0.1 + (route.R - 0.2) * g, 0, 0], 1.75 - 0.95 * g, 1.2 - 0.6 * g); };
+
+  /* ---- where the reader is ---- */
+  let held = false, dressed = 'band', chosen = '1';
+  const visible = name => {
+    rings.forEach(r => r.group.visible = name === 'turns'); marker.group.visible = false;
+    route.group.visible = ['start', 'losing'].includes(name) || (name === 'explore' && chosen !== '8' && chosen !== '2'); eight.group.visible = name === 'explore' && chosen === '8';
+  };
+  function explore() {
+    visible('explore'); const ring = data.rings[+chosen];
+    if (chosen === '8') stage.look(205, 30, [0, 0, 0], 2.9, 1.2);
+    else { route.group.visible = true; route.set(...circle(ring.radius, (i, f) => [ring.size * Math.cos(ring.turns * f), ring.size * Math.sin(ring.turns * f)])); stage.look(30, 30, [0, 0, 0], ring.radius + 0.5, ring.radius * 0.6 + 0.4); }
+    for (const b of document.querySelectorAll('[data-model]')) b.setAttribute('aria-pressed', String(b.dataset.model === chosen));
+    stage.dirty = true;
+  }
+  /* How far through the cards of a screen: 0 at the first, 1 at the second, and so on. */
+  function progress(section) {
+    const y = section.cards.map(middle), l = line(); if (l <= y[0]) return 0; const last = y.length - 1; if (l >= y[last]) return last;
+    const k = y.findIndex(v => v > l) - 1, p = k + (l - y[k]) / (y[k + 1] - y[k]); return CALM.matches ? Math.round(p) : k + settle(p - k);
+  }
+  /* Rest a little on each card, so that a shape can be looked at while its words are read. */
+  const settle = x => { const y = Math.max(0, Math.min(1, (x - 0.18) / 0.64)); return y; };
+  const sections = [...document.querySelectorAll('[data-scene]')].map(el => ({ el, name: el.dataset.scene, cards: [...el.querySelectorAll('.card')] }));
+  /* The clear part of the stage: beside the words, below the buttons and above the panel that belongs to the screen. */
+  function room() {
+    const wide = WIDE.matches, box = $('stage').getBoundingClientRect(), panel = $(`p-${scene}`)?.getBoundingClientRect(), top = $('tools').getBoundingClientRect().bottom;
+    const from = Math.max(0, top - box.top) / box.height, to = panel?.height ? (panel.top - box.top) / box.height : 1, mid = (from + to) / 2 - 0.5;
+    stage.room = { x: wide ? 0.19 : 0, y: mid, w: wide ? 0.54 : 0.9, h: (to - from) * 0.86 };
+  }
+  function read() {
+    const l = line(), here = sections.find(({ el }) => { const r = el.getBoundingClientRect(); return r.top <= l && r.bottom > l; });
+    const name = here ? here.name : ''; const fresh = name !== scene;
+    if (fresh) { scene = name; root.dataset.scene = name; stage.reset(); visible(name); room(); if (name === 'explore') explore(); if (name === 'start') { showRoute(0); stage.look(40, 24, [0, 0, 0], 1.9, 1.25); } }
+    if (!here) return; if (held && !fresh) return; held = false;
+    if (name === 'turns') { const p = progress(here), k = Math.min(2, Math.max(0, Math.round(p) - 1)); const focus = p > 0.5 && p < 3.75; showCount(k, focus ? Math.max(0, Math.min(1, 2 * (p - k - 0.5))) : 0, focus); }
+    if (name === 'losing') showRoute(progress(here) / (here.cards.length - 1));
+    document.body.style.setProperty('--read', scrollY / Math.max(1, document.body.scrollHeight - innerHeight));
+  }
+  addEventListener('scroll', () => { held = false; read(); }, { passive: true });
+  const again = () => { stage.resize(); room(); read(); };
+  addEventListener('resize', again); WIDE.addEventListener('change', again);
+  new ResizeObserver(again).observe($('stage'));
+  const calm = () => stage.still = CALM.matches; CALM.addEventListener('change', calm); calm();
+
+  /* ---- the reader's own controls ---- */
+  $('round').addEventListener('input', e => { held = true; showCount(count.k, e.target.value / 1000, true); });
+  $('where').addEventListener('input', e => { held = true; showRoute(e.target.value / 1000); });
+  for (const b of document.querySelectorAll('[data-ring]')) b.addEventListener('click', () => { held = true; showCount(+b.dataset.ring, count.u || 0.35, true); });
+  for (const b of document.querySelectorAll('[data-model]')) b.addEventListener('click', () => { chosen = b.dataset.model; stage.reset(); explore(); });
+  for (const b of document.querySelectorAll('[data-turn]')) b.addEventListener('click', () => b.dataset.turn === '0' ? stage.reset() : stage.by(+b.dataset.turn, 0));
+  $('dress').addEventListener('click', () => { dressed = { band: 'both', both: 'arrows', arrows: 'band' }[dressed]; [...rings, route, eight].forEach(r => r.show(dressed)); $('dress').textContent = { band: 'Show the arrows', both: 'Hide the band', arrows: 'Show the band' }[dressed]; stage.dirty = true; });
+
+  /* ---- the clock: it draws only when something has changed ---- */
+  let then = performance.now(), spin = 40;
+  function tick(now) {
+    const seconds = Math.min(0.1, (now - then) / 1000); then = now;
+    if (scene === 'start' && !CALM.matches && !document.hidden) { spin += seconds * 5; stage.look(spin, 24, [0, 0, 0], 1.9, 1.25); }
+    if (scene) stage.frame(seconds); requestAnimationFrame(tick);
+  }
+  read(); requestAnimationFrame(tick);
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  root.dataset.ready = 'yes';
+}

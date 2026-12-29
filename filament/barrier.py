@@ -215,13 +215,15 @@ OFFSET = 1e-4          # how far from the saddle, in the measure of ``descent``,
 SAMPLES = 60           # the intervals of arc length at which each curve is recorded
 
 
-def descent(c: Coefficients, lam: float, n_points: int, state: dict) -> dict:
+def descent(c: Coefficients, lam: float, n_points: int, state: dict, every: bool = False) -> dict:
     """The two curves of steepest descent from the saddle, to the circles with Lk = 1 and Lk = 0 (Part 3 above).
 
     ``state`` is the saddle as ``saddle`` returns it. Each curve is recorded at equal steps of its arc length s from
     the saddle, in the measure dR^2 + int |d psi|^2 dphi: the energy above E_0, the radius, the least |psi| and the
     winding. ``vanishing`` is the state on the way to Lk = 0 at which psi is zero at one point, and ``states`` are
-    the six states that Figure 13 shows, in order from the circle with Lk = 1 to the circle with Lk = 0.
+    the six states that Figure 13 shows, in order from the circle with Lk = 1 to the circle with Lk = 0. With
+    ``every``, each curve also carries the full ``states`` at its recorded steps, and so does ``vanishing``; the
+    website's route (``filament/website.py``) asks for them, and the paper's results do not hold them.
     """
     ring = Ring(c, lam, n_points)
     n = n_points
@@ -282,6 +284,8 @@ def descent(c: Coefficients, lam: float, n_points: int, state: dict) -> dict:
                      "excess": [ring.energy(z) - e0 for z in states], "radius": [float(z[0]) for z in states],
                      "min_modulus": [float(ring.modulus(z).min()) for z in states],
                      "winding": [ring.winding(z) for z in states]}
+        if every:
+            out[name]["states"] = [_state(ring, z) for z in states]
     run, marks, times, states = curves["to_lk0"]
     here = np.array([run.sol(t)[1 + lowest] for t in run.t])
     changes = np.nonzero(np.sign(here[:-1]) * np.sign(here[1:]) < 0)[0]
@@ -296,6 +300,8 @@ def descent(c: Coefficients, lam: float, n_points: int, state: dict) -> dict:
     out["vanishing"] = {"arc": float(zero[-1]), "excess": ring.energy(zero[:-1]) - e0, "radius": float(zero[0]),
                         "point": lowest, "least_modulus": float(ring.modulus(zero[:-1])[lowest]),
                         "second_least_modulus": float(np.sort(ring.modulus(zero[:-1]))[1])}
+    if every:
+        out["vanishing"]["state"] = _state(ring, zero[:-1])
 
     def at_excess(name: str, excess: float) -> np.ndarray:
         """The state on a curve at which the energy above E_0 is the one given."""

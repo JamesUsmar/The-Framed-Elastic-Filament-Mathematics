@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added (29 December 2026): a pilot of the explainer site, and one shot of its film
+
+- At the author's choice of 29 December 2026 (“Yes, build the pilot first”), `site/` holds two screens of a site that tells the paper's story as the reader scrolls, in plain or academic words, with shapes in three dimensions that can be turned; `python -m filament.website` runs the route of Figure 13 again, compares every number with `results/barrier.json` and writes `build/site/`. The site is not published. `film/shot08_closing.py` builds a ten-second shot of the same route in Blender, to be rendered on the author's PC. `barrier.descent` can return every state of the route; its results are unchanged, and so is the paper.
+
 ### Recorded (29 December 2026): version 1.0.0 published
 
 - `docs/releases/v1.0.0/published.md` records the release on GitHub, the Zenodo record and the checks made afterwards. The README, `docs/decisions-for-james.md` and the wiki no longer say that the repository is private or that the DOI does not resolve. The paper is unchanged.
