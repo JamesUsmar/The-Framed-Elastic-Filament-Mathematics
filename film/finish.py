@@ -1,0 +1,126 @@
+"""Letter a silent clip of shot 8 and give it its two voices.
+
+What it is for: the clips of the site's film. A flat strip under the picture carries the energy along the route, the
+number of turns and the words "Computed. A route through shapes, not a motion in time."; the picture above it is the
+rendered one, untouched. The same picture is written twice, once with each voice.
+
+What it reads: the silent clip that ``film/shot08_closing.py clip`` made, that script's shapes (from the paper's
+results), and a folder with the spoken lines ``academic-1.wav`` ... ``plain-3.wav``, one for each entry of ``LINES``.
+What it writes: ``closing-academic.mp4``, ``closing-plain.mp4`` and ``closing-poster.jpg`` in ``site/media/``.
+How it is run: ``python film/finish.py SILENT.mp4 VOICES``. It needs ffmpeg and Nimbus Sans. It renders nothing.
+
+``python film/finish.py voices MODEL VOICES_FILE OUT`` speaks the lines with the open Kokoro model (Apache 2.0) as a
+stand-in, with the package ``kokoro-onnx``. The voices are synthetic British ones and are not the author's.
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+import shot08_closing as shot
+
+common, ROOT = shot.common, shot.ROOT
+LINES = {                             # for each voice: the words, and the second at which each part begins
+    "academic": [("The energy passes its greatest value.", 1.0), ("Just beyond, the field reaches zero,", 4.5),
+                 ("and the turn is gone.", 7.5)],
+    "plain": [("The score passes its top.", 2.2), ("Just after that, the band closes to a point,", 4.5),
+              ("and the turn is gone.", 7.4)],
+}
+VOICES = {"academic": ("bm_george", 0.95), "plain": ("bf_emma", 0.95)}
+W, H, STRIP = 1920, 1080, 136
+PANEL, LINE, SOFT, INK, BLUE, ORANGE = "#0e1622", "#2b3a4f", "#aebbcb", "#eef2f7", "#5aa2f2", "#f58a55"
+
+
+def strip(frame: int, states: list[dict]):
+    """The strip under one frame, drawn at twice its size and reduced, as an image."""
+    from PIL import Image, ImageDraw, ImageFont
+    face = common.lettering()
+    big, small = ImageFont.truetype(face, 76), ImageFont.truetype(face, 52)
+    im = Image.new("RGB", (2 * W, 2 * STRIP), PANEL)
+    d = ImageDraw.Draw(im)
+    at = [one["frame"] for one in states]
+    energy = [one["excess"] for one in states]
+    here = float(np.interp(frame, at, energy))
+    left, right, floor, top = 120, 1240, 2 * STRIP - 40, 40
+    x = lambda f: left + (right - left) * f / shot.LAST                      # noqa: E731
+    y = lambda e: floor - (floor - top) * e / (1.08 * max(energy))           # noqa: E731
+    d.line([(left, floor), (right, floor)], fill=SOFT, width=3)
+    d.line([(x(f), y(e)) for f, e in zip(at, energy)], fill=BLUE, width=8, joint="curve")
+    d.line([(x(frame), y(here)), (x(frame), floor)], fill=ORANGE, width=4)
+    d.ellipse([x(frame) - 15, y(here) - 15, x(frame) + 15, y(here) + 15], fill=ORANGE)
+    turns = "–" if frame == shot.CLOSED else "1" if frame < shot.CLOSED else "0"
+    for where, name, value in ((1360, "Energy", f"{here:.2f}"), (1720, "Turns", turns)):
+        d.text((where, 52), name, font=small, fill=SOFT)
+        d.text((where, 124), value, font=big, fill=INK)
+    d.text((2080, 60), "Computed. A route through shapes,", font=small, fill=INK)
+    d.text((2080, 136), "not a motion in time.", font=small, fill=INK)
+    return im.resize((W, STRIP), Image.LANCZOS)
+
+
+def lay(folder: Path, voice: str, rate: int = 48000) -> np.ndarray:
+    """The three parts of a voice's lines, each at its second, in ten seconds of silence. Stops if two would overlap."""
+    import soundfile
+    out, busy = np.zeros(rate * shot.LAST // shot.RATE), 0
+    for k, (_, start) in enumerate(LINES[voice], 1):
+        sound, given = soundfile.read(folder / f"{voice}-{k}.wav")
+        n = int(len(sound) * rate / given)
+        sound = np.interp(np.arange(n) * given / rate, np.arange(len(sound)), sound)
+        a = int(start * rate)
+        if a < busy or a + n > len(out):
+            raise shot.FilmError(f"part {k} of the {voice} voice starts before the last one ends, or runs past the shot")
+        out[a:a + n] = sound
+        busy = a + n
+    return 0.7 * out / max(1e-9, np.abs(out).max())
+
+
+def speak(model: Path, voices: Path, out: Path) -> None:
+    """Speak every line with the stand-in voices."""
+    import soundfile
+    from kokoro_onnx import Kokoro
+    engine = Kokoro(str(model), str(voices))
+    out.mkdir(parents=True, exist_ok=True)
+    for name, parts in LINES.items():
+        for k, (words, _) in enumerate(parts, 1):
+            sound, rate = engine.create(words, voice=VOICES[name][0], speed=VOICES[name][1], lang="en-gb")
+            soundfile.write(out / f"{name}-{k}.wav", sound, rate)
+            print(name, k, round(len(sound) / rate, 2))
+
+
+def finish(silent: Path, folder: Path, media: Path) -> None:
+    """Letter the clip and write it with each voice, and a still of the closing for a poster."""
+    import soundfile
+    states, work = shot.shapes()["states"], ROOT / "build" / "film"
+    work.mkdir(parents=True, exist_ok=True)
+    media.mkdir(parents=True, exist_ok=True)
+    sounds = {}
+    for name in LINES:                                               # both voices are laid before anything is written
+        sounds[name] = lay(folder, name)
+    lettered = work / "lettered.mp4"
+    pipe = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-f", "rawvideo", "-pix_fmt", "rgb24",
+                             "-s", f"{W}x{STRIP}", "-r", str(shot.RATE), "-i", "-", "-filter_complex",
+                             f"[0:v][1:v]overlay=0:{H - STRIP}", "-c:v", "libx264", "-crf", "19", "-preset", "slow",
+                             "-pix_fmt", "yuv420p", str(lettered)], stdin=subprocess.PIPE)
+    for frame in range(1, shot.LAST + 1):
+        pipe.stdin.write(strip(frame, states).tobytes())
+    pipe.stdin.close()
+    if pipe.wait():
+        raise shot.FilmError("ffmpeg could not letter the clip")
+    for name, sound in sounds.items():
+        wav = work / f"{name}.wav"
+        soundfile.write(wav, sound, 48000)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(lettered), "-i", str(wav), "-c:v", "copy", "-c:a", "aac",
+                        "-b:a", "128k", "-movflags", "+faststart", str(media / f"closing-{name}.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str((shot.CLOSED - 0.5) / shot.RATE), "-i", str(lettered),
+                    "-frames:v", "1", "-q:v", "3", str(media / "closing-poster.jpg")], check=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 5 and sys.argv[1] == "voices":
+        speak(*map(Path, sys.argv[2:]))
+    elif len(sys.argv) == 3:
+        finish(Path(sys.argv[1]), Path(sys.argv[2]), ROOT / "site" / "media")
+    else:
+        raise SystemExit(__doc__)

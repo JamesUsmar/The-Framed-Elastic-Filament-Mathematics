@@ -57,3 +57,16 @@ def test_an_upright_tube_and_missing_frames_are_refused(tmp_path):
         shot.tube(np.stack([np.cos(w), 0 * w, np.sin(w)], axis=1), 0.1)
     with pytest.raises(shot.FilmError, match="missing"):
         shot.clip(tmp_path, tmp_path / "x.mp4")
+
+
+def test_voices_that_overlap_are_refused(tmp_path):
+    """The parts of a voice are laid at their seconds, and one that would run into the next is refused."""
+    soundfile = pytest.importorskip("soundfile")
+    import finish
+    for k in (1, 2, 3):
+        soundfile.write(tmp_path / f"plain-{k}.wav", 0.2 * np.ones(24000), 24000)
+    laid = finish.lay(tmp_path, "plain")
+    assert len(laid) == 48000 * shot.LAST // shot.RATE and np.abs(laid).max() == pytest.approx(0.7)
+    soundfile.write(tmp_path / "plain-2.wav", 0.2 * np.ones(24000 * 4), 24000)
+    with pytest.raises(shot.FilmError, match="starts before"):
+        finish.lay(tmp_path, "plain")
