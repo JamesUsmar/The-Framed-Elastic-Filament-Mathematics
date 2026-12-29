@@ -42,11 +42,11 @@ RATE, LAST = 24, 240                 # frames a second, and the last frame: ten 
 TOP, CLOSED = 84, 150                # the frames of the greatest energy and of the vanishing arrow
 BEFORE, AFTER = -1.0, 1.0            # where the shot starts and ends on the route, in its arc length from the top
 EVERY = 5                            # a shape is stored at every fifth frame; between two, points move straight
-FINER = 4                            # points of the drawn curves for each point of the computed state
+FINER = 6                            # points of the drawn curves for each point of the computed state
 SIZE, SAMPLES, THRESHOLD = (1920, 1080), 160, 0.02
-BAND, STRING, EDGE = 0.42, 0.045, 0.028      # width of the band for an arrow of length one; radii of the two tubes
-SIDES = 28
-BLUE, ORANGE, FRONT, BACK, WHITE = "#2a78d6", "#eb6834", "#2461ad", "#e79a72", "#f4f6fa"
+BAND, STRING, EDGE = 0.42, 0.026, 0.015      # width of the band for an arrow of length one; radii of the two tubes
+SIDES = 20
+BLUE, ORANGE, FRONT, BACK, WHITE = "#2a78d6", "#eb6834", "#2e6fc4", "#e79a72", "#f4f6fa"
 
 
 class FilmError(common.FigureError):
@@ -125,9 +125,9 @@ def tube_faces(n: int) -> list[tuple[int, ...]]:
 
 def view(frame: float) -> dict:
     """The camera at a frame: it comes nearer the place where the band closes, waits there, and draws back."""
-    near = float(PchipInterpolator([0, TOP - 10, CLOSED - 12, CLOSED + 14, LAST], [0.0, 0.55, 1.0, 1.0, 0.12])(frame))
+    near = float(PchipInterpolator([0, TOP - 10, CLOSED - 12, CLOSED + 14, LAST], [0.0, 0.36, 1.0, 1.0, 0.12])(frame))
     turn = float(PchipInterpolator([0, LAST], [52.0, 78.0])(frame))
-    return dict(azimuth=turn, elevation=30.0 - 7.0 * near, distance=10.0 - 6.2 * near, near=near)
+    return dict(azimuth=turn, elevation=30.0 - 7.0 * near, distance=10.0 - 5.7 * near, near=near)
 
 
 def scene():
@@ -139,7 +139,7 @@ def scene():
     data = shapes()
     states = data["states"]
     os.environ["FILAMENT_RENDER"] = "final"
-    stage = studio.Stage(__file__, extent=1.6, light=0.85, world=0.0, exposure=0.25)
+    stage = studio.Stage(__file__, extent=1.6, light=1.7, world=0.0, exposure=0.6)
     s = stage.scene
     s.render.resolution_x, s.render.resolution_y = SIZE
     s.cycles.samples, s.cycles.adaptive_threshold = SAMPLES, THRESHOLD
@@ -172,13 +172,21 @@ def scene():
             return np.repeat(one["points"][:1], len(solid), axis=0)
         return studio._place(solid * [min(1.0, size / 0.3), min(1.0, size / 0.3), size], one["points"][0], v)
 
+    ring, collar_faces = studio._lathe([(0.8 * STRING, -0.020), (1.45 * STRING, -0.016), (1.45 * STRING, 0.016),
+                                        (0.8 * STRING, 0.020)], 48)
+
+    def collar(one: dict) -> np.ndarray:
+        """A thin white collar round the string, which marks the place while the arrow there is too short to be seen."""
+        return studio._place(ring, one["points"][0], [0.0, 1.0, 0.0])
+
     n = len(states[0]["points"])
     parts = [("String", lambda one: tube(one["points"], STRING), tube_faces(n), stage.enamel(BLUE)),
              ("Edge", lambda one: tube(one["points"] + one["arrows"], EDGE), tube_faces(n), stage.enamel(ORANGE)),
              ("Band", sheet, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], band),
+             ("White collar", collar, collar_faces, stage.enamel(WHITE)),
              ("White arrow", white, solid_faces, stage.enamel(WHITE))]
     for name, make, faces, material in parts:
-        made = stage._object(name, make(states[0]), faces, material, sharp=40.0 if name == "White arrow" else None)
+        made = stage._object(name, make(states[0]), faces, material, sharp=40.0 if name.startswith("White") else None)
         for one in states:
             made.shape_key_add(name=f"frame {one['frame']}", from_mix=False).data.foreach_set("co", make(one).ravel())
         keys = made.data.shape_keys
@@ -196,11 +204,11 @@ def scene():
     start = view(0)
     stage.camera(start["azimuth"], start["elevation"], distance=start["distance"], lens=70.0, fstop=2.2)
     camera = stage._camera
-    camera.data.shift_y = -0.05                                        # room below the band for the words
+    camera.data.shift_y = -0.025                                       # room below the band for the words
     camera.data.dof.focus_object = place
-    for one in states:
-        look, frame = view(one["frame"]), one["frame"]
-        point = np.array([one["radius"], 0.0, 0.0])
+    for frame in range(LAST + 1):                                      # a key on every frame, so that nothing is smoothed
+        look = view(frame)
+        point = np.array([np.interp(frame, [one["frame"] for one in states], [one["radius"] for one in states]), 0.0, 0.0])
         aim = (0.10 + 0.72 * look["near"]) * point
         az, el = math.radians(look["azimuth"]), math.radians(look["elevation"])
         back = np.array([math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)])
