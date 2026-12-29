@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Recorded (29 December 2026): version 1.0.0 published
+
+- `docs/releases/v1.0.0/published.md` records the release on GitHub, the Zenodo record and the checks made afterwards. The README, `docs/decisions-for-james.md` and the wiki no longer say that the repository is private or that the DOI does not resolve. The paper is unchanged.
+
 ## 1.0.0 (29 December 2026)
 
 ### Changed (29 December 2026): the first version named, with two corrections
