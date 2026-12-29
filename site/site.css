@@ -13,7 +13,7 @@ a { color: var(--blue); } button, input { font: inherit; }
 .skip { position: fixed; top: -80px; left: 16px; z-index: 9; background: var(--ink); color: var(--void); padding: 10px 14px; } .skip:focus { top: 10px; }
 [data-voice=plain] .academic, [data-voice=academic] .plain { display: none; }
 
-header { position: fixed; inset: 0 0 auto; height: var(--head); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(16px, 4vw, 56px); background: var(--void); }
+header { position: fixed; inset: 0 0 auto; height: var(--head); z-index: 7; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(16px, 4vw, 56px); background: var(--void); }
 .name { color: var(--ink); font-weight: 700; text-decoration: none; }
 .voice { display: flex; border: 1px solid var(--line); border-radius: 22px; padding: 3px; margin: 0; }
 .voice label { cursor: pointer; } .voice input { position: absolute; opacity: 0; } .voice span { display: block; padding: 7px 15px; border-radius: 18px; font-size: 15px; }
@@ -32,17 +32,26 @@ video { width: 100%; aspect-ratio: 16/9; background: #000; } .words { font-size:
 
 .panel, #tools { position: fixed; z-index: 3; right: clamp(16px, 4vw, 56px); display: none; } /* Not quite opaque: some browsers wrongly skip drawing part of the stage behind a panel that is. */
 .panel { opacity: .999; bottom: 24px; width: min(33rem, 52vw); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px; gap: 6px 20px; align-items: center; }
-[data-scene=turns] #p-turns { display: grid; grid-template-columns: 104px 1fr; } [data-scene=losing] #p-losing { display: grid; grid-template-columns: 1.15fr 1fr; } #p-losing .gauge { grid-row: 1 / 4; }
-[data-scene=start] #tools, [data-scene=turns] #tools, [data-scene=losing] #tools, [data-scene=explore] #tools { display: flex; } #tools { top: 72px; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+#p-turns { grid-template-columns: 104px 1fr; } #p-losing { grid-template-columns: 1.15fr 1fr; } #p-losing .gauge { grid-row: 1 / 4; } .panel.on { display: grid; } .two { grid-template-columns: 1.15fr 1fr; }
+[data-scene]:not([data-scene='']) #tools { display: flex; } [data-scene=object] #dress, [data-scene=costs] #dress, [data-scene=knots] #dress, [data-scene=strands] #dress { display: none; } #tools { top: 72px; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 button { min-height: 44px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); color: var(--ink); font-size: 15px; cursor: pointer; } button:hover { border-color: var(--soft); } button[aria-pressed=true] { background: var(--ink); color: var(--void); }
 .card button { background: transparent; color: var(--card-ink); border-color: var(--card-soft); } .card button[aria-pressed=true] { background: var(--card-ink); color: var(--card); }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .panel label { font-size: 15px; } .panel .tag { grid-column: 1 / -1; font-size: 14px; color: var(--soft); } .big { font-size: 34px; font-weight: 700; line-height: 1.1; } .big small { font-size: 16px; font-weight: 400; }
 input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--orange); cursor: pointer; }
 .dial circle { fill: none; stroke: var(--line); stroke-width: 2; } .dial .hub { fill: #2f86ea; stroke: none; } .dial path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.gauge { width: 100%; height: auto; max-height: 150px; } .gauge path { fill: none; stroke: var(--blue); stroke-width: 3; } .gauge .axis { stroke: var(--soft); } #from { stroke: var(--line); stroke-dasharray: 5 5; } #drop { stroke: var(--orange); stroke-width: 1.5; } #dot { fill: var(--orange); }
+.gauge { width: 100%; height: auto; max-height: 150px; } .gauge path { fill: none; stroke: var(--blue); stroke-width: 3; } .gauge .axis { stroke: var(--soft); } #from { stroke: var(--line); stroke-dasharray: 5 5; } #drop { stroke: var(--orange); stroke-width: 1.5; } #dot, #n-dot, #f-dot { fill: var(--orange); }
 dl { margin: 0; display: grid; gap: 2px; } dl div { display: flex; justify-content: space-between; align-items: baseline; } dt { font-size: 15px; color: var(--soft); } dd { margin: 0; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#p-buckle .gauge, #p-nudge .gauge { grid-row: 1 / 3; } #p-nudge .buttons, #p-knots .buttons { grid-column: 1 / -1; }
+.sum { grid-column: 1 / -1; display: flex; height: 22px; gap: 2px; } .sum i { flex: 0 1 0; } #b-writhe { background: #2f86ea; } #b-twist { background: #f0703a; }
+.ramp { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-size: 14px; color: var(--soft); } .ramp i { height: 12px; background: linear-gradient(90deg, #24354f, #8a4a5e, #f0703a, #ffd9a0); }
+.steps { width: 100%; max-height: 120px; } .steps rect { fill: var(--orange); } .steps .base { fill: #46566c; } #p-costs .big, #p-knots .big { font-size: 26px; } #p-costs button { padding: 8px 13px; }
+.tests { display: grid; gap: 10px; } .tests div { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; } .tests i { grid-column: 1 / -1; position: relative; height: 12px; background: linear-gradient(var(--ink), var(--ink)) 50% / 2px 100% no-repeat #1b2636; } .tests u { position: absolute; top: 2px; bottom: 2px; } .tests .yes { background: var(--blue); } .tests .no { background: var(--orange); }
 .fallback { display: none; }
+
+/* The contents, and the four gaps, each opened by the reader. */
+.menu { margin-left: auto; position: relative; } .menu summary { cursor: pointer; padding: 9px 4px; font-size: 15px; } .menu nav { position: absolute; right: 0; top: 48px; width: 19rem; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 8px 20px 8px 0; } .menu ol { margin: 0; padding-left: 44px; } .menu a { display: block; padding: 9px 0; color: var(--ink); text-decoration: none; } .menu a:hover { text-decoration: underline; }
+.solid details { border-top: 1px solid var(--line); padding-top: 14px; } .solid details[open] { display: grid; gap: 14px; padding-bottom: 10px; } .solid summary { cursor: pointer; font-size: 21px; font-weight: 700; padding: 4px 0; } .card a { color: inherit; } .solid details p + p, .solid details > p { margin-top: 10px; }
 
 /* The mathematics of the academic voice, in the paper's own face for it. */
 math { font-family: "Latin Modern Math", math; font-size: 1.12em; } .maths { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
@@ -59,9 +68,10 @@ table.maths { display: table; border-collapse: collapse; width: 100%; font-varia
   .cards { width: auto; margin: 0 16px; padding: 62vh 0 30vh; gap: 46vh; } .cards.one { padding: 62vh 0 10vh; } .card { padding: 18px 20px 20px; gap: 8px; } h3 { font-size: 20px; } .card p { font-size: 16px; line-height: 1.42; }
   [data-voice=academic] .cards { width: auto; } .maths p, .lead .maths p { font-size: 15px; } .eq math { font-size: .97em; } .solid .eq math { font-size: .95em; } .terms div { grid-template-columns: 5.6rem 1fr; } .split { font-size: 12px; gap: 0 10px; line-height: 1.25; } .split i { height: 3px; }
   .panel { left: 0; right: 0; width: auto; bottom: 44dvh; padding: 8px 16px; border-width: 1px 0; border-radius: 0; gap: 2px 14px; } .panel .tag, .panel label { font-size: 13px; line-height: 1.25; }
-  [data-scene=turns] #p-turns { grid-template-columns: 74px 1fr; } #p-turns .buttons, #p-turns .tag { display: none; } .big { font-size: 24px; }
-  [data-scene=losing] #p-losing { grid-template-columns: 1.1fr 1fr; } #p-losing .gauge { grid-row: 1 / 3; max-height: 74px; } #p-losing dl { gap: 0; } .more { display: none; } #p-losing dt, #p-losing dd { white-space: nowrap; font-size: 13px; line-height: 1.35; } #p-losing label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #p-turns { grid-template-columns: 74px 1fr; } #p-turns .buttons, #p-turns .tag { display: none; } .big { font-size: 24px; }
+  #p-losing { grid-template-columns: 1.1fr 1fr; } #p-losing .gauge { grid-row: 1 / 3; max-height: 74px; } #p-losing dl { gap: 0; } .more { display: none; } #p-losing dt, #p-losing dd { white-space: nowrap; font-size: 13px; line-height: 1.35; } #p-losing label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #p-losing input { height: 28px; }
+  #p-buckle .gauge, #p-nudge .gauge { max-height: 70px; } .two dt, .two dd { font-size: 13px; line-height: 1.35; } .panel .buttons button, .panel button { min-height: 36px; padding: 4px 11px; font-size: 13px; } #p-costs .big, #p-knots .big { font-size: 18px; } .steps { max-height: 58px; } .tests { grid-template-columns: 1fr 1fr; font-size: 14px; } .sum { height: 14px; } .panel .buttons { gap: 5px; margin: 0; } .name { display: none; } .menu { margin: 0; } .menu nav { left: 0; right: auto; } #p-costs button { padding: 4px 10px; }
   #tools { top: 60px; right: 8px; gap: 5px; } #tools button { font-size: 13px; padding: 4px 10px; } [data-turn='-30'], [data-turn='30'] { display: none; }
 }
 /* Without three dimensions, or without scripts: the paper's own pictures and the same words. */

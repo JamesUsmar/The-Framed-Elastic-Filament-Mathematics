@@ -6,7 +6,7 @@ import re
 import numpy as np
 import pytest
 
-from filament import params, website
+from filament import circle, models, params, website
 from filament.circle import Coefficients
 from filament.paths import ROOT, GuardError
 
@@ -105,7 +105,7 @@ def test_the_film_shows_only_when_it_is_there(built):
 def test_every_equation_of_the_page_is_read(built):
     """Each equation is drawn as MathML, only in the academic voice, and an unreadable one stops the build."""
     page = (built / "index.html").read_text(encoding="utf-8")
-    assert page.count("<math") == len(website.MATHS.findall(PAGE)) > 40
+    assert page.count("<math") == len(website.MATHS.findall(PAGE)) > 90
     assert not re.search(r"\\\\[(\\[]", re.sub(r"<script.*?</script>", "", page, flags=re.S))
     for line in re.findall(r'<p class="plain">.*?</p>', PAGE):
         assert not website.MATHS.search(line), line
@@ -127,8 +127,75 @@ def test_the_terms_of_the_energy_add_up(recorded, model):
 def test_the_page_names_the_paper_s_theorems():
     """The theorems the page names by number are the ones it means, by their place in the paper's sources."""
     for section, name, number in (("03-existence", "thm:existence", "3.1"), ("04-stability", "thm:eckhaus_michell", "4.1"),
-                                  ("04-stability", "thm:barrier", "4.4")):
+                                  ("04-stability", "thm:barrier", "4.4"), ("03-existence", "cor:floors", "3.2"),
+                                  ("04-stability", "prop:localmin", "4.5"), ("05-triadic", "prop:cage", "5.1")):
         text = (ROOT / "paper" / "sections" / f"{section}.tex").read_text(encoding="utf-8")
         before = text[:text.index("\\label{" + name + "}")]
         count = len(re.findall(r"\\begin\{(?:theorem|proposition|corollary|definition|remark)\}", before))
-        assert f"{section[1]}.{count}" == number and f"Theorem {number}" in PAGE
+        assert f"{section[1]}.{count}" == number and re.search(rf"(Theorem|Corollary|Proposition) {re.escape(number)}\b", PAGE)
+
+
+def test_a_changed_source_stops_the_stored_shapes(monkeypatch):
+    """The stored shapes are made from the files as they stand, and one that has changed since stops the build."""
+    website.stored()
+    known = models.stamp()
+    monkeypatch.setattr(website.models, "stamp", lambda: {**known, "params/model.json": "0"})
+    with pytest.raises(GuardError, match="other versions of .*model.json"):
+        website.stored()
+
+
+def test_the_bent_ring_keeps_its_turn():
+    """At every step of the bending, writhe and twist, each computed by itself, add to one, and writhe grows from zero."""
+    bend = website.stored()["bend"]
+    assert max(abs(one["Wr"] + one["Tw"] - 1) for one in bend) < models.LINKED
+    assert abs(bend[0]["Wr"]) < 1e-3 and bend[-1]["Wr"] > 0.7
+
+
+def test_the_nudged_rings_do_what_the_page_says():
+    """Bending raises the energy of the ring with one turn and lowers that of the ring with two, by the curvature of the Hessian."""
+    c, lam = website._coefficients(), params.model()["lambda"]
+    for ring, rises in zip(website.stored()["nudges"], (True, False)):
+        states = ring["states"]
+        assert ring["passes"] is rises is (circle.michell_margin(c, ring["turns"], lam) > 0)
+        assert all((one["change"] > 0) is rises for one in states if one["amount"])
+        least = np.linalg.eigvalsh(models.hessian.mode_hessian(models.hessian.Grid(64), c, 2, ring["turns"], lam))[0]
+        one = states[len(states) // 2 + 1]
+        assert 2 * one["change"] / one["amount"] ** 2 == pytest.approx(least, rel=0.03)
+
+
+def test_the_descent_is_checked():
+    """The descent falls to the loop of Figure 12; one that rises, or ends elsewhere, stops the build."""
+    run, end = json.loads(website.DESCENT.read_text()), json.loads((ROOT / "results" / "buckled_shape.json").read_text())
+    path = website.descent(run, end, end["alpha_ex"])
+    assert path[0]["Wr"] == pytest.approx(0, abs=1e-3) and path[-1]["energy"] == pytest.approx(end["energy"], abs=1e-3)
+    risen = copy.deepcopy(run)
+    risen["states"][5]["energy"] += 1
+    with pytest.raises(GuardError, match="rises"):
+        website.descent(risen, end, end["alpha_ex"])
+    with pytest.raises(GuardError, match="does not end"):
+        website.descent({**run, "states": run["states"][:-10]}, end, end["alpha_ex"])
+
+
+def test_the_window_of_the_slider_is_the_paper_s():
+    """The margins change sign where the paper's window begins and ends, and the slider starts where the ring exists."""
+    edges = json.loads((ROOT / "results" / "static_barrier.json").read_text())["window"]
+    for one in website.window(website._coefficients()):
+        assert (one["arrow"] > 0) == (one["lam"] > edges["lk2_low"]) and (one["bend"] > 0) == (one["lam"] < edges["lk2_high"])
+    assert website.SOFTEST > circle.existence_threshold(website._coefficients(), 2)
+
+
+def test_cited_works_are_links():
+    """Each cited work goes to its registered DOI, or to its scan, and one that is not registered stops the build."""
+    assert website.cite("[[white1969|White]]") == '<a href="https://doi.org/10.2307/2373348">White</a>'
+    assert "rcin.org.pl" in website.cite("[[michell1890|Michell]]")
+    with pytest.raises(GuardError, match="not in the register"):
+        website.cite("[[nobody1900|Nobody]]")
+
+
+def test_every_screen_has_its_panel_and_its_place_in_the_contents():
+    """The contents name only parts of the page that exist, and every slider and button the script drives is there."""
+    for name in re.findall(r'<li><a href="#(\w+)">', PAGE):
+        assert f'<section id="{name}"' in PAGE, name
+    script = (ROOT / "site" / "story.js").read_text(encoding="utf-8")
+    for name in set(re.findall(r"\$\('([\w-]+)'\)|put\('([\w-]+)'|slide\('([\w-]+)'", script)):
+        assert f'id="{"".join(name)}"' in PAGE, name

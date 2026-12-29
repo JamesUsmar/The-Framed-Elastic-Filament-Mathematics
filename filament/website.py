@@ -5,7 +5,9 @@ scripts and style, and ``data.json``, the shapes that the page draws. How it is 
 
 What it reads: ``results/circle.json`` (the circles of Table 1), ``results/barrier.json`` (the saddle and the path of
 Figure 13), ``results/buckled_shape.json`` (the loop of Figure 12), ``results/static_barrier.json`` (the two bounds of
-Theorem 4.4), ``params/model.json`` and the sources in ``site/``.
+Theorem 4.4), ``params/model.json``, ``site/models.json`` (the shapes that ``filament/models.py`` made),
+``explorations/2026-12-29-route-to-eight/route.json`` (the descent to the loop of Figure 12, step by step) and the
+sources in ``site/``.
 
 The mathematics. The page writes its equations in LaTeX, between ``\\[`` and ``\\]`` or ``\\(`` and ``\\)``, and
 ``maths`` turns each into MathML, which browsers draw themselves, so that no script is loaded for them.
@@ -15,11 +17,14 @@ path is therefore run again by ``barrier.descent``, from the saddle that the res
 is compared with the recorded one before a shape is used.
 
 Guards. The build stops with a ``GuardError``, and writes nothing, if a number of the route differs from the recorded
-one, if the four terms of the energy do not add up to it, if an equation cannot be read, if a turn is lost anywhere but where the field vanishes, if a token of the page names no number, or if the page
-types a decimal number instead of a token.
+one, if the four terms of the energy do not add up to it, if an equation cannot be read, if a turn is lost anywhere
+but where the field vanishes, if a stored shape was made from a file that has since changed, if the descent to the
+figure of eight rises or does not end at the loop of Figure 12, if a token of the page names no number, or if the
+page types a decimal number instead of a token.
 """
 from __future__ import annotations
 
+import csv
 import html
 import json
 import re
@@ -29,7 +34,7 @@ from pathlib import Path
 import numpy as np
 from latex2mathml.converter import convert
 
-from . import barrier, framed_polygon, params
+from . import barrier, circle, framed_polygon, models, params
 from .circle import Coefficients
 from .paths import GuardError, ROOT
 from .values import fmt
@@ -37,9 +42,14 @@ from .values import fmt
 SITE, OUT = ROOT / "site", ROOT / "build" / "site"
 FILES = ["site.css", "band.js", "story.js", "vendor/three.bundle.js", "vendor/LICENSE-three.txt",
          "vendor/latinmodern-math.woff2", "vendor/LICENSE-latinmodern-math.txt"]
-STILLS = ["fig04_linking_number.jpg", "fig13_phase_slip_states.jpg"]         # shown where there is no 3D
+STILLS = ["fig01_framed_filament.jpg", "fig03_five_costs.jpg", "fig04_linking_number.jpg", "fig05_twist_and_writhe.jpg",
+          "fig07_knot_classes.jpg", "fig10_stability_window.png", "fig11_two_instabilities.jpg", "fig12_buckled_shape.jpg",
+          "fig13_phase_slip_states.jpg", "fig18_twisted_cages.jpg"]                           # shown where there is no 3D
+DESCENT = ROOT / "explorations" / "2026-12-29-route-to-eight" / "route.json"
+SOFTEST, STIFFEST = 3.86, 12.0          # the range of the slider of lambda, from just above where the ring with two turns exists
 MEDIA = ["closing-academic.mp4", "closing-plain.mp4", "closing-poster.jpg"]
 MATHS = re.compile(r"\\\[(.+?)\\\]|\\\((.+?)\\\)", re.S)          # displayed and inline mathematics, written in LaTeX
+CITED = re.compile(r"\[\[(\w+)\|([^\]]+)\]\]")          # a cited work: its key in registers/references.csv, and its words
 TOKEN = re.compile(r"\{\{(\w+)\}\}")
 SUM = 1e-4                   # and how closely the four terms must add up, at the state where one arrow is set to zero
 AGREE = 1e-8                 # how closely the route run again must match the recorded numbers
@@ -48,6 +58,12 @@ AGREE = 1e-8                 # how closely the route run again must match the re
 def _results(name: str) -> dict:
     """One file of ``results/``."""
     return json.loads((ROOT / "results" / name).read_text())
+
+
+def _coefficients() -> Coefficients:
+    """The three weights of the paper's worked case."""
+    m = params.model()
+    return Coefficients(m["alpha_T"], m["alpha_K"], m["alpha_theta"])
 
 
 def route(recorded: dict, c: Coefficients, lam: float) -> list[dict]:
@@ -99,6 +115,51 @@ def terms(one: dict, c: Coefficients, lam: float) -> list[float]:
     return parts
 
 
+def stored() -> dict:
+    """The shapes of ``site/models.json``. Stops if a file they were made from has changed since."""
+    made = json.loads((SITE / "models.json").read_text(encoding="utf-8"))
+    changed = sorted(name for name, known in models.stamp().items() if made["_made_from"].get(name) != known)
+    if changed:
+        raise GuardError(f"site/models.json was made from other versions of {changed}: run python -m filament.models")
+    return {key: value for key, value in made.items() if key != "_made_from"}
+
+
+def descent(run: dict, end: dict, alpha_ex: float) -> list[dict]:
+    """The numerical descent from the ring with two turns to the loop of Figure 12, every other kept step of it.
+
+    All steps are turned by the one rotation that lays the last of them flat. Stops if the energy rises, if writhe and
+    twist do not add to two, or if the last step is not the loop of ``results/buckled_shape.json``.
+    """
+    states = run["states"]
+    if run["alpha_ex"] != alpha_ex or any(b["energy"] > a["energy"] for a, b in zip(states, states[1:])):
+        raise GuardError("the descent to the figure of eight rises, or was run at another self-repulsion")
+    if any(abs(one["Wr"] + one["Tw"] - 2) > 1e-3 for one in states):
+        raise GuardError("the writhe and twist of the descent do not add to two")
+    if abs(states[-1]["Wr"] - end["Wr"]) > 5e-3 or abs(states[-1]["Tw"] - end["Tw"]) > 5e-3:
+        raise GuardError("the descent does not end at the loop of results/buckled_shape.json")
+    last = np.asarray(states[-1]["vertices"])
+    _, _, axes = np.linalg.svd(last - last.mean(axis=0))
+    axes *= np.linalg.det(axes)
+    keep, out = [*range(0, len(states) - 1, 2), len(states) - 1], []
+    for one in (states[k] for k in keep):
+        x, v = np.asarray(one["vertices"]), np.asarray(one["field"])
+        x = (x - x.mean(axis=0)) @ axes.T
+        out.append({"energy": round(one["energy"], 4), "Wr": round(one["Wr"], 4) + 0.0, "Tw": round(one["Tw"], 4),
+                    "points": (np.round(0.5 * (x + np.roll(x, -1, axis=0)), 3) + 0.0).tolist(),
+                    "field": (np.round(v @ axes.T, 3) + 0.0).tolist()})
+    return out
+
+
+def window(c: Coefficients) -> list[dict]:
+    """The ring with two turns over the slider's range of lambda: its size, and the margin of each test of Theorem 4.1."""
+    out = []
+    for lam in np.linspace(SOFTEST, STIFFEST, 160):
+        radius, size = circle.equilibrium(c, 2, lam)
+        out.append({"lam": round(float(lam), 4), "radius": round(radius, 4), "size": round(size, 4),
+                    "arrow": round(circle.eckhaus_margin(c, 2, lam), 5), "bend": round(circle.michell_margin(c, 2, lam), 5)})
+    return out
+
+
 def maths(text: str) -> str:
     """Turn the page's LaTeX into MathML. Stops on an equation that is not read whole."""
     def one(m: re.Match) -> str:
@@ -108,6 +169,28 @@ def maths(text: str) -> str:
             raise GuardError(f"an equation of the page cannot be read: {m.group(0)}")
         return made.replace('<mo stretchy="false">&#x0007C;</mo>', '<mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo>')
     return MATHS.sub(one, text)
+
+
+def cite(text: str) -> str:
+    """Make each cited work of the page a link: to its DOI, or to the scan the bibliography gives where it has none."""
+    with (ROOT / "registers" / "references.csv").open(encoding="utf-8", newline="") as f:
+        known = {row["key"]: row for row in csv.DictReader(f)}
+    entries = (ROOT / "paper" / "bibliography.tex").read_text(encoding="utf-8").split("\\bibitem")
+
+    def link(m: re.Match) -> str:
+        """One link."""
+        row = known.get(m.group(1))
+        if row is None:
+            raise GuardError(f"the page cites a work that is not in the register: {m.group(1)}")
+        address = "https://doi.org/" + row["doi"]
+        if not row["doi"]:
+            entry = next(one for one in entries if one.startswith("{" + row["bibitem"] + "}"))
+            scan = re.search(r"\\scan\{([^}]+)\}", entry)
+            if scan is None:
+                raise GuardError(f"the page cites a work with neither a DOI nor a scan: {m.group(1)}")
+            address = scan.group(1)
+        return f'<a href="{html.escape(address)}">{m.group(2)}</a>'
+    return CITED.sub(link, text)
 
 
 def eight(data: dict) -> dict:
@@ -126,13 +209,16 @@ def eight(data: dict) -> dict:
 def numbers() -> dict[str, str]:
     """The numbers the page may print, each by its name. A bound is rounded away from the claim, never towards it."""
     b, s, w = _results("barrier.json"), _results("static_barrier.json")["barrier"], _results("buckled_shape.json")
-    table = _results("circle.json")["table1"]
+    table, edges = _results("circle.json")["table1"], _results("static_barrier.json")["window"]
+    fall = json.loads(DESCENT.read_text())["states"]
     rings = {f"{name}{k}": fmt(table[str(k)][key], "f2") for k in (0, 1, 2) for name, key in (("R", "R"), ("r", "r0"))}
     return {**rings, "gap2": fmt(table["2"]["E"] - table["0"]["E"], "f2"), "start": fmt(b["lower_bound"]["gap"], "f2"), "top": fmt(b["saddle"]["excess"], "f2"),
             "vanish": fmt(b["descent"]["vanishing"]["excess"], "f2"), "climb": fmt(b["saddle"]["barrier"], "f2"),
             "lower": fmt(s["lower"], "floor2"), "upper": fmt(s["upper"], "ceil2"),
             "least_top": fmt(b["saddle"]["min_modulus"], "f2"), "lam": fmt(params.model()["lambda"], "g"),
-            "alpha": fmt(params.model()["alpha_T"], "g"), "writhe": fmt(w["Wr"], "f2"), "twist": fmt(w["Tw"], "f2")}
+            "alpha": fmt(params.model()["alpha_T"], "g"), "lam_exists": fmt(circle.existence_threshold(_coefficients(), 2), "f2"),
+            "lam_low": fmt(edges["lk2_low"], "ceil2"), "lam_high": fmt(edges["lk2_high"], "floor2"),
+            "fall_from": fmt(fall[0]["energy"], "f2"), "fall_to": fmt(fall[-1]["energy"], "f2"), "weak": fmt(w["alpha_ex"], "g"), "corners": str(w["N"]), "writhe": fmt(w["Wr"], "f2"), "twist": fmt(w["Tw"], "f2")}
 
 
 def place(text: str, known: dict[str, str]) -> str:
@@ -141,7 +227,7 @@ def place(text: str, known: dict[str, str]) -> str:
     if unknown:
         raise GuardError(f"the page asks for numbers that do not exist: {unknown}")
     words = re.sub(r"<(script|style)\b.*?</\1>|<[^>]*>|https?://\S+", " ", text, flags=re.S)
-    words = re.sub(r"\bTheorem \d+\.\d+", " ", words)                         # a theorem of the paper goes by its number
+    words = re.sub(r"\b(?:Theorem|Corollary|Proposition|Remark|Section) \d+\.\d+", " ", words)         # the paper's own numbers
     typed = [m for m in re.findall(r"\d+(?:\.\d+)+", words) if m != "1.0.0"]
     if typed:
         raise GuardError(f"numbers are typed into the page: {typed}")
@@ -150,8 +236,7 @@ def place(text: str, known: dict[str, str]) -> str:
 
 def build(out: Path = OUT) -> Path:
     """Compute the shapes, place the numbers and write the site. Returns its folder."""
-    m = params.model()
-    c, lam = Coefficients(m["alpha_T"], m["alpha_K"], m["alpha_theta"]), m["lambda"]
+    c, lam, buckled = _coefficients(), params.model()["lambda"], _results("buckled_shape.json")
     recorded, table = _results("barrier.json"), _results("circle.json")["table1"]
     path = route(recorded, c, lam)
     for one in path:
@@ -160,10 +245,11 @@ def build(out: Path = OUT) -> Path:
             one[key] = [round(v, 4) + 0.0 for v in one[key]]
         for key in ("s", "excess", "least", "radius"):
             one[key] = round(one[key], 5) + 0.0
-    data = {"rings": [{"turns": k, "radius": table[str(k)]["R"], "size": table[str(k)]["r0"]} for k in (0, 1, 2)],
+    data = {"rings": [{"turns": k, "radius": table[str(k)]["R"], "size": table[str(k)]["r0"]} for k in (0, 1, 2, 3)],
             "route": path, "vanish": round(recorded["descent"]["vanishing"]["arc"], 5),
-            "eight": eight(_results("buckled_shape.json"))}
-    page = maths(place((SITE / "index.html").read_text(encoding="utf-8"), numbers()))
+            "eight": eight(buckled), "descent": descent(json.loads(DESCENT.read_text()), buckled, buckled["alpha_ex"]),
+            "window": window(c), "edges": _results("static_barrier.json")["window"], **stored()}
+    page = maths(cite(place((SITE / "index.html").read_text(encoding="utf-8"), numbers())))
     out.mkdir(parents=True, exist_ok=True)
     for name in FILES:
         (out / name).parent.mkdir(parents=True, exist_ok=True)

@@ -7,12 +7,16 @@ export const COLOURS = { string: '#2f86ea', edge: '#f0703a', front: '#2461ad', b
 
 const material = (colour, more = {}) => new T.MeshPhysicalMaterial({ color: colour, roughness: 0.34, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.18, ...more });
 
-/* A closed tube whose centre line can be changed. */
+/* Dark to bright, for a quantity from its least (0) to its greatest (1) along the loop. */
+const RAMP = ['#24354f', '#8a4a5e', '#f0703a', '#ffd9a0'].map(c => new T.Color(c));
+export const shade = (x, out = new T.Color()) => { const p = Math.max(0, Math.min(1, x)) * (RAMP.length - 1), k = Math.min(RAMP.length - 2, Math.floor(p)); return out.lerpColors(RAMP[k], RAMP[k + 1], p - k); };
+
+/* A tube whose centre line can be changed, closed into a loop unless it is told not to be. */
 class Tube {
-  constructor(n, colour) {
-    this.n = n;
+  constructor(n, colour, closed = true) {
+    this.n = n; this.closed = closed;
     const index = [];
-    for (let i = 0; i < n; i++) for (let j = 0; j < SIDES; j++) {
+    for (let i = 0; i < (closed ? n : n - 1); i++) for (let j = 0; j < SIDES; j++) {
       const k = (i + 1) % n, l = (j + 1) % SIDES;
       index.push(i * SIDES + j, k * SIDES + j, k * SIDES + l, i * SIDES + j, k * SIDES + l, i * SIDES + l);
     }
@@ -22,10 +26,15 @@ class Tube {
     this.g.setAttribute('position', this.p); this.g.setAttribute('normal', this.m); this.g.setIndex(index);
     this.mesh = new T.Mesh(this.g, material(colour)); this.mesh.frustumCulled = false;
   }
+  /* Paint each place along the tube by a number from 0 to 1. */
+  paint(values) {
+    if (!this.c) { this.c = new T.BufferAttribute(new Float32Array(this.n * SIDES * 3), 3); this.g.setAttribute('color', this.c); Object.assign(this.mesh.material, { vertexColors: true, needsUpdate: true }).color.set('#ffffff'); }
+    const colour = new T.Color(); values.forEach((x, i) => { shade(x, colour); for (let j = 0; j < SIDES; j++) this.c.setXYZ(i * SIDES + j, colour.r, colour.g, colour.b); }); this.c.needsUpdate = true;
+  }
   set(points, radius) {
-    const { n } = this, t = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3(), up = new T.Vector3(0, 0, 1);
+    const { n, closed } = this, t = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3(), up = new T.Vector3(0, 0, 1);
     for (let i = 0; i < n; i++) {
-      const o = points[(i + n - 1) % n], q = points[(i + 1) % n], c = points[i];
+      const o = points[closed ? (i + n - 1) % n : Math.max(0, i - 1)], q = points[closed ? (i + 1) % n : Math.min(n - 1, i + 1)], c = points[i];
       t.set(q[0] - o[0], q[1] - o[1], q[2] - o[2]).normalize();
       a.crossVectors(t, up).normalize(); b.crossVectors(a, t);
       for (let j = 0; j < SIDES; j++) {
@@ -38,7 +47,7 @@ class Tube {
   }
 }
 
-/* One loop: `set(points, arrows)` redraws it; an arrow of length zero closes the band to a point there. */
+/* One loop: `set(points, arrows)` redraws it, and `show` chooses the band, the arrows, both, or the string alone. An arrow of length zero closes the band to a point there. */
 export class Loop {
   constructor(n, thickness = 0.045) {
     this.n = n; this.thickness = thickness; this.group = new T.Group();
@@ -57,9 +66,9 @@ export class Loop {
     this.show('band');
   }
   show(what) {
-    const band = what !== 'arrows';
+    const band = what === 'band' || what === 'both';
     this.edge.mesh.visible = band; this.faces.forEach(f => f.visible = band);
-    this.shafts.visible = this.heads.visible = what !== 'band';
+    this.shafts.visible = this.heads.visible = what === 'arrows' || what === 'both';
   }
   set(points, arrows) {
     const { n } = this, tips = points.map((c, i) => [c[0] + arrows[i][0], c[1] + arrows[i][1], c[2] + arrows[i][2]]);
@@ -68,6 +77,17 @@ export class Loop {
     this.p.needsUpdate = true; this.sheet.computeVertexNormals();
     for (let k = 0; k < ARROWS; k++) { const i = Math.round(k * n / ARROWS) % n; place(this.shafts, this.heads, k, points[i], arrows[i], 1); }
     this.shafts.instanceMatrix.needsUpdate = this.heads.instanceMatrix.needsUpdate = true;
+  }
+}
+
+/* A bundle of separate strands with two ends, each of its own colour, for the twisted cages. */
+export class Strands {
+  constructor(lines, thickness, colours) {
+    this.group = new T.Group();
+    lines.forEach((points, k) => {
+      const tube = new Tube(points.length, colours[k], false); tube.set(points, thickness); this.group.add(tube.mesh);
+      for (const end of [points[0], points.at(-1)]) { const ball = new T.Mesh(new T.SphereGeometry(thickness * 1.5, 24, 16), material(colours[k])); ball.position.set(...end); this.group.add(ball); }
+    });
   }
 }
 
