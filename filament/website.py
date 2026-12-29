@@ -7,22 +7,27 @@ What it reads: ``results/circle.json`` (the circles of Table 1), ``results/barri
 Figure 13), ``results/buckled_shape.json`` (the loop of Figure 12), ``results/static_barrier.json`` (the two bounds of
 Theorem 4.4), ``params/model.json`` and the sources in ``site/``.
 
+The mathematics. The page writes its equations in LaTeX, between ``\\[`` and ``\\]`` or ``\\(`` and ``\\)``, and
+``maths`` turns each into MathML, which browsers draw themselves, so that no script is loaded for them.
+
 The route. The results hold the numbers of the unwinding path at 122 steps, but the whole field at only six. The
 path is therefore run again by ``barrier.descent``, from the saddle that the results hold, and every number it gives
 is compared with the recorded one before a shape is used.
 
 Guards. The build stops with a ``GuardError``, and writes nothing, if a number of the route differs from the recorded
-one, if a turn is lost anywhere but where the field vanishes, if a token of the page names no number, or if the page
+one, if the four terms of the energy do not add up to it, if an equation cannot be read, if a turn is lost anywhere but where the field vanishes, if a token of the page names no number, or if the page
 types a decimal number instead of a token.
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import shutil
 from pathlib import Path
 
 import numpy as np
+from latex2mathml.converter import convert
 
 from . import barrier, framed_polygon, params
 from .circle import Coefficients
@@ -30,10 +35,13 @@ from .paths import GuardError, ROOT
 from .values import fmt
 
 SITE, OUT = ROOT / "site", ROOT / "build" / "site"
-FILES = ["site.css", "band.js", "story.js", "vendor/three.bundle.js", "vendor/LICENSE-three.txt"]
+FILES = ["site.css", "band.js", "story.js", "vendor/three.bundle.js", "vendor/LICENSE-three.txt",
+         "vendor/latinmodern-math.woff2", "vendor/LICENSE-latinmodern-math.txt"]
 STILLS = ["fig04_linking_number.jpg", "fig13_phase_slip_states.jpg"]         # shown where there is no 3D
 MEDIA = ["closing-academic.mp4", "closing-plain.mp4", "closing-poster.jpg"]
+MATHS = re.compile(r"\\\[(.+?)\\\]|\\\((.+?)\\\)", re.S)          # displayed and inline mathematics, written in LaTeX
 TOKEN = re.compile(r"\{\{(\w+)\}\}")
+SUM = 1e-4                   # and how closely the four terms must add up, at the state where one arrow is set to zero
 AGREE = 1e-8                 # how closely the route run again must match the recorded numbers
 
 
@@ -75,6 +83,33 @@ def route(recorded: dict, c: Coefficients, lam: float) -> list[dict]:
     return path
 
 
+def terms(one: dict, c: Coefficients, lam: float) -> list[float]:
+    """The energy of a circular state in its four terms: length, bending, turning and size, as ``barrier.Ring`` adds them.
+
+    Stops if they do not add up to the state's energy above E_0.
+    """
+    ring = barrier.Ring(c, lam, len(one["re"]))
+    radius, x, y = one["radius"], np.asarray(one["re"]), np.asarray(one["im"])
+    turning = ring.weight * c.alpha_theta * (x @ ring.dtd @ x + y @ ring.dtd @ y) / radius
+    size = ring.weight * lam * radius / 4 * ((x * x + y * y - 1) ** 2).sum()
+    parts = [2 * np.pi * c.alpha_T * radius, 2 * np.pi * c.alpha_K / radius, float(turning), float(size)]
+    ground = 4 * np.pi * np.sqrt(c.alpha_T * c.alpha_K)                      # E_0, without self-repulsion
+    if abs(sum(parts) - ground - one["excess"]) > SUM:
+        raise GuardError(f"the terms of the energy do not add up to it at s = {one['s']}")
+    return parts
+
+
+def maths(text: str) -> str:
+    """Turn the page's LaTeX into MathML. Stops on an equation that is not read whole."""
+    def one(m: re.Match) -> str:
+        """One equation."""
+        made = convert(html.unescape(m.group(1) or m.group(2)), display="block" if m.group(1) else "inline")
+        if re.search(r"\\|merror", made) or "&</mi>" in made:
+            raise GuardError(f"an equation of the page cannot be read: {m.group(0)}")
+        return made.replace('<mo stretchy="false">&#x0007C;</mo>', '<mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo>')
+    return MATHS.sub(one, text)
+
+
 def eight(data: dict) -> dict:
     """The loop of Figure 12, centred and laid flat, with its field in space at the middle of each edge."""
     x = np.asarray(data["vertices"], dtype=float)
@@ -91,7 +126,9 @@ def eight(data: dict) -> dict:
 def numbers() -> dict[str, str]:
     """The numbers the page may print, each by its name. A bound is rounded away from the claim, never towards it."""
     b, s, w = _results("barrier.json"), _results("static_barrier.json")["barrier"], _results("buckled_shape.json")
-    return {"start": fmt(b["lower_bound"]["gap"], "f2"), "top": fmt(b["saddle"]["excess"], "f2"),
+    table = _results("circle.json")["table1"]
+    rings = {f"{name}{k}": fmt(table[str(k)][key], "f2") for k in (0, 1, 2) for name, key in (("R", "R"), ("r", "r0"))}
+    return {**rings, "gap2": fmt(table["2"]["E"] - table["0"]["E"], "f2"), "start": fmt(b["lower_bound"]["gap"], "f2"), "top": fmt(b["saddle"]["excess"], "f2"),
             "vanish": fmt(b["descent"]["vanishing"]["excess"], "f2"), "climb": fmt(b["saddle"]["barrier"], "f2"),
             "lower": fmt(s["lower"], "floor2"), "upper": fmt(s["upper"], "ceil2"),
             "least_top": fmt(b["saddle"]["min_modulus"], "f2"), "lam": fmt(params.model()["lambda"], "g"),
@@ -104,6 +141,7 @@ def place(text: str, known: dict[str, str]) -> str:
     if unknown:
         raise GuardError(f"the page asks for numbers that do not exist: {unknown}")
     words = re.sub(r"<(script|style)\b.*?</\1>|<[^>]*>|https?://\S+", " ", text, flags=re.S)
+    words = re.sub(r"\bTheorem \d+\.\d+", " ", words)                         # a theorem of the paper goes by its number
     typed = [m for m in re.findall(r"\d+(?:\.\d+)+", words) if m != "1.0.0"]
     if typed:
         raise GuardError(f"numbers are typed into the page: {typed}")
@@ -117,6 +155,7 @@ def build(out: Path = OUT) -> Path:
     recorded, table = _results("barrier.json"), _results("circle.json")["table1"]
     path = route(recorded, c, lam)
     for one in path:
+        one["terms"] = [round(v, 5) for v in terms(one, c, lam)]
         for key in ("re", "im"):
             one[key] = [round(v, 4) + 0.0 for v in one[key]]
         for key in ("s", "excess", "least", "radius"):
@@ -124,7 +163,7 @@ def build(out: Path = OUT) -> Path:
     data = {"rings": [{"turns": k, "radius": table[str(k)]["R"], "size": table[str(k)]["r0"]} for k in (0, 1, 2)],
             "route": path, "vanish": round(recorded["descent"]["vanishing"]["arc"], 5),
             "eight": eight(_results("buckled_shape.json"))}
-    page = place((SITE / "index.html").read_text(encoding="utf-8"), numbers())
+    page = maths(place((SITE / "index.html").read_text(encoding="utf-8"), numbers()))
     out.mkdir(parents=True, exist_ok=True)
     for name in FILES:
         (out / name).parent.mkdir(parents=True, exist_ok=True)

@@ -2,6 +2,9 @@
 import sys
 from pathlib import Path
 
+import hashlib
+import json
+
 import numpy as np
 import pytest
 
@@ -70,3 +73,21 @@ def test_voices_that_overlap_are_refused(tmp_path):
     soundfile.write(tmp_path / "plain-2.wav", 0.2 * np.ones(24000 * 4), 24000)
     with pytest.raises(shot.FilmError, match="starts before"):
         finish.lay(tmp_path, "plain")
+
+
+def test_the_stored_scene_is_the_shot_as_it_stands(data):
+    """The record beside the Blender file was made by this script, from states that the results still give."""
+    record = json.loads((shot.ROOT / "film" / "shot08_closing.json").read_text())
+    assert record["inputs"]["film/shot08_closing.py"] == hashlib.sha256((shot.ROOT / "film" / "shot08_closing.py").read_bytes()).hexdigest()
+    assert len(record["states"]) == len(data["states"])
+    for held, now in zip(record["states"], data["states"]):
+        assert held["turns"] == now["turns"]
+        assert np.allclose([held[k] for k in ("frame", "s", "excess", "least")], [now[k] for k in ("frame", "s", "excess", "least")], atol=1e-6)
+
+
+def test_the_academic_strip_names_its_numbers_by_symbols(data):
+    """The two voices' strips differ only where the numbers are named, not in the curve."""
+    import finish
+    faces = finish.maths_face(60), finish.maths_face(42)
+    plain, symbols = (np.asarray(finish.strip(100, data["states"], voice, faces)).astype(int) for voice in ("plain", "academic"))
+    assert np.array_equal(plain[:, :640], symbols[:, :640]) and np.abs(plain - symbols)[:, 660:].max() > 50

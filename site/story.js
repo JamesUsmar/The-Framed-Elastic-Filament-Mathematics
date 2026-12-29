@@ -8,7 +8,7 @@ const BAND = 0.42;                       // how wide the band is drawn for an ar
 /* ---- the voice: one switch for the words and the film ---- */
 function voice(name) {
   const card = nearest(); root.dataset.voice = name;
-  const film = $('film-player'); if (film) { const src = film.dataset[name]; if (!film.src.endsWith(src)) { film.pause(); film.src = src; } }
+  dispatchEvent(new Event('resize')); const film = $('film-player'); if (film) { const src = film.dataset[name]; if (!film.src.endsWith(src)) { film.pause(); film.src = src; } }
   if (card && scrollY > 200) card.scrollIntoView({ block: WIDE.matches ? 'center' : 'end' });
 }
 const nearest = () => [...document.querySelectorAll('.card')].map(c => [Math.abs(middle(c) - line()), c]).filter(([d]) => d < innerHeight / 2).sort((a, b) => a[0] - b[0])[0]?.[1];
@@ -41,7 +41,7 @@ async function start() {
   function state(s) {
     let k = path.findIndex(one => one.s >= s); if (k < 0) k = path.length - 1; if (k === 0) k = 1;
     const a = path[k - 1], b = path[k], t = Math.max(0, Math.min(1, (s - a.s) / (b.s - a.s))), mix = (x, y) => x + (y - x) * t;
-    return { radius: mix(a.radius, b.radius), re: a.re.map((x, i) => mix(x, b.re[i])), im: a.im.map((x, i) => mix(x, b.im[i])), excess: mix(a.excess, b.excess), least: mix(a.least, b.least), turns: Math.abs(s - data.vanish) < 1e-6 ? null : s < data.vanish ? 1 : 0 };
+    return { radius: mix(a.radius, b.radius), re: a.re.map((x, i) => mix(x, b.re[i])), im: a.im.map((x, i) => mix(x, b.im[i])), excess: mix(a.excess, b.excess), least: mix(a.least, b.least), terms: a.terms.map((x, i) => mix(x, b.terms[i])), turns: Math.abs(s - data.vanish) < 1e-6 ? null : s < data.vanish ? 1 : 0 };
   }
   const ends = [path[0].s, path.at(-1).s];
 
@@ -67,6 +67,7 @@ async function start() {
   const gx = t => 12 + 296 * t, gy = e => 104 - 90 * e / 5.4;
   $('curve').setAttribute('d', 'M' + Array.from({ length: 241 }, (_, i) => `${gx(i / 240).toFixed(1)} ${gy(state(along(i / 240)).excess).toFixed(1)}`).join('L'));
   $('from').setAttribute('y1', gy(path[0].excess)); $('from').setAttribute('y2', gy(path[0].excess));
+  const split = ['length', 'bend', 'turn', 'size'].map(name => $(`t-${name}`)), most = Math.max(...path.flatMap(one => one.terms));          // the four bars share one scale
   let lost = 0, scene = '';
   function showRoute(t) {
     lost = t; const one = state(along(t)); route.set(...circle(one.radius, i => [one.re[i], one.im[i]]));
@@ -75,6 +76,7 @@ async function start() {
     const x = gx(t), y = gy(one.excess); $('dot').setAttribute('cx', x); $('dot').setAttribute('cy', y); $('drop').setAttribute('x1', x); $('drop').setAttribute('x2', x); $('drop').setAttribute('y1', y); if (scene === 'losing') near();
     const turns = one.turns === null ? '–' : String(one.turns);
     $('energy').textContent = one.excess.toFixed(2); $('least').textContent = Math.abs(one.least).toFixed(2); $('left').textContent = turns;
+    split.forEach((bar, i) => { bar.style.transform = `scaleX(${(one.terms[i] / most).toFixed(4)})`; bar.nextElementSibling.textContent = one.terms[i].toFixed(2); });
     $('where').value = Math.round(t * 1000); $('where').setAttribute('aria-valuetext', `energy ${one.excess.toFixed(2)}, shortest arrow ${Math.abs(one.least).toFixed(2)}, turns ${one.turns ?? 'cannot be counted'}`);
     stage.dirty = true;
   }
@@ -97,10 +99,11 @@ async function start() {
   /* How far through the cards of a screen: 0 at the first, 1 at the second, and so on. */
   function progress(section) {
     const y = section.cards.map(middle), l = line(); if (l <= y[0]) return 0; const last = y.length - 1; if (l >= y[last]) return last;
-    const k = y.findIndex(v => v > l) - 1, p = k + (l - y[k]) / (y[k + 1] - y[k]); return CALM.matches ? Math.round(p) : k + settle(p - k);
+    const k = y.findIndex(v => v > l) - 1, gap = y[k + 1] - y[k], p = k + (l - y[k]) / gap; return CALM.matches ? Math.round(p) : k + settle(p - k, half(section.cards[k]) / gap, half(section.cards[k + 1]) / gap);
   }
-  /* Rest a little on each card, so that a shape can be looked at while its words are read. */
-  const settle = x => { const y = Math.max(0, Math.min(1, (x - 0.18) / 0.64)); return y; };
+  /* Rest on each card for as long as its words are passing, so that a shape can be looked at while its words are read. */
+  const half = card => 0.45 * card.offsetHeight;
+  const settle = (x, a, b) => { a = Math.max(0.18, Math.min(0.4, a)); b = Math.max(0.18, Math.min(0.4, b)); return Math.max(0, Math.min(1, (x - a) / (1 - a - b))); };
   const sections = [...document.querySelectorAll('[data-scene]')].map(el => ({ el, name: el.dataset.scene, cards: [...el.querySelectorAll('.card')] }));
   /* The clear part of the stage: beside the words, below the buttons and above the panel that belongs to the screen. */
   function room() {

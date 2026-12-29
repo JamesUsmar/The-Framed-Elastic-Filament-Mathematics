@@ -100,3 +100,35 @@ def test_the_film_shows_only_when_it_is_there(built):
     """The film's part of the page is hidden unless all its files are there."""
     there = all((ROOT / "site" / "media" / name).exists() for name in website.MEDIA)
     assert ('<section id="film" class="solid" hidden>' in (built / "index.html").read_text(encoding="utf-8")) is not there
+
+
+def test_every_equation_of_the_page_is_read(built):
+    """Each equation is drawn as MathML, only in the academic voice, and an unreadable one stops the build."""
+    page = (built / "index.html").read_text(encoding="utf-8")
+    assert page.count("<math") == len(website.MATHS.findall(PAGE)) > 40
+    assert not re.search(r"\\\\[(\\[]", re.sub(r"<script.*?</script>", "", page, flags=re.S))
+    for line in re.findall(r'<p class="plain">.*?</p>', PAGE):
+        assert not website.MATHS.search(line), line
+    with pytest.raises(GuardError, match="cannot be read"):
+        website.maths(r"\(\nosuchsymbol x\)")
+
+
+def test_the_terms_of_the_energy_add_up(recorded, model):
+    """The four terms are the closed form's on the circle with one turn, and a wrong energy stops the build."""
+    one = website.route(recorded, *model)[0]
+    c, lam = model
+    r, size = one["radius"], np.hypot(one["re"], one["im"]).mean()
+    wanted = 2 * np.pi * np.array([c.alpha_T * r, c.alpha_K / r, c.alpha_theta * size ** 2 / r, lam * r / 4 * (size ** 2 - 1) ** 2])
+    assert np.allclose(website.terms(one, c, lam), wanted, atol=1e-3)
+    with pytest.raises(GuardError, match="add up"):
+        website.terms({**one, "excess": one["excess"] + 0.01}, c, lam)
+
+
+def test_the_page_names_the_paper_s_theorems():
+    """The theorems the page names by number are the ones it means, by their place in the paper's sources."""
+    for section, name, number in (("03-existence", "thm:existence", "3.1"), ("04-stability", "thm:eckhaus_michell", "4.1"),
+                                  ("04-stability", "thm:barrier", "4.4")):
+        text = (ROOT / "paper" / "sections" / f"{section}.tex").read_text(encoding="utf-8")
+        before = text[:text.index("\\label{" + name + "}")]
+        count = len(re.findall(r"\\begin\{(?:theorem|proposition|corollary|definition|remark)\}", before))
+        assert f"{section[1]}.{count}" == number and f"Theorem {number}" in PAGE

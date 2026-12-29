@@ -4,3 +4,4 @@ matplotlib>=3.9
 pytest>=8.0
 sympy>=1.13
 python-flint>=0.6
+latex2mathml>=3.81

@@ -28,6 +28,7 @@
     <h1>What does it cost to lose a turn?</h1>
     <p class="plain">Here is a loop of ribbon with one full turn in it. You can pull it and bend it. The turn stays. So how could you get it out without cutting the ribbon? And what would that cost?</p>
     <p class="academic">Consider a closed band that carries a single full turn. No manipulation that leaves the band intact will remove it. What, then, would its removal cost?</p>
+      <div class="maths academic"><div class="eq">\[\Delta F=\underset{P}{\inf}\;\underset{0\le t\le1}{\sup}\,\big(F_C[P(t)]-E_1\big)\]</div><p>The answer is this number: over every path \(P\) that takes the turn out, the least possible height of the climb. The screens below build each symbol in it.</p></div>
     <p class="note">This is a pilot: two screens of the ten. Drag the loop to turn it round, or scroll to begin.</p>
   </div>
 </section>
@@ -37,19 +38,25 @@
   <div class="cards">
     <div class="card"><h2 id="h-turns">Counting turns</h2>
       <p class="plain">Think of a piece of string joined into a ring. At every point a little arrow sticks out sideways. The coloured band joins the string to the tips of the arrows.</p>
-      <p class="academic">The object is a closed curve with a single field of vectors normal to it. The band joins the curve to the tips of those vectors, so its width is the modulus of the field.</p></div>
+      <p class="academic">The object is a closed curve with a single field of vectors normal to it. The band joins the curve to the tips of those vectors, so its width is the modulus of the field.</p>
+      <div class="maths academic"><div class="eq">\[\gamma:S^1\to\mathbb{R}^3,\qquad v(u)\cdot T(u)=0\]</div><div class="eq">\[v=r(\cos\theta\,e_1+\sin\theta\,e_2),\quad r=|v|\]</div><p>\(\gamma\) is the curve, without self-crossings, and \(T\) its unit tangent. \(e_1\) and \(e_2\) span the plane normal to it, so \(v\) has a size \(r\) and an angle \(\theta\).</p></div></div>
     <div class="card"><h3>No turns</h3>
       <p class="plain">Follow the white arrow once round this ring. It always points towards the middle. It never turns over, so we count none.</p>
-      <p class="academic">On the first circle the field keeps its direction in the normal frame. Its linking number with the curve is zero.</p></div>
+      <p class="academic">On the first circle the field keeps its direction in the normal frame. Its linking number with the curve is zero.</p>
+      <div class="maths academic"><div class="eq">\[\psi(\varphi)=r(\varphi)\,e^{i\theta(\varphi)}\]</div><div class="eq">\[\psi=r_0,\qquad \mathrm{Lk}=0\]</div><p>On a flat circle the field is one complex function \(\psi\) of the angle \(\varphi\) round it. Here \(\psi\) is constant.</p></div></div>
     <div class="card"><h3>One turn</h3>
       <p class="plain">On this ring the arrow turns as it travels. By the time it gets back to where it started, it has gone round once.</p>
-      <p class="academic">Here the field rotates through one full revolution in a single circuit. The linking number is one.</p></div>
+      <p class="academic">Here the field rotates through one full revolution in a single circuit. The linking number is one.</p>
+      <div class="maths academic"><div class="eq">\[\psi=r_0\,e^{i\varphi}\]</div><div class="eq">\[\mathrm{Lk}=\frac{1}{2\pi}\int_0^{2\pi}\theta^{\prime}(\varphi)\,d\varphi=1\]</div><p>On a flat circle the linking number is the winding of \(\theta\): the total angle turned, in units of \(2\pi\). The dial shows \(\theta\) as you go round.</p></div></div>
     <div class="card"><h3>Two turns</h3>
       <p class="plain">This arrow goes round twice. The ring is bigger too. At these settings, more turns make the balanced ring wider.</p>
-      <p class="academic">Two revolutions, and linking number two. The equilibrium radius grows with the linking number at these parameters.</p></div>
+      <p class="academic">Two revolutions, and linking number two. The equilibrium radius grows with the linking number at these parameters.</p>
+      <div class="maths academic"><div class="eq">\[R_*^2=\frac{B+\sqrt{B^2-12\,\alpha_T\alpha_\theta^2\mathrm{Lk}^4/\lambda}}{2\alpha_T}\]</div><div class="eq">\[B=\alpha_K+\alpha_\theta\mathrm{Lk}^2,\quad r_0^2=1-\frac{2\alpha_\theta\mathrm{Lk}^2}{\lambda R_*^2}\]</div><p>Setting both derivatives of the energy, in \(R\) and in \(r_0\), to zero gives this radius and this size of field (Theorem 4.1).</p></div>
+      <table class="maths academic"><thead><tr><th>\(\mathrm{Lk}\)</th><th>\(R_*\)</th><th>\(r_0\)</th><th>\(E_{\mathrm{Lk}}-E_0\)</th></tr></thead><tbody><tr><td>0</td><td>{{R0}}</td><td>{{r0}}</td><td>0</td></tr><tr><td>1</td><td>{{R1}}</td><td>{{r1}}</td><td>{{start}}</td></tr><tr><td>2</td><td>{{R2}}</td><td>{{r2}}</td><td>{{gap2}}</td></tr></tbody></table></div>
     <div class="card"><h3>Always a whole number</h3>
       <p class="plain">The arrow must end up where it began, so the count is always whole. As long as no arrow shrinks to nothing, a small nudge cannot change it.</p>
-      <p class="academic">The field is single-valued, so where it vanishes nowhere the count is an integer. No sufficiently small perturbation alters it.</p></div>
+      <p class="academic">The field is single-valued, so where it vanishes nowhere the count is an integer. No sufficiently small perturbation alters it.</p>
+      <div class="maths academic"><div class="eq">\[\mathrm{Lk}(\gamma,\hat v)=\mathrm{Wr}[\gamma]+\mathrm{Tw}[\gamma,\hat v]\in\mathbb{Z}\]</div><div class="eq">\[\hat v=v/|v|,\qquad |v|>0\]</div><p>Bending the curve can trade writhe \(\mathrm{Wr}\) for twist \(\mathrm{Tw}\), but their sum is a whole number. It needs only the direction \(\hat v\), which exists wherever \(v\) is not zero.</p></div></div>
   </div>
 </section>
 
@@ -57,6 +64,14 @@
   <h2>Between these screens</h2>
   <p class="plain">The full site will next show that every kind of knot has a lowest shape, which rings hold and which give way. The pilot jumps to the most important part.</p>
   <p class="academic">The full site will here treat existence of minimisers in every knot class, the two tests of stability, and buckling. The pilot passes directly to the barrier.</p>
+  <div class="maths academic"><h3>The energy</h3>
+    <div class="eq">\[F_C[\gamma,v]=\alpha_T L+\alpha_K\int_\gamma|K|^2ds+\alpha_\theta\int_\gamma|\nabla_s^\perp v|^2ds\]</div><div class="eq">\[+\frac{\lambda}{4}\int_\gamma(|v|^2-1)^2ds+\alpha_{\mathrm{ex}}E_M[\gamma]\]</div>
+    <dl class="terms"><div><dt>\(L\)</dt><dd>the length of the curve</dd></div><div><dt>\(|K|^2\)</dt><dd>bending, by the curvature vector \(K=\partial_sT\)</dd></div><div><dt>\(|\nabla_s^\perp v|^2\)</dt><dd>turning and stretching of the field, where \(\nabla_s^\perp v=\partial_sv+(v\cdot K)T\)</dd></div><div><dt>\((|v|^2-1)^2\)</dt><dd>departure of the field's size from one</dd></div><div><dt>\(E_M\)</dt><dd>the Möbius self-repulsion, which keeps the curve from crossing itself</dd></div></dl>
+    <h3>What the paper proves about it</h3>
+    <div class="eq">\[F_C[\gamma_{\mathcal{K}},v_{\mathcal{K}}]=\underset{\mathcal{K}}{\min}\,F_C\]</div>
+    <p>Every knot class \(\mathcal{K}\) contains a shape of least energy (Theorem 3.1). The proof bounds the length above and below, then uses weak compactness and lower semicontinuity.</p>
+    <div class="eq">\[\lambda R_*^2>\alpha_\theta(6\,\mathrm{Lk}^2-1)\]</div><div class="eq">\[(\alpha_\theta r_0^2\mathrm{Lk})^2<\big(\tfrac{3}{2}\alpha_K+h\big)(2\alpha_K+h)\]</div>
+    <p>A circle is stable to second order when both hold: the Eckhaus test on the field's size, and the Michell test on bending, with \(h=\pi R_*\alpha_{\mathrm{ex}}/3\) (Theorem 4.1).</p></div>
 </div></section>
 
 <section id="losing" data-scene="losing" aria-labelledby="h-losing">
@@ -64,22 +79,28 @@
   <div class="cards">
     <div class="card" data-s="first"><h2 id="h-losing">Losing the turn</h2>
       <p class="plain">Back to the ring with one turn. Every shape has a score, called its energy. This ring sits at {{start}}, measured from the ring with no turns.</p>
-      <p class="academic">Return to the circle of linking number one. Its energy lies {{start}} above that of the circle of linking number zero, in the functional's own dimensionless units.</p></div>
+      <p class="academic">Return to the circle of linking number one. Its energy lies {{start}} above that of the circle of linking number zero, in the functional's own dimensionless units.</p>
+      <div class="maths academic"><div class="eq">\[E[R,\psi]=2\pi\Big(\alpha_TR+\frac{\alpha_K}{R}\Big)\]</div><div class="eq">\[+\int_0^{2\pi}\Big[\frac{\alpha_\theta}{R}|\psi^{\prime}|^2+\frac{\lambda R}{4}(|\psi|^2-1)^2\Big]d\varphi\]</div><div class="eq">\[E_1-E_0\approx{{start}},\qquad E_0=2\pi\]</div><p>On a flat circle of radius \(R\) the functional reduces to this: length, bending, turning and size. Self-repulsion is the same on every circle, so it drops out of each difference. The panel follows the four terms.</p></div></div>
     <div class="card" data-s="-0.62"><h3>One arrow has to go</h3>
       <p class="plain">To lose the turn, an arrow somewhere must shrink to nothing. No way of bending the loop avoids that. Watch the white arrow get shorter, and the band get narrow there.</p>
-      <p class="academic">To pass from linking number one to zero, the field must vanish somewhere, however the curve may bend in space. Along this route the modulus falls at a single point, marked by the white arrow.</p></div>
+      <p class="academic">To pass from linking number one to zero, the field must vanish somewhere, however the curve may bend in space. Along this route the modulus falls at a single point, marked by the white arrow.</p>
+      <div class="maths academic"><div class="eq">\[\underset{t,\,\varphi}{\min}\,|v_t|>0\;\Longrightarrow\;\mathrm{Lk}(t)\;\text{constant}\]</div><div class="eq">\[\text{so}\quad \underset{\varphi}{\min}\,|v_t|=0\;\;\text{for some}\;t\]</div><p>If the field never vanished, \(\hat v_t\) would vary continuously, and an integer that varies continuously cannot change. The paper makes this exact with the degree of a map from the torus to the sphere.</p></div></div>
     <div class="card" data-s="0"><h3>The top of the climb</h3>
       <p class="plain">The score is now {{top}}. That is the highest point on this route. The shortest arrow is down to {{least_top}}, but it has not gone yet, so there is still one turn.</p>
-      <p class="academic">The energy attains its greatest value on this route, {{top}}. The least modulus is {{least_top}}, still positive, and the linking number is still one.</p></div>
+      <p class="academic">The energy attains its greatest value on this route, {{top}}. The least modulus is {{least_top}}, still positive, and the linking number is still one.</p>
+      <div class="maths academic"><div class="eq">\[\frac{\partial E}{\partial R}=0\]</div><div class="eq">\[-\frac{2\alpha_\theta}{R}\psi^{\prime\prime}+\lambda R(|\psi|^2-1)\psi=0\]</div><p>Both equations hold here, so this is a critical point. The second variation has exactly one negative direction among circular states: a saddle. The route is steepest descent from it, both ways, in the metric \(dR^2+\int|d\psi|^2d\varphi\).</p></div></div>
     <div class="card" data-s="vanish"><h3>The band closes</h3>
       <p class="plain">Just past the top, the arrow reaches zero. The band closes to a point. At this instant there is no turn to count.</p>
-      <p class="academic">Just beyond the maximum, at {{vanish}}, the field reaches zero at one point. There the linking number is not defined.</p></div>
+      <p class="academic">Just beyond the maximum, at {{vanish}}, the field reaches zero at one point. There the linking number is not defined.</p>
+      <div class="maths academic"><div class="eq">\[\psi(\varphi_0)=0,\qquad \hat v=\frac{v}{|v|}\;\text{undefined at}\;\varphi_0\]</div><div class="eq">\[\frac{\lambda}{4}(|v|^2-1)^2=\frac{\lambda}{4}\;<\;\infty\]</div><p>At a zero the size term costs only this much per unit length, and the energy of the whole state is finite. That is why the turn can be lost at all.</p></div></div>
     <div class="card" data-s="0.7"><h3>The turn is gone</h3>
       <p class="plain">The arrow grows again, but it now points the other way. The turn has gone, and the rest is downhill.</p>
-      <p class="academic">The field regrows in the opposite direction. The linking number is zero, and the energy falls from here onwards.</p></div>
+      <p class="academic">The field regrows in the opposite direction. The linking number is zero, and the energy falls from here onwards.</p>
+      <div class="maths academic"><div class="eq">\[\frac{1}{2\pi}\int_0^{2\pi}\mathrm{Im}\,\frac{\psi^{\prime}}{\psi}\,d\varphi:\quad 1\;\longrightarrow\;0\]</div><p>This integral is the winding of \(\psi\). It is an integer wherever \(\psi\) has no zero, so it cannot slide from one value to the other. It jumps as \(\psi\) passes through zero.</p></div></div>
     <div class="card" data-s="last"><h3>The price</h3>
       <p class="plain">This route climbs {{climb}} above where it started. A cheaper one might exist. The paper proves that the smallest possible climb is more than {{lower}} and less than {{upper}}.</p>
       <p class="academic">This route rises {{climb}} above its start, and a cheaper one may exist. The paper proves that, with all five costs present, the static barrier lies strictly between {{lower}} and {{upper}}.</p>
+      <div class="maths academic"><div class="eq">\[{{lower}}<\underset{P}{\inf}\;\underset{0\le t\le1}{\sup}\,\big(F_C[P(t)]-E_1\big)<{{upper}}\]</div><div class="eq">\[F_C-E_0\ge\frac{(L-2\pi)^2}{2L}+\frac{4\sqrt{10}}{3}\,\tanh\,\frac{3\sqrt{10}\,L}{8}\]</div><p>Above: one explicit path. Below: every path meets a zero of \(v\), and there the second line holds for a curve of any length \(L\) and any shape. Its first term is the cost of length and bending, its second the cost of bringing the field to zero and back (Theorem 4.4, at \(\lambda={{lam}}\) and weights {{alpha}}).</p></div>
       <p class="small">This is a route through shapes, in order. It is not a film of something happening: the paper has no law of motion.</p></div>
   </div>
 </section>
@@ -97,6 +118,7 @@
   <div class="cards one"><div class="card"><h2 id="h-explore">Turn it round yourself</h2>
     <p class="plain">Pick a shape, then drag it. The figure of eight is what a computer found when it searched for lower and lower scores from the ring with two turns. That is a calculation, not a proof.</p>
     <p class="academic">Choose a shape and drag it. The figure of eight was reached by numerical descent from the circle of linking number two, with a weak self-repulsion. It is a computation, not a proof.</p>
+      <div class="maths academic"><div class="eq">\[\mathrm{Lk}=\mathrm{Wr}+\mathrm{Tw}:\quad 2\approx{{writhe}}+{{twist}}\]</div><p>On the flat ring with two turns all of the linking number is twist. On the figure of eight about half of it has become writhe.</p></div>
     <div class="buttons"><button data-model="0">No turns</button><button data-model="1">One turn</button><button data-model="2">Two turns</button><button data-model="8">Figure of eight</button></div>
   </div></div>
 </section>
@@ -122,8 +144,9 @@
 
 <aside class="panel" id="p-losing" aria-label="Energy along the route">
   <svg viewBox="0 0 320 120" class="gauge" role="img" aria-label="Energy along the route: it climbs to a top, then falls lower than it began."><line id="from" x1="12" x2="308"/><path id="curve"/><line id="drop" y2="104"/><line class="axis" x1="12" x2="308" y1="104" y2="104"/><circle id="dot" r="6"/></svg>
-  <dl><div><dt>Energy</dt><dd id="energy"></dd></div><div><dt>Shortest arrow</dt><dd id="least"></dd></div><div><dt>Turns</dt><dd id="left"></dd></div></dl>
+  <dl><div><dt><span class="plain">Energy</span><span class="academic">\(E-E_0\)</span></dt><dd id="energy"></dd></div><div><dt><span class="plain">Shortest arrow</span><span class="academic">\(\min|\psi|\)</span></dt><dd id="least"></dd></div><div><dt><span class="plain">Turns</span><span class="academic">\(\mathrm{Lk}\)</span></dt><dd id="left"></dd></div></dl>
   <label for="where">Move along the route</label><input type="range" id="where" min="0" max="1000" value="0">
+  <div class="split academic" aria-label="The four terms of the energy"><div><i id="t-length"></i><b></b><span>length</span></div><div><i id="t-bend"></i><b></b><span>bending</span></div><div><i id="t-turn"></i><b></b><span>turning</span></div><div><i id="t-size"></i><b></b><span>size</span></div></div>
   <p class="tag">Computed. A route through shapes, not a motion in time.<span class="more"> The scale is stretched near the top.</span></p>
 </aside>
 <script type="module" src="story.js"></script>

@@ -1,5 +1,6 @@
 /* The site's look: a dark stage, one blue and orange band, and words on flat panels. Plain words sit on the pale
    blue of the paper's plain-words boxes; academic words on a dark panel. */
+@font-face { font-family: "Latin Modern Math"; src: url(vendor/latinmodern-math.woff2) format("woff2"); font-display: swap; }
 :root { color-scheme: dark; --void: #030508; --ink: #eef2f7; --soft: #aebbcb; --blue: #5aa2f2; --orange: #f58a55; --panel: #0e1622; --line: #2b3a4f; --card: #0e1622; --card-ink: #eef2f7; --card-soft: #aebbcb; --head: 56px; }
 :root[data-voice=plain] { --card: #edf2fa; --card-ink: #111b2a; --card-soft: #46566c; }
 * { box-sizing: border-box; min-width: 0; }
@@ -43,10 +44,20 @@ input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--or
 dl { margin: 0; display: grid; gap: 2px; } dl div { display: flex; justify-content: space-between; align-items: baseline; } dt { font-size: 15px; color: var(--soft); } dd { margin: 0; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fallback { display: none; }
 
+/* The mathematics of the academic voice, in the paper's own face for it. */
+math { font-family: "Latin Modern Math", math; font-size: 1.12em; } .maths { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.eq { overflow-x: auto; overflow-y: hidden; padding: 3px 0; } .eq math { font-size: 1.2em; } .maths p { font-size: 15.5px; line-height: 1.5; color: var(--card-soft); } .lead .maths p { font-size: 16px; color: var(--soft); } .lead .maths { max-width: 30rem; }
+table.maths { display: table; border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; padding: 0; } .maths th { font-weight: 400; text-align: left; } .maths th, .maths td { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.solid .maths { margin-top: 10px; gap: 14px; } .solid .maths h3 { margin-top: 8px; } .solid .maths p { font-size: 16px; color: var(--soft); max-width: 40rem; } .solid .eq math { font-size: 1.3em; }
+.terms { gap: 7px; } .terms div { display: grid; grid-template-columns: 7.5rem 1fr; justify-content: start; gap: 12px; } .terms dt { color: var(--ink); font-size: 17px; } .terms dd { font-size: 16px; font-weight: 400; white-space: normal; }
+[data-voice=academic] .cards { width: min(31rem, 41vw); }
+.split { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 14px; font-size: 14px; } .split div { display: grid; grid-template-columns: 1fr auto; } .split i { grid-column: 1 / -1; height: 5px; background: var(--blue); transform-origin: 0 50%; } .split b { order: 2; font-variant-numeric: tabular-nums; } .split span { color: var(--soft); }
+
 @media (max-width: 899px) {
   .strand { display: none; } #stage { height: calc(56dvh - var(--head)); inset: var(--head) 0 auto; z-index: 2; } [data-scene=''] #stage { visibility: hidden; }
   .start { align-items: end; padding-top: 58dvh; } .lead p { font-size: 17px; } .lead { gap: 14px; }
   .cards { width: auto; margin: 0 16px; padding: 62vh 0 30vh; gap: 46vh; } .cards.one { padding: 62vh 0 10vh; } .card { padding: 18px 20px 20px; gap: 8px; } h3 { font-size: 20px; } .card p { font-size: 16px; line-height: 1.42; }
+  [data-voice=academic] .cards { width: auto; } .maths p, .lead .maths p { font-size: 15px; } .eq math { font-size: .97em; } .solid .eq math { font-size: .95em; } .terms div { grid-template-columns: 5.6rem 1fr; } .split { font-size: 12px; gap: 0 10px; line-height: 1.25; } .split i { height: 3px; }
   .panel { left: 0; right: 0; width: auto; bottom: 44dvh; padding: 8px 16px; border-width: 1px 0; border-radius: 0; gap: 2px 14px; } .panel .tag, .panel label { font-size: 13px; line-height: 1.25; }
   [data-scene=turns] #p-turns { grid-template-columns: 74px 1fr; } #p-turns .buttons, #p-turns .tag { display: none; } .big { font-size: 24px; }
   [data-scene=losing] #p-losing { grid-template-columns: 1.1fr 1fr; } #p-losing .gauge { grid-row: 1 / 3; max-height: 74px; } #p-losing dl { gap: 0; } .more { display: none; } #p-losing dt, #p-losing dd { white-space: nowrap; font-size: 13px; line-height: 1.35; } #p-losing label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

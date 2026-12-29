@@ -2,7 +2,8 @@
 
 What it is for: the clips of the site's film. A flat strip under the picture carries the energy along the route, the
 number of turns and the words "Computed. A route through shapes, not a motion in time."; the picture above it is the
-rendered one, untouched. The same picture is written twice, once with each voice.
+rendered one, untouched. The same picture is written twice, once with each voice. Under the academic voice the strip
+names its numbers by the paper's symbols, E - E_0, min |psi| and Lk, in the paper's face for mathematics.
 
 What it reads: the silent clip that ``film/shot08_closing.py clip`` made, that script's shapes (from the paper's
 results), and a folder with the spoken lines ``academic-1.wav`` ... ``plain-3.wav``, one for each entry of ``LINES``.
@@ -34,8 +35,23 @@ W, H, STRIP = 1920, 1080, 136
 PANEL, LINE, SOFT, INK, BLUE, ORANGE = "#0e1622", "#2b3a4f", "#aebbcb", "#eef2f7", "#5aa2f2", "#f58a55"
 
 
-def strip(frame: int, states: list[dict]):
-    """The strip under one frame, drawn at twice its size and reduced, as an image."""
+MATHS = ROOT / "site" / "vendor" / "latinmodern-math.woff2"
+
+
+def maths_face(size: int):
+    """Latin Modern Math, the face the site draws its equations in, at a size."""
+    import io
+
+    from fontTools.ttLib import TTFont
+    from PIL import ImageFont
+    font, plain = TTFont(MATHS), io.BytesIO()
+    font.flavor = None
+    font.save(plain)
+    return ImageFont.truetype(io.BytesIO(plain.getvalue()), size)
+
+
+def strip(frame: int, states: list[dict], voice: str = "plain", faces: tuple = ()):
+    """The strip under one frame, for one voice, drawn at twice its size and reduced, as an image."""
     from PIL import Image, ImageDraw, ImageFont
     face = common.lettering()
     big, small = ImageFont.truetype(face, 76), ImageFont.truetype(face, 52)
@@ -52,11 +68,23 @@ def strip(frame: int, states: list[dict]):
     d.line([(x(frame), y(here)), (x(frame), floor)], fill=ORANGE, width=4)
     d.ellipse([x(frame) - 15, y(here) - 15, x(frame) + 15, y(here) + 15], fill=ORANGE)
     turns = "–" if frame == shot.CLOSED else "1" if frame < shot.CLOSED else "0"
-    for where, name, value in ((1360, "Energy", f"{here:.2f}"), (1720, "Turns", turns)):
-        d.text((where, 52), name, font=small, fill=SOFT)
-        d.text((where, 124), value, font=big, fill=INK)
-    d.text((2080, 60), "Computed. A route through shapes,", font=small, fill=INK)
-    d.text((2080, 136), "not a motion in time.", font=small, fill=INK)
+    least = abs(float(np.interp(frame, at, [one["least"] for one in states])))
+    if voice == "academic":                                  # each label as pieces: the letters, and whether they are a subscript
+        shown = [(1340, [("𝐸 − 𝐸", 0), ("0", 1)], f"{here:.2f}"), (1660, [("min |𝜓|", 0)], f"{least:.2f}"), (2020, [("Lk", 0)], turns)]
+        for where, pieces, value in shown:
+            x0 = where
+            for letters, low in pieces:
+                d.text((x0, 98 + 14 * low), letters, font=faces[low], fill=SOFT, anchor="ls")
+                x0 += d.textlength(letters, font=faces[low])
+            d.text((where, 124), value, font=big, fill=INK)
+        tag = 2240
+    else:
+        for where, name, value in ((1360, "Energy", f"{here:.2f}"), (1720, "Turns", turns)):
+            d.text((where, 52), name, font=small, fill=SOFT)
+            d.text((where, 124), value, font=big, fill=INK)
+        tag = 2080
+    d.text((tag, 60), "Computed. A route through shapes,", font=small, fill=INK)
+    d.text((tag, 136), "not a motion in time.", font=small, fill=INK)
     return im.resize((W, STRIP), Image.LANCZOS)
 
 
@@ -98,23 +126,23 @@ def finish(silent: Path, folder: Path, media: Path) -> None:
     sounds = {}
     for name in LINES:                                               # both voices are laid before anything is written
         sounds[name] = lay(folder, name)
-    lettered = work / "lettered.mp4"
-    pipe = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-f", "rawvideo", "-pix_fmt", "rgb24",
-                             "-s", f"{W}x{STRIP}", "-r", str(shot.RATE), "-i", "-", "-filter_complex",
-                             f"[0:v][1:v]overlay=0:{H - STRIP}", "-c:v", "libx264", "-crf", "19", "-preset", "slow",
-                             "-pix_fmt", "yuv420p", str(lettered)], stdin=subprocess.PIPE)
-    for frame in range(1, shot.LAST + 1):
-        pipe.stdin.write(strip(frame, states).tobytes())
-    pipe.stdin.close()
-    if pipe.wait():
-        raise shot.FilmError("ffmpeg could not letter the clip")
+    faces = maths_face(60), maths_face(42)
     for name, sound in sounds.items():
-        wav = work / f"{name}.wav"
+        wav, lettered = work / f"{name}.wav", work / f"lettered-{name}.mp4"
         soundfile.write(wav, sound, 48000)
+        pipe = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-f", "rawvideo", "-pix_fmt", "rgb24",
+                                 "-s", f"{W}x{STRIP}", "-r", str(shot.RATE), "-i", "-", "-filter_complex",
+                                 f"[0:v][1:v]overlay=0:{H - STRIP}", "-c:v", "libx264", "-crf", "19", "-preset", "slow",
+                                 "-pix_fmt", "yuv420p", str(lettered)], stdin=subprocess.PIPE)
+        for frame in range(1, shot.LAST + 1):
+            pipe.stdin.write(strip(frame, states, name, faces).tobytes())
+        pipe.stdin.close()
+        if pipe.wait():
+            raise shot.FilmError("ffmpeg could not letter the clip")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(lettered), "-i", str(wav), "-c:v", "copy", "-c:a", "aac",
                         "-b:a", "128k", "-movflags", "+faststart", str(media / f"closing-{name}.mp4")], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str((shot.CLOSED - 0.5) / shot.RATE), "-i", str(lettered),
-                    "-frames:v", "1", "-q:v", "3", str(media / "closing-poster.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str((shot.CLOSED - 0.5) / shot.RATE), "-i",
+                    str(work / "lettered-plain.mp4"), "-frames:v", "1", "-q:v", "3", str(media / "closing-poster.jpg")], check=True)
 
 
 if __name__ == "__main__":
