@@ -7,6 +7,9 @@ prints the ten key points and the three paragraphs of the précis he read, and t
 statements he read, word for word and nothing else. The first tests read the assembled LaTeX and need no LaTeX;
 the last builds the PDF and reads its text, and is skipped where LaTeX is not installed.
 
+On 29 December 2026 he chose "Yes, with both corrections", which corrected the statement on data and code;
+``docs/releases/v1.0.0/decision.md`` records that and holds the Declarations as they now stand.
+
 A change to either page takes his sign-off of the new words and a new record, and these tests are pointed at that
 record in the same pull request.
 
@@ -24,8 +27,9 @@ from filament import assemble
 from filament.paths import ROOT
 
 RECORD = ROOT / "docs" / "reviews" / "2026-12-20-key-points" / "signed_off.md"
+DECISION = ROOT / "docs" / "releases" / "v1.0.0" / "decision.md"  # the Declarations as corrected on 29 December 2026
 HEADINGS = ("Key points:", "Précis for general readers")
-REFS = {"prop:localmin": "4.5", "sec:obstructions": "7"}  # the numbers the PDF prints; the PDF test checks them
+REFS = {"prop:localmin": "4.5", "sec:obstructions": "7", "sec:audit": "5"}  # the numbers the PDF prints; the PDF test checks them
 
 
 def latex() -> str:
@@ -64,6 +68,7 @@ def words(latex_text: str, full: str) -> list[str]:
     text = re.sub(r"\\(?:textbf|emph)\{([^{}]*)\}", r"\1", text)
     text = re.sub(r"\$\\lambda\$", "λ", text)
     text = re.sub(r"\$([+-]?)(\w)\$", lambda m: m.group(1).replace("-", "−") + m.group(2), text)
+    text = text.replace("$C_R$", "C_R")
     text = text.replace("``", "“").replace("''", "”")
     text = re.sub(r"\\(?:begin|end)\{itemize\}(?:\[[^\]]*\])?", "", text)
     text = re.sub(r"\\(?:setstretch|addvspace)\{[^{}]*\}|\\setlength\{\\parskip\}\{[^{}]*\}", "", text)
@@ -76,7 +81,7 @@ def words(latex_text: str, full: str) -> list[str]:
 
 def shown(part: str) -> list[str]:
     """The paragraphs of one part of the text James signed off, as the record holds them, as they are to print."""
-    record = RECORD.read_text(encoding="utf-8")
+    record = (DECISION if part == "Declarations" else RECORD).read_text(encoding="utf-8")
     body = record.split("## The text shown with that option\n", 1)[1]
     text = body.split(f"### {part}\n", 1)[1].split("\n### ", 1)[0]
     if part == "Key points":
@@ -104,6 +109,15 @@ def test_the_record_holds_his_answer_and_the_whole_text():
     assert 'he chose **"Yes, all three as written"**' in record
     assert len(shown("Key points")) == 10 and len(shown("Précis for general readers")) == 3
     assert len(shown("Declarations")) == 6
+
+
+def test_the_correction_of_the_declarations_changed_the_data_statement_alone():
+    """Of the six statements signed off on 20 December, only the one on data and code differs in the later record."""
+    assert "**“Yes, with both corrections”**" in DECISION.read_text(encoding="utf-8")
+    before = RECORD.read_text(encoding="utf-8").split("### Declarations\n", 1)[1].strip().split("\n\n")
+    after = DECISION.read_text(encoding="utf-8").split("### Declarations\n", 1)[1].strip().split("\n\n")
+    differ = [b for a, b in zip(before, after, strict=True) if a != b]
+    assert len(differ) == 1 and differ[0].startswith("**Data and code availability.**")
 
 
 def test_page_two_prints_the_words_james_signed_off_and_no_other():
@@ -141,10 +155,10 @@ def test_the_cross_references_point_at_the_proof_and_the_annex():
 
 
 def _pdf_words(pdf_text: str) -> str:
-    """The text of the built PDF with every space, hyphen and line break removed, and quotation marks made straight,
+    """The text of the built PDF with every space, hyphen, line break and mark of a subscript removed, and quotation marks made straight,
     so that line breaks and hyphenation do not hide or create a difference of words."""
     text = pdf_text.replace("’", "'").replace("“", '"').replace("”", '"').replace("•", "")
-    return re.sub(r"[\s\-]", "", text)
+    return re.sub(r"[\s\-_]", "", text)
 
 
 @pytest.mark.skipif(shutil.which("latexmk") is None or shutil.which("pdftotext") is None, reason="LaTeX is not installed")
