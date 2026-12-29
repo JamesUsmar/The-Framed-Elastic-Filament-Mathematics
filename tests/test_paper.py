@@ -5,7 +5,7 @@ import re
 import pytest
 
 from filament import assemble, checks, values
-from filament.paths import GuardError, REGISTERS, SOURCE
+from filament.paths import GuardError, REGISTERS, ROOT, SOURCE
 
 
 def test_all_checks_pass():
@@ -228,3 +228,18 @@ def test_the_title_page_and_the_citation_file_carry_the_same_doi():
     text, _, _ = assemble.assemble()
     assert f"DOI: \\href{{https://doi.org/{doi}}}{{{doi}}}" in text
     assert f'doi: "{doi}"' in (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+
+
+def test_the_version_and_its_date_agree_wherever_they_are_given():
+    """``paper/manifest.json``, ``CITATION.cff``, the README, the wiki and the release notes name one version, and
+    ``CITATION.cff`` gives it the day the title page prints."""
+    from datetime import datetime
+
+    manifest = assemble.manifest()
+    version, printed = manifest["version"], manifest["date_printed"]
+    day = datetime.strptime(printed, "%d %B %Y").date().isoformat()
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert f'version: "{version}"\n' in citation and f"date-released: {day}\n" in citation
+    for page in ("README.md", "docs/wiki/Home.md"):
+        assert f"version {version}, dated {printed}" in (ROOT / page).read_text(encoding="utf-8"), page
+    assert f"version {version}" in (ROOT / "docs" / "releases" / f"v{version}" / "release-notes.md").read_text(encoding="utf-8")

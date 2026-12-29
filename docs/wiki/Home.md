@@ -7,4 +7,4 @@ This wiki describes the paper *Topological Metastability and Variational Existen
 - [Working on the PC](Working-on-the-PC): the folder on the author's PC, and how the figures are rendered there.
 - [Open decisions](Open-decisions): the wordings that wait on the author.
 
-The text is a working text: no version is named and nothing has been released.
+The paper is at version 1.0.0, dated 29 December 2026, its first named version.

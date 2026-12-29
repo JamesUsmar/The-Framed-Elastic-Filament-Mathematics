@@ -1,6 +1,6 @@
 # Checks before the first release, 28 December 2026
 
-Made by Claude on commit 474aa37 at James's request, “Prepare the release.” The version number, 1.0.0, is a proposal. Nothing has been tagged, released or made public.
+Made by Claude on commit 474aa37 at James's request, “Prepare the release.” The version number, 1.0.0, is a proposal. When these checks were made nothing had been tagged, released or made public. On 29 December 2026 he chose version 1.0.0 with both corrections (`decision.md`).
 
 ## What was checked
 

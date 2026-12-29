@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.0.0 (29 December 2026)
+
+### Changed (29 December 2026): the first version named, with two corrections
+
+- At the author's choice of 29 December 2026 (“Yes, with both corrections”; `docs/releases/v1.0.0/decision.md`), the paper is version 1.0.0 and dated that day, and two corrections are made. The statement on data and code says that the residuals and the constants C_R of Section 5 are quoted from a separate script that is not in the repository (C7). The entry for Ishizeki's preprint links its DOI, tested on 28 December, in place of its arXiv address, which printed after “scan:” (C8).
+- `tests/test_front_matter.py` holds the Declarations to the new record, and shows that only that one statement changed; a new test holds the version and its date to one value in `paper/manifest.json`, `CITATION.cff`, the README, the wiki and the release notes.
+
 ### Recorded (28 December 2026): the first release prepared
 
 - `docs/releases/v1.0.0/` holds the draft release notes, the entries for the Zenodo record and the checks made before a first release, with two corrections to the text that wait on the author. The version number is a proposal; nothing is tagged or released, and the paper is unchanged. The register records that the DOI of Ishizeki's preprint now has a record at doi.org, and the README of the review checks no longer says that the paper does not carry their results.
