@@ -46,6 +46,9 @@ FINER = 6                            # points of the drawn curves for each point
 SIZE, SAMPLES, THRESHOLD = (1920, 1080), 160, 0.02
 BAND, STRING, EDGE = 0.42, 0.026, 0.015      # width of the band for an arrow of length one; radii of the two tubes
 SIDES = 20
+LENS, SHIFT = 70.0, -0.025           # the camera's lens in mm, on a sensor 36 mm wide, and its upward shift in picture widths
+STRIP, MARGIN = 136, 24              # the height kept at the foot for the lettering, and the least clear space, in pixels
+WIDE, FULL = 1.25, 0.5               # the white arrow's length against its arrow's, and the length at which it is full size
 BLUE, ORANGE, FRONT, BACK, WHITE = "#2a78d6", "#eb6834", "#2e6fc4", "#e79a72", "#f4f6fa"
 
 
@@ -124,10 +127,41 @@ def tube_faces(n: int) -> list[tuple[int, ...]]:
 
 
 def view(frame: float) -> dict:
-    """The camera at a frame: it comes nearer the place where the band closes, waits there, and draws back."""
+    """The camera at a frame: it comes nearer, with the whole band in the picture, waits while the band closes, and draws back."""
     near = float(PchipInterpolator([0, TOP - 10, CLOSED - 12, CLOSED + 14, LAST], [0.0, 0.36, 1.0, 1.0, 0.12])(frame))
     turn = float(PchipInterpolator([0, LAST], [52.0, 78.0])(frame))
-    return dict(azimuth=turn, elevation=30.0 - 7.0 * near, distance=10.0 - 5.7 * near, near=near)
+    return dict(azimuth=turn, elevation=30.0 - 5.0 * near, distance=10.0 - 2.8 * near, near=near)
+
+
+def aim(look: dict, radius: float) -> tuple[np.ndarray, np.ndarray]:
+    """The point the camera looks at, a little towards the place where the band closes, and the direction back to it."""
+    az, el = math.radians(look["azimuth"]), math.radians(look["elevation"])
+    return (np.array([(0.10 + 0.20 * look["near"]) * radius, 0.0, 0.0]),
+            np.array([math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)]))
+
+
+def seen(points: np.ndarray, look: dict, radius: float) -> np.ndarray:
+    """Where points of the shot fall in the picture, in pixels from its top left corner."""
+    target, back = aim(look, radius)
+    right = np.array([math.cos(math.radians(look["azimuth"])), math.sin(math.radians(look["azimuth"])), 0.0])
+    from_camera = points - (target + look["distance"] * back)
+    size = LENS / 36 * SIZE[0] / -(from_camera @ back)
+    return np.stack([SIZE[0] / 2 + size * (from_camera @ right),
+                     SIZE[1] / 2 - size * (from_camera @ np.cross(back, right)) + SHIFT * SIZE[0]], axis=1)
+
+
+def require_in_frame(states: list[dict]) -> None:
+    """Stop unless the whole band and the white arrow stay inside the picture and above the lettering, all through the shot."""
+    for one in states:
+        points = np.concatenate([one["points"], one["points"] + one["arrows"], one["points"][:1] + WIDE * one["arrows"][:1]])
+        at = seen(points, view(one["frame"]), one["radius"])
+        if at.min() < MARGIN or at[:, 0].max() > SIZE[0] - MARGIN or at[:, 1].max() > SIZE[1] - STRIP - MARGIN:
+            raise FilmError(f"the band leaves the picture at frame {one['frame']}")
+
+
+def thickness(size: float) -> float:
+    """How thick the white arrow and its collar are for an arrow of a length: full size, then in proportion, down to nothing."""
+    return min(1.0, size / FULL)
 
 
 def scene():
@@ -138,6 +172,7 @@ def scene():
 
     data = shapes()
     states = data["states"]
+    require_in_frame(states)
     os.environ["FILAMENT_RENDER"] = "final"
     stage = studio.Stage(__file__, extent=1.6, light=1.7, world=0.0, exposure=0.6)
     s = stage.scene
@@ -162,22 +197,23 @@ def scene():
         """The band's two edges: the string and the tips of the arrows."""
         return np.concatenate([one["points"], one["points"] + one["arrows"]])
 
-    solid, solid_faces = studio._lathe([(0, 0), (0.030, 0), (0.030, 0.66), (0.085, 0.66), (0, 1.0)], 24)
+    solid, solid_faces = studio._lathe([(0, 0), (0.030, 0), (0.030, 0.58), (0.078, 0.58), (0, 1.0)], 24)
 
     def white(one: dict) -> np.ndarray:
         """The white arrow, as long as the arrow it stands for and made smaller with it, so that it vanishes with it."""
-        v = 1.25 * one["arrows"][0]
+        v = WIDE * one["arrows"][0]
         size = float(np.linalg.norm(v))
         if size < 1e-9:
             return np.repeat(one["points"][:1], len(solid), axis=0)
-        return studio._place(solid * [min(1.0, size / 0.3), min(1.0, size / 0.3), size], one["points"][0], v)
+        return studio._place(solid * [thickness(size), thickness(size), size], one["points"][0], v)
 
     ring, collar_faces = studio._lathe([(0.8 * STRING, -0.020), (1.45 * STRING, -0.016), (1.45 * STRING, 0.016),
                                         (0.8 * STRING, 0.020)], 48)
 
     def collar(one: dict) -> np.ndarray:
-        """A thin white collar round the string, which marks the place while the arrow there is too short to be seen."""
-        return studio._place(ring, one["points"][0], [0.0, 1.0, 0.0])
+        """The white foot of the arrow, a collar round the string, which sinks into the string as the arrow vanishes."""
+        size = thickness(WIDE * float(np.linalg.norm(one["arrows"][0])))
+        return studio._place(ring * [size, size, 1.0], one["points"][0], [0.0, 1.0, 0.0])
 
     n = len(states[0]["points"])
     parts = [("String", lambda one: tube(one["points"], STRING), tube_faces(n), stage.enamel(BLUE)),
@@ -202,17 +238,15 @@ def scene():
     place = bpy.data.objects.new("Where the band closes", None)
     s.collection.objects.link(place)
     start = view(0)
-    stage.camera(start["azimuth"], start["elevation"], distance=start["distance"], lens=70.0, fstop=2.2)
+    stage.camera(start["azimuth"], start["elevation"], distance=start["distance"], lens=LENS, fstop=2.2)
     camera = stage._camera
-    camera.data.shift_y = -0.025                                       # room below the band for the words
+    camera.data.shift_y = SHIFT                                       # room below the band for the words
     camera.data.dof.focus_object = place
     for frame in range(LAST + 1):                                      # a key on every frame, so that nothing is smoothed
         look = view(frame)
         point = np.array([np.interp(frame, [one["frame"] for one in states], [one["radius"] for one in states]), 0.0, 0.0])
-        aim = (0.10 + 0.72 * look["near"]) * point
-        az, el = math.radians(look["azimuth"]), math.radians(look["elevation"])
-        back = np.array([math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)])
-        camera.location = Vector(aim + look["distance"] * back)
+        target, back = aim(look, point[0])
+        camera.location = Vector(target + look["distance"] * back)
         camera.rotation_mode = "QUATERNION"
         camera.rotation_quaternion = Vector(-back).to_track_quat("-Z", "Y")
         place.location = Vector(point)

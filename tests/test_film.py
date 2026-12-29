@@ -66,11 +66,11 @@ def test_voices_that_overlap_are_refused(tmp_path):
     """The parts of a voice are laid at their seconds, and one that would run into the next is refused."""
     soundfile = pytest.importorskip("soundfile")
     import finish
-    for k in (1, 2, 3):
+    for k in (1, 2):
         soundfile.write(tmp_path / f"plain-{k}.wav", 0.2 * np.ones(24000), 24000)
     laid = finish.lay(tmp_path, "plain")
     assert len(laid) == 48000 * shot.LAST // shot.RATE and np.abs(laid).max() == pytest.approx(0.7)
-    soundfile.write(tmp_path / "plain-2.wav", 0.2 * np.ones(24000 * 4), 24000)
+    soundfile.write(tmp_path / "plain-1.wav", 0.2 * np.ones(24000 * 4), 24000)
     with pytest.raises(shot.FilmError, match="starts before"):
         finish.lay(tmp_path, "plain")
 
@@ -91,3 +91,20 @@ def test_the_academic_strip_names_its_numbers_by_symbols(data):
     faces = finish.maths_face(60), finish.maths_face(42)
     plain, symbols = (np.asarray(finish.strip(100, data["states"], voice, faces)).astype(int) for voice in ("plain", "academic"))
     assert np.array_equal(plain[:, :640], symbols[:, :640]) and np.abs(plain - symbols)[:, 660:].max() > 50
+
+
+def test_the_band_stays_in_the_picture_above_the_lettering(data, monkeypatch):
+    """Every stored state passes the guard of the frame, and a camera that comes too near is refused."""
+    shot.require_in_frame(data["states"])
+    near = shot.view
+    monkeypatch.setattr(shot, "view", lambda frame: {**near(frame), "distance": 5.0})
+    with pytest.raises(shot.FilmError, match="leaves the picture"):
+        shot.require_in_frame(data["states"])
+
+
+def test_the_white_arrow_shrinks_to_nothing_with_its_foot():
+    """The arrow and its collar lose their thickness in step with the arrow's length, and have none when it is zero."""
+    sizes = np.linspace(0, 1, 50)
+    thick = np.array([shot.thickness(a) for a in sizes])
+    assert thick[0] == 0 and (np.diff(thick) >= 0).all() and thick[-1] == 1
+    assert 1.45 * shot.STRING * shot.thickness(0.3) < shot.STRING          # the collar is inside the string well before

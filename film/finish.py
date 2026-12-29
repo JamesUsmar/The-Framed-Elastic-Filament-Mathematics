@@ -2,16 +2,18 @@
 
 What it is for: the clips of the site's film. A flat strip under the picture carries the energy along the route, the
 number of turns and the words "Computed. A route through shapes, not a motion in time."; the picture above it is the
-rendered one, untouched. The same picture is written twice, once with each voice. Under the academic voice the strip
+rendered one, untouched. The same picture is written twice, once with each reading. Under the academic one the strip
 names its numbers by the paper's symbols, E - E_0, min |psi| and Lk, in the paper's face for mathematics.
 
 What it reads: the silent clip that ``film/shot08_closing.py clip`` made, that script's shapes (from the paper's
-results), and a folder with the spoken lines ``academic-1.wav`` ... ``plain-3.wav``, one for each entry of ``LINES``.
+results), and a folder with the spoken lines ``academic-1.wav`` ... ``plain-2.wav``, one for each entry of ``LINES``.
 What it writes: ``closing-academic.mp4``, ``closing-plain.mp4`` and ``closing-poster.jpg`` in ``site/media/``.
 How it is run: ``python film/finish.py SILENT.mp4 VOICES``. It needs ffmpeg and Nimbus Sans. It renders nothing.
 
-``python film/finish.py voices MODEL VOICES_FILE OUT`` speaks the lines with the open Kokoro model (Apache 2.0) as a
-stand-in, with the package ``kokoro-onnx``. The voices are synthetic British ones and are not the author's.
+``python film/finish.py voices MODEL VOICES_FILE OUT`` speaks the lines with the open Kokoro model (Apache 2.0), with
+the packages ``kokoro-onnx`` and ``misaki`` (the pronouncing dictionary the model was trained on). One synthetic
+British male voice reads both: the narrator James chose by ear for his film on multisystem flares, a blend of two of
+the model's voices at the same pace. It is not the author's voice.
 """
 from __future__ import annotations
 
@@ -24,14 +26,15 @@ import numpy as np
 import shot08_closing as shot
 
 common, ROOT = shot.common, shot.ROOT
-LINES = {                             # for each voice: the words, and the second at which each part begins
-    "academic": [("The energy passes its greatest value.", 1.0), ("Just beyond, the field reaches zero,", 4.5),
-                 ("and the turn is gone.", 7.5)],
-    "plain": [("The score passes its top.", 2.2), ("Just after that, the band closes to a point,", 4.5),
-              ("and the turn is gone.", 7.4)],
+LINES = {                             # for each reading: whole sentences, and the second at which each one begins
+    "academic": [("The energy passes its greatest value.", 1.0),
+                 ("Just beyond, the field reaches zero, and the turn is gone.", 3.9)],
+    "plain": [("The score passes its top.", 1.35),
+              ("Just after that, the band closes to a point, and the turn is gone.", 3.3)],
 }
-VOICES = {"academic": ("bm_george", 0.95), "plain": ("bf_emma", 0.95)}
-W, H, STRIP = 1920, 1080, 136
+VOICE, SPEED = {"bm_lewis": 0.6, "bm_george": 0.4}, 0.88
+SENTENCE_PAUSE, CLAUSE_PAUSE = 0.62, 0.28
+W, H, STRIP = *shot.SIZE, shot.STRIP
 PANEL, LINE, SOFT, INK, BLUE, ORANGE = "#0e1622", "#2b3a4f", "#aebbcb", "#eef2f7", "#5aa2f2", "#f58a55"
 
 
@@ -89,7 +92,7 @@ def strip(frame: int, states: list[dict], voice: str = "plain", faces: tuple = (
 
 
 def lay(folder: Path, voice: str, rate: int = 48000) -> np.ndarray:
-    """The three parts of a voice's lines, each at its second, in ten seconds of silence. Stops if two would overlap."""
+    """A reading's sentences, each at its second, in ten seconds of silence. Stops if two would overlap."""
     import soundfile
     out, busy = np.zeros(rate * shot.LAST // shot.RATE), 0
     for k, (_, start) in enumerate(LINES[voice], 1):
@@ -104,17 +107,29 @@ def lay(folder: Path, voice: str, rate: int = 48000) -> np.ndarray:
     return 0.7 * out / max(1e-9, np.abs(out).max())
 
 
+def sounds_of(words: str) -> str:
+    """The phonemes of a line, from the British pronouncing dictionary; stops at a word the dictionary would guess at."""
+    from misaki import en
+    said, tokens = en.G2P(trf=False, british=True, fallback=None, unk="?!")(words)
+    lost = [one.text for one in tokens if "?!" in (one.phonemes or "?!")]
+    if lost:
+        raise shot.FilmError(f"no checked pronunciation for {', '.join(lost)}")
+    return said
+
+
 def speak(model: Path, voices: Path, out: Path) -> None:
-    """Speak every line with the stand-in voices."""
+    """Speak every line in the narrator's voice, a sentence at a time."""
     import soundfile
     from kokoro_onnx import Kokoro
+    said = {(name, k): sounds_of(words) for name, parts in LINES.items() for k, (words, _) in enumerate(parts, 1)}
     engine = Kokoro(str(model), str(voices))
+    style = sum(share * engine.get_voice_style(one) for one, share in VOICE.items()).astype(np.float32)
     out.mkdir(parents=True, exist_ok=True)
-    for name, parts in LINES.items():
-        for k, (words, _) in enumerate(parts, 1):
-            sound, rate = engine.create(words, voice=VOICES[name][0], speed=VOICES[name][1], lang="en-gb")
-            soundfile.write(out / f"{name}-{k}.wav", sound, rate)
-            print(name, k, round(len(sound) / rate, 2))
+    for (name, k), phonemes in said.items():
+        sound, rate = engine.create(phonemes, voice=style, speed=SPEED, lang="en-gb", is_phonemes=True,
+                                    sentence_pause=SENTENCE_PAUSE, clause_pause=CLAUSE_PAUSE)
+        soundfile.write(out / f"{name}-{k}.wav", sound, rate)
+        print(name, k, round(len(sound) / rate, 2))
 
 
 def finish(silent: Path, folder: Path, media: Path) -> None:
@@ -124,7 +139,7 @@ def finish(silent: Path, folder: Path, media: Path) -> None:
     work.mkdir(parents=True, exist_ok=True)
     media.mkdir(parents=True, exist_ok=True)
     sounds = {}
-    for name in LINES:                                               # both voices are laid before anything is written
+    for name in LINES:                                               # both readings are laid before anything is written
         sounds[name] = lay(folder, name)
     faces = maths_face(60), maths_face(42)
     for name, sound in sounds.items():
