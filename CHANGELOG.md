@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed (film, 30 December 2026): the narrator, both readings in full, and the closing shot
+
+- The author did not like the female voice of the test clip and asked for the male voice of his film on multisystem flares; on hearing it he wrote “Like the new voice!”. One narrator now reads both films, a blend of two voices of the open Kokoro model at the same pace as there (`film/finish.py`). A word the pronouncing dictionary does not hold stops the run until its sound is given.
+- `film/narration.json` holds both readings of the whole film in ten shots, and `film/narration.py` times them. The words are the author's to sign off before the film is rendered.
+- In the closing shot the whole ring now stays in the picture, above the lettering, and the white arrow and its foot shrink to nothing together. A guard stops the shot if the ring leaves the picture. The paper is unchanged.
+
 ### Added (29 December 2026): a pilot of the explainer site, and one shot of its film
 
 - The explainer site tells the whole story, at the author's choice of 29 December 2026 (“Build the other eight screens”): bending a ring while its turn stays, the object, the five costs, the knots and their floors, the nudges, the two tests of the ring with two turns, its descent to the figure of eight, and the four things the paper does not say, each in both voices, with the equations in the academic one. `filament/models.py` stores the shapes the site draws in `site/models.json`, with the hashes of the files they came from, so that the site builds without Blender and stops when one of them has changed; `explorations/route_to_eight.py` runs the descent of Figure 12 again and keeps the shapes on the way (`explorations/2026-12-29-route-to-eight/`). Works the page cites are links to their DOIs. The paper is unchanged and the site is not published.

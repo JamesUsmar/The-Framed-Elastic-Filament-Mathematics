@@ -1,0 +1,94 @@
+{
+ "shots": [
+  {
+   "title": "The question",
+   "screen": "Bend it. The turn stays.",
+   "picture": "The band turns slowly in the dark, then bends and crosses over itself. A bar shares the turn between twisting and crossing.",
+   "label": "schematic",
+   "maths": "\\mathrm{Lk}=\\mathrm{Wr}+\\mathrm{Tw}=1",
+   "academic": "Consider a closed band that carries a single full turn. Bend it, and the curve acquires writhe, while the twist falls by exactly as much. Their sum, the linking number, remains one. No manipulation that leaves the band intact will remove it. What, then, would its removal cost?",
+   "plain": "Here is a loop of ribbon with one full turn in it. You can pull it and bend it. The turn moves about, but it stays. So how could you get it out without cutting the ribbon? And what would that cost?"
+  },
+  {
+   "title": "The object",
+   "screen": "What the band is",
+   "picture": "The band fades to a string with arrows, one arrow shortens and grows again, and the band returns.",
+   "label": "schematic",
+   "maths": "v\\cdot T=0,\\qquad \\text{width}=|v|",
+   "academic": "The object is a closed, self-avoiding curve, together with a single vector field, normal to it at every point. The band joins the curve to the tips of the field. Its width is the modulus of the field, and its turning follows the direction. That the modulus may fall to zero is a modelling choice, and the answer will depend upon it.",
+   "plain": "Think of a piece of string joined into a ring. At every point, a little arrow sticks out sideways. The arrows can turn round the string. They can also grow or shrink, even to nothing. The coloured band joins up the arrows. So where the arrows are short, the band is narrow."
+  },
+  {
+   "title": "The score",
+   "screen": "How a shape is scored",
+   "picture": "Five costs light up on one loop, one after another, and a bar in five parts fills.",
+   "label": "schematic",
+   "maths": "F_C=\\alpha_TL+\\alpha_K\\int|K|^2+\\alpha_\\theta\\int|\\nabla_s^\\perp v|^2+\\frac{\\lambda}{4}\\int(|v|^2-1)^2+\\alpha_{\\mathrm{ex}}E_M",
+   "academic": "One functional scores every configuration. It has five terms. The length. The square of the curvature, which penalises bending. The square of the covariant derivative of the field, where a turn is paid for. A quartic potential, which favours unit modulus, yet remains finite at zero. And the Möbius energy, which diverges as distant strands approach, so that the curve cannot pass through itself.",
+   "plain": "Every shape gets a score, called its energy. Five things add to it. Being long. Bending. Arrows that turn, or change size. Arrows that are too long or too short. And parts of the loop getting too close to each other. The lower the score, the cheaper the shape."
+  },
+  {
+   "title": "Counting turns",
+   "screen": "Counting turns",
+   "picture": "Three rings, with no turns, one and two. A white arrow travels round each and the count appears.",
+   "label": "computed",
+   "maths": "\\psi(\\varphi)=r_0\\,e^{i\\,\\mathrm{Lk}\\,\\varphi},\\qquad \\mathrm{Lk}=0,\\,1,\\,2",
+   "academic": "On a flat circle the field is a single complex function of the angle round the circle. Where it vanishes nowhere, its phase winds a whole number of times. Zero. One. Two. That integer is the linking number, and no sufficiently small perturbation alters it.",
+   "plain": "Follow the arrows once round the loop and count the turns. None. One. Two. As long as no arrow shrinks to nothing, it is always a whole number, and a small nudge cannot change it."
+  },
+  {
+   "title": "Every knot",
+   "screen": "A lowest shape for every knot",
+   "picture": "A trefoil turns in the dark. Three outlines show it growing, shrinking and touching itself, and each fades.",
+   "label": "schematic",
+   "maths": "4\\pi^2\\le L\\int_\\gamma|K|^2ds",
+   "academic": "In every knot class the functional attains its minimum. Along a minimising sequence, tension bounds the length above, bending bounds it below, and self-repulsion keeps the limit embedded. Weak lower semicontinuity then supplies a minimiser. As there are infinitely many knot classes, there are infinitely many minimisers.",
+   "plain": "Loops can be knotted too. A loop cannot grow for ever, shrink to a dot or crash into itself, because each of those costs too much. So for every kind of knot, some shape has the lowest score. The paper proves it."
+  },
+  {
+   "title": "One turn holds",
+   "screen": "Nudge it",
+   "picture": "The ring with one turn slides and tilts with its score unchanged. Then it is bent, and the score goes up.",
+   "label": "computed",
+   "maths": "F_C[X_*+x]-F_C[X_*]\\ge c\\,\\|x\\|^2",
+   "academic": "The circle with one turn is an equilibrium. Rigid motions, and a common rotation of the field, leave its energy unchanged. Set those directions aside, and the second variation is positive in every other. At the parameters studied, with self-repulsion switched off, a computer-assisted proof shows this circle to be a strict local minimiser. No small deformation lowers its energy.",
+   "plain": "Now give the ring with one turn a tiny nudge. Sliding it, tilting it, or turning all its arrows together costs nothing. At the paper's settings, with the keep-apart cost switched off, every other tiny nudge makes the score go up. The paper proves that, with a computer's help. The ring is stable."
+  },
+  {
+   "title": "Two turns give way",
+   "screen": "When it gives way",
+   "picture": "The same bend lowers the score of the ring with two turns. Then the computed shapes of the search, from ring to figure of eight.",
+   "label": "computed",
+   "maths": "\\alpha_\\theta r_0^2|\\mathrm{Lk}|<\\sqrt3\\,\\alpha_K\\;\\text{ fails},\\qquad \\mathrm{Wr}+\\mathrm{Tw}=2",
+   "academic": "Two inequalities decide the stability of a circle, one of amplitude and one of bending. At the same parameters, the circle with two turns satisfies the first and fails the second. The question of what replaces it was put to a computer. A numerical descent, with weak self-repulsion, arrives at a figure of eight, in which about half of the twist has become writhe. This is a computation, not a proof.",
+   "plain": "With two turns, the same small bend makes the score go down. Nothing holds this ring in place. It is balanced, like a pencil on its point. So what could it become? A computer searched for lower and lower scores, and stopped at this figure of eight. Some of the twisting in the band has become crossing over in the loop. This is a calculation, not a proof."
+  },
+  {
+   "title": "Losing the turn",
+   "screen": "Losing the turn",
+   "picture": "The ring with one turn. One arrow shortens and the band narrows there, the score passes its top, the band closes to a point, and the turn is gone. The score runs along the foot of the picture.",
+   "label": "computed",
+   "maths": "{{lower}}<\\Delta F<{{upper}}",
+   "academic": "Return to the circle with one turn. For its linking number to pass from one to zero, the field must vanish somewhere, however the curve may bend in space. An integer cannot change continuously. Here is one computed route. The modulus falls at a single point. The energy passes its greatest value. Just beyond, the field reaches zero, and the turn is gone. This is a route through shapes, not a motion in time. The paper proves that, with all five costs present, the least possible climb lies strictly between {{lower}} and {{upper}}, in the functional's own dimensionless units.",
+   "plain": "Back to the ring with one turn. To lose it, an arrow somewhere must shrink to nothing. No way of bending the loop avoids that. Watch the band get narrower in one place. The score climbs. It passes the top. Just after that, the band closes to a point, and the turn is gone. This is a route through shapes, in order. It is not a film of something happening. The paper proves that the smallest possible climb is more than {{lower}} and less than {{upper}}."
+  },
+  {
+   "title": "The limits",
+   "screen": "What this does not say",
+   "picture": "Bundles of two, three and four strands, each twisted by one step. Then the band without its turn, at rest.",
+   "label": "schematic, then computed",
+   "maths": "\\delta_N^{\\,N}=\\Delta^2\\quad\\text{for every }N\\ge2",
+   "academic": "The paper is as plain about what does not follow. Rigid twisting treats bundles of two, three and four strands alike, so it cannot single out three. The functional supplies no law of motion, no quantum probability, no relativistic geometry and no unit of charge. How long a turn endures, it does not say.",
+   "plain": "The paper is just as clear about what it does not show. Bundles of two, three or four strands all twist equally well, so twisting does not pick out three. It does not say how the loop would move, or how long a turn would last. And it does not explain atoms, light or gravity."
+  },
+  {
+   "title": "The close",
+   "screen": "Turn it round yourself",
+   "picture": "The band with its turn once more, drawing away into the dark. The title of the paper, its author and its address.",
+   "label": "computed",
+   "maths": "\\Delta F=\\inf_{P}\\,\\sup_{0\\le t\\le1}\\big(F_C[P(t)]-E_1\\big)",
+   "academic": "What remains is a precise statement. A turn has a price, and the paper says between which values it must lie. The proofs are there to be read, and the code to be run.",
+   "plain": "So that is the price of a turn. It is mathematics about one loop and one rule. Now turn the loop yourself, read the paper, or run the code."
+  }
+ ]
+}

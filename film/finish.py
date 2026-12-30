@@ -17,6 +17,8 @@ the model's voices at the same pace. It is not the author's voice.
 """
 from __future__ import annotations
 
+import functools
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -107,27 +109,51 @@ def lay(folder: Path, voice: str, rate: int = 48000) -> np.ndarray:
     return 0.7 * out / max(1e-9, np.abs(out).max())
 
 
+@functools.cache
+def dictionary():
+    """The British pronouncing dictionary the speech model was trained on, which marks a word it does not hold."""
+    from misaki import en
+    return en.G2P(trf=False, british=True, fallback=None, unk="?!")
+
+
+# Words the dictionary does not hold, in its own alphabet (I = PRICE, W = MOUTH), with a plain respelling of each.
+LEXICON = {"Möbius": "mˈɜːbiəs",                     # MUR-bee-us
+           "semicontinuity": "sˌɛmikˌɒntɪnjˈuːɪti",   # semi-con-tin-YOO-i-ty
+           "minimiser": "mˈɪnɪmˌIzə",                 # MIN-i-my-zer, from the dictionary's "minimise"
+           "minimisers": "mˈɪnɪmˌIzəz"}
+
+
 def sounds_of(words: str) -> str:
     """The phonemes of a line, from the British pronouncing dictionary; stops at a word the dictionary would guess at."""
-    from misaki import en
-    said, tokens = en.G2P(trf=False, british=True, fallback=None, unk="?!")(words)
+    marked = re.sub("|".join(sorted(LEXICON, key=len, reverse=True)), lambda m: f"[{m[0]}](/{LEXICON[m[0]]}/)", words)
+    said, tokens = dictionary()(marked)
     lost = [one.text for one in tokens if "?!" in (one.phonemes or "?!")]
     if lost:
         raise shot.FilmError(f"no checked pronunciation for {', '.join(lost)}")
     return said
 
 
+def narrator(model: Path, voices: Path):
+    """The speech model, and the narrator's voice as a blend of two of its voices."""
+    from kokoro_onnx import Kokoro
+    engine = Kokoro(str(model), str(voices))
+    return engine, sum(share * engine.get_voice_style(one) for one, share in VOICE.items()).astype(np.float32)
+
+
+def read_out(engine, style, phonemes: str) -> tuple:
+    """The sound of a line and its sample rate, at the narrator's pace and with his pauses."""
+    return engine.create(phonemes, voice=style, speed=SPEED, lang="en-gb", is_phonemes=True,
+                         sentence_pause=SENTENCE_PAUSE, clause_pause=CLAUSE_PAUSE)
+
+
 def speak(model: Path, voices: Path, out: Path) -> None:
     """Speak every line in the narrator's voice, a sentence at a time."""
     import soundfile
-    from kokoro_onnx import Kokoro
     said = {(name, k): sounds_of(words) for name, parts in LINES.items() for k, (words, _) in enumerate(parts, 1)}
-    engine = Kokoro(str(model), str(voices))
-    style = sum(share * engine.get_voice_style(one) for one, share in VOICE.items()).astype(np.float32)
+    engine, style = narrator(model, voices)
     out.mkdir(parents=True, exist_ok=True)
     for (name, k), phonemes in said.items():
-        sound, rate = engine.create(phonemes, voice=style, speed=SPEED, lang="en-gb", is_phonemes=True,
-                                    sentence_pause=SENTENCE_PAUSE, clause_pause=CLAUSE_PAUSE)
+        sound, rate = read_out(engine, style, phonemes)
         soundfile.write(out / f"{name}-{k}.wav", sound, rate)
         print(name, k, round(len(sound) / rate, 2))
 
