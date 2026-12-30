@@ -6,7 +6,7 @@
 
 - The author did not like the female voice of the test clip and asked for the male voice of his film on multisystem flares; on hearing it he wrote “Like the new voice!”. One narrator now reads both films, a blend of two voices of the open Kokoro model at the same pace as there (`film/finish.py`). A word the pronouncing dictionary does not hold stops the run until its sound is given.
 - `film/narration.json` holds both readings of the whole film in ten shots, and `film/narration.py` times them. The words are the author's to sign off before the film is rendered.
-- In the closing shot the whole ring now stays in the picture, above the lettering, and the white arrow and its foot shrink to nothing together. A guard stops the shot if the ring leaves the picture. The paper is unchanged.
+- In the closing shot the whole ring now stays in the picture, above the lettering, and the white arrow and its foot shrink to nothing together. The camera stands higher, so that the band's narrowing is seen from its broad side. Guards stop the shot if the ring leaves the picture or the arrow is seen end-on. The clip is rendered on the author's PC and kept without sound in `film/shot08-silent.mp4`, from which `film/finish.py` letters the two clips of the site. The paper is unchanged.
 
 ### Added (29 December 2026): a pilot of the explainer site, and one shot of its film
 
