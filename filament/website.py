@@ -234,8 +234,8 @@ def place(text: str, known: dict[str, str]) -> str:
     return TOKEN.sub(lambda m: known[m.group(1)], text)
 
 
-def build(out: Path = OUT) -> Path:
-    """Compute the shapes, place the numbers and write the site. Returns its folder."""
+def shapes() -> dict:
+    """Every shape the page draws, which are also the shapes of the film."""
     c, lam, buckled = _coefficients(), params.model()["lambda"], _results("buckled_shape.json")
     recorded, table = _results("barrier.json"), _results("circle.json")["table1"]
     path = route(recorded, c, lam)
@@ -245,10 +245,15 @@ def build(out: Path = OUT) -> Path:
             one[key] = [round(v, 4) + 0.0 for v in one[key]]
         for key in ("s", "excess", "least", "radius"):
             one[key] = round(one[key], 5) + 0.0
-    data = {"rings": [{"turns": k, "radius": table[str(k)]["R"], "size": table[str(k)]["r0"]} for k in (0, 1, 2, 3)],
+    return {"rings": [{"turns": k, "radius": table[str(k)]["R"], "size": table[str(k)]["r0"]} for k in (0, 1, 2, 3)],
             "route": path, "vanish": round(recorded["descent"]["vanishing"]["arc"], 5),
             "eight": eight(buckled), "descent": descent(json.loads(DESCENT.read_text()), buckled, buckled["alpha_ex"]),
             "window": window(c), "edges": _results("static_barrier.json")["window"], **stored()}
+
+
+def build(out: Path = OUT) -> Path:
+    """Compute the shapes, place the numbers and write the site. Returns its folder."""
+    data = shapes()
     page = maths(cite(place((SITE / "index.html").read_text(encoding="utf-8"), numbers())))
     out.mkdir(parents=True, exist_ok=True)
     for name in FILES:

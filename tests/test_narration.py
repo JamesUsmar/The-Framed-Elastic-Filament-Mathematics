@@ -22,12 +22,32 @@ def changed(tmp_path, monkeypatch, **change):
 
 
 def test_the_stored_times_are_of_the_words_as_they_stand():
-    """The times were taken from these words, and each shot holds the longer of its readings with its pauses."""
+    """The times were taken from these words, and each shot has room for both of its readings and its pauses."""
     times = json.loads(narration.TIMES.read_text())
     assert times["words"] == narration.fingerprint() and len(times["shots"]) == len(narration.shots())
-    for row in times["shots"]:
-        assert row["seconds"] >= narration.BEFORE + max(row["readings"].values()) + narration.AFTER - 0.01
-    assert times["frames"] == sum(row["frames"] for row in times["shots"])
+    for row, laid in zip(times["shots"], narration.timeline(), strict=True):
+        assert laid["frames"] / shot.RATE >= narration.BEFORE + max(row["readings"].values()) + narration.AFTER - 0.01
+
+
+def test_an_event_comes_when_both_readings_have_reached_it():
+    """Each part of each reading fits before the next event, and the longer one fills it."""
+    for row in narration.timeline():
+        spoken = np.array([np.diff(row["cuts"][r]) for r in narration.READINGS])
+        assert np.allclose(spoken.max(axis=0), row["rooms"]) and list(row["events"].values()) == row["starts"][1:]
+
+
+def test_cues_out_of_order_or_of_other_words_are_refused(tmp_path, monkeypatch):
+    """A cue that comes before the one ahead of it stops the timeline, and so do cues set for other words."""
+    held = json.loads(narration.CUES.read_text(encoding="utf-8"))
+    monkeypatch.setattr(narration, "CUES", tmp_path / "c.json")
+    first = next(iter(held["shots"][0]["cues"].values()))
+    for change, says in (({"words": "0"}, "other words"), ({}, "not in the order")):
+        (tmp_path / "c.json").write_text(json.dumps({**held, **change}), encoding="utf-8")
+        if not change:
+            first["plain"] = -1.0
+            (tmp_path / "c.json").write_text(json.dumps(held), encoding="utf-8")
+        with pytest.raises(shot.FilmError, match=says):
+            narration.timeline()
 
 
 @pytest.mark.parametrize("change, says", [({"plain": "It climbs 2.45."}, "typed"), ({"academic": ""}, "has no academic"),

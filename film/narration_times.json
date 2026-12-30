@@ -11,92 +11,70 @@
    "readings": {
     "academic": 19.86,
     "plain": 12.69
-   },
-   "frames": 525,
-   "seconds": 21.88
+   }
   },
   {
    "title": "The object",
    "readings": {
     "academic": 22.72,
     "plain": 18.5
-   },
-   "frames": 594,
-   "seconds": 24.75
+   }
   },
   {
    "title": "The score",
    "readings": {
     "academic": 26.11,
     "plain": 17.75
-   },
-   "frames": 675,
-   "seconds": 28.12
+   }
   },
   {
    "title": "Counting turns",
    "readings": {
     "academic": 17.94,
     "plain": 12.31
-   },
-   "frames": 479,
-   "seconds": 19.96
+   }
   },
   {
    "title": "Every knot",
    "readings": {
     "academic": 22.02,
     "plain": 14.55
-   },
-   "frames": 577,
-   "seconds": 24.04
+   }
   },
   {
    "title": "One turn holds",
    "readings": {
     "academic": 26.41,
     "plain": 20.18
-   },
-   "frames": 682,
-   "seconds": 28.42
+   }
   },
   {
    "title": "Two turns give way",
    "readings": {
     "academic": 26.79,
     "plain": 22.72
-   },
-   "frames": 691,
-   "seconds": 28.79
+   }
   },
   {
    "title": "Losing the turn",
    "readings": {
     "academic": 42.37,
     "plain": 29.48
-   },
-   "frames": 1065,
-   "seconds": 44.38
+   }
   },
   {
    "title": "The limits",
    "readings": {
     "academic": 22.02,
     "plain": 18.82
-   },
-   "frames": 577,
-   "seconds": 24.04
+   }
   },
   {
    "title": "The close",
    "readings": {
     "academic": 11.58,
     "plain": 10.15
-   },
-   "frames": 326,
-   "seconds": 13.58
+   }
   }
- ],
- "frames": 6191,
- "seconds": 257.96
+ ]
 }

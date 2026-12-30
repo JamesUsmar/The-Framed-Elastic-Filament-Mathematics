@@ -6,10 +6,11 @@ as long as the longer of its two readings, with a pause before and after it.
 What it reads: ``film/narration.json``, which holds the words, and the paper's results through
 ``filament.website.numbers``: a number is written there as ``{{name}}`` and is never typed.
 What it writes, and how it is run: ``python film/narration.py time MODEL VOICES_FILE OUT`` has the narrator of
-``film/finish.py`` read every shot into ``OUT`` and writes ``film/narration_times.json``, the seconds each reading takes
-and the seconds and frames of each shot. ``python film/narration.py track OUT READING FILE.wav`` lays the spoken shots
-of one reading end to end at the film's timing. ``python film/narration.py show`` prints the readings with their numbers in
-place. It renders nothing.
+``film/finish.py`` read every shot into ``OUT`` and writes ``film/narration_times.json``, the seconds each reading takes.
+``film/cues.json`` says where in each recording the words begin that go with an event of the picture; ``timeline`` lays both
+readings so that an event comes at one moment of the picture for both, and gives each shot its length.
+``python film/narration.py track OUT READING FILE.wav`` lays the spoken shots of one reading end to end at the film's
+timing. ``python film/narration.py show`` prints the readings with their numbers in place. It renders nothing.
 """
 from __future__ import annotations
 
@@ -25,7 +26,7 @@ import finish
 from finish import shot
 
 HERE = Path(__file__).resolve().parent
-SOURCE, TIMES = HERE / "narration.json", HERE / "narration_times.json"
+SOURCE, TIMES, CUES = HERE / "narration.json", HERE / "narration_times.json", HERE / "cues.json"
 READINGS = ("academic", "plain")
 SENTENCE_GAP, MOST_ADDED = 0.4, 0.9       # a silence this long ends a sentence; the most one is lengthened, in seconds
 BEFORE, AFTER = 0.8, 1.2                 # seconds of picture before a reading starts and after it ends
@@ -59,12 +60,6 @@ def aloud(words: str) -> str:
     return re.sub(r"\d+(\.\d+)?", number, words)
 
 
-def lengths(seconds: dict[str, float]) -> dict:
-    """How long a shot lasts for the seconds its two readings take, in whole frames."""
-    frames = int(-(-(BEFORE + max(seconds.values()) + AFTER) * shot.RATE // 1))
-    return {"frames": frames, "seconds": round(frames / shot.RATE, 2)}
-
-
 def fingerprint() -> str:
     """The hash of the words, by which the stored times know which words they were taken from."""
     return hashlib.sha256(json.dumps([[one[r] for r in READINGS] for one in shots()]).encode()).hexdigest()
@@ -84,11 +79,32 @@ def time_them(model: Path, voices: Path, out: Path) -> None:
             sound, rate = finish.read_out(engine, style, sounds[r])
             soundfile.write(out / f"{k:02d}-{r}.wav", sound, rate)
             seconds[r] = round(len(sound) / rate, 2)
-        rows.append({"title": one["title"], "readings": seconds, **lengths(seconds)})
+        rows.append({"title": one["title"], "readings": seconds})
         print(k, rows[-1], flush=True)
-    frames = sum(row["frames"] for row in rows)
-    TIMES.write_text(json.dumps({"words": fingerprint(), "voice": finish.VOICE, "speed": finish.SPEED, "shots": rows,
-                                 "frames": frames, "seconds": round(frames / shot.RATE, 2)}, indent=1) + "\n", newline="\n")
+    TIMES.write_text(json.dumps({"words": fingerprint(), "voice": finish.VOICE, "speed": finish.SPEED, "shots": rows}, indent=1) + "\n", newline="\n")
+
+
+def timeline() -> list[dict]:
+    """For each shot: its frames, the second of each event of the picture, and the parts of each reading with their starts.
+
+    A part of a reading runs from one cue to the next. An event comes when the longer reading has reached it, and the
+    shorter one waits there. Stops if the times or the cues are those of other words, or if cues are out of order.
+    """
+    times, cued = json.loads(TIMES.read_text()), json.loads(CUES.read_text(encoding="utf-8"))
+    if not times["words"] == cued["words"] == fingerprint():
+        raise shot.FilmError("the stored times or cues are of other words: run narration.py time again and set the cues")
+    out = []
+    for row, marks in zip(times["shots"], cued["shots"], strict=True):
+        cuts = {r: [0.0, *(one[r] for one in marks["cues"].values()), row["readings"][r]] for r in READINGS}
+        if row["title"] != marks["title"] or any(np.diff(c).min() <= 0 for c in cuts.values()):
+            raise shot.FilmError(f"the cues of {marks['title']!r} are not in the order of its words")
+        at = [BEFORE]
+        for k in range(len(marks["cues"]) + 1):
+            at.append(at[-1] + max(cuts[r][k + 1] - cuts[r][k] for r in READINGS))
+        frames = int(-(-(at[-1] + AFTER) * shot.RATE // 1))
+        out.append({"title": row["title"], "frames": frames, "events": dict(zip(marks["cues"], at[1:])), "end": at[-1],
+                    "starts": at[:-1], "rooms": np.diff(at).tolist(), "cuts": cuts})
+    return out
 
 
 def breathe(sound: np.ndarray, rate: int, spare: float) -> np.ndarray:
@@ -105,18 +121,17 @@ def breathe(sound: np.ndarray, rate: int, spare: float) -> np.ndarray:
 
 
 def track(folder: Path, reading: str, out: Path) -> None:
-    """Lay one reading's spoken shots end to end at the film's timing. Stops if the times are not those of these words."""
+    """Lay one reading's spoken shots end to end at the film's timing, each part at its event."""
     import soundfile
-    times = json.loads(TIMES.read_text())
-    if times["words"] != fingerprint():
-        raise shot.FilmError("the stored times are of other words: run narration.py time again")
     parts = []
-    for k, row in enumerate(times["shots"], 1):
+    for k, row in enumerate(timeline(), 1):
         sound, rate = soundfile.read(folder / f"{k:02d}-{reading}.wav")
-        whole = np.zeros(row["frames"] * rate // shot.RATE)
-        sound = breathe(sound, rate, row["seconds"] - BEFORE - AFTER - len(sound) / rate)
-        start = int(BEFORE * rate)
-        whole[start:start + len(sound)] = sound[:len(whole) - start]
+        whole, cuts = np.zeros(row["frames"] * rate // shot.RATE), row["cuts"][reading]
+        for start, room, a, b in zip(row["starts"], row["rooms"], cuts, cuts[1:]):
+            piece = sound[int(a * rate):int(b * rate)]
+            piece = breathe(piece, rate, room - len(piece) / rate)
+            here = int(start * rate)
+            whole[here:here + len(piece)] = piece[:len(whole) - here]
         parts.append(whole)
     whole = np.concatenate(parts)
     soundfile.write(out, 0.7 * whole / np.abs(whole).max(), rate)
