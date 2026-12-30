@@ -216,9 +216,11 @@ def over(one: shots.Shot, frame: int, im: Image.Image) -> None:
 
 
 def light(one: shots.Shot, frame: int) -> float:
-    """How bright the picture is: a shot comes out of the dark and goes back into it."""
+    """How bright the picture is: a shot comes out of the dark and goes back into it, and so it does where its camera changes."""
     first, last = OPEN if one.number == 1 else FADE, CLOSE if one.number == len(shots.SHOTS) else FADE
-    return shots.ease(frame, 0, first) * (1 - shots.ease(frame, one.frames - last, one.frames))
+    cut = one.extra.get("cut")
+    change = 1.0 if cut is None else max(1 - shots.ease(frame, cut - FADE - 1, cut - 1), shots.ease(frame, cut, cut + FADE))
+    return shots.ease(frame, 0, first) * (1 - shots.ease(frame, one.frames - last, one.frames)) * change
 
 
 def picture(one: shots.Shot, frame: int, folder: Path) -> Image.Image:

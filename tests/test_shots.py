@@ -128,6 +128,14 @@ def test_every_strip_fits_and_says_what_the_picture_is(number):
         assert letter.tag(shots.narration.shots()[number - 1]["label"], one, f) in ("Schematic.", "Computed.")
 
 
+@pytest.mark.parametrize("number", (7, 9))
+def test_the_camera_changes_in_the_dark(number):
+    """The last picture before a change of camera and the first after it are black, and the light is whole again soon."""
+    one = shots.shot(number)
+    cut = one.extra["cut"]
+    assert letter.light(one, cut - 1) == letter.light(one, cut) == 0 and letter.light(one, cut - 12) == letter.light(one, cut + 12) == 1
+
+
 def test_the_lettering_guards_fail_when_they_should(tmp_path):
     """Words and equations too long for their room, bad LaTeX and missing frames are refused."""
     with pytest.raises(shots.FilmError, match="do not fit"):
