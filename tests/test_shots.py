@@ -95,6 +95,12 @@ def test_the_band_closes_once_after_the_top_while_the_words_say_so():
     assert one.events["gone"] < closed < one.events["order"]
 
 
+def test_the_flat_ring_mirrors_no_light():
+    """The camera looks down at the ring without a turn from between the angles at which it mirrors a light."""
+    one = shots.shot(9)
+    assert all(46 <= one.look(f).elevation <= 56 for f in range(one.extra["cut"], one.frames + 1))
+
+
 def test_the_knot_touches_itself_and_no_more():
     """The outline that is pressed flat stops where two strands touch."""
     assert shots.shot(5).extra["touch"] == pytest.approx(2 * 0.075, abs=1e-3)

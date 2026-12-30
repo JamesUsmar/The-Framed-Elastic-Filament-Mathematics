@@ -528,8 +528,10 @@ def limits(data: dict, t: dict, last: int) -> dict:
     parts += rest
 
     def aim(f: float) -> tuple:
-        """The bundles from the front, then the ring from above; the camera changes between them in the dark."""
-        return ((0, 0, 0), -12 + 24 * f / comes, 16) if f < comes - 1 else ((0, 0, 0), 18 + 10 * (f - comes) / (last - comes), 40 - 12 * (f - comes) / (last - comes))
+        """The bundles from the front, then the ring from above; the camera changes between them in the dark.
+
+        It looks down at 50 to 54 degrees: lower than 44 the flat band mirrors the light behind it, and higher than 56 the one above."""
+        return ((0, 0, 0), -12 + 24 * f / comes, 16) if f < comes - 1 else ((0, 0, 0), 18 + 10 * (f - comes) / (last - comes), 50 + 4 * (f - comes) / (last - comes))
     return dict(parts=parts, look=fitted(parts, last, aim, cut=comes - 1), extra={"cut": comes - 1})
 
 

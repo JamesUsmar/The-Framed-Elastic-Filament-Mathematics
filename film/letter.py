@@ -167,8 +167,8 @@ def strip(one: shots.Shot, frame: int, reading: str) -> Image.Image:
             for x, name, value in ((670, "E-E_0", f"{now['energy']:.2f}"), (830, "\\min|\\psi|", f"{now['least']:.2f}"), (1010, "\\mathrm{Lk}", turns)):
                 s.symbol(x, name, value)
         elif bounds < 0.5:
-            s.value(680, "Energy", f"{now['energy']:.2f}")
-            s.value(860, "Turns", turns)
+            s.value(680, "Energy above no turn", f"{now['energy']:.2f}", end=960)
+            s.value(980, "Turns", turns)
         elif not academic:
             known = shots.website.numbers()
             s.value(680, "Smallest possible climb", f"between {known['lower']} and {known['upper']}", end=1120)

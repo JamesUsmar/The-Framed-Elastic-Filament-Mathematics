@@ -5,7 +5,7 @@
 ### Added (film, 30 December 2026): the other nine shots
 
 - At the author's choice of 30 December 2026 (“Yes, build the other nine shots”), which also settles both readings and the look of the closing shot, `film/shots.py` gives the ten shots their shapes, their cameras and the numbers they show, from the shapes of the site and the paper's results. `film/cues.json` says where in each reading the words begin that go with an event of the picture, so that one picture serves both; each shot lasts as long as its longer reading needs, and the film 4 min 25 s. `film/render.py` builds the shots in Blender (`film/scenes/`) and renders them, in a rough quality or the final one; `film/letter.py` letters them, with the equations in the academic film, and joins them with each reading.
-- Guards stop a shot whose parts leave the picture or run under its words, a camera in Blender that does not stand where the lettering expects it, and frames of different scenes or qualities in one folder. The film is not rendered yet: a rough cut comes first, and the final render waits for the author. The paper is unchanged.
+- Guards stop a shot whose parts leave the picture or run under its words, a camera in Blender that does not stand where the lettering expects it, and frames of different scenes or qualities in one folder. A rough cut was rendered on the author's PC and sent to him; at his choice (“Yes, with two small fixes first”) the flat ring of the ninth shot is seen from higher, where it mirrors no light, and the plain film calls the eighth shot's number “Energy above no turn”, since it counts from the ring with no turn. The paper is unchanged.
 
 ### Changed (film, 30 December 2026): the narrator, both readings in full, and the closing shot
 
