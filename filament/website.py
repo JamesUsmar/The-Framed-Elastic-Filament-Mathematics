@@ -32,7 +32,6 @@ import shutil
 from pathlib import Path
 
 import numpy as np
-from latex2mathml.converter import convert
 
 from . import barrier, circle, framed_polygon, models, params
 from .circle import Coefficients
@@ -162,6 +161,7 @@ def window(c: Coefficients) -> list[dict]:
 
 def maths(text: str) -> str:
     """Turn the page's LaTeX into MathML. Stops on an equation that is not read whole."""
+    from latex2mathml.converter import convert          # here, so that the film's script does not need the package
     def one(m: re.Match) -> str:
         """One equation."""
         made = convert(html.unescape(m.group(1) or m.group(2)), display="block" if m.group(1) else "inline")
