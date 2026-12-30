@@ -127,16 +127,18 @@ def tube_faces(n: int) -> list[tuple[int, ...]]:
 
 
 def view(frame: float) -> dict:
-    """The camera at a frame: it comes nearer, with the whole band in the picture, waits while the band closes, and draws back."""
+    """The camera at a frame, high and in front of the place where the band closes, so that the band there is seen from
+    its broad side and its width can be read: it comes nearer, with the whole band in the picture, waits while the band closes, and draws back.
+    """
     near = float(PchipInterpolator([0, TOP - 10, CLOSED - 12, CLOSED + 14, LAST], [0.0, 0.36, 1.0, 1.0, 0.12])(frame))
-    turn = float(PchipInterpolator([0, LAST], [52.0, 78.0])(frame))
-    return dict(azimuth=turn, elevation=30.0 - 5.0 * near, distance=10.0 - 2.8 * near, near=near)
+    turn = float(PchipInterpolator([0, LAST], [80.0, 100.0])(frame))
+    return dict(azimuth=turn, elevation=42.0, distance=10.1 - 1.4 * near, near=near)
 
 
 def aim(look: dict, radius: float) -> tuple[np.ndarray, np.ndarray]:
     """The point the camera looks at, a little towards the place where the band closes, and the direction back to it."""
     az, el = math.radians(look["azimuth"]), math.radians(look["elevation"])
-    return (np.array([(0.10 + 0.20 * look["near"]) * radius, 0.0, 0.0]),
+    return (np.array([0.15 * radius, 0.0, 0.0]),
             np.array([math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)]))
 
 
@@ -159,6 +161,15 @@ def require_in_frame(states: list[dict]) -> None:
             raise FilmError(f"the band leaves the picture at frame {one['frame']}")
 
 
+def require_width_seen(states: list[dict]) -> None:
+    """Stop unless the arrow that vanishes is seen from the side all through, so that its shrinking is not foreshortened away."""
+    for one in states:
+        length = float(np.linalg.norm(one["arrows"][0]))
+        _, back = aim(view(one["frame"]), one["radius"])
+        if length > 1e-9 and abs(float(one["arrows"][0] @ back)) / length > 0.8:
+            raise FilmError(f"the arrow that vanishes points at the camera at frame {one['frame']}")
+
+
 def thickness(size: float) -> float:
     """How thick the white arrow and its collar are for an arrow of a length: full size, then in proportion, down to nothing."""
     return min(1.0, size / FULL)
@@ -173,6 +184,7 @@ def scene():
     data = shapes()
     states = data["states"]
     require_in_frame(states)
+    require_width_seen(states)
     os.environ["FILAMENT_RENDER"] = "final"
     stage = studio.Stage(__file__, extent=1.6, light=1.7, world=0.0, exposure=0.6)
     s = stage.scene

@@ -102,6 +102,14 @@ def test_the_band_stays_in_the_picture_above_the_lettering(data, monkeypatch):
         shot.require_in_frame(data["states"])
 
 
+def test_the_vanishing_arrow_is_seen_from_its_side(data, monkeypatch):
+    """The arrow that vanishes is never foreshortened away, and a camera low in front of it is refused."""
+    shot.require_width_seen(data["states"])
+    monkeypatch.setattr(shot, "view", lambda frame: dict(azimuth=90.0, elevation=5.0, distance=9.0, near=0.0))
+    with pytest.raises(shot.FilmError, match="points at the camera"):
+        shot.require_width_seen(data["states"])
+
+
 def test_the_white_arrow_shrinks_to_nothing_with_its_foot():
     """The arrow and its collar lose their thickness in step with the arrow's length, and have none when it is zero."""
     sizes = np.linspace(0, 1, 50)
