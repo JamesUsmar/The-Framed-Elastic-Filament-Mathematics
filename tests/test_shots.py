@@ -122,6 +122,22 @@ def test_the_lettering_guards_fail_when_they_should(tmp_path):
         letter.picture(shots.shot(1), 1, tmp_path)
 
 
+def test_frames_travel_as_clips_and_come_back_under_their_numbers(tmp_path, monkeypatch):
+    """Packed frames come back with their numbers and nearly their colours; a missing frame stops the packing."""
+    from PIL import Image
+    monkeypatch.setattr(letter, "due", lambda folder: {1: [1, 3, 5]})
+    (tmp_path / "in" / "shot01").mkdir(parents=True)
+    (tmp_path / "in" / "made_from.json").write_text("{}")
+    for f in (1, 3):
+        Image.new("RGB", (64, 36), (40 * f, 40 * f, 40 * f)).save(tmp_path / "in" / "shot01" / f"{f:04d}.png")
+    with pytest.raises(shots.FilmError, match="lacks 1 frames"):
+        letter.pack(tmp_path / "in", tmp_path / "clips")
+    Image.new("RGB", (64, 36), (200, 200, 200)).save(tmp_path / "in" / "shot01" / "0005.png")
+    letter.pack(tmp_path / "in", tmp_path / "clips")
+    letter.unpack(tmp_path / "clips", tmp_path / "out")
+    assert [np.asarray(Image.open(p)).mean() for p in sorted((tmp_path / "out" / "shot01").glob("*.png"))] == pytest.approx([40, 120, 200], abs=3)
+
+
 def test_frames_of_other_scenes_are_not_mixed(tmp_path):
     """A folder of frames made from other files, or at another quality, is refused before anything is rendered."""
     (tmp_path / "made_from.json").write_text(json.dumps({"quality": "rough", "files": {}}))

@@ -8,16 +8,19 @@ What it reads: frames from ``film/render.py``, the numbers of ``film/shots.py``,
 ``film/narration.json``, and the spoken shots that ``film/narration.py time`` made.
 What it writes, and how it is run (it needs ffmpeg, LaTeX and Nimbus Sans, and renders nothing in Blender):
 
+* ``python film/letter.py pack FRAMES OUT`` joins the frames of every shot into silent clips, ``OUT/shotNN.mp4``, so that they can
+  travel, and ``python film/letter.py unpack OUT FRAMES`` takes them apart again.
 * ``python film/letter.py shot FRAMES OUT NUMBER ...`` letters shots into ``OUT/NN-READING.mp4``, without sound. Several may
   run side by side.
 * ``python film/letter.py join OUT SPOKEN`` joins them with each reading into ``OUT/film-academic.mp4`` and ``OUT/film-plain.mp4``.
 
-Guards: a frame that is missing at the start of a shot; an equation LaTeX cannot set or that does not fit its room; words
+Guards: a clip packed or unpacked with a frame missing; a frame that is missing at the start of a shot; an equation LaTeX cannot set or that does not fit its room; words
 that do not fit theirs; and a joined film whose length is not that of its soundtrack.
 """
 from __future__ import annotations
 
 import functools
+import json
 import subprocess
 import sys
 import tempfile
@@ -231,6 +234,55 @@ def picture(one: shots.Shot, frame: int, folder: Path) -> Image.Image:
     return im if share >= 1 else im.point(lambda v: int(v * share))
 
 
+def encoder() -> str:
+    """The ffmpeg of the Python environment, or else the machine's."""
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        return "ffmpeg"
+
+
+def due(folder: Path) -> dict[int, list[int]]:
+    """The frames each shot has in a folder rendered by ``film/render.py``, by the quality its record names."""
+    import render
+    step = render.QUALITY[json.loads((folder / "made_from.json").read_text())["quality"]]["step"]
+    return {k: list(range(1, row["frames"] + 1, step)) for k, row in enumerate(narration.timeline(), 1)}
+
+
+def pack(folder: Path, out: Path) -> None:
+    """Every shot's frames as a silent clip of high quality, one picture after another, beside the record of what made them."""
+    asked = due(folder)
+    for k, rows in asked.items():
+        lost = [f for f in rows if not (folder / f"shot{k:02d}" / f"{f:04d}.png").exists()]
+        if lost:
+            raise FilmError(f"shot {k} lacks {len(lost)} frames, the first of them {lost[0]}")
+    out.mkdir(parents=True, exist_ok=True)
+    for k, rows in asked.items():
+        with tempfile.TemporaryDirectory() as made:
+            listed = Path(made, "rows.txt")
+            listed.write_text("".join(f"file '{(folder / f'shot{k:02d}' / f'{f:04d}.png').resolve().as_posix()}'\nduration {1 / RATE}\n" for f in rows))
+            subprocess.run([encoder(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(listed), "-frames:v", str(len(rows)), "-fps_mode",
+                            "passthrough", "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", str(out / f"shot{k:02d}.mp4")], check=True)
+    (out / "made_from.json").write_bytes((folder / "made_from.json").read_bytes())
+
+
+def unpack(clips: Path, folder: Path) -> None:
+    """The frames of packed clips, each under its own number."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "made_from.json").write_bytes((clips / "made_from.json").read_bytes())
+    for k, rows in due(folder).items():
+        with tempfile.TemporaryDirectory(dir=folder) as made:
+            subprocess.run([encoder(), "-loglevel", "error", "-i", str(clips / f"shot{k:02d}.mp4"), "-fps_mode", "passthrough", str(Path(made, "%05d.png"))], check=True)
+            found = sorted(Path(made).glob("*.png"))
+            if len(found) != len(rows):
+                raise FilmError(f"the clip of shot {k} holds {len(found)} frames in place of {len(rows)}")
+            place = folder / f"shot{k:02d}"
+            place.mkdir(exist_ok=True)
+            for frame, picture_ in zip(rows, found):
+                picture_.replace(place / f"{frame:04d}.png")
+
+
 def shot(folder: Path, out: Path, number: int) -> None:
     """One shot lettered for each reading, without sound."""
     one = shots.shot(number)
@@ -269,6 +321,8 @@ if __name__ == "__main__":
     if len(sys.argv) >= 5 and sys.argv[1] == "shot":
         for given in sys.argv[4:]:
             shot(Path(sys.argv[2]), Path(sys.argv[3]), int(given))
+    elif len(sys.argv) == 4 and sys.argv[1] in ("pack", "unpack"):
+        {"pack": pack, "unpack": unpack}[sys.argv[1]](Path(sys.argv[2]), Path(sys.argv[3]))
     elif len(sys.argv) == 4 and sys.argv[1] == "join":
         join(Path(sys.argv[2]), Path(sys.argv[3]))
     else:
