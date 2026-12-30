@@ -25,6 +25,7 @@ page types a decimal number instead of a token.
 from __future__ import annotations
 
 import csv
+import hashlib
 import html
 import json
 import re
@@ -46,7 +47,8 @@ STILLS = ["fig01_framed_filament.jpg", "fig03_five_costs.jpg", "fig04_linking_nu
           "fig13_phase_slip_states.jpg", "fig18_twisted_cages.jpg"]                           # shown where there is no 3D
 DESCENT = ROOT / "explorations" / "2026-12-29-route-to-eight" / "route.json"
 SOFTEST, STIFFEST = 3.86, 12.0          # the range of the slider of lambda, from just above where the ring with two turns exists
-MEDIA = ["closing-academic.mp4", "closing-plain.mp4", "closing-poster.jpg"]
+MEDIA = ["film-academic.mp4", "film-plain.mp4", "film-poster.jpg"]
+FILMS = SITE / "media" / "films.json"    # the hashes of the two films, which are too large for the repository
 MATHS = re.compile(r"\\\[(.+?)\\\]|\\\((.+?)\\\)", re.S)          # displayed and inline mathematics, written in LaTeX
 CITED = re.compile(r"\[\[(\w+)\|([^\]]+)\]\]")          # a cited work: its key in registers/references.csv, and its words
 TOKEN = re.compile(r"\{\{(\w+)\}\}")
@@ -251,10 +253,31 @@ def shapes() -> dict:
             "window": window(c), "edges": _results("static_barrier.json")["window"], **stored()}
 
 
+def spoken(page: str, known: dict[str, str]) -> str:
+    """Put the narrator's words in the page, from the film's own narration, under each reading."""
+    shots = json.loads((ROOT / "film" / "narration.json").read_text(encoding="utf-8"))["shots"]
+    for reading in ("plain", "academic"):
+        mark = f"<!-- words: {reading} -->"
+        if page.count(mark) != 1:
+            raise GuardError(f"the page has no one place for the {reading} words of the film")
+        page = page.replace(mark, "\n    ".join(f'<p class="{reading}">{html.escape(place(one[reading], known), quote=False)}</p>' for one in shots))
+    return page
+
+
+def films() -> bool:
+    """Whether both films and their picture are there. Stops if one is not the film that was recorded."""
+    if not all((SITE / "media" / name).exists() for name in MEDIA):
+        return False
+    for name, wanted in json.loads(FILMS.read_text())["sha256"].items():
+        if hashlib.sha256((SITE / "media" / name).read_bytes()).hexdigest() != wanted:
+            raise GuardError(f"{name} is not the film recorded in {FILMS.name}")
+    return True
+
+
 def build(out: Path = OUT) -> Path:
     """Compute the shapes, place the numbers and write the site. Returns its folder."""
     data = shapes()
-    page = maths(cite(place((SITE / "index.html").read_text(encoding="utf-8"), numbers())))
+    page = maths(cite(spoken(place((SITE / "index.html").read_text(encoding="utf-8"), numbers()), numbers())))
     out.mkdir(parents=True, exist_ok=True)
     for name in FILES:
         (out / name).parent.mkdir(parents=True, exist_ok=True)
@@ -262,10 +285,9 @@ def build(out: Path = OUT) -> Path:
     (out / "media").mkdir(exist_ok=True)
     for name in STILLS:
         shutil.copyfile(ROOT / "figures" / name, out / "media" / name)
-    if all((SITE / "media" / name).exists() for name in MEDIA):
-        page = page.replace('<section id="film" class="solid" hidden>', '<section id="film" class="solid">')
-    for name in MEDIA:
-        if (SITE / "media" / name).exists():
+    if films():
+        page = page.replace('<section id="film" class="solid" hidden', '<section id="film" class="solid"').replace('<li id="to-film" hidden>', "<li>")
+        for name in MEDIA:
             shutil.copyfile(SITE / "media" / name, out / "media" / name)
     (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (out / "data.json").write_text(json.dumps(data, separators=(",", ":"), allow_nan=False), newline="\n")

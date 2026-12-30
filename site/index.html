@@ -23,6 +23,7 @@
     <li><a href="#buckle">When it gives way</a></li>
     <li><a href="#losing">Losing the turn</a></li>
     <li><a href="#strands">What this does not say</a></li>
+    <li id="to-film" hidden><a href="#film">Watch the film</a></li>
     <li><a href="#explore">Turn it round yourself</a></li>
   </ol></nav></details>
   <fieldset class="voice"><legend class="hidden">Words and narration</legend>
@@ -244,15 +245,6 @@
   </div>
 </section>
 
-<section id="film" class="solid" hidden><div class="wide">
-  <h2>Ten seconds of the film</h2>
-  <p class="plain">A test shot, made in Blender. The narrator's voice is made by a computer.</p>
-  <p class="academic">A test shot, rendered in Blender. The narrator's voice is synthetic.</p>
-  <video id="film-player" controls preload="none" playsinline poster="media/closing-poster.jpg" src="media/closing-plain.mp4" data-plain="media/closing-plain.mp4" data-academic="media/closing-academic.mp4"></video>
-  <p class="words plain">“The score passes its top. Just after that, the band closes to a point, and the turn is gone.”</p>
-  <p class="words academic">“The energy passes its greatest value. Just beyond, the field reaches zero, and the turn is gone.”</p>
-</div></section>
-
 <section id="strands" data-scene="strands" aria-labelledby="h-strands">
   <img class="fallback" src="media/fig18_twisted_cages.jpg" alt="Bundles of two, three and four strands, each twisted by one step as a rigid whole." loading="lazy">
   <div class="cards">
@@ -287,6 +279,16 @@
     <p class="plain">Twisting does not prefer three strands. In the one way of putting loops together that the paper tried, the score per loop never favours three loops over one. And nothing fixes how big an electric charge should be.</p>
     <p class="academic">When \(F_C\) is extended to several strands by its own terms, the interaction between strands is positive, so three are never favoured over one. The model contains no gauge field and no unit of charge.</p>
     <div class="maths academic"><div class="eq">\[\frac{F_C[X_1\cup\dots\cup X_N]}{N}\ge F_C[X_*^{(0)}]\]</div><p>This is for one extension of the functional. Another might behave differently, and that question is open.</p></div></details>
+</div></section>
+
+<section id="film" class="solid" hidden aria-labelledby="h-film"><div class="wide">
+  <h2 id="h-film">Watch the film</h2>
+  <p class="plain">The whole story again, in about four and a half minutes. It shows shapes in an order, not something moving in time. The narrator's voice is made by a computer.</p>
+  <p class="academic">The argument of the paper in about four and a half minutes, with its equations. The film is a route through shapes, not a motion in time. The narrator's voice is synthetic.</p>
+  <video id="film-player" controls preload="none" playsinline poster="media/film-poster.jpg" src="media/film-plain.mp4" data-plain="media/film-plain.mp4" data-academic="media/film-academic.mp4"></video>
+  <details><summary>Read the narrator's words</summary>
+    <!-- words: plain -->
+    <!-- words: academic --></details>
 </div></section>
 
 <section id="explore" data-scene="explore" aria-labelledby="h-explore">

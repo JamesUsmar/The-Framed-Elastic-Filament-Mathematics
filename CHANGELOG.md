@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed (site, 30 December 2026): the film at the end of the story
+
+- At the author's choice of 30 December 2026 (“Yes, add both films”), the page ends its story with the whole film in place of the ten-second clip: the reading that is chosen picks the film, and the narrator's words can be read under it, taken from `film/narration.json`. The two films are too large for the repository. `site/media/films.json` holds their hashes; the build shows the film only when both are in `site/media/`, and stops if one is another film. The site is not published, and the paper is unchanged.
+
 ### Added (film, 30 December 2026): the other nine shots
 
 - At the author's choice of 30 December 2026 (“Yes, build the other nine shots”), which also settles both readings and the look of the closing shot, `film/shots.py` gives the ten shots their shapes, their cameras and the numbers they show, from the shapes of the site and the paper's results. `film/cues.json` says where in each reading the words begin that go with an event of the picture, so that one picture serves both; each shot lasts as long as its longer reading needs, and the film 4 min 25 s. `film/render.py` builds the shots in Blender (`film/scenes/`) and renders them, in a rough quality or the final one; `film/letter.py` letters them, with the equations in the academic film, and joins them with each reading.

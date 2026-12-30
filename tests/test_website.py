@@ -99,7 +99,27 @@ def test_the_page_keeps_its_boundary():
 def test_the_film_shows_only_when_it_is_there(built):
     """The film's part of the page is hidden unless all its files are there."""
     there = all((ROOT / "site" / "media" / name).exists() for name in website.MEDIA)
-    assert ('<section id="film" class="solid" hidden>' in (built / "index.html").read_text(encoding="utf-8")) is not there
+    assert ('<section id="film" class="solid" hidden' in (built / "index.html").read_text(encoding="utf-8")) is not there
+
+
+def test_another_film_is_refused(tmp_path, monkeypatch):
+    """A film that is not the recorded one stops the build, and one that is missing leaves the page without a film."""
+    monkeypatch.setattr(website, "SITE", tmp_path)
+    (tmp_path / "media").mkdir()
+    assert website.films() is False
+    for name in website.MEDIA:
+        (tmp_path / "media" / name).write_bytes(b"another film")
+    with pytest.raises(GuardError, match="is not the film recorded"):
+        website.films()
+
+
+def test_the_words_of_the_film_can_be_read(built):
+    """Every shot's words are on the page in both readings, with the paper's numbers, and a page with no place for them is refused."""
+    page = (built / "index.html").read_text(encoding="utf-8")
+    part = page[page.index('id="film"'):page.index('id="explore"')]
+    assert part.count('<p class="plain">') == part.count('<p class="academic">') == 11 and "{{" not in part
+    with pytest.raises(GuardError, match="no one place"):
+        website.spoken("", website.numbers())
 
 
 def test_every_equation_of_the_page_is_read(built):
