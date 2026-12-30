@@ -360,7 +360,8 @@ def knotted(data: dict, t: dict, last: int) -> dict:
     knot = np.asarray(next(one for one in data["knots"] if one["name"] == "trefoil")["points"], dtype=float)
     knot, thick = knot - (knot.max(0) + knot.min(0)) / 2, 0.075
     _, across, _ = geometry.transport_frames(knot)
-    n, main = len(knot), tube(knot, across, thick)
+    n, main, wide = len(knot), tube(knot, across, thick), 1.06 * thick        # an outline begins just outside the knot, never in its surface
+    cover = tube(knot, across, wide)
 
     def least(flat: float) -> float:
         """The least distance between strands of the knot pressed flat by a factor, leaving out near neighbours along it."""
@@ -369,20 +370,24 @@ def knotted(data: dict, t: dict, last: int) -> dict:
         near = np.abs((np.arange(n)[:, None] - np.arange(n)[None] + n // 2) % n - n // 2) < n // 10
         return float(gap[~near].min())
     low, high = 0.0, 1.0                                                     # pressed until two strands just touch
-    if not least(low) < 2 * thick < least(high):
+    if not least(low) < 2 * wide < least(high):
         raise FilmError("the knot cannot be pressed until it touches itself")
     while high - low > 1e-4:
-        low, high = ((low + high) / 2, high) if least((low + high) / 2) < 2 * thick else (low, (low + high) / 2)
+        low, high = ((low + high) / 2, high) if least((low + high) / 2) < 2 * wide else (low, (low + high) / 2)
     begins = [t["grows"], t["grows"] + 54, t["grows"] + 104]
-    ways = [lambda x: main * (1 + 0.62 * x), lambda x: main * (1 - 0.72 * x),
-            lambda x: tube(knot * [1, 1 + (high - 1) * x, 1], across, thick)]
+    ways = [lambda x: cover * (1 + 0.62 * x), lambda x: cover * (1 - 0.72 * x),
+            lambda x: tube(knot * [1, 1 + (high - 1) * x, 1], across, wide)]
     parts = [Part("Knot", tube_faces(n), BLUE, {0: main})]
-    for name, begin, way in zip(("growing", "shrinking", "touching"), begins, ways):
-        end = begin + 58
+    for name, begin, way in zip(("growing", "shrinking"), begins, ways):
+        end = begin + 58                                                     # it is seen only once it has left the knot's own surface
         parts.append(Part(f"Outline {name}", tube_faces(n), GHOST, {f: way(ease(f, begin, end - 14)) for f in every(begin, end)},
-                          alpha=pulse((begin - 1, 0), (begin + 12, 0.42), (end - 16, 0.42), (end, 0))))
-    solid = pulse((0, 1), (begins[1] - 6, 1), (begins[1] + 8, 0.3), (begins[2] + 52, 0.3), (begins[2] + 72, 1), (last, 1))
-    parts[0].alpha = solid                                                   # the knot steps back while an outline is inside it
+                          alpha=pulse((begin - 1, 0), (begin + 16, 0), (begin + 28, 0.42), (end - 16, 0.42), (end, 0))))
+    begin = begins[2]                                                        # the last takes the knot's place, is pressed, and is let go
+    press = lambda f: ease(f, begin + 12, begin + 42) * (1 - ease(f, begin + 56, begin + 82))             # noqa: E731
+    parts.append(Part("Outline touching", tube_faces(n), GHOST, {f: ways[2](press(f)) for f in every(begin, begin + 98)},
+                      alpha=pulse((begin - 1, 0), (begin + 12, 0.9), (begin + 82, 0.9), (begin + 98, 0))))
+    solid = pulse((0, 1), (begins[1] - 6, 1), (begins[1] + 8, 0.3), (begin, 0.3), (begin + 12, 0), (begin + 82, 0), (begin + 98, 1), (last, 1))
+    parts[0].alpha = solid                                                   # the knot steps back while an outline is inside it, and is away while one is pressed
 
     def aim(f: float) -> tuple:
         """The camera steps back while the outline that grows is there, and comes near again."""

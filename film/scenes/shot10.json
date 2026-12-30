@@ -13,7 +13,7 @@
  ],
  "rate": 24,
  "made_from": {
-  "film/shots.py": "a6cf1ffa237246ad377c9b1d0187912f543a3b45578816ee0f535d43628aae2c",
+  "film/shots.py": "c78f3d6f914d19393c46163ece99285334dce405bac9b8734b62e5b9fcba1882",
   "film/render.py": "79372f678e0ea812242fdfdad92286ed740c8cacbc28aab0ea03c7987dfceb05",
   "film/shot08_closing.py": "1b04bddee8c45f7628ebd0e26253a9e25f3e55a8995cffc1d1ed3ef06ea7d640",
   "film/narration.json": "233e3808d2b9d8b6c0b16c3c162e2f6cf3326f1a39fe473ff73cbf41ccd28794",

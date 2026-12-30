@@ -103,7 +103,19 @@ def test_the_flat_ring_mirrors_no_light():
 
 def test_the_knot_touches_itself_and_no_more():
     """The outline that is pressed flat stops where two strands touch."""
-    assert shots.shot(5).extra["touch"] == pytest.approx(2 * 0.075, abs=1e-3)
+    assert shots.shot(5).extra["touch"] == pytest.approx(2 * 1.06 * 0.075, abs=1e-3)
+
+
+def test_no_outline_lies_in_the_surface_of_the_knot():
+    """Two surfaces in one place show through each other in patches: an outline is seen beside the knot, round it, or without it."""
+    one = shots.shot(5)
+    knot, *outlines = one.parts
+    rings = lambda part, f: shots.corners(part, f).reshape(-1, shots.SIDES, 3)      # noqa: E731
+    for part in outlines:
+        for f in range(min(part.keys), max(part.keys)):
+            if min(shots.opacity(part, f), shots.opacity(knot, f)) > 0.05:
+                moved = np.linalg.norm(rings(part, f).mean(1) - rings(knot, f).mean(1), axis=1)
+                assert moved.max() < 0.05 * 0.075 or np.median(moved) > 0.15, (part.name, f)      # inside the outline, or clear of it
 
 
 @pytest.mark.parametrize("number", NUMBERS)
@@ -140,6 +152,8 @@ def test_frames_travel_as_clips_and_come_back_under_their_numbers(tmp_path, monk
         letter.pack(tmp_path / "in", tmp_path / "clips")
     Image.new("RGB", (64, 36), (200, 200, 200)).save(tmp_path / "in" / "shot01" / "0005.png")
     letter.pack(tmp_path / "in", tmp_path / "clips")
+    with pytest.raises(shots.FilmError, match="holds no clip"):
+        letter.unpack(tmp_path / "in", tmp_path / "none")
     letter.unpack(tmp_path / "clips", tmp_path / "out")
     assert [np.asarray(Image.open(p)).mean() for p in sorted((tmp_path / "out" / "shot01").glob("*.png"))] == pytest.approx([40, 120, 200], abs=3)
 

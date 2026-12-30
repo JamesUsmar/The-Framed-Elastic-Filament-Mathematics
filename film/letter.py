@@ -8,7 +8,7 @@ What it reads: frames from ``film/render.py``, the numbers of ``film/shots.py``,
 ``film/narration.json``, and the spoken shots that ``film/narration.py time`` made.
 What it writes, and how it is run (it needs ffmpeg, LaTeX and Nimbus Sans, and renders nothing in Blender):
 
-* ``python film/letter.py pack FRAMES OUT`` joins the frames of every shot into silent clips, ``OUT/shotNN.mp4``, so that they can
+* ``python film/letter.py pack FRAMES OUT [NUMBER ...]`` joins the frames of every shot, or of those named, into silent clips, ``OUT/shotNN.mp4``, so that they can
   travel, and ``python film/letter.py unpack OUT FRAMES`` takes them apart again.
 * ``python film/letter.py shot FRAMES OUT NUMBER ...`` letters shots into ``OUT/NN-READING.mp4``, without sound. Several may
   run side by side.
@@ -250,9 +250,9 @@ def due(folder: Path) -> dict[int, list[int]]:
     return {k: list(range(1, row["frames"] + 1, step)) for k, row in enumerate(narration.timeline(), 1)}
 
 
-def pack(folder: Path, out: Path) -> None:
+def pack(folder: Path, out: Path, numbers: list[int] | None = None) -> None:
     """Every shot's frames as a silent clip of high quality, one picture after another, beside the record of what made them."""
-    asked = due(folder)
+    asked = {k: rows for k, rows in due(folder).items() if not numbers or k in numbers}
     for k, rows in asked.items():
         lost = [f for f in rows if not (folder / f"shot{k:02d}" / f"{f:04d}.png").exists()]
         if lost:
@@ -268,10 +268,13 @@ def pack(folder: Path, out: Path) -> None:
 
 
 def unpack(clips: Path, folder: Path) -> None:
-    """The frames of packed clips, each under its own number."""
+    """The frames of the clips that are there, each under its own number."""
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "made_from.json").write_bytes((clips / "made_from.json").read_bytes())
-    for k, rows in due(folder).items():
+    there = {k: rows for k, rows in due(folder).items() if (clips / f"shot{k:02d}.mp4").exists()}
+    if not there:
+        raise FilmError(f"{clips.name} holds no clip")
+    for k, rows in there.items():
         with tempfile.TemporaryDirectory(dir=folder) as made:
             subprocess.run([encoder(), "-loglevel", "error", "-i", str(clips / f"shot{k:02d}.mp4"), "-fps_mode", "passthrough", str(Path(made, "%05d.png"))], check=True)
             found = sorted(Path(made).glob("*.png"))
@@ -321,8 +324,10 @@ if __name__ == "__main__":
     if len(sys.argv) >= 5 and sys.argv[1] == "shot":
         for given in sys.argv[4:]:
             shot(Path(sys.argv[2]), Path(sys.argv[3]), int(given))
-    elif len(sys.argv) == 4 and sys.argv[1] in ("pack", "unpack"):
-        {"pack": pack, "unpack": unpack}[sys.argv[1]](Path(sys.argv[2]), Path(sys.argv[3]))
+    elif len(sys.argv) >= 4 and sys.argv[1] == "pack":
+        pack(Path(sys.argv[2]), Path(sys.argv[3]), [int(k) for k in sys.argv[4:]])
+    elif len(sys.argv) == 4 and sys.argv[1] == "unpack":
+        unpack(Path(sys.argv[2]), Path(sys.argv[3]))
     elif len(sys.argv) == 4 and sys.argv[1] == "join":
         join(Path(sys.argv[2]), Path(sys.argv[3]))
     else:
