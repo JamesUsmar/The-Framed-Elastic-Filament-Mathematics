@@ -3,5 +3,5 @@ __pycache__/
 .pytest_cache/
 build/
 *.blend1
-# the two films, too large for the repository; site/media/films.json holds their hashes
+# the two films, kept out of main for their size: gh-pages has them in media/, and site/media/films.json their hashes
 site/media/film-*.mp4

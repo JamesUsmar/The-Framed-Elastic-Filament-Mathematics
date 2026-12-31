@@ -1,5 +1,5 @@
 {
- "what": "The two films of the site, too large for the repository. film/letter.py joins them, and ffmpeg makes them smaller for the page (H.264, quality 23).",
+ "what": "The two films of the site, kept out of main for their size: the branch gh-pages has them in media/. film/letter.py joins them, and ffmpeg makes them smaller for the page (H.264, quality 23).",
  "sha256": {
   "film-academic.mp4": "266c24341d51702663cccf29dadfe6028b73bd821314e7785eb0e9eca781988e",
   "film-plain.mp4": "1c1f74bdc8e868094ad84e2586dfb8525f3674fc36016df55fc8ac8f2e4ac966"

@@ -2,6 +2,8 @@
 import copy
 import json
 import re
+import shutil
+import subprocess
 
 import numpy as np
 import pytest
@@ -219,3 +221,43 @@ def test_every_screen_has_its_panel_and_its_place_in_the_contents():
     script = (ROOT / "site" / "story.js").read_text(encoding="utf-8")
     for name in set(re.findall(r"\$\('([\w-]+)'\)|put\('([\w-]+)'|slide\('([\w-]+)'", script)):
         assert f'id="{"".join(name)}"' in PAGE, name
+
+
+STYLE, STORY = ((ROOT / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "story.js"))
+
+
+def _too_wide(style: str) -> list[int]:
+    """The widths of the window, from 900 pixels up, at which the opening words reach into the loop's part of the stage."""
+    words = re.search(r"\.lead \{ --words: min\((\d+)rem, (\d+)vw\)", style)
+    left = re.search(r"\.start \{[^}]*padding: \d+px clamp\((\d+)px, (\d+)vw, (\d+)px\)", style)
+    middle, share = (float(re.search(rf"{key}: wide \? ([\d.]+)", STORY).group(1)) for key in "xw")          # the loop's part, beside the words
+    rem, part = (int(v) for v in words.groups())
+    least, edge, most = (int(v) for v in left.groups())
+    return [w for w in range(900, 2561) if min(max(least, edge * w / 100), most) + min(16 * rem, part * w / 100) > (0.5 + middle - share / 2) * w + 0.5]
+
+
+def test_the_loop_is_never_behind_the_opening_words():
+    """The opening words end where the loop's part of the stage begins, at every width that sets them side by side."""
+    assert _too_wide(STYLE) == []
+    assert 1024 in _too_wide(STYLE.replace("min(30rem, 36vw)", "min(30rem, 90vw)"))          # a column as wide as its words want to be
+    assert ".lead p, .lead .maths { max-width: var(--words); }" in STYLE
+
+
+def _fits(folder) -> dict:
+    """What does not fit on a built page, as a browser lays it out (``tests/page_fits.js``)."""
+    run = subprocess.run(["node", str(ROOT / "tests" / "page_fits.js"), str(folder)], capture_output=True, text=True, timeout=180)
+    assert run.returncode == 0, run.stderr
+    return json.loads(run.stdout)
+
+
+@pytest.mark.skipif(not shutil.which("node") or subprocess.run(["node", "-e", "require('playwright')"], capture_output=True).returncode != 0,
+                    reason="needs Node with Playwright")
+def test_every_equation_fits_and_no_button_covers_the_words(built, tmp_path):
+    """From a small phone to a large screen no equation is cut off and no button lies over the opening words. A page without the rules is caught."""
+    seen = _fits(built)
+    assert seen["equations"] > 40 and seen["cut"] == {} and seen["covered"] == {}
+    shutil.copytree(built, tmp_path / "site", ignore=shutil.ignore_patterns("*.mp4"))
+    style = tmp_path / "site" / "site.css"
+    style.write_text(re.sub(r"min\(([\d.]+)em, \dcqi\)", r"\1em", STYLE).replace("padding-block: 136px 80px", "padding-block: 96px 40px"), encoding="utf-8")
+    seen = _fits(tmp_path / "site")
+    assert {"360", "1024"} <= set(seen["cut"]) and "1024x600" in seen["covered"]
