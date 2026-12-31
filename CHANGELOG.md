@@ -2,9 +2,13 @@
 
 ## Unreleased
 
+### Published (site, 31 December 2026)
+
+- At the author's request of 31 December 2026 (“publish to the .oi”, that is, github.io), the site goes to GitHub Pages, from the branch `gh-pages`, which holds `build/site/` as `python -m filament.website` wrote it, with both films. The film's ten Blender files were built again, because `filament/website.py`, from which their shapes come, now also places the films; no shape changed. The paper is unchanged.
+
 ### Changed (site, 30 December 2026): the film at the end of the story
 
-- At the author's choice of 30 December 2026 (“Yes, add both films”), the page ends its story with the whole film in place of the ten-second clip: the reading that is chosen picks the film, and the narrator's words can be read under it, taken from `film/narration.json`. The two films are too large for the repository. `site/media/films.json` holds their hashes; the build shows the film only when both are in `site/media/`, and stops if one is another film. The site is not published, and the paper is unchanged.
+- At the author's choice of 30 December 2026 (“Yes, add both films”), the page ends its story with the whole film in place of the ten-second clip: the reading that is chosen picks the film, and the narrator's words can be read under it, taken from `film/narration.json`. The two films are too large for the repository. `site/media/films.json` holds their hashes; the build shows the film only when both are in `site/media/`, and stops if one is another film. The paper is unchanged.
 
 ### Added (film, 30 December 2026): the other nine shots
 
