@@ -1,7 +1,9 @@
 /* The site's look: a dark stage, one blue and orange band, and words on flat panels. Plain words sit on the pale
    blue of the paper's plain-words boxes; academic words on a dark panel. */
 @font-face { font-family: "Latin Modern Math"; src: url(vendor/latinmodern-math.woff2) format("woff2"); font-display: swap; }
-:root { color-scheme: dark; --void: #030508; --ink: #eef2f7; --soft: #aebbcb; --blue: #5aa2f2; --orange: #f58a55; --panel: #0e1622; --line: #2b3a4f; --card: #0e1622; --card-ink: #eef2f7; --card-soft: #aebbcb; --head: 56px; }
+:root { color-scheme: dark; --void: #030508; --ink: #eef2f7; --soft: #aebbcb; --blue: #5aa2f2; --orange: #f58a55; --panel: #0e1622; --line: #2b3a4f; --card: #0e1622; --card-ink: #eef2f7; --card-soft: #aebbcb; --head: 56px;
+  --from: clamp(40px, 6vw, 96px); --cards: min(25rem, 36vw); --side: clamp(16px, 4vw, 56px); }
+:root[data-voice=academic] { --cards: min(31rem, 41vw); }
 :root[data-voice=plain] { --card: #edf2fa; --card-ink: #111b2a; --card-soft: #46566c; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 72px; }
@@ -25,13 +27,13 @@ header { position: fixed; inset: 0 0 auto; height: var(--head); z-index: 7; disp
 main { position: relative; pointer-events: none; }
 section { position: relative; } .lead, .card, .solid { pointer-events: auto; }
 .start { min-height: 100dvh; display: grid; align-items: center; padding: 96px clamp(20px, 6vw, 96px) 40px; } .lead { --words: min(30rem, 36vw); max-width: 34rem; display: grid; gap: 22px; pointer-events: none; } .lead p { font-size: 20px; } .lead p, .lead .maths { max-width: var(--words); } /* No wider than the cards, so that the loop is never behind the words. */ .lead .note { font-size: 16px; color: var(--soft); }
-.cards { width: min(25rem, 36vw); margin-left: clamp(40px, 6vw, 96px); padding: 50vh 0; display: grid; gap: 62vh; } .cards.one { padding: 34vh 0; }
+.cards { width: var(--cards); margin-left: var(--from); padding: 50vh 0; display: grid; gap: 62vh; } .cards.one { padding: 34vh 0; }
 .card { background: var(--card); color: var(--card-ink); padding: 26px 28px 28px; display: grid; gap: 12px; border-radius: 4px; } .card .small { font-size: 15px; color: var(--card-soft); }
 .solid { background: var(--panel); z-index: 6; padding: 88px clamp(20px, 6vw, 96px); } .solid[hidden] { display: none; } .wide { max-width: 46rem; display: grid; gap: 18px; } .solid .small { font-size: 15px; color: var(--soft); } .end { min-height: 70vh; }
 video { width: 100%; aspect-ratio: 16/9; background: #000; } .words { font-size: 19px; }
 
-.panel, #tools { position: fixed; z-index: 3; right: clamp(16px, 4vw, 56px); display: none; } /* Not quite opaque: some browsers wrongly skip drawing part of the stage behind a panel that is. */
-.panel { opacity: .999; bottom: 24px; width: min(33rem, 52vw); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px; gap: 6px 20px; align-items: center; }
+.panel, #tools { position: fixed; z-index: 3; right: var(--side); display: none; } /* Not quite opaque: some browsers wrongly skip drawing part of the stage behind a panel that is. A panel is no wider than the room beside the cards, so that it never lies over their words. */
+.panel { opacity: .999; bottom: 24px; width: min(33rem, 100% - var(--from) - var(--cards) - var(--side) - 16px); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px; gap: 6px 20px; align-items: center; }
 #p-turns { grid-template-columns: 104px 1fr; } #p-losing { grid-template-columns: 1.15fr 1fr; } #p-losing .gauge { grid-row: 1 / 4; } .panel.on { display: grid; } .two { grid-template-columns: 1.15fr 1fr; }
 [data-scene]:not([data-scene='']) #tools { display: flex; } [data-scene=object] #dress, [data-scene=costs] #dress, [data-scene=knots] #dress, [data-scene=strands] #dress { display: none; } #tools { top: 72px; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 button { min-height: 44px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); color: var(--ink); font-size: 15px; cursor: pointer; } button:hover { border-color: var(--soft); } button[aria-pressed=true] { background: var(--ink); color: var(--void); }
@@ -59,17 +61,18 @@ math { font-family: "Latin Modern Math", math; font-size: 1.12em; } .maths { dis
 table.maths { display: table; border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; padding: 0; } .maths th { font-weight: 400; text-align: left; } .maths th, .maths td { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
 .solid .maths { margin-top: 10px; gap: 14px; } .solid .maths h3 { margin-top: 8px; } .solid .maths p { font-size: 16px; color: var(--soft); max-width: 40rem; } .solid .eq math { font-size: 1.3em; }
 .terms { gap: 7px; } .terms div { display: grid; grid-template-columns: 7.5rem 1fr; justify-content: start; gap: 12px; } .terms dt { color: var(--ink); font-size: 17px; } .terms dd { font-size: 16px; font-weight: 400; white-space: normal; }
-[data-voice=academic] .cards { width: min(31rem, 41vw); }
 .split { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 14px; font-size: 14px; } .split div { display: grid; grid-template-columns: 1fr auto; } .split i { grid-column: 1 / -1; height: 5px; background: var(--blue); transform-origin: 0 50%; } .split b { order: 2; font-variant-numeric: tabular-nums; } .split span { color: var(--soft); }
 
 /* The widest equation of a card is a little over 19 times as wide as its letters are large, and the opening one 16: where a card is narrow they are drawn smaller, so that no end is cut off. */
 .card, .lead .maths { container-type: inline-size; } .card .eq math { font-size: min(1.2em, 5cqi); } .lead .eq math { font-size: min(1.2em, 6cqi); }
 @media (min-width: 900px) and (max-width: 1333px) { .start { padding-block: 136px 80px; } } /* Here the title reaches under the buttons, and starts below them. */
+@media (min-width: 900px) and (max-width: 1099px) { #p-nudge dl div { display: grid; } #p-costs button { padding: 8px 10px; } } /* Where a panel is narrower: a number below its name, and five buttons in one row. */
+@media (min-width: 900px) and (max-width: 979px) { #tools button { padding-inline: 11px; } .split { gap: 2px 10px; font-size: 13px; } } /* Here the buttons would reach the cards, and the names of the four terms their numbers. */
 @media (max-width: 899px) {
   .strand { display: none; } #stage { height: calc(56dvh - var(--head)); inset: var(--head) 0 auto; z-index: 2; } [data-scene=''] #stage { visibility: hidden; }
   .start { align-items: end; padding-top: 58dvh; } .lead p { font-size: 17px; } .lead { --words: 30rem; gap: 14px; }
   .cards { width: auto; margin: 0 16px; padding: 62vh 0 30vh; gap: 46vh; } .cards.one { padding: 62vh 0 10vh; } .card { padding: 18px 20px 20px; gap: 8px; } h3 { font-size: 20px; } .card p { font-size: 16px; line-height: 1.42; }
-  [data-voice=academic] .cards { width: auto; } .maths p, .lead .maths p { font-size: 15px; } .eq math, .lead .eq math { font-size: .97em; } .card .eq math { font-size: min(.97em, 5cqi); } .solid .eq math { font-size: .95em; } .terms div { grid-template-columns: 5.6rem 1fr; } .split { font-size: 12px; gap: 0 10px; line-height: 1.25; } .split i { height: 3px; }
+  .maths p, .lead .maths p { font-size: 15px; } .eq math, .lead .eq math { font-size: .97em; } .card .eq math { font-size: min(.97em, 5cqi); } .solid .maths { container-type: inline-size; } .solid .eq math { font-size: min(.95em, 5.7cqi); } .terms div { grid-template-columns: 5.6rem 1fr; } .split { font-size: 12px; gap: 0 10px; line-height: 1.25; } .split i { height: 3px; }
   .panel { left: 0; right: 0; width: auto; bottom: 44dvh; padding: 8px 16px; border-width: 1px 0; border-radius: 0; gap: 2px 14px; } .panel .tag, .panel label { font-size: 13px; line-height: 1.25; }
   #p-turns { grid-template-columns: 74px 1fr; } #p-turns .buttons, #p-turns .tag { display: none; } .big { font-size: 24px; }
   #p-losing { grid-template-columns: 1.1fr 1fr; } #p-losing .gauge { grid-row: 1 / 3; max-height: 74px; } #p-losing dl { gap: 0; } .more { display: none; } #p-losing dt, #p-losing dd { white-space: nowrap; font-size: 13px; line-height: 1.35; } #p-losing label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

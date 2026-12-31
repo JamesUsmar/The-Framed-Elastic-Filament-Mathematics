@@ -252,12 +252,17 @@ def _fits(folder) -> dict:
 
 @pytest.mark.skipif(not shutil.which("node") or subprocess.run(["node", "-e", "require('playwright')"], capture_output=True).returncode != 0,
                     reason="needs Node with Playwright")
-def test_every_equation_fits_and_no_button_covers_the_words(built, tmp_path):
-    """From a small phone to a large screen no equation is cut off and no button lies over the opening words. A page without the rules is caught."""
+def test_every_equation_fits_and_nothing_lies_over_the_words(built, tmp_path):
+    """From a small phone to a large screen no equation is cut off, no button or panel lies over the words, and the panels hold their own. A page without the rules is caught."""
     seen = _fits(built)
-    assert seen["equations"] > 40 and seen["cut"] == {} and seen["covered"] == {}
+    assert seen["equations"] > 40 and [seen[kind] for kind in ("cut", "covered", "behind", "spilt")] == [{}] * 4
     shutil.copytree(built, tmp_path / "site", ignore=shutil.ignore_patterns("*.mp4"))
     style = tmp_path / "site" / "site.css"
-    style.write_text(re.sub(r"min\(([\d.]+)em, \dcqi\)", r"\1em", STYLE).replace("padding-block: 136px 80px", "padding-block: 96px 40px"), encoding="utf-8")
+    without = re.sub(r"min\(([\d.]+)em, [\d.]+cqi\)", r"\1em", STYLE)
+    for rule, old in (("padding-block: 136px 80px", "padding-block: 96px 40px"), ("100% - var(--from) - var(--cards) - var(--side) - 16px", "52vw"), ("#p-nudge dl div { display: grid; }", "")):
+        assert without.count(rule) == 1
+        without = without.replace(rule, old)
+    style.write_text(without, encoding="utf-8")
     seen = _fits(tmp_path / "site")
-    assert {"360", "1024"} <= set(seen["cut"]) and "1024x600" in seen["covered"]
+    assert {"320", "360", "1024"} <= set(seen["cut"]) and "1024x600" in seen["covered"]
+    assert {"academic 900", "academic 1024"} <= set(seen["behind"]) and "nudge" in seen["spilt"]["academic 900"]
