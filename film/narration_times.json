@@ -1,0 +1,80 @@
+{
+ "words": "a042156888bfd80fbbc90f6691b14108852d58f0dcd7176258703ff773fc7a4f",
+ "voice": {
+  "bm_lewis": 0.6,
+  "bm_george": 0.4
+ },
+ "speed": 0.88,
+ "shots": [
+  {
+   "title": "The question",
+   "readings": {
+    "academic": 19.86,
+    "plain": 12.69
+   }
+  },
+  {
+   "title": "The object",
+   "readings": {
+    "academic": 22.72,
+    "plain": 18.5
+   }
+  },
+  {
+   "title": "The score",
+   "readings": {
+    "academic": 26.11,
+    "plain": 17.75
+   }
+  },
+  {
+   "title": "Counting turns",
+   "readings": {
+    "academic": 17.94,
+    "plain": 12.31
+   }
+  },
+  {
+   "title": "Every knot",
+   "readings": {
+    "academic": 22.02,
+    "plain": 14.55
+   }
+  },
+  {
+   "title": "One turn holds",
+   "readings": {
+    "academic": 26.41,
+    "plain": 20.18
+   }
+  },
+  {
+   "title": "Two turns give way",
+   "readings": {
+    "academic": 26.79,
+    "plain": 22.72
+   }
+  },
+  {
+   "title": "Losing the turn",
+   "readings": {
+    "academic": 42.37,
+    "plain": 29.48
+   }
+  },
+  {
+   "title": "The limits",
+   "readings": {
+    "academic": 22.02,
+    "plain": 18.82
+   }
+  },
+  {
+   "title": "The close",
+   "readings": {
+    "academic": 11.58,
+    "plain": 10.15
+   }
+  }
+ ]
+}

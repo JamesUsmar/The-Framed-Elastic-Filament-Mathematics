@@ -2,3 +2,9 @@
 # does not need it. Blender as a Python module, which needs Python 3.13.
 -r requirements.txt
 bpy==5.3.1
+# Joins the frames of the film into a clip.
+imageio-ffmpeg==0.8.2
+# Letters the clip: the face for mathematics, read from its compressed form.
+fonttools[woff]>=4.50
+soundfile>=0.12
+pillow>=10.0

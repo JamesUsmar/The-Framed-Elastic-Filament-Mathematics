@@ -455,7 +455,7 @@ def follow(model: Model, z0, lam, aex, which: str, direction, ds: float, steps: 
 # --------------------------------------------------------------------------------------------------- descent
 
 def descend(model: Model, z, lam, aex, lk_target: int, max_iter: int = 600, tol: float = 1e-9,
-            contact: float = 0.02):
+            contact: float = 0.02, trail: list | None = None):
     """Lower the energy from z by a modified Newton method until a critical point, self-contact or max_iter.
 
     Each step solves with the Hessian (symmetries shifted out) after turning its negative eigenvalues positive, so it
@@ -465,13 +465,15 @@ def descend(model: Model, z, lam, aex, lk_target: int, max_iter: int = 600, tol:
     and on the steps it takes. It returns the final state and how it ended: 'critical point' (gradient below tol),
     'self-contact' (least self-distance below ``contact``, the edge of the domain of F_C, which forbids crossings)
     or 'not converged'. It stops by a ``BranchStopped`` guard if Wr + Tw leaves lk_target by more than 0.05 or
-    |psi| falls below 0.05.
+    |psi| falls below 0.05. A list given as ``trail`` receives every state on the way, the first and the last included.
     """
     n = model.st.n
     z = np.asarray(z, dtype=float)
     f = lambda y: float(model.f(y, lam, aex))  # noqa: E731
     cap = 0.3 * math.sqrt(n) / 8
     for _ in range(max_iter):
+        if trail is not None:
+            trail.append(z)
         g = np.asarray(model.grad(z, lam, aex))
         if np.max(np.abs(g)) < tol:
             return z, "critical point"

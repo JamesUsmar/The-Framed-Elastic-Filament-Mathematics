@@ -1,0 +1,93 @@
+{
+ "_what": "Where in each spoken reading, in seconds of its own recording, the words begin that go with an event of the picture. Found in the silences of the recordings.",
+ "words": "a042156888bfd80fbbc90f6691b14108852d58f0dcd7176258703ff773fc7a4f",
+ "shots": [
+  {
+   "title": "The question",
+   "cues": {
+    "bend": {"academic": 3.94, "plain": 3.48},
+    "stays": {"academic": 9.84, "plain": 5.72},
+    "asks": {"academic": 13.32, "plain": 8.48}
+   }
+  },
+  {
+   "title": "The object",
+   "cues": {
+    "arrows": {"academic": 3.38, "plain": 3.08},
+    "band": {"academic": 8.18, "plain": 9.22},
+    "narrow": {"academic": 17.0, "plain": 15.52}
+   }
+  },
+  {
+   "title": "The score",
+   "cues": {
+    "length": {"academic": 4.46, "plain": 4.64},
+    "bending": {"academic": 5.42, "plain": 5.74},
+    "turning": {"academic": 8.64, "plain": 6.76},
+    "size": {"academic": 13.36, "plain": 9.62},
+    "apart": {"academic": 19.16, "plain": 12.24}
+   }
+  },
+  {
+   "title": "Counting turns",
+   "cues": {
+    "none": {"academic": 9.84, "plain": 3.9},
+    "one": {"academic": 10.84, "plain": 4.6},
+    "two": {"academic": 11.72, "plain": 5.28},
+    "whole": {"academic": 12.6, "plain": 6.14}
+   }
+  },
+  {
+   "title": "Every knot",
+   "cues": {
+    "grows": {"academic": 5.66, "plain": 1.94},
+    "lowest": {"academic": 13.16, "plain": 9.3},
+    "proved": {"academic": 17.38, "plain": 13.36}
+   }
+  },
+  {
+   "title": "One turn holds",
+   "cues": {
+    "free": {"academic": 3.2, "plain": 3.2},
+    "bent": {"academic": 8.92, "plain": 8.38},
+    "proof": {"academic": 14.64, "plain": 15.58},
+    "stable": {"academic": 23.6, "plain": 18.74}
+   }
+  },
+  {
+   "title": "Two turns give way",
+   "cues": {
+    "falls": {"academic": 5.68, "plain": 4.1},
+    "asked": {"academic": 12.3, "plain": 9.26},
+    "search": {"academic": 15.96, "plain": 10.96},
+    "calculation": {"academic": 24.36, "plain": 20.1}
+   }
+  },
+  {
+   "title": "Losing the turn",
+   "cues": {
+    "must": {"academic": 2.62, "plain": 2.0},
+    "route": {"academic": 13.7, "plain": 7.68},
+    "top": {"academic": 18.74, "plain": 11.6},
+    "gone": {"academic": 21.82, "plain": 13.12},
+    "order": {"academic": 26.2, "plain": 17.46},
+    "price": {"academic": 30.12, "plain": 22.42}
+   }
+  },
+  {
+   "title": "The limits",
+   "cues": {
+    "strands": {"academic": 3.34, "plain": 3.54},
+    "law": {"academic": 10.38, "plain": 10.38},
+    "rest": {"academic": 19.02, "plain": 15.18}
+   }
+  },
+  {
+   "title": "The close",
+   "cues": {
+    "price": {"academic": 2.66, "plain": 2.28},
+    "read": {"academic": 7.98, "plain": 5.92}
+   }
+  }
+ ]
+}

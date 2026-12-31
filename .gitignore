@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 build/
 *.blend1
+# the two films, too large for the repository; site/media/films.json holds their hashes
+site/media/film-*.mp4

@@ -1,0 +1,28 @@
+{
+ "number": 4,
+ "title": "Counting turns",
+ "label": "computed",
+ "frames": 499,
+ "events": {
+  "none": 255,
+  "one": 279,
+  "two": 300,
+  "whole": 322
+ },
+ "size": [
+  1920,
+  1080
+ ],
+ "rate": 24,
+ "made_from": {
+  "film/shots.py": "c78f3d6f914d19393c46163ece99285334dce405bac9b8734b62e5b9fcba1882",
+  "film/render.py": "79372f678e0ea812242fdfdad92286ed740c8cacbc28aab0ea03c7987dfceb05",
+  "film/shot08_closing.py": "1b04bddee8c45f7628ebd0e26253a9e25f3e55a8995cffc1d1ed3ef06ea7d640",
+  "film/narration.json": "233e3808d2b9d8b6c0b16c3c162e2f6cf3326f1a39fe473ff73cbf41ccd28794",
+  "film/narration_times.json": "ea919bf54309e1733821981c091740be5b12c236e9cbce95e4c4cd0a28bcc894",
+  "film/cues.json": "84ce9045dd958d12d17c025436cb00159330f62154c72f52276dbc9412824fa7",
+  "filament/website.py": "f38b54cc5583cac52ca0a6cb570edc1e726c9517658675d135cfc789981d9ec9",
+  "site/models.json": "da13e3cc9ff4da5cca24043b26365d6200ef587aaaeb2c70a05596ecc20f1bba",
+  "figures/studio.py": "4312cabdc2afccc3f4d027751f82dfa86750facf24dc12b46396752393c97526"
+ }
+}
