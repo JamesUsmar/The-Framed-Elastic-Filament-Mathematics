@@ -2,13 +2,17 @@
 
 ## Unreleased
 
+### Corrected (site, 31 December 2026): narrow windows and small phones
+
+- In windows from 900 to about 1,180 pixels wide the loop passed behind the ends of the opening words. Up to about 1,100 pixels, and on phones narrower than 393, the widest equations of the academic reading were cut off at the edge of their card until they were scrolled sideways, so that the bounds of the price seemed to end at “< 2” and not at “< 2.45”. The opening words now keep to the column of the cards, an equation is drawn smaller where its card is narrow, and where the title reaches under the buttons it starts below them. No word changed, and nothing moved in windows of 1,334 pixels and wider, or from 412 to 899. `tests/test_website.py` holds all three, two of them in a browser with `tests/page_fits.js`, and each check is shown to catch the page without its rule. The author chose the correction on 31 December 2026 (“Yes, once it passes my checks”). The paper is unchanged.
+
 ### Published (site, 31 December 2026)
 
 - At the author's request of 31 December 2026 (“publish to the .oi”, that is, github.io), the site goes to GitHub Pages, from the branch `gh-pages`, which holds `build/site/` as `python -m filament.website` wrote it, with both films. The film's ten Blender files were built again, because `filament/website.py`, from which their shapes come, now also places the films; no shape changed. The paper is unchanged.
 
 ### Changed (site, 30 December 2026): the film at the end of the story
 
-- At the author's choice of 30 December 2026 (“Yes, add both films”), the page ends its story with the whole film in place of the ten-second clip: the reading that is chosen picks the film, and the narrator's words can be read under it, taken from `film/narration.json`. The two films are too large for the repository. `site/media/films.json` holds their hashes; the build shows the film only when both are in `site/media/`, and stops if one is another film. The paper is unchanged.
+- At the author's choice of 30 December 2026 (“Yes, add both films”), the page ends its story with the whole film in place of the ten-second clip: the reading that is chosen picks the film, and the narrator's words can be read under it, taken from `film/narration.json`. The two films are kept out of `main` for their size. `site/media/films.json` holds their hashes; the build shows the film only when both are in `site/media/`, and stops if one is another film. The paper is unchanged.
 
 ### Added (film, 30 December 2026): the other nine shots
 
