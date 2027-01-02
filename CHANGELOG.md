@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Corrected (documentation, 2 January 2027)
+
+- The wiki's page on the paper gave the barrier of Theorem 4.4 as it stood before the change of 19 December 2026 (at least 0.9188), and the tests of Theorem 4.1 as only sufficient with self-repulsion. It now says what version 1.0.0 proves: a least climb strictly between 1.6419 and 2.447613, and tests that are necessary and sufficient. Three statements in the wiki and two in `docs/product-description.md` that were waiting on the author or on publication are brought up to date, the wiki's first page links the release, the DOI and the explainer site, and the README says that the companion repository is private. The paper, its figures and the site are unchanged.
+
 ### Corrected (site, 31 December 2026): narrow windows and small phones
 
 - In windows from 900 to about 1,180 pixels wide the loop passed behind the ends of the opening words. Up to about 1,100 pixels, and on phones narrower than 393, the widest equations of the academic reading were cut off at the edge of their card until they were scrolled sideways, so that the bounds of the price seemed to end at “< 2” and not at “< 2.45”. The opening words now keep to the column of the cards, an equation is drawn smaller where its card is narrow, and where the title reaches under the buttons it starts below them. No word changed, and nothing moved in windows of 1,334 pixels and wider, or from 412 to 899. `tests/test_website.py` holds all three, two of them in a browser with `tests/page_fits.js`, and each check is shown to catch the page without its rule. The author chose the correction on 31 December 2026 (“Yes, once it passes my checks”). The paper is unchanged.

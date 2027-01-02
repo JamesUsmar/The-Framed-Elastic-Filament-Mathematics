@@ -88,7 +88,7 @@ Six wordings were set out for the author at first. He answered four on 14 Decemb
 
 The paper follows the rules of its companion: no theorem language without a proof object, standard physics terms only as target language, nothing called derived or predicted that the mathematics does not give, and a reduced benchmark never presented as empirical evidence. Each cited work has a DOI recorded as resolving at doi.org (`registers/references.csv`). The eight works added on 19 December 2026 were read by Claude before they were cited, and one of them, Michell 1890, has no DOI and links its scan by the author's decision; the claims the older entries are cited for have not been checked against the sources for this paper; and no person has checked either. The register says so row by row. The derivation of the bound M(ρ_c) in Proposition 4.3 is not supplied, and the proposition says that its conclusions rest on it.
 
-The review that led to the edits of 10 December 2026 is kept in the companion repository, at [`review/2026-12-10-abelian-higgs-filament-paper/`](https://github.com/JamesUsmar/Principles-of-Archematrix-Mechanics/tree/main/review/2026-12-10-abelian-higgs-filament-paper) (pull requests 71 and 74 there). It was written by Claude at the author's request; it is not peer review.
+The review that led to the edits of 10 December 2026 is kept in the companion repository, which is private, so that the link opens only for the author, at [`review/2026-12-10-abelian-higgs-filament-paper/`](https://github.com/JamesUsmar/Principles-of-Archematrix-Mechanics/tree/main/review/2026-12-10-abelian-higgs-filament-paper) (pull requests 71 and 74 there). It was written by Claude at the author's request; it is not peer review.
 
 ## GitHub Actions
 
